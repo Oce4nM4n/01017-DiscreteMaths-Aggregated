@@ -2,5 +2,5 @@ An aggregated collection of tools and code and content for 01017 Discrete Maths 
 
 Sources:
 https://github.com/SFSteffensen/Discrete-Math-DTU-tools
-DiskretScripts
+https://github.com/sefischery/DiskretScripts
 01017-Discrete-math-cheatsheet
