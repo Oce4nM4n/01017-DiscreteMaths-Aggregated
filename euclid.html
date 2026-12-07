@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Euclid's Algorithm — plain, Bézout, polynomial</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  h2{font-size:1.08rem;margin:0 0 10px;color:var(--acc)}
+  p{margin:8px 0}
+  ul{margin:8px 0 8px 20px;padding:0}
+  li{margin:4px 0}
+  code{background:#22272f;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0 20px}
+  .tabs button{background:none;border:none;border-bottom:2px solid transparent;color:var(--mut);padding:10px 14px;font-size:.98rem;cursor:pointer;font-family:inherit}
+  .tabs button.active{color:var(--ink);border-bottom-color:var(--acc)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+  input,select{background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  input.num{width:130px}
+  input.poly{width:240px}
+  button.go{background:#1f6feb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;font-family:inherit}
+  button.go:hover{background:#388bfd}
+  button.ghost{background:none;color:var(--mut);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;font-family:inherit}
+  button.ghost:hover{color:var(--ink);border-color:var(--mut)}
+  table{border-collapse:collapse;margin:10px 0;width:100%}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:.85rem}
+  td.n{font-family:ui-monospace,Menlo,monospace;text-align:right}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .ladder{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.85}
+  .note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--mut);margin:12px 0}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  .mut{color:var(--mut)}
+  .big{font-size:1.12rem}
+  .hide{display:none}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem;margin:0}
+  .chk input{width:auto}
+  .t-good{color:var(--ok)} .t-bad{color:var(--err)}
+  .t-good::before{content:"✓ ";} .t-bad::before{content:"✗ ";}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Euclid's algorithm — plain, Bézout, polynomial</h1>
+<p class="sub">Three machines, one idea. Every panel shows its work; nothing is asserted without showing why.</p>
+
+<div class="tabs">
+  <button data-tab="int" class="active">1 · Integers (plain)</button>
+  <button data-tab="ext">2 · Integers (extended / Bézout)</button>
+  <button data-tab="poly">3 · Polynomials</button>
+</div>
+
+<!-- ================= TAB 1 ================= -->
+<section id="tab-int">
+  <div class="card">
+    <div class="row">
+      <div><label>a</label><input id="int-a" class="num" value="252"></div>
+      <div><label>b</label><input id="int-b" class="num" value="105"></div>
+      <button class="go" id="int-run">Run</button>
+      <button class="ghost" id="int-rand">Random example</button>
+      <button class="ghost" id="int-reset">Reset</button>
+    </div>
+  </div>
+
+  <details open>
+    <summary>The one idea this whole demo rests on</summary>
+    <p><b>d divides a</b> means <code>a = d·k</code> for some integer k. A <b>common divisor</b> of a and b divides both; the <b>gcd</b> is the largest positive common divisor.</p>
+    <p>The move: write <code>a = q·b + r</code> with <code>0 ≤ r &lt; b</code> (division with remainder). Then the common divisors of (a, b) and of (b, r) are <b>exactly the same set</b>:</p>
+    <ul>
+      <li>If d divides a and b, then d divides <code>a − q·b = r</code>.</li>
+      <li>If d divides b and r, then d divides <code>q·b + r = a</code>.</li>
+    </ul>
+    <p>So <code>gcd(a,b) = gcd(b,r)</code>. Repeat on the pair (b, r). The remainders strictly shrink (each new remainder is smaller than the divisor it came from), so the process must stop — and it stops exactly when the remainder hits 0, leaving the last nonzero remainder as the gcd.</p>
+    <p class="mut">Tabs 2 and 3 use this same skeleton. Only the arithmetic changes.</p>
+  </details>
+
+  <div id="int-out"></div>
+</section>
+
+<!-- ================= TAB 2 ================= -->
+<section id="tab-ext" class="hide">
+  <div class="card">
+    <div class="row">
+      <div><label>a</label><input id="ext-a" class="num" value="252"></div>
+      <div><label>b</label><input id="ext-b" class="num" value="105"></div>
+      <div><label>c (optional — for a·x + b·y = c)</label><input id="ext-c" class="num" value="12"></div>
+      <button class="go" id="ext-run">Run</button>
+      <button class="ghost" id="ext-rand">Random example</button>
+    </div>
+  </div>
+
+  <details>
+    <summary>What Bézout buys you</summary>
+    <p>If <code>d = gcd(a,b)</code> and <code>d = u·a + v·b</code>, then u and v are <b>Bézout coefficients</b>. Multiply that identity by <code>c/d</code>: if d divides c, then <code>x = u·c/d</code>, <code>y = v·c/d</code> is an integer solution of <code>a·x + b·y = c</code>. If d does not divide c, no integer solution exists. (All solutions: <code>x + (b/d)·t</code>, <code>y − (a/d)·t</code> for any integer t.)</p>
+    <p>Second payoff: when d = 1, reducing <code>u·a + v·b = 1</code> modulo a gives <code>v·b ≡ 1 (mod a)</code> — so v is the <b>modular inverse</b> of b mod a.</p>
+  </details>
+
+  <div id="ext-out"></div>
+</section>
+
+<!-- ================= TAB 3 ================= -->
+<section id="tab-poly" class="hide">
+  <div class="card">
+    <div class="row">
+      <div><label>coefficient field</label>
+        <select id="poly-field">
+          <option value="Q">Q — rationals</option>
+          <option value="Fp">F_p — integers mod p</option>
+          <option value="Z">Z — integers (Gauss's lemma repair)</option>
+        </select>
+      </div>
+      <div id="poly-pwrap" class="hide"><label>prime p</label><input id="poly-p" class="num" value="7"></div>
+      <div><label>f(x)</label><input id="poly-f" class="poly" value="x^3 + 2x^2 + 3x + 4"></div>
+      <div><label>g(x)</label><input id="poly-g" class="poly" value="x + 1"></div>
+      <button class="go" id="poly-run">Run</button>
+      <button class="ghost" id="poly-rand">Random example</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="chk"><input type="checkbox" id="poly-bez" checked> also compute Bézout coefficients u(x), v(x)</label>
+      <button class="ghost" id="poly-test">Run self-test</button>
+    </div>
+  </div>
+
+  <details>
+    <summary>Same idea, different arithmetic</summary>
+    <p>Over a field (like Q or F_p) every nonzero polynomial divides any other with a remainder of smaller degree, exactly like integers. Long division is the same move: cancel leading terms until the remainder's degree drops below the divisor's degree.</p>
+    <p>The chain, the back-substitution and the Bézout identity are <b>identical in structure</b> to tab 2 — only the arithmetic changes.</p>
+    <p>One difference: over a field every nonzero constant is a <b>unit</b> (it has an inverse inside the ring), so a gcd is only determined up to a nonzero scalar. Normalizing to a <b>monic</b> gcd (leading coefficient 1) makes the answer unique.</p>
+  </details>
+
+  <div id="poly-out"></div>
+  <div id="poly-test-out"></div>
+
+  <details>
+    <summary>Why not integer coefficients (Z[x])?</summary>
+    <p>Z[x] is not a Euclidean domain — division with remainder can fail. Dividing <code>x</code> by <code>2</code> would need a remainder of degree &lt; 0, i.e. zero; but the leading-term step would need <code>1/2</code>, which is not an integer.</p>
+    <p>Z[x] also fails the Bézout property: gcd(2, x) = 1, but <code>1 = 2u + xv</code> has no solution — set x = 0 and you get <code>1 = 2u(0)</code>, impossible.</p>
+    <p>GCDs in Z[x] still exist (it is a UFD) and are computed by splitting off the content: <code>gcd(f,g) = gcd(contents) × (primitive gcd over Q[x])</code>. The Z mode in this demo does exactly that, and shows the content decomposition of your own inputs.</p>
+  </details>
+</section>
+</div>
+
+<script>
+'use strict';
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* =================================================================
+   1. INTEGER ARITHMETIC  (tabs 1 and 2)
+   ================================================================= */
+function igcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t; } return a; }
+function imod(a,m){ return ((a%m)+m)%m; }
+function isPrime(n){
+  if(!Number.isInteger(n)||n<2) return false;
+  for(let d=2; d*d<=n; d++) if(n%d===0) return false;
+  return true;
+}
+function iinv(a,m){                      // modular inverse, BigInt
+  const M=BigInt(m);
+  let r0=imod(BigInt(a),M), r1=M, s0=1n, s1=0n;
+  while(r1!==0n){ const q=r0/r1; const t=r0-q*r1; r0=r1; r1=t; const u=s0-q*s1; s0=s1; s1=u; }
+  return r0===1n ? imod(s0,M) : null;
+}
+function euclidInt(a,b){
+  let A=Math.abs(a), B=Math.abs(b); const steps=[];
+  while(B!==0){ const q=Math.floor(A/B), r=A-q*B; steps.push({A:A,B:B,q:q,r:r}); A=B; B=r; }
+  return steps;
+}
+function gcdInt(a,b){
+  const st=euclidInt(a,b);
+  if(!st.length) return Math.abs(a);
+  const l=st[st.length-1];
+  if(l.r!==0) return l.r;
+  if(l.B!==0) return l.B;
+  return l.A;
+}
+/* symbolic back-substitution ladder, shared by both tabs */
+function findVar2(n){ if(n.k==='v') return n.i>=2 ? n : null; return findVar2(n.r) || findVar2(n.l); }
+function replaceVar(n,t,repl){
+  if(n.k==='v') return n===t ? repl : n;
+  const nr=replaceVar(n.r,t,repl); if(nr!==n.r) return {k:'s',l:n.l,q:n.q,r:nr};
+  const nl=replaceVar(n.l,t,repl); if(nl!==n.l) return {k:'s',l:nl,q:n.q,r:n.r};
+  return n;
+}
+function ladderInt(chain,R){
+  const L=chain.length;
+  let node={k:'v',i:L};
+  const sym=n=>{
+    if(n.k==='v') return 'r'+n.i;
+    const rr = n.r.k==='s' ? '('+sym(n.r)+')' : sym(n.r);
+    const ll = n.l.k==='s' ? '('+sym(n.l)+')' : sym(n.l);
+    return ll+' − '+n.q+'·'+rr;
+  };
+  const num=n=>{
+    if(n.k==='v') return String(R[n.i]);
+    const rr = n.r.k==='s' ? '('+num(n.r)+')' : num(n.r);
+    const ll = n.l.k==='s' ? '('+num(n.l)+')' : num(n.l);
+    return ll+' − '+n.q+'·'+rr;
+  };
+  const levels=[sym(node)];
+  for(;;){
+    const t=findVar2(node); if(!t) break;
+    node=replaceVar(node,t,{k:'s',l:{k:'v',i:t.i-2},q:chain[t.i-2].q,r:{k:'v',i:t.i-1}});
+    levels.push(sym(node));
+  }
+  return {levels:levels, numeric:num(node)};
+}
+function bezoutInt(a,b){
+  const steps=euclidInt(a,b);
+  const R=[Math.abs(a),Math.abs(b)];
+  steps.forEach(s=>R.push(s.r));
+  const L=steps.length, u=[], v=[];
+  u[0]=1; v[0]=0; u[1]=0; v[1]=1;
+  for(let i=2;i<=L+1;i++){ const q=steps[i-2].q; u[i]=u[i-2]-q*u[i-1]; v[i]=v[i-2]-q*v[i-1]; }
+  return {steps:steps,R:R,gcd:R[L],u:u[L],v:v[L],ladder:L?ladderInt(steps,R):null};
+}
+function sumStr(pairs){
+  let s='';
+  for(const p of pairs){
+    if(!p[0]) continue;
+    const mag=Math.abs(p[0]);
+    if(s==='') s=(p[0]<0?'−':'')+mag+'·'+p[1];
+    else s+=(p[0]<0?' − ':' + ')+mag+'·'+p[1];
+  }
+  return s||'0';
+}
+
+/* =================================================================
+   2. EXACT COEFFICIENT ARITHMETIC  (tab 3)
+      Every coefficient is either a BigInt (Z, F_p) or a Frac (Q).
+      All arithmetic is exact; no floating point anywhere.
+   ================================================================= */
+function bgcd(a,b){
+  if(a<0n) a=-a; if(b<0n) b=-b;
+  while(b){ const t=a%b; a=b; b=t; }
+  return a;
+}
+class Frac{
+  constructor(n,d){
+    if(d===undefined) d=1n;
+    if(d===0n) throw new Error('rational with zero denominator');
+    if(d<0n){ n=-n; d=-d; }
+    const g=bgcd(n,d)||1n;
+    this.n=n/g; this.d=d/g;
+  }
+  add(o){ return new Frac(this.n*o.d+o.n*this.d, this.d*o.d); }
+  sub(o){ return new Frac(this.n*o.d-o.n*this.d, this.d*o.d); }
+  mul(o){ return new Frac(this.n*o.n, this.d*o.d); }
+  div(o){ return new Frac(this.n*o.d, this.d*o.n); }
+  neg(){ return new Frac(-this.n,this.d); }
+  abs(){ return new Frac(this.n<0n?-this.n:this.n,this.d); }
+  isZero(){ return this.n===0n; }
+  eq(o){ return this.n===o.n && this.d===o.d; }
+  str(){ return this.d===1n ? String(this.n) : '('+String(this.n)+'/'+String(this.d)+')'; }
+}
+const QQ={
+  kind:'Q', id:'Q', label:'Q',
+  zero:new Frac(0n,1n), one:new Frac(1n,1n),
+  add:(a,b)=>a.add(b), sub:(a,b)=>a.sub(b), mul:(a,b)=>a.mul(b), div:(a,b)=>a.div(b),
+  neg:a=>a.neg(), isZero:a=>a.isZero(), eq:(a,b)=>a.eq(b),
+  abs:a=>a.abs(), sign:a=>a.n<0n?-1:1, str:a=>a.str(),
+  parse:s=>{
+    s=s.trim();
+    if(/^[+-]?\d+$/.test(s)) return new Frac(BigInt(s),1n);
+    const m=/^([+-]?\d+)\s*\/\s*(\d+)$/.exec(s);
+    if(m) return new Frac(BigInt(m[1]),BigInt(m[2]));
+    throw new Error('"'+s+'" is not a rational number');
+  }
+};
+const ZZ={
+  kind:'Z', id:'Z', label:'ℤ',
+  zero:0n, one:1n,
+  add:(a,b)=>a+b, sub:(a,b)=>a-b, mul:(a,b)=>a*b,
+  div:(a,b)=>{ if(b===0n) throw new Error('division by zero'); if(a%b!==0n) throw new Error('not divisible'); return a/b; },
+  neg:a=>-a, isZero:a=>a===0n, eq:(a,b)=>a===b,
+  abs:a=>a<0n?-a:a, sign:a=>a<0n?-1:1, str:a=>String(a),
+  parse:s=>{
+    s=s.trim();
+    if(!/^[+-]?\d+$/.test(s)) throw new Error('"'+s+'" is not an integer');
+    return BigInt(s);
+  }
+};
+function makeFp(p){
+  const P=BigInt(p);
+  const mod=x=>((x%P)+P)%P;
+  return {
+    kind:'Fp', id:'F'+p, label:'F_'+p,
+    zero:0n, one:1n,
+    add:(a,b)=>mod(a+b), sub:(a,b)=>mod(a-b), mul:(a,b)=>mod(a*b),
+    div:(a,b)=>{ if(b===0n) throw new Error('division by zero in F_'+p); const iv=iinv(b,p); if(iv===null) throw new Error('no inverse of '+b+' in F_'+p); return mod(a*iv); },
+    neg:a=>mod(-a), isZero:a=>a===0n, eq:(a,b)=>a===b,
+    abs:a=>a, sign:()=>1, str:a=>String(a),
+    parse:s=>{
+      s=s.trim();
+      if(!/^[+-]?\d+$/.test(s)) throw new Error('"'+s+'" is not an integer — in F_'+p+' use plain integers');
+      return mod(BigInt(s));
+    }
+  };
+}
+
+/* =================================================================
+   3. POLYNOMIALS
+      Coefficients live in an array, index = degree.
+      Arrays are built with push() only, so they can never contain holes.
+   ================================================================= */
+function Poly(f,coeffs){
+  this.f=f;
+  const c=[];
+  const src = coeffs || [];
+  for(let i=0;i<src.length;i++){
+    const v=src[i];
+    if(v===undefined||v===null) throw new Error('internal error: missing coefficient at degree '+i);
+    c.push(v);
+  }
+  this.c=c;
+  this.trim();
+}
+Poly.prototype.trim=function(){ while(this.c.length && this.f.isZero(this.c[this.c.length-1])) this.c.pop(); };
+Poly.prototype.degree=function(){ return this.c.length-1; };
+Poly.prototype.isZero=function(){ return this.c.length===0; };
+Poly.prototype.copy=function(){ return new Poly(this.f,this.c); };
+Poly.prototype.add=function(o){
+  const n=Math.max(this.c.length,o.c.length), c=[];
+  for(let i=0;i<n;i++){
+    const a=(i<this.c.length?this.c[i]:this.f.zero);
+    const b=(i<o.c.length?o.c[i]:this.f.zero);
+    c.push(this.f.add(a,b));
+  }
+  return new Poly(this.f,c);
+};
+Poly.prototype.sub=function(o){
+  const n=Math.max(this.c.length,o.c.length), c=[];
+  for(let i=0;i<n;i++){
+    const a=(i<this.c.length?this.c[i]:this.f.zero);
+    const b=(i<o.c.length?o.c[i]:this.f.zero);
+    c.push(this.f.sub(a,b));
+  }
+  return new Poly(this.f,c);
+};
+Poly.prototype.mul=function(o){
+  if(this.isZero()||o.isZero()) return new Poly(this.f,[]);
+  const c=[];
+  for(let i=0;i<this.c.length+o.c.length-1;i++) c.push(this.f.zero);
+  for(let i=0;i<this.c.length;i++)
+    for(let j=0;j<o.c.length;j++)
+      c[i+j]=this.f.add(c[i+j], this.f.mul(this.c[i],o.c[j]));
+  return new Poly(this.f,c);
+};
+Poly.prototype.scale=function(k){
+  if(k===undefined||k===null) throw new Error('internal error: scale() called without a coefficient');
+  const c=[];
+  for(let i=0;i<this.c.length;i++) c.push(this.f.mul(k,this.c[i]));
+  return new Poly(this.f,c);
+};
+Poly.prototype.shift=function(k){
+  const c=[];
+  for(let i=0;i<k;i++) c.push(this.f.zero);
+  for(let i=0;i<this.c.length;i++) c.push(this.c[i]);
+  return new Poly(this.f,c);
+};
+Poly.prototype.divmod=function(b){
+  const f=this.f;
+  if(b.isZero()) throw new Error('cannot divide by the zero polynomial');
+  if(this.isZero()) return [new Poly(f,[]), new Poly(f,[]), []];
+  let r=this.copy();
+  const db=b.degree();
+  const qlen=Math.max(1,this.degree()-db+1);
+  const qc=[];                        // plain array: the quotient accumulator
+  for(let i=0;i<qlen;i++) qc.push(f.zero);
+  const steps=[];
+  while(!r.isZero() && r.degree()>=db){
+    const dr=r.degree();
+    const lcR=r.c[dr], lcB=b.c[db];
+    if(lcR===undefined||lcB===undefined) throw new Error('internal error: missing leading coefficient');
+    const t=f.div(lcR,lcB);
+    const shift=dr-db;
+    const prod=b.scale(t).shift(shift);
+    const rem=r.sub(prod);
+    steps.push({lead:lcR, t:t, shift:shift, prod:prod, rem:rem, before:r});
+    qc[shift]=f.add(qc[shift],t);     // accumulate into the plain array
+    r=rem;
+  }
+  const q=new Poly(f,qc);             // build the quotient only at the end
+  return [q,r,steps];
+};
+function polyEq(f,p,q){
+  if(p.c.length!==q.c.length) return false;
+  for(let i=0;i<p.c.length;i++) if(!f.eq(p.c[i],q.c[i])) return false;
+  return true;
+}
+function monic(f,p){
+  if(p.isZero()) return p;
+  return p.scale(f.div(f.one, p.c[p.degree()]));
+}
+function termStr(f,c,deg){
+  const one=f.eq(c,f.one);
+  if(deg===0) return f.str(c);
+  return (one?'':f.str(c))+'x'+(deg>1?'^'+deg:'');
+}
+function polyStr(f,coeffs){
+  let out='', first=true;
+  for(let i=coeffs.length-1;i>=0;i--){
+    const c=coeffs[i];
+    if(c===undefined||c===null) throw new Error('internal error: hole in coefficient array at degree '+i);
+    if(f.isZero(c)) continue;
+    const sg=f.sign(c), ac=(sg<0?f.neg(c):c);
+    const body=termStr(f,ac,i);
+    if(first){ out+=(sg<0?'-':'')+body; first=false; }
+    else out+=(sg<0?' - ':' + ')+body;
+  }
+  return out==='' ? '0' : out;
+}
+const pstr = p => polyStr(p.f,p.c);
+function leadStr(p){
+  const f=p.f;
+  if(p.isZero()) return '0';
+  const d=p.degree(), c=p.c[d];
+  if(c===undefined) throw new Error('internal error: missing leading coefficient');
+  const sg=f.sign(c), ac=(sg<0?f.neg(c):c);
+  if(d===0) return (sg<0?'-':'')+f.str(ac);
+  return (sg<0?'-':'')+termStr(f,ac,d);
+}
+function coeffTermStr(f,t,deg){
+  const one=f.eq(t,f.one);
+  if(deg===0) return f.str(t);
+  return (one?'':f.str(t))+'x'+(deg>1?'^'+deg:'');
+}
+function normalizePolyInput(s){
+  return String(s||'')
+    .replace(/−/g,'-')        // Unicode minus
+    .replace(/[–—]/g,'-')     // en/em dashes
+    .replace(/[·*×]/g,'')     // multiplication signs
+    .replace(/\s+/g,'');
+}
+function parsePoly(f,raw){
+  const s=normalizePolyInput(raw);
+  if(!s) throw new Error('enter a polynomial');
+  const out=[]; const re=/([+-]?[^+-]+)/g; let m;
+  while((m=re.exec(s))!==null){
+    let t=m[1];
+    if(!t) continue;
+    let sg=1;
+    if(t[0]==='-'){ sg=-1; t=t.slice(1); }
+    else if(t[0]==='+'){ t=t.slice(1); }
+    if(!t) throw new Error('cannot parse "'+raw+'"');
+    const xi=t.indexOf('x'); let cs, deg;
+    if(xi<0){ cs=t; deg=0; }
+    else{
+      cs=t.slice(0,xi);
+      let ds=t.slice(xi+1);
+      if(ds==='') deg=1;
+      else{
+        if(ds[0]==='^') ds=ds.slice(1);
+        if(!/^\d+$/.test(ds)) throw new Error('bad exponent in "'+t+'" — write x^3, not x³');
+        deg=parseInt(ds,10);
+      }
+    }
+    let c = (cs==='') ? f.one : f.parse(cs);
+    if(sg<0) c=f.neg(c);
+    while(out.length<=deg) out.push(f.zero);
+    out[deg]=f.add(out[deg],c);
+  }
+  if(!out.length) throw new Error('cannot parse "'+raw+'"');
+  return new Poly(f,out);
+}
+
+/* =================================================================
+   4. POLYNOMIAL EUCLID + BEZOUT
+   ================================================================= */
+function euclidPoly(a,b){
+  const steps=[]; let A=a.copy(), B=b.copy();
+  while(!B.isZero()){
+    const res=A.divmod(B);
+    steps.push({A:A,B:B,q:res[0],r:res[1],ls:res[2]});
+    A=B; B=res[1];
+  }
+  return steps;
+}
+function ladderPoly(f,chain,R){
+  const L=chain.length;
+  let node={k:'v',i:L};
+  const ps=p=>polyStr(f,p.c);
+  const wrapQ=q=>/[\s\-]/.test(q)?'('+q+')':q;
+  const sym=n=>{
+    if(n.k==='v') return 'r'+n.i;
+    const rr=n.r.k==='s'?'('+sym(n.r)+')':sym(n.r);
+    const ll=n.l.k==='s'?'('+sym(n.l)+')':sym(n.l);
+    return ll+' − '+wrapQ(ps(n.q))+'·'+rr;
+  };
+  const num=n=>{
+    if(n.k==='v') return ps(R[n.i]);
+    const rr=n.r.k==='s'?'('+num(n.r)+')':num(n.r);
+    const ll=n.l.k==='s'?'('+num(n.l)+')':num(n.l);
+    return ll+' − '+wrapQ(ps(n.q))+'·'+rr;
+  };
+  const levels=[sym(node)];
+  for(;;){
+    const t=findVar2(node); if(!t) break;
+    node=replaceVar(node,t,{k:'s',l:{k:'v',i:t.i-2},q:chain[t.i-2].q,r:{k:'v',i:t.i-1}});
+    levels.push(sym(node));
+  }
+  return {levels:levels, numeric:num(node)};
+}
+function bezoutPoly(f,a,b){
+  const steps=euclidPoly(a,b);
+  const R=[a.copy(),b.copy()];
+  steps.forEach(s=>R.push(s.r));
+  const L=steps.length, u=[], v=[];
+  const one=new Poly(f,[f.one]), zero=new Poly(f,[]);
+  u[0]=one; v[0]=zero; u[1]=zero; v[1]=one;
+  for(let i=2;i<=L+1;i++){
+    const q=steps[i-2].q;
+    u[i]=u[i-2].sub(q.mul(u[i-1]));
+    v[i]=v[i-2].sub(q.mul(v[i-1]));
+  }
+  return {steps:steps,R:R,gcd:R[L],u:u[L],v:v[L],ladder:L?ladderPoly(f,steps,R):null};
+}
+
+/* ---- Z[x] support: content + primitive part (Gauss's lemma) ---- */
+function contentZZ(p){
+  let g=0n;
+  for(let i=0;i<p.c.length;i++){ const c=p.c[i]; g=bgcd(g, c<0n?-c:c); }
+  return g;
+}
+function toQQ(p){                       // integer poly -> rational poly (same coefficients)
+  const c=[]; for(let i=0;i<p.c.length;i++) c.push(new Frac(p.c[i],1n));
+  return new Poly(QQ,c);
+}
+function toPrimitiveInt(pQQ){           // rational poly -> primitive integer poly
+  let lcm=1n;
+  for(let i=0;i<pQQ.c.length;i++){ const d=pQQ.c[i].d; lcm=(lcm/bgcd(lcm,d))*d; }
+  const ints=[];
+  for(let i=0;i<pQQ.c.length;i++) ints.push(pQQ.c[i].n*(lcm/pQQ.c[i].d));
+  let g=0n;
+  for(let i=0;i<ints.length;i++) g=bgcd(g, ints[i]<0n?-ints[i]:ints[i]);
+  if(g===0n) g=1n;
+  const prim=[]; for(let i=0;i<ints.length;i++) prim.push(ints[i]/g);
+  return new Poly(ZZ,prim);
+}
+
+/* =================================================================
+   5. RENDERING — tab 1 and tab 2
+   ================================================================= */
+function chainTable(steps){
+  let rows='';
+  steps.forEach(function(s){
+    rows+='<tr><td class="n">'+s.A+'</td><td class="n">'+s.q+'</td><td class="n">'+s.B+'</td>'
+      +'<td class="n'+(s.r===0?' mut':'')+'">'+s.r+'</td>'
+      +'<td class="mono mut">('+s.B+', '+s.r+')</td></tr>';
+  });
+  return '<table><thead><tr><th>dividend</th><th>q</th><th>divisor</th><th>remainder</th><th>next pair</th></tr></thead><tbody>'+rows+'</tbody></table>';
+}
+function renderInt(){
+  const a=parseInt($('#int-a').value,10), b=parseInt($('#int-b').value,10);
+  const out=$('#int-out');
+  if(Number.isNaN(a)||Number.isNaN(b)){ out.innerHTML='<div class="card"><p class="err">Enter two integers.</p></div>'; return; }
+  const steps=euclidInt(a,b), g=gcdInt(a,b);
+  out.innerHTML='<div class="card">'
+    +'<h2>Result</h2>'
+    +'<p class="mono big">gcd('+a+', '+b+') = '+g+'</p>'
+    +'<p class="sub">'+(steps.length? steps.length+' division'+(steps.length===1?'':'s') : 'no division needed')
+    +'. Every remainder was non-negative and strictly smaller than the divisor it came from, so the loop could not run forever — it stopped exactly when the remainder hit 0.</p>'
+    +(steps.length? chainTable(steps) : '')
+    +'<div class="note">Read the table as the chain <code>a = q·b + r</code>, then <code>b = q·r + r′</code>, then <code>r = q·r′ + r″</code>, … At every line the set of common divisors is unchanged (see the panel above), so the last nonzero remainder is the gcd of the original a and b.</div>'
+    +'</div>';
+}
+function renderExt(){
+  const a=parseInt($('#ext-a').value,10), b=parseInt($('#ext-b').value,10);
+  const cRaw=$('#ext-c').value.trim();
+  const out=$('#ext-out');
+  if(Number.isNaN(a)||Number.isNaN(b)){ out.innerHTML='<div class="card"><p class="err">Enter two integers.</p></div>'; return; }
+  const Bz=bezoutInt(a,b);
+  const sA=(a<0?-1:1), sB=(b<0?-1:1);
+  const ua=Bz.u*sA, vb=Bz.v*sB;
+  const d=Bz.gcd;
+  let ladder='<p class="mut">r₀ = '+Bz.R[0]+', &nbsp; r₁ = '+Bz.R[1]+' — the ladder rewrites each remainder in terms of the two originals.</p>';
+  if(Bz.ladder){
+    const lines=['g = '+Bz.ladder.levels[0]];
+    for(let i=1;i<Bz.ladder.levels.length;i++) lines.push('  = '+Bz.ladder.levels[i]);
+    lines.push('  = '+Bz.ladder.numeric);
+    ladder+='<div class="ladder">'+lines.join('\n')+'</div>';
+  } else {
+    ladder+='<div class="ladder">g = '+d+'   (one of the numbers was 0, so the gcd is simply the other one)</div>';
+  }
+  ladder+='<p class="mut">The ladder is <b>back-substitution</b>: write the last nonzero remainder as a combination of the two previous remainders, then substitute each of those in turn. The coefficients come out automatically.</p>';
+  let dio='';
+  if(cRaw!==''){
+    const c=parseInt(cRaw,10);
+    if(Number.isNaN(c)) dio='<p class="err">c must be an integer.</p>';
+    else if(d===0) dio='<p class="warn">a = b = 0, so a·x + b·y = 0 has solutions only when c = 0.</p>';
+    else if(c % d === 0){
+      const k=c/d, x0=ua*k, y0=vb*k;
+      dio='<p>Since d = '+d+' divides c = '+c+', integer solutions exist. One solution:</p>'
+        +'<p class="mono big">x = '+x0+', &nbsp;&nbsp; y = '+y0+'</p>'
+        +'<p class="mono mut">all solutions: x = '+x0+' + ('+(b/d)+')·t, &nbsp; y = '+y0+' − ('+(a/d)+')·t, &nbsp; t ∈ ℤ</p>';
+    } else {
+      dio='<p class="warn">No integer solution: d = '+d+' does not divide c = '+c+'. This is exactly what the Bézout identity proves — it says the multiples of d are precisely the values a·x + b·y can take.</p>';
+    }
+  }
+  let inv='';
+  if(d===1 && Math.abs(a)>1){
+    const m=Math.abs(a);
+    inv='<p>Because d = 1, reducing the identity modulo |a| gives <code>b·v ≡ 1 (mod '+m+')</code>, so <b>'+vb+'</b> is the <b>modular inverse</b> of '+b+' mod '+m+': check '+b+'·'+vb+' = '+(b*vb)+' ≡ 1 (mod '+m+').</p>';
+  }
+  const idText=sumStr([[ua,a],[vb,b]]);
+  out.innerHTML='<div class="card"><h2>The chain</h2>'+chainTable(Bz.steps)+'</div>'
+    +'<div class="card"><h2>Back-substitution → Bézout coefficients</h2>'+ladder
+    +'<p class="mono big">gcd('+a+', '+b+') = '+d+' = '+idText+'</p>'
+    +'<p class="ok">✓ verified: '+ua+'·('+a+') + '+vb+'·('+b+') = '+(ua*a+vb*b)+'</p>'
+    +'<div class="note">u = '+ua+' is the coefficient of a, v = '+vb+' is the coefficient of b. They are not unique — any <code>u + (b/d)·t</code>, <code>v − (a/d)·t</code> works too — but the algorithm produces one pair.</div>'
+    +'</div>'
+    +(dio? '<div class="card"><h2>Using it: solving a·x + b·y = c</h2>'+dio+'</div>' : '')
+    +(inv? '<div class="card"><h2>Using it: modular inverse</h2>'+inv+'</div>' : '');
+}
+
+/* =================================================================
+   6. RENDERING — tab 3 (polynomials)
+   ================================================================= */
+function buildPolyHtml(f,A,B,mode){
+  const Bz=bezoutPoly(f,A,B);
+  const steps=Bz.steps, R=Bz.R;
+  const g=Bz.gcd, gm=monic(f,g);
+
+  let chain='<div class="mono">r₀ = '+pstr(R[0])+'</div>'
+          +'<div class="mono">r₁ = '+pstr(R[1])+'</div>';
+  for(let i=0;i<steps.length;i++){
+    chain+='<div class="mono">r'+i+' = ('+pstr(steps[i].q)+')·r'+(i+1)+' + '+pstr(steps[i].r)+'</div>';
+  }
+  let divs='';
+  for(let i=0;i<steps.length;i++){
+    const s=steps[i]; let rows='';
+    for(let j=0;j<s.ls.length;j++){
+      const ls=s.ls[j], before=ls.before, lc=s.B.c[s.B.degree()];
+      rows+='<tr><td class="mono">'+leadStr(before)+' ÷ '+f.str(lc)+'</td>'
+        +'<td>=</td><td class="mono">'+coeffTermStr(f,ls.t,ls.shift)+'</td>'
+        +'<td class="mono">'+pstr(before)+' − ('+pstr(ls.prod)+') = '+pstr(ls.rem)+'</td></tr>';
+    }
+    divs+='<details><summary>Division '+i+': r'+i+' ÷ r'+(i+1)+' — term by term</summary>'
+      +'<div class="mono" style="margin:6px 0">r'+i+' = ('+pstr(s.q)+')·r'+(i+1)+' + '+pstr(s.r)+'</div>'
+      +'<table><thead><tr><th>cancel leading terms</th><th></th><th>quotient term</th><th>subtract</th></tr></thead><tbody>'+rows+'</tbody></table>'
+      +'<p class="mut">Stop when the remainder\'s degree is below the divisor\'s degree — then that remainder <em>is</em> the remainder of the division.</p>'
+      +'</details>';
+  }
+  let bez='';
+  if($('#poly-bez').checked){
+    let lad='<p class="mut">r₀ = f(x), &nbsp; r₁ = g(x) — the ladder rewrites each remainder in terms of the two originals.</p>';
+    if(Bz.ladder){
+      const lines=['g = '+Bz.ladder.levels[0]];
+      for(let i=1;i<Bz.ladder.levels.length;i++) lines.push('  = '+Bz.ladder.levels[i]);
+      lines.push('  = '+Bz.ladder.numeric);
+      lad+='<div class="ladder">'+lines.join('\n')+'</div>';
+    }
+    const u=Bz.u, v=Bz.v, check=u.mul(R[0]).add(v.mul(R[1]));
+    const okc=polyEq(f,check,g);
+    bez='<div class="card"><h2>Bézout coefficients over '+f.label+'</h2>'+lad
+      +'<p class="mono big">u(x) = '+pstr(u)+', &nbsp;&nbsp; v(x) = '+pstr(v)+'</p>'
+      +'<p class="mono">u·f + v·g = '+pstr(check)+'</p>'
+      +'<p class="'+(okc?'ok':'err')+'">'+(okc?'✓ verified: u(x)·f(x) + v(x)·g(x) = gcd':'✗ verification failed (bug)')+'</p>'
+      +'<div class="note">Exactly the back-substitution from tab 2 — only the things being combined are polynomials now. Want the identity for the <em>monic</em> gcd instead? Multiply u and v by the same scalar that turns the gcd into its monic form.</div>'
+      +'</div>';
+  }
+  let html='<div class="card"><h2>Parsed inputs</h2>'
+    +'<p class="mono">f(x) = '+pstr(A)+' &nbsp;&nbsp; g(x) = '+pstr(B)+' &nbsp;&nbsp; field = '+f.label+'</p>'
+    +'<p class="mut">Parsed over '+f.label+'. Every coefficient below is exact — no floating point is used anywhere in this tab.</p>'
+    +'</div>'
+    +'<div class="card"><h2>The chain</h2>'+chain
+    +'<div class="note">Identical skeleton to tab 2: divide, take the remainder, repeat with (divisor, remainder). The common-divisor argument is unchanged — it only uses that d | a and d | b implies d | (a − q·b), which holds for polynomials too.</div>'
+    +'</div>'
+    +'<div class="card"><h2>The long division, step by step</h2>'+divs+'</div>'
+    +'<div class="card"><h2>The gcd</h2>'
+    +'<p class="mono big">gcd('+pstr(A)+', '+pstr(B)+') = '+pstr(g)+'</p>'
+    +'<p class="mono">monic normal form: '+pstr(gm)+'</p>';
+  if(!g.isZero()){
+    html+='<p class="mut">Over '+f.label+' every nonzero constant is a unit: it has an inverse inside the ring, so scaling a gcd by it preserves divisibility. That is why the gcd is only determined <b>up to a nonzero scalar</b> — '+pstr(g)+' and '+pstr(gm)+' are the same gcd. The monic form (leading coefficient 1) is the canonical answer, which is why the polynomial answer looks unlike the integer one.</p>';
+  }
+  if(mode==='Fp'){
+    html+='<p class="mut">All arithmetic here is mod '+f.label.slice(1)+', so “−1” is displayed as '+(parseInt($('#poly-p').value,10)-1)+' and a remainder of “'+pstr(g)+'” means the residue class, not a negative number.</p>';
+  }
+  html+='</div>'+bez;
+  return html;
+}
+function buildZHtml(A,B){
+  /* Z[x]: content + primitive part, then the Q[x] algorithm (Gauss's lemma) */
+  const cf=contentZZ(A), cg=contentZZ(B);
+  const fq=toQQ(A), gq=toQQ(B);
+  const Bz=bezoutPoly(QQ,fq,gq);
+  const gm=monic(QQ,Bz.gcd);
+  const H=toPrimitiveInt(gm);                       // primitive integer form
+  const cc=bgcd(cf,cg);
+  const G=H.scale(cc);                              // Z[x] gcd
+  let html='<div class="card"><h2>Why this mode is different</h2>'
+    +'<p class="mut">In ℤ[x] the division step of the algorithm can fail: dividing <code>x</code> by <code>2</code> would need the leading-term step <code>1x ÷ 2</code>, i.e. the coefficient <code>1/2</code>, which is not an integer. So ℤ[x] is <b>not</b> a Euclidean domain.</p>'
+    +'<p class="mut">The repair is Gauss\'s lemma: split off the <b>content</b> (the gcd of the coefficients), run the algorithm over ℚ[x] on the primitive parts, then put the contents back:</p>'
+    +'<p class="mono">gcd_ℤ(f,g) = gcd( content(f), content(g) ) × (primitive gcd over ℚ[x])</p>'
+    +'<p class="mono">content(f) = '+cf+', &nbsp; content(g) = '+cg+'</p>'
+    +'<p class="mono">primitive gcd over ℚ[x] = '+pstr(H)+' (monic form '+pstr(gm)+')</p>'
+    +'<p class="mono big">gcd_ℤ(f,g) = '+pstr(G)+'</p>'
+    +'<p class="warn">A Bézout identity need not exist in ℤ[x] (gcd(2, x) = 1, yet 1 = 2u + xv is impossible: set x = 0). The identity below is over ℚ[x].</p>'
+    +'</div>'
+    +'<div class="card"><h2>Bézout coefficients over ℚ[x]</h2>';
+  const u=Bz.u, v=Bz.v, check=u.mul(fq).add(v.mul(gq));
+  const okc=polyEq(QQ,check,Bz.gcd);
+  if(Bz.ladder){
+    const lines=['g = '+Bz.ladder.levels[0]];
+    for(let i=1;i<Bz.ladder.levels.length;i++) lines.push('  = '+Bz.ladder.levels[i]);
+    lines.push('  = '+Bz.ladder.numeric);
+    html+='<div class="ladder">'+lines.join('\n')+'</div>';
+  }
+  html+='<p class="mono big">u(x) = '+pstr(u)+', &nbsp;&nbsp; v(x) = '+pstr(v)+'</p>'
+    +'<p class="mono">u·f + v·g = '+pstr(check)+'</p>'
+    +'<p class="'+(okc?'ok':'err')+'">'+(okc?'✓ verified':'✗ verification failed (bug)')+'</p></div>';
+  return html;
+}
+function renderPoly(){
+  const out=$('#poly-out');
+  out.innerHTML='';
+  let stage='setup';
+  try{
+    stage='read field';
+    const mode=$('#poly-field').value;
+    let f;
+    if(mode==='Q') f=QQ;
+    else if(mode==='Fp'){
+      const p=parseInt($('#poly-p').value,10);
+      if(!isPrime(p)) throw new Error('p must be a prime number');
+      f=makeFp(p);
+    } else f=ZZ;
+
+    stage='parse f(x)';
+    const A=parsePoly(f,$('#poly-f').value);
+    stage='parse g(x)';
+    const B=parsePoly(f,$('#poly-g').value);
+
+    stage='run algorithm';
+    const html = (mode==='Z') ? buildZHtml(A,B) : buildPolyHtml(f,A,B,mode);
+
+    stage='render';
+    out.innerHTML=html;
+  }catch(e){
+    out.innerHTML='<div class="card"><h2 style="color:var(--err)">Error at stage: '+esc(stage)+'</h2>'
+      +'<p class="err">'+esc(e && e.message ? e.message : String(e))+'</p>'
+      +'<p class="mut">Inputs were: f = <code>'+esc($('#poly-f').value)+'</code>, g = <code>'+esc($('#poly-g').value)+'</code>, field = <code>'+esc($('#poly-field').value)+'</code>.</p></div>';
+  }
+}
+
+/* =================================================================
+   7. SELF-TEST — known-answer checks on the same code paths
+   ================================================================= */
+function runSelfTests(){
+  const out=$('#poly-test-out');
+  const rows=[];
+  function check(name, fn){
+    try{ const ok=fn(); rows.push({name:name, ok:ok, msg:ok?'':'wrong value'}); }
+    catch(e){ rows.push({name:name, ok:false, msg:(e&&e.message)?e.message:String(e)}); }
+  }
+  check('integers: gcd(252,105) = 21', function(){ return gcdInt(252,105)===21; });
+  check('integers: Bézout 252·(−2) + 105·5 = 21', function(){
+    const B=bezoutInt(252,105);
+    return B.u===-2 && B.v===5 && (B.u*252+B.v*105)===21;
+  });
+  check('integers: Bézout 414·8 + 662·(−5) = 2', function(){
+    const B=bezoutInt(414,662);
+    return B.u===8 && B.v===-5 && (B.u*414+B.v*662)===2;
+  });
+  check('integers: 240x + 46y = 12 solved by (−54, 282)', function(){
+    const B=bezoutInt(240,46);
+    if(B.gcd!==2) return false;
+    const k=12/B.gcd, x0=B.u*k, y0=B.v*k;
+    return (240*x0+46*y0)===12 && x0===-54 && y0===282;
+  });
+  check('ℚ[x]: gcd(x²−1, x³−1) = x−1 (monic)', function(){
+    const A=parsePoly(QQ,'x^2 - 1'), B=parsePoly(QQ,'x^3 - 1');
+    const Bz=bezoutPoly(QQ,A,B);
+    return polyEq(QQ, monic(QQ,Bz.gcd), parsePoly(QQ,'x - 1'));
+  });
+  check('ℚ[x]: Bézout (−x)(x²−1) + 1·(x³−1) = x−1', function(){
+    const A=parsePoly(QQ,'x^2 - 1'), B=parsePoly(QQ,'x^3 - 1');
+    const Bz=bezoutPoly(QQ,A,B);
+    const chk=Bz.u.mul(A).add(Bz.v.mul(B));
+    return polyEq(QQ,chk,parsePoly(QQ,'x - 1')) && polyEq(QQ,Bz.u,parsePoly(QQ,'-x'));
+  });
+  check('ℚ[x]: raw gcd of the reported pair = −7x + 7', function(){
+    const A=parsePoly(QQ,'x^4 + x^3 - 2x^2 + 2x - 2'), B=parsePoly(QQ,'x^2 + 2x - 3');
+    const Bz=bezoutPoly(QQ,A,B);
+    return polyEq(QQ,Bz.gcd,parsePoly(QQ,'-7x + 7'));
+  });
+  check('ℚ[x]: monic gcd of the reported pair = x − 1', function(){
+    const A=parsePoly(QQ,'x^4 + x^3 - 2x^2 + 2x - 2'), B=parsePoly(QQ,'x^2 + 2x - 3');
+    const Bz=bezoutPoly(QQ,A,B);
+    return polyEq(QQ,monic(QQ,Bz.gcd),parsePoly(QQ,'x - 1'));
+  });
+  check('ℚ[x]: Bézout u=1, v=−x²+x−3 for the reported pair', function(){
+    const A=parsePoly(QQ,'x^4 + x^3 - 2x^2 + 2x - 2'), B=parsePoly(QQ,'x^2 + 2x - 3');
+    const Bz=bezoutPoly(QQ,A,B);
+    const chk=Bz.u.mul(A).add(Bz.v.mul(B));
+    return polyEq(QQ,Bz.u,parsePoly(QQ,'1')) && polyEq(QQ,Bz.v,parsePoly(QQ,'-x^2 + x - 3')) && polyEq(QQ,chk,Bz.gcd);
+  });
+  check('F₂[x]: gcd(x²+x+1, x³+1) = x²+x+1', function(){
+    const f=makeFp(2);
+    const A=parsePoly(f,'x^2 + x + 1'), B=parsePoly(f,'x^3 + 1');
+    const Bz=bezoutPoly(f,A,B);
+    return polyEq(f,monic(f,Bz.gcd),parsePoly(f,'x^2 + x + 1'));
+  });
+  check('ℤ[x]: gcd(2x+2, 4x+4) = 2x+2 (not x+1)', function(){
+    const A=parsePoly(ZZ,'2x + 2'), B=parsePoly(ZZ,'4x + 4');
+    const cf=contentZZ(A), cg=contentZZ(B);
+    const Bz=bezoutPoly(QQ,toQQ(A),toQQ(B));
+    const H=toPrimitiveInt(monic(QQ,Bz.gcd));
+    const G=H.scale(bgcd(cf,cg));
+    return polyEq(ZZ,G,parsePoly(ZZ,'2x + 2'));
+  });
+  const pass=rows.filter(r=>r.ok).length;
+  let html='<div class="card"><h2>Self-test — '+pass+' of '+rows.length+' passed</h2><ul>';
+  for(let i=0;i<rows.length;i++){
+    html+='<li class="'+(rows[i].ok?'t-good':'t-bad')+'">'+esc(rows[i].name)+(rows[i].ok?'':' &nbsp;→ '+esc(rows[i].msg))+'</li>';
+  }
+  html+='</ul>';
+  if(pass===rows.length) html+='<p class="ok">The polynomial engine is behaving: these are known-answer checks running through the same code your inputs use.</p>';
+  else html+='<p class="err">Something is still wrong in the engine — send me the failing line(s) above and I will fix them.</p>';
+  html+='</div>';
+  out.innerHTML=html;
+}
+
+/* =================================================================
+   8. WIRING
+   ================================================================= */
+$$('.tabs button').forEach(function(b){
+  b.addEventListener('click',function(){
+    $$('.tabs button').forEach(function(x){ x.classList.remove('active'); });
+    b.classList.add('active');
+    ['int','ext','poly'].forEach(function(t){ $('#tab-'+t).classList.toggle('hide', t!==b.dataset.tab); });
+  });
+});
+$('#int-run').addEventListener('click',renderInt);
+$('#ext-run').addEventListener('click',renderExt);
+$('#poly-run').addEventListener('click',renderPoly);
+$('#poly-test').addEventListener('click',runSelfTests);
+['int-a','int-b'].forEach(function(id){ $('#'+id).addEventListener('keydown',function(e){ if(e.key==='Enter') renderInt(); }); });
+['ext-a','ext-b','ext-c'].forEach(function(id){ $('#'+id).addEventListener('keydown',function(e){ if(e.key==='Enter') renderExt(); }); });
+['poly-f','poly-g','poly-p'].forEach(function(id){ $('#'+id).addEventListener('keydown',function(e){ if(e.key==='Enter') renderPoly(); }); });
+$('#poly-field').addEventListener('change',function(){
+  $('#poly-pwrap').classList.toggle('hide', $('#poly-field').value!=='Fp');
+  renderPoly();
+});
+$('#poly-bez').addEventListener('change',renderPoly);
+$('#int-reset').addEventListener('click',function(){ $('#int-a').value='252'; $('#int-b').value='105'; renderInt(); });
+$('#int-rand').addEventListener('click',function(){
+  $('#int-a').value=String(2+Math.floor(Math.random()*499));
+  $('#int-b').value=String(2+Math.floor(Math.random()*499));
+  renderInt();
+});
+$('#ext-rand').addEventListener('click',function(){
+  $('#ext-a').value=String(2+Math.floor(Math.random()*499));
+  $('#ext-b').value=String(2+Math.floor(Math.random()*499));
+  $('#ext-c').value=String(1+Math.floor(Math.random()*30));
+  renderExt();
+});
+function randomPolyString(f,maxDeg){
+  const deg=Math.floor(Math.random()*(maxDeg+1));
+  const cs=[];
+  for(let i=0;i<=deg;i++){
+    cs.push(f.kind==='Q' ? BigInt(Math.floor(Math.random()*11)-5) : BigInt(Math.floor(Math.random()*(f.kind==='Fp'?parseInt($('#poly-p').value,10):11))));
+  }
+  if(f.kind==='Q' && cs[deg]===0n) cs[deg]=1n;
+  if(f.kind==='Fp' && cs[deg]===0n) cs[deg]=1n;
+  return polyStr(f,cs);
+}
+$('#poly-rand').addEventListener('click',function(){
+  let f;
+  try{
+    if($('#poly-field').value==='Q') f=QQ;
+    else if($('#poly-field').value==='Fp'){
+      const p=parseInt($('#poly-p').value,10);
+      if(!isPrime(p)) throw new Error('bad prime');
+      f=makeFp(p);
+    } else f=ZZ;
+  }catch(e){ return; }
+  $('#poly-f').value=randomPolyString(f,3);
+  $('#poly-g').value=randomPolyString(f,2);
+  renderPoly();
+});
+renderInt();
+renderExt();
+renderPoly();
+</script>
+</body>
+</html>
