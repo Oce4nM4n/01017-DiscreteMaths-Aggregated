@@ -22,7 +22,6 @@ from urllib.parse import quote, unquote, urlsplit
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-GITHUB_URL = "https://github.com/SFSteffensen/Discrete-Math-DTU-tools"
 
 CONTROLLED_TOPICS = (
     "logic-and-proofs",
@@ -2375,10 +2374,6 @@ def _render_nav(active: str, depth: int) -> str:
         items.append(
             f'<li><a href="{prefix}{target}"{current}>{html.escape(label)}</a></li>'
         )
-    items.append(
-        '<li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" '
-        'target="_blank" rel="noopener noreferrer">GitHub</a></li>'
-    )
     return f'<nav class="site-nav" aria-label="Primary"><ul>{"".join(items)}</ul></nav>'
 
 
@@ -3901,6 +3896,18 @@ def _copy_static_assets(website_dir: Path, warnings: list[str]) -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(source.read_bytes())
 
+    # Copy notebooks so that notebook links from pages/ (e.g. ../notebooks/foo.ipynb)
+    # resolve to website/notebooks/foo.ipynb.
+    notebook_source = REPO_ROOT / "notebooks"
+    notebook_target = website_dir / "notebooks"
+    if notebook_source.exists():
+        notebook_target.mkdir(parents=True, exist_ok=True)
+        for nb in sorted(notebook_source.glob("*.ipynb")):
+            target = notebook_target / nb.name
+            if source_resolve := nb.resolve() == target.resolve():
+                continue
+            target.write_bytes(nb.read_bytes())
+
 
 def _exam_browse_records(exams: Sequence[Exam]) -> list[dict[str, object]]:
     return [
@@ -4399,8 +4406,6 @@ def validate_site(root: Path | str = REPO_ROOT) -> list[str]:
                 f"{relative}: primary navigation is missing "
                 f"{', '.join(missing_targets)}"
             )
-        if not any("github.com" in href.lower() for href in nav_hrefs):
-            errors.append(f"{relative}: primary navigation is missing GitHub")
 
     id_cache: dict[Path, set[str]] = {
         path: set(parser.ids) for path, parser in parsed_pages.items()

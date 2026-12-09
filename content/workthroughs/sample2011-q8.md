@@ -8,9 +8,11 @@
 ## The question
 
 Brug tableau-metoden til at vise at $\forall x$ $\forall y$ P(x, y) $\equiv$ $\forall y$ $\forall x$ P(x, y).
-```
+$$
+\begin{array}{c|l}
 
-```
+\end{array}
+$$
 
 ## Strategy
 
@@ -46,4 +48,5 @@ This is a propositional/predicate-logic question. Recognise it by the connective
 
 - Topic guide: [Logic and Proofs](../topics/logic-and-proofs.md)
 - Cheatsheet: [Logic and Proofs](../cheatsheets/logic-and-proofs.md)
+- Notebook: [logic_proofs.ipynb](../notebooks/logic_proofs.ipynb)
 - Question on the site: 01017 Discrete Mathematics Sample Exam 1, question 8
