@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Formula explorer: Formula explorer: Number Theory · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -57,35 +52,35 @@
   <h1 id="formula-explorer-number-theory">Formula explorer: Number Theory</h1>
 <p>This page collects the number-theoretic formulas used across the number-theory workthroughs (E16 q17).</p>
 <hr>
-<h2 id="division-algorithm">Division algorithm</h2>
+<h2 id="division-algorithm">1. Division algorithm</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a = bq + r,\quad 0 \le r &lt; |b|$$">a = bq + r,  0 ≤ r &lt; |b|</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a$">a</span> is the dividend (integer), <span class="math math-inline" role="math" aria-label="$b$">b</span> is the divisor (non-zero integer), <span class="math math-inline" role="math" aria-label="$q$">q</span> is the quotient (integer), <span class="math math-inline" role="math" aria-label="$r$">r</span> is the remainder (integer).</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$b \ne 0$">b ≠ 0</span>; the remainder satisfies <span class="math math-inline" role="math" aria-label="$0 \le r &lt; |b|$">0 ≤ r &lt; |b|</span> (non-negative and strictly smaller than <span class="math math-inline" role="math" aria-label="$|b|$">|b|</span>).</p>
 <p><strong>When it applies:</strong> To divide any integer <span class="math math-inline" role="math" aria-label="$a$">a</span> by any non-zero integer <span class="math math-inline" role="math" aria-label="$b$">b</span>, producing a unique quotient and remainder. This is the core step of Euclid&#x27;s algorithm.</p>
 <p><strong>Why it works:</strong> The remainder condition <span class="math math-inline" role="math" aria-label="$0 \le r &lt; |b|$">0 ≤ r &lt; |b|</span> makes the quotient and remainder unique. Without it, there would be infinitely many ways to write <span class="math math-inline" role="math" aria-label="$a = bq + r$">a = bq + r</span>.</p>
 <hr>
-<h2 id="divisibility">Divisibility</h2>
+<h2 id="divisibility">2. Divisibility</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a \mid b \iff \exists q \in \mathbb{Z},\ b = aq$$">a ∣ b ⟺ ∃ q ∈ ℤ, b = aq</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> are integers; <span class="math math-inline" role="math" aria-label="$q$">q</span> is an integer witness.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$a \ne 0$">a ≠ 0</span> (division by zero is undefined). <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span> reads &quot;a divides b&quot; or &quot;b is a multiple of a&quot;.</p>
 <p><strong>When it applies:</strong> To express that one integer divides another without remainder. <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span> means <span class="math math-inline" role="math" aria-label="$b/a$">b/a</span> is an integer.</p>
 <p><strong>Derivation:</strong> <a href="../derivations/divisibility.html">Divisibility</a></p>
 <hr>
-<h2 id="b-zout-s-identity-extended-euclidean-algorithm">Bézout&#x27;s identity (extended Euclidean algorithm)</h2>
+<h2 id="b-zout-s-identity-extended-euclidean-algorithm">3. Bézout&#x27;s identity (extended Euclidean algorithm)</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\gcd(a, b) = sa + tb,\quad s, t \in \mathbb{Z}$$">gcd(a, b) = sa + tb,  s, t ∈ ℤ</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> are integers (not both zero); <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span> are the Bézout coefficients (integers); <span class="math math-inline" role="math" aria-label="$\gcd(a, b)$">gcd(a, b)</span> is the greatest common divisor (største fælles divisor, sfd).</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> not both zero. The coefficients <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span> are not unique, but the extended Euclidean algorithm produces one valid pair.</p>
 <p><strong>When it applies:</strong> To express the gcd as an integer linear combination of <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span>. Used to solve linear Diophantine equations and to find modular inverses.</p>
 <p><strong>Why it works:</strong> Euclid&#x27;s algorithm repeatedly replaces <span class="math math-inline" role="math" aria-label="$(a, b)$">(a, b)</span> with <span class="math math-inline" role="math" aria-label="$(b, a \bmod b)$">(b, a  mod  b)</span>. Each remainder is an integer combination of the original <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span>, so the last non-zero remainder (the gcd) is also such a combination. Back-substitution recovers <span class="math math-inline" role="math" aria-label="$s$">s</span> and <span class="math math-inline" role="math" aria-label="$t$">t</span>.</p>
 <hr>
-<h2 id="least-common-multiple">Least common multiple</h2>
+<h2 id="least-common-multiple">4. Least common multiple</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\operatorname{lcm}(a, b) = \frac{|ab|}{\gcd(a, b)}$$">lcm(a, b) = (|ab|)/(gcd(a, b))</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> are non-zero integers.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$a, b \ne 0$">a, b ≠ 0</span>.</p>
 <p><strong>When it applies:</strong> To compute the least common multiple from the gcd. Useful when adding fractions or solving systems of congruences with different moduli.</p>
 <p><strong>Derivation:</strong> <a href="../derivations/lcm-formula.html">Least common multiple formula</a></p>
 <hr>
-<h2 id="euclid-s-lemma">Euclid&#x27;s lemma</h2>
+<h2 id="euclid-s-lemma">5. Euclid&#x27;s lemma</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$p \mid ab \Rightarrow p \mid a \text{ or } p \mid b\quad\text{for prime } p$$">p ∣ ab ⇒ p ∣ a  or  p ∣ bquadfor prime  p</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> is a prime number; <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> are integers.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> must be prime. The conclusion does NOT hold for composite <span class="math math-inline" role="math" aria-label="$p$">p</span> (e.g. <span class="math math-inline" role="math" aria-label="$4 \mid 2\cdot 2$">4 ∣ 2· 2</span> but <span class="math math-inline" role="math" aria-label="$4 \nmid 2$">4 ∤ 2</span> and... actually <span class="math math-inline" role="math" aria-label="$4 \mid 2$">4 ∣ 2</span> is false; better example: <span class="math math-inline" role="math" aria-label="$4 \mid 2\cdot 6 = 12$">4 ∣ 2· 6 = 12</span> but <span class="math math-inline" role="math" aria-label="$4 \nmid 2$">4 ∤ 2</span> and <span class="math math-inline" role="math" aria-label="$4 \nmid 6$">4 ∤ 6</span>).</p>

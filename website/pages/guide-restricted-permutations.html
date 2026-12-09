@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Restricted permutations — guided walkthrough · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -109,7 +104,7 @@
 <h2 id="exam-traps">Exam traps</h2>
 <ul><li><strong>Overlapping blocks merge</strong> — <span class="math math-inline" role="math" aria-label="$AB$">AB</span> and <span class="math math-inline" role="math" aria-label="$BC$">BC</span> share <span class="math math-inline" role="math" aria-label="$B$">B</span>, so gluing both gives one triple block <span class="math math-inline" role="math" aria-label="$ABC$">ABC</span>, not two blocks; the item count drops by 2, not 1.</li><li><strong>The &quot;658&quot; error</strong> — any answer above <span class="math math-inline" role="math" aria-label="$5!=120$">5!=120</span> is impossible; it&#x27;s a miscount.</li><li><strong>Don&#x27;t forget the triple intersection</strong> — the signs go <span class="math math-inline" role="math" aria-label="$+ - + -$">+ - + -</span> as you add more forbidden events.</li><li><strong>Same numeric answer ≠ same reason</strong> — disjoint and overlapping pairs can both give <span class="math math-inline" role="math" aria-label="$3!$">3!</span> for length-2 blocks, coincidentally; justify the item count each time.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Topic guide: <a href="topic-inclusion-exclusion.html">Inclusion-exclusion</a> — the forbidden events are an IE application</li><li>Workthrough: <a href="workthrough-e23-q25.html">01017 E23 Q25 — derangements</a> (derangements = permutations avoiding fixed-point blocks)</li><li>Other guides: <a href="guide-inclusion-exclusion-applications.html">inclusion-exclusion-applications</a> (same IE machinery), <a href="guide-partitions-in-combinatorics.html">partitions-in-combinatorics</a> (cycle types of permutations)</li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li><li>Topic guide: <a href="../pages/topic-inclusion-exclusion.html">Inclusion-exclusion</a> — the forbidden events are an IE application</li><li>Workthrough: <a href="../pages/workthrough-e23-q25.html">01017 E23 Q25 — derangements</a> (derangements = permutations avoiding fixed-point blocks)</li><li>Other guides: <a href="guide-inclusion-exclusion-applications.html">inclusion-exclusion-applications</a> (same IE machinery), <a href="guide-partitions-in-combinatorics.html">partitions-in-combinatorics</a> (cycle types of permutations)</li></ul>
 <h2 id="calculator">Calculator</h2>
 <pre class="language-python"><code>from discrete_tools import count_permutations_with_constraints
 

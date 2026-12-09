@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Odd and even subsets — guided walkthrough · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -99,7 +94,7 @@
 <h2 id="exam-traps">Exam traps</h2>
 <ul><li><strong>Half-parity needs <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span></strong> — the empty set is a single even-sized subset, not half of anything.</li><li><strong>Even-sized <span class="math math-inline" role="math" aria-label="$\neq$">≠</span> even elements</strong> — cardinality parity vs element parity are different questions.</li><li><strong>The even part is free</strong> when counting by parity of odd elements — multiply by <span class="math math-inline" role="math" aria-label="$2^{\#\text{evens}}$">2<sup>#evens</sup></span>.</li><li><strong><span class="math math-inline" role="math" aria-label="$r$">r</span>-types classes collapse</strong> for trivial properties — each property must split the set nontrivially.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Topic guide: <a href="topic-sets.html">Sets</a></li><li>Other guides: <a href="guide-inclusion-exclusion-applications.html">inclusion-exclusion-applications</a> (both use complement-style counting), <a href="guide-partitions-in-combinatorics.html">partitions-in-combinatorics</a> (binomial coefficients reappear)</li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li><li>Topic guide: <a href="../pages/topic-sets.html">Sets</a></li><li>Other guides: <a href="guide-inclusion-exclusion-applications.html">inclusion-exclusion-applications</a> (both use complement-style counting), <a href="guide-partitions-in-combinatorics.html">partitions-in-combinatorics</a> (binomial coefficients reappear)</li></ul>
 <h2 id="calculator">Calculator</h2>
 <pre class="language-python"><code>from discrete_tools import subset_count_size, subset_parity_counts_1_to_n
 

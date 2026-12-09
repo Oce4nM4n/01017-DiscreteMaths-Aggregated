@@ -4,8 +4,7 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 ---
 
-## 1. Division algorithm
-
+## Division algorithm
 **Formula:** $$a = bq + r,\quad 0 \le r < |b|$$
 
 **Variables:** $a$ is the dividend (integer), $b$ is the divisor (non-zero integer), $q$ is the quotient (integer), $r$ is the remainder (integer).
@@ -19,8 +18,7 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 ---
 
-## 2. Divisibility
-
+## Divisibility
 **Formula:** $$a \mid b \iff \exists q \in \mathbb{Z},\ b = aq$$
 
 **Variables:** $a, b$ are integers; $q$ is an integer witness.
@@ -34,8 +32,7 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 ---
 
-## 3. Bézout's identity (extended Euclidean algorithm)
-
+## Bézout's identity (extended Euclidean algorithm)
 **Formula:** $$\gcd(a, b) = sa + tb,\quad s, t \in \mathbb{Z}$$
 
 **Variables:** $a, b$ are integers (not both zero); $s, t$ are the Bézout coefficients (integers); $\gcd(a, b)$ is the greatest common divisor (største fælles divisor, sfd).
@@ -49,8 +46,7 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 ---
 
-## 4. Least common multiple
-
+## Least common multiple
 **Formula:** $$\operatorname{lcm}(a, b) = \frac{|ab|}{\gcd(a, b)}$$
 
 **Variables:** $a, b$ are non-zero integers.
@@ -64,8 +60,7 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 ---
 
-## 5. Euclid's lemma
-
+## Euclid's lemma
 **Formula:** $$p \mid ab \Rightarrow p \mid a \text{ or } p \mid b\quad\text{for prime } p$$
 
 **Variables:** $p$ is a prime number; $a, b$ are integers.

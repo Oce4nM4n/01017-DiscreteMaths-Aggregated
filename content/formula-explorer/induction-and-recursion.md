@@ -4,8 +4,7 @@ This page collects the induction principles and summation identities used across
 
 ---
 
-## 1. Principle of mathematical induction
-
+## Principle of mathematical induction
 **Formula:** $$[P(b) \land \forall k \ge b\, (P(k) \Rightarrow P(k+1))] \Rightarrow \forall n \ge b\, P(n)$$
 
 **Variables:** $b$ is the base value (usually $0$ or $1$); $P(n)$ is a property (predicate) of the natural number $n$; $k$ is an arbitrary fixed integer with $k \ge b$.
@@ -21,8 +20,7 @@ This page collects the induction principles and summation identities used across
 
 ---
 
-## 2. Sum of the first n positive integers
-
+## Sum of the first n positive integers
 **Formula:** $$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$
 
 **Variables:** $n$ is a positive integer; $k$ is the summation index.
@@ -34,8 +32,7 @@ This page collects the induction principles and summation identities used across
 
 ---
 
-## 3. Sum of the first n squares
-
+## Sum of the first n squares
 **Formula:** $$\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$$
 
 **Variables:** $n$ is a positive integer; $k$ is the summation index.
@@ -49,8 +46,7 @@ This page collects the induction principles and summation identities used across
 
 ---
 
-## 4. Geometric series
-
+## Geometric series
 **Formula:** $$\sum_{k=0}^{n} r^k = \frac{r^{n+1} - 1}{r - 1}\quad\text{for } r \ne 1$$
 
 **Variables:** $r$ is the common ratio (any real number except $1$); $n$ is a non-negative integer; $k$ is the summation index.

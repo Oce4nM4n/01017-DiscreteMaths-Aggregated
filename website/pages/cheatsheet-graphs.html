@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Graphs cheatsheet · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -289,7 +284,7 @@
 <h2 id="quick-self-check">Quick self-check</h2>
 <ol><li><strong>Handshaking</strong>: Degree sequence <span class="math math-inline" role="math" aria-label="$2,2,3,3,3,3,3$">2,2,3,3,3,3,3</span>. Possible?   Answer: Sum = 19 (odd) <span class="math math-inline" role="math" aria-label="$\to$">→</span> NO. Also 5 odd degrees (must be even).</li><li><strong>Euler</strong>: Connected graph degrees <span class="math math-inline" role="math" aria-label="$4,4,4,3,3$">4,4,4,3,3</span>.   Answer: Two odd <span class="math math-inline" role="math" aria-label="$\to$">→</span> Euler PATH (not circuit). Not necessarily Hamilton.</li><li><strong>Hypercube</strong>: <span class="math math-inline" role="math" aria-label="$Q_4$">Q<sub>4</sub></span> vertices, edges, degree?   Answer: <span class="math math-inline" role="math" aria-label="$2^4=16$">2<sup>4</sup>=16</span>, <span class="math math-inline" role="math" aria-label="$4\cdot2^3=32$">4cdot2<sup>3</sup>=32</span>, degree 4.</li><li><strong>Bipartite</strong>: <span class="math math-inline" role="math" aria-label="$V_1$">V<sub>1</sub></span> degrees <span class="math math-inline" role="math" aria-label="$[5,5,5,5]$">[5,5,5,5]</span>, <span class="math math-inline" role="math" aria-label="$V_2$">V<sub>2</sub></span> degrees <span class="math math-inline" role="math" aria-label="$[4,4,4,4,4]$">[4,4,4,4,4]</span>. Realizable?   Answer: Sums: <span class="math math-inline" role="math" aria-label="$20=20$">20=20</span>. Max degree 5 <span class="math math-inline" role="math" aria-label="$\le \lvert V_2\rvert=5$">≤ | V<sub>2</sub>|=5</span>; max 4 <span class="math math-inline" role="math" aria-label="$\le \lvert V_1\rvert=4$">≤ | V<sub>1</sub>|=4</span>. Gale–Ryser passes <span class="math math-inline" role="math" aria-label="$\to$">→</span> Yes, simple bipartite exists.</li><li><strong>Calculator</strong>: <code>bipartite_degree_check([5,5,5,5], [4,4,4,4,4])</code> returns &quot;Exists without multiple edges&quot;.</li></ol>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-graphs.html">&lt;code&gt;/topics/graphs/&lt;/code&gt;</a></li><li>Topic: <a href="topic-relations.html">&lt;code&gt;/topics/relations/&lt;/code&gt;</a> (Hasse diagrams)</li><li>Guide: <a href="guide-euclidean-algorithm.html">&lt;code&gt;/guides/euclidean-algorithm/&lt;/code&gt;</a> (not directly, but good for structure)</li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-graphs.html">&lt;code&gt;/topics/graphs/&lt;/code&gt;</a></li><li>Topic: <a href="../pages/topic-relations.html">&lt;code&gt;/topics/relations/&lt;/code&gt;</a> (Hasse diagrams)</li><li>Guide: <a href="../pages/guide-euclidean-algorithm.html">&lt;code&gt;/guides/euclidean-algorithm/&lt;/code&gt;</a> (not directly, but good for structure)</li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
   <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
 </article>
 

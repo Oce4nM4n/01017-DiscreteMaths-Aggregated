@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20 · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -88,7 +83,7 @@
 <h2 id="if-the-condition-changed">If the condition changed</h2>
 <ul><li><strong>Different ordering:</strong> <span class="math math-inline" role="math" aria-label="$\sum_k\binom{m}{k}\binom{n}{r-k}$">sum<sub>k</sub>C(m,k)C(n,r-k)</span> (original Vandermonde form) starts at <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span> naturally because <span class="math math-inline" role="math" aria-label="$\binom{n}{r-k}$">C(n,r-k)</span> needs <span class="math math-inline" role="math" aria-label="$r-k\le n\Rightarrow k\ge r-n$">r-k≤ n⇒ k≥ r-n</span> (negative here, so 0) and <span class="math math-inline" role="math" aria-label="$\binom{m}{k}$">C(m,k)</span> needs <span class="math math-inline" role="math" aria-label="$k\le m$">k≤ m</span>. The reindexed form shifts the bound to <span class="math math-inline" role="math" aria-label="$r-m$">r-m</span>.</li><li><strong><span class="math math-inline" role="math" aria-label="$r\le m$">r≤ m</span>:</strong> then <span class="math math-inline" role="math" aria-label="$r-m\le0$">r-mle0</span>, so the lower bound <span class="math math-inline" role="math" aria-label="$k\ge r-m$">k≥ r-m</span> is satisfied by <span class="math math-inline" role="math" aria-label="$k\ge0$">kge0</span>, and the sum effectively starts at <span class="math math-inline" role="math" aria-label="$0$">0</span>.</li><li><strong>Three-way convolution:</strong> <span class="math math-inline" role="math" aria-label="$\sum_{i+j+k=r}\binom{m}{i}\binom{n}{j}\binom{p}{k}=\binom{m+n+p}{r}$">sum<sub>i+j+k=r</sub>C(m,i)C(n,j)C(p,k)=C(m+n+p,r)</span> generalises Vandermonde; the starting indices shift analogously.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-binomial-theorem.html">Binomial Theorem</a></li><li>Cheatsheet: <a href="cheatsheet-binomial-theorem.html">Binomial Theorem</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 20</li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-binomial-theorem.html">Binomial Theorem</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-binomial-theorem.html">Binomial Theorem</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 20</li></ul>
   <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
 </article>
 

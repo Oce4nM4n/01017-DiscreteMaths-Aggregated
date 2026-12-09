@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 7 · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -83,7 +78,7 @@
 <p>Equivalent (by quantifier negation, not required): ∀x ∀y ((I(x) ∧ I(y) ∧ x ≠ 0) → π · x ≠ y).</p>
 <h2 id="formula-sheet">Formula sheet</h2>
 <p>Every formula used, with meaning, conditions, and when to use it.</p>
-<ul><li><strong>Rational-number definition:</strong> q ∈ ℚ ⟺ ∃m ∃n (I(m) ∧ I(n) ∧ n ≠ 0 ∧ q = m/n)<ul><li>Variables: q the number, m numerator, n denominator.</li><li>Condition: n ≠ 0 is essential (no division by zero).</li><li>When to use: translating &quot;is rational&quot; / &quot;is not rational&quot;.</li><li>Link: <a href="topic-logic-and-proofs.html">Logic and Proofs topic guide</a>, <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs cheatsheet</a></li></ul></li><li><strong>Negation of existence:</strong> ¬∃x P(x) ≡ ∀x ¬P(x);   ¬∀x P(x) ≡ ∃x ¬P(x)<ul><li>When to use: turning &quot;not rational&quot; (¬∃) into the final formula; equivalent universal form.</li><li>Link: same as above</li></ul></li><li><strong>Same-type quantifiers commute:</strong> ∃x ∃y P ≡ ∃y ∃x P (and likewise ∀∀). Mixed order does not: ∀x ∃y ≢ ∃y ∀x.<ul><li>When to use: knowing the order of the two ∃&#x27;s here does not matter.</li><li>Link: same as above</li></ul></li><li><strong>Implication and connectives:</strong> p → q ≡ ¬p ∨ q; De Morgan&#x27;s laws; contrapositive.<ul><li>Link: same as above</li></ul></li></ul>
+<ul><li><strong>Rational-number definition:</strong> q ∈ ℚ ⟺ ∃m ∃n (I(m) ∧ I(n) ∧ n ≠ 0 ∧ q = m/n)<ul><li>Variables: q the number, m numerator, n denominator.</li><li>Condition: n ≠ 0 is essential (no division by zero).</li><li>When to use: translating &quot;is rational&quot; / &quot;is not rational&quot;.</li><li>Link: <a href="../pages/topic-logic-and-proofs.html">Logic and Proofs topic guide</a>, <a href="../pages/cheatsheet-logic-and-proofs.html">Logic and Proofs cheatsheet</a></li></ul></li><li><strong>Negation of existence:</strong> ¬∃x P(x) ≡ ∀x ¬P(x);   ¬∀x P(x) ≡ ∃x ¬P(x)<ul><li>When to use: turning &quot;not rational&quot; (¬∃) into the final formula; equivalent universal form.</li><li>Link: same as above</li></ul></li><li><strong>Same-type quantifiers commute:</strong> ∃x ∃y P ≡ ∃y ∃x P (and likewise ∀∀). Mixed order does not: ∀x ∃y ≢ ∃y ∀x.<ul><li>When to use: knowing the order of the two ∃&#x27;s here does not matter.</li><li>Link: same as above</li></ul></li><li><strong>Implication and connectives:</strong> p → q ≡ ¬p ∨ q; De Morgan&#x27;s laws; contrapositive.<ul><li>Link: same as above</li></ul></li></ul>
 <h3 id="formulae-used">Formulae used</h3>
 <p>¬∃x ∃y (I(x) ∧ I(y) ∧ x ≠ 0 ∧ π · x = y); rational-number definition q = m/n with n ≠ 0; predicate I(x) = &quot;x is an integer&quot;; quantifier negation.</p>
 <h2 id="common-traps">Common traps</h2>
@@ -91,7 +86,7 @@
 <h2 id="if-the-condition-changed">If the condition changed</h2>
 <ul><li><strong>√2 instead of π:</strong> same shape: ¬∃x ∃y (I(x) ∧ I(y) ∧ x ≠ 0 ∧ √2 · x = y) — the structure of the translation is identical for any specific constant.</li><li><strong>&quot;Every real is rational&quot; (false):</strong> ∀x ∃m ∃n (I(m) ∧ I(n) ∧ n ≠ 0 ∧ x = m/n) — replacing ¬∃∃ with ∀∃∃ changes the claim entirely and makes it false.</li><li><strong>Dropping x ≠ 0:</strong> ¬∃x ∃y (I(x) ∧ I(y) ∧ π · x = y) is false for every π, since x = 0, y = 0 is always a witness — again showing why x ≠ 0 is indispensable.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Previous: <a href="workthrough-sample2011-q6.html">Sample Exam 1, question 6</a> — quantifiers and truth in an interpretation</li><li>Next: <a href="workthrough-sample2011-q8.html">Sample Exam 1, question 8</a> — tableau proof that ∀x ∀y P ≡ ∀y ∀x P</li><li>Question on the site: 01017 Discrete Mathematics Sample Exam 1, question 7</li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Previous: <a href="workthrough-sample2011-q6.html">Sample Exam 1, question 6</a> — quantifiers and truth in an interpretation</li><li>Next: <a href="workthrough-sample2011-q8.html">Sample Exam 1, question 8</a> — tableau proof that ∀x ∀y P ≡ ∀y ∀x P</li><li>Question on the site: 01017 Discrete Mathematics Sample Exam 1, question 7</li></ul>
   <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
 </article>
 

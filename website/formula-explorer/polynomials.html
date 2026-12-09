@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Formula explorer: Formula explorer: Polynomials · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -57,34 +52,34 @@
   <h1 id="formula-explorer-polynomials">Formula explorer: Polynomials</h1>
 <p>This page collects the polynomial formulas used across the polynomials workthroughs (E16 q19–q20, E19 q21–q26).</p>
 <hr>
-<h2 id="polynomial-notation-and-degree">Polynomial notation and degree</h2>
+<h2 id="polynomial-notation-and-degree">1. Polynomial notation and degree</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$P(x) = a_n x^n + \cdots + a_1 x + a_0,\quad \deg P = n$$">P(x) = a<sub>n</sub> x<sup>n</sup> + ⋯ + a<sub>1</sub> x + a<sub>0</sub>,  ° P = n</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a_0, \ldots, a_n$">a<sub>0</sub>, …, a<sub>n</sub></span> are coefficients (in <span class="math math-inline" role="math" aria-label="$\mathbb{Q}$">ℚ</span>, <span class="math math-inline" role="math" aria-label="$\mathbb{R}$">ℝ</span>, or a field); <span class="math math-inline" role="math" aria-label="$a_n \ne 0$">a<sub>n</sub> ≠ 0</span>; <span class="math math-inline" role="math" aria-label="$n$">n</span> is the degree; <span class="math math-inline" role="math" aria-label="$[x^k]P(x) = a_k$">[x<sup>k</sup>]P(x) = a<sub>k</sub></span> is the coefficient of <span class="math math-inline" role="math" aria-label="$x^k$">x<sup>k</sup></span>.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$a_n \ne 0$">a<sub>n</sub> ≠ 0</span> (otherwise the degree is lower). The zero polynomial <span class="math math-inline" role="math" aria-label="$P(x) = 0$">P(x) = 0</span> is assigned degree <span class="math math-inline" role="math" aria-label="$\deg 0 = -1$">° 0 = -1</span> by convention (or sometimes <span class="math math-inline" role="math" aria-label="$-\infty$">-∞</span>).</p>
 <p><strong>When it applies:</strong> To describe any polynomial and read off its degree and coefficients.</p>
 <p><strong>Derivation:</strong> <a href="../derivations/polynomial-notation.html">Polynomial notation and degree</a></p>
 <hr>
-<h2 id="polynomial-division-division-algorithm-for-polynomials">Polynomial division (division algorithm for polynomials)</h2>
+<h2 id="polynomial-division-division-algorithm-for-polynomials">2. Polynomial division (division algorithm for polynomials)</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$N = QM + R,\quad \deg R &lt; \deg M$$">N = QM + R,  ° R &lt; ° M</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$N, M, Q, R$">N, M, Q, R</span> are polynomials; <span class="math math-inline" role="math" aria-label="$M \ne 0$">M ≠ 0</span> is the divisor; <span class="math math-inline" role="math" aria-label="$Q$">Q</span> is the quotient; <span class="math math-inline" role="math" aria-label="$R$">R</span> is the remainder.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$M \ne 0$">M ≠ 0</span>; the remainder <span class="math math-inline" role="math" aria-label="$R$">R</span> must have strictly smaller degree than <span class="math math-inline" role="math" aria-label="$M$">M</span> (or <span class="math math-inline" role="math" aria-label="$R = 0$">R = 0</span>).</p>
 <p><strong>When it applies:</strong> To divide one polynomial by another, analogous to integer division. Euclid&#x27;s algorithm for polynomials repeatedly applies this: replace <span class="math math-inline" role="math" aria-label="$(N, M)$">(N, M)</span> with <span class="math math-inline" role="math" aria-label="$(M, R)$">(M, R)</span> until the remainder is <span class="math math-inline" role="math" aria-label="$0$">0</span>; the last non-zero remainder is a gcd.</p>
 <hr>
-<h2 id="root-factor-theorem">Root-factor theorem</h2>
+<h2 id="root-factor-theorem">3. Root-factor theorem</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$x - x_0 \mid P(x) \iff P(x_0) = 0$$">x - x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>) = 0</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> is a candidate root (number in the coefficient field); <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> is a polynomial.</p>
 <p><strong>Conditions:</strong> Works over any field (e.g. <span class="math math-inline" role="math" aria-label="$\mathbb{Q}$">ℚ</span>, <span class="math math-inline" role="math" aria-label="$\mathbb{R}$">ℝ</span>, <span class="math math-inline" role="math" aria-label="$\mathbb{Z}_p$">ℤ<sub>p</sub></span>).</p>
 <p><strong>When it applies:</strong> To connect roots (zeros) of a polynomial with its linear factors. If <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> is a root, then <span class="math math-inline" role="math" aria-label="$(x - x_0)$">(x - x<sub>0</sub>)</span> is a factor; conversely, if <span class="math math-inline" role="math" aria-label="$(x - x_0)$">(x - x<sub>0</sub>)</span> is a factor, then <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> is a root.</p>
 <p><strong>Why it works:</strong> Divide <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> by <span class="math math-inline" role="math" aria-label="$(x - x_0)$">(x - x<sub>0</sub>)</span>: <span class="math math-inline" role="math" aria-label="$P(x) = (x - x_0)Q(x) + r$">P(x) = (x - x<sub>0</sub>)Q(x) + r</span> where <span class="math math-inline" role="math" aria-label="$r = P(x_0)$">r = P(x<sub>0</sub>)</span> is the remainder (a constant). So <span class="math math-inline" role="math" aria-label="$P(x_0) = 0$">P(x<sub>0</sub>) = 0</span> iff the remainder is <span class="math math-inline" role="math" aria-label="$0$">0</span> iff <span class="math math-inline" role="math" aria-label="$(x - x_0)$">(x - x<sub>0</sub>)</span> divides <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span>.</p>
 <hr>
-<h2 id="degree-of-a-product">Degree of a product</h2>
+<h2 id="degree-of-a-product">4. Degree of a product</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\deg(PQ) = \deg P + \deg Q$$">°(PQ) = ° P + ° Q</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$P, Q$">P, Q</span> are non-zero polynomials.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$P, Q \ne 0$">P, Q ≠ 0</span>. (Fails if either is the zero polynomial, since <span class="math math-inline" role="math" aria-label="$\deg 0 = -1$">° 0 = -1</span>.)</p>
 <p><strong>When it applies:</strong> To predict the degree of a product without multiplying out. The leading term of <span class="math math-inline" role="math" aria-label="$PQ$">PQ</span> is the product of the leading terms of <span class="math math-inline" role="math" aria-label="$P$">P</span> and <span class="math math-inline" role="math" aria-label="$Q$">Q</span>.</p>
 <p><strong>Derivation:</strong> <a href="../derivations/degree-of-product.html">Degree of a product</a></p>
 <hr>
-<h2 id="rational-root-theorem">Rational root theorem</h2>
+<h2 id="rational-root-theorem">5. Rational root theorem</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a/b \text{ (in lowest terms) is a rational root of } P(x) = c_n x^n + \cdots + c_0 \;\Rightarrow\; a \mid c_0 \text{ and } b \mid c_n$$">a/b  (in lowest terms) is a rational root of  P(x) = c<sub>n</sub> x<sup>n</sup> + ⋯ + c<sub>0</sub>  ⇒  a ∣ c<sub>0</sub>  and  b ∣ c<sub>n</sub></span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> is a rational number in lowest terms (<span class="math math-inline" role="math" aria-label="$\gcd(a, b) = 1$">gcd(a, b) = 1</span>); <span class="math math-inline" role="math" aria-label="$c_0, \ldots, c_n$">c<sub>0</sub>, …, c<sub>n</sub></span> are integer coefficients.</p>
 <p><strong>Conditions:</strong> The polynomial has integer coefficients; the root is written in lowest terms.</p>

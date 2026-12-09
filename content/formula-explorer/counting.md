@@ -4,8 +4,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 1. Product rule (multiplication principle)
-
+## Product rule (multiplication principle)
 **Formula:** $$n_1 \cdot n_2 \cdot \cdots \cdot n_m$$
 
 **Variables:** $n_i$ is the number of choices for the $i$-th independent step of a procedure.
@@ -19,8 +18,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 2. Sum rule (addition principle)
-
+## Sum rule (addition principle)
 **Formula:** $$N_1 + N_2 + \cdots + N_t$$
 
 **Variables:** $N_i$ is the number of outcomes in the $i$-th mutually exclusive case.
@@ -34,8 +32,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 3. Permutations (ordered selection without replacement)
-
+## Permutations (ordered selection without replacement)
 **Formula:** $$P(n, k) = \frac{n!}{(n-k)!}$$
 
 **Variables:** $n$ is the number of distinct items; $k$ is the number of items selected and arranged in order; $0 \le k \le n$.
@@ -49,8 +46,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 4. Combinations (unordered selection without replacement)
-
+## Combinations (unordered selection without replacement)
 **Formula:** $$\binom{n}{k} = \frac{n!}{k!(n-k)!}$$
 
 **Variables:** $n$ is the number of distinct items; $k$ is the number of items selected; $0 \le k \le n$. Reads "$n$ choose $k$".
@@ -64,8 +60,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 5. Circular arrangements
-
+## Circular arrangements
 **Formula:** $$(n-1)!$$
 
 **Variables:** $n$ is the number of distinct objects arranged around a circle.
@@ -79,8 +74,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 6. Subsets of a set
-
+## Subsets of a set
 **Formula:** $$2^n$$
 
 **Variables:** $n$ is the number of elements in the set.
@@ -94,8 +88,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 7. Functions / sequences with repetition
-
+## Functions / sequences with repetition
 **Formula:** $$m^n$$
 
 **Variables:** $n$ is the number of positions (choices to make); $m$ is the number of options per position.
@@ -109,8 +102,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 8. Injections (ordered selection without replacement, alternative form)
-
+## Injections (ordered selection without replacement, alternative form)
 **Formula:** $$\frac{m!}{(m-n)!}\quad\text{for } m \ge n$$
 
 **Variables:** $m$ is the number of available values; $n$ is the number of positions; $m \ge n$.
@@ -124,8 +116,7 @@ This page collects the counting formulas used across the counting workthroughs (
 
 ---
 
-## 9. Inclusion-exclusion (two sets)
-
+## Inclusion-exclusion (two sets)
 **Formula:** $$|A \cup B| = |A| + |B| - |A \cap B|$$
 
 **Variables:** $A, B$ are finite sets.

@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Logic and Proofs cheatsheet · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -231,7 +226,7 @@
 <h2 id="quick-self-check">Quick self-check</h2>
 <ol><li><strong>Negate</strong> <span class="math math-inline" role="math" aria-label="$\forall x\in\mathbb N\,(x^2 \ge x)$">∀ x∈mathbb N (x<sup>2</sup> ≥ x)</span>.   Answer: <span class="math math-inline" role="math" aria-label="$\exists x\in\mathbb N\,(x^2 &lt; x)$">∃ x∈mathbb N (x<sup>2</sup> &lt; x)</span>.</li><li><strong>Rewrite</strong> <span class="math math-inline" role="math" aria-label="$p \to (q \lor r)$">p → (q ∨ r)</span> using only <span class="math math-inline" role="math" aria-label="$\neg, \land, \lor$">¬, ∧, ∨</span>.   Answer: <span class="math math-inline" role="math" aria-label="$\neg p \lor q \lor r$">¬ p ∨ q ∨ r</span>.</li><li><strong>Prove by contraposition</strong>: If <span class="math math-inline" role="math" aria-label="$n^2$">n<sup>2</sup></span> is odd, then <span class="math math-inline" role="math" aria-label="$n$">n</span> is odd.   Answer: Assume <span class="math math-inline" role="math" aria-label="$n$">n</span> even (<span class="math math-inline" role="math" aria-label="$n=2k$">n=2k</span>), then <span class="math math-inline" role="math" aria-label="$n^2=4k^2$">n<sup>2</sup>=4k<sup>2</sup></span> even. Contrapositive proven.</li><li><strong>Is</strong> <span class="math math-inline" role="math" aria-label="$(p \to q) \to (\neg p \to \neg q)$">(p → q) → (¬ p → ¬ q)</span> a tautology?   Answer: No (inverse is not equivalent). Counterexample: <span class="math math-inline" role="math" aria-label="$p=F, q=T$">p=F, q=T</span>.</li><li><strong>Calculator check</strong>: Run <code>tautology_checker(&quot;(p =&gt; q) &lt;=&gt; (not q =&gt; not p)&quot;)</code>.   Answer: <code>True</code> — confirms contrapositive equivalence.</li></ol>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">&lt;code&gt;/topics/logic-and-proofs/&lt;/code&gt;</a></li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-logic-and-proofs.html">&lt;code&gt;/topics/logic-and-proofs/&lt;/code&gt;</a></li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
   <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
 </article>
 

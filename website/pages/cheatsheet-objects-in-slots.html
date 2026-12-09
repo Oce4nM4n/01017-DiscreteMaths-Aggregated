@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Objects in Slots cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Objects in Slots cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Objects in Slots cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Objects in Slots cheatsheet</h1>
+  </header>
+  <h1 id="objects-in-slots-cheatsheet">Objects in Slots cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Distinguishable objects</td>
+<td>forskelbare genstande</td>
+<td>Objects that can be told apart (labeled, unique).</td>
+</tr>
+<tr>
+<td>Indistinguishable objects</td>
+<td>uforskelbare genstande</td>
+<td>Identical objects; swapping two changes nothing.</td>
+</tr>
+<tr>
+<td>Distinguishable slots</td>
+<td>forskelbare pladser</td>
+<td>Slots that can be told apart (labeled boxes, positions).</td>
+</tr>
+<tr>
+<td>Indistinguishable slots</td>
+<td>uforskelbare pladser</td>
+<td>Identical slots; only the grouping matters, not which slot.</td>
+</tr>
+<tr>
+<td>Stars and bars</td>
+<td>stjerner og firkanter</td>
+<td>Method for counting indistinguishable objects into distinguishable slots.</td>
+</tr>
+<tr>
+<td>Stirling number of 2nd kind</td>
+<td>Stirling-tal af 2. slags</td>
+<td><span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span>: partitions of <span class="math math-inline" role="math" aria-label="$n$">n</span> labeled objects into <span class="math math-inline" role="math" aria-label="$k$">k</span> nonempty unlabeled groups.</td>
+</tr>
+<tr>
+<td>Bell number</td>
+<td>Bells tal</td>
+<td><span class="math math-inline" role="math" aria-label="$B_n$">B<sub>n</sub></span>: total partitions of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set into any number of nonempty groups.</td>
+</tr>
+<tr>
+<td>Integer partition</td>
+<td>heltalspartition</td>
+<td>Writing <span class="math math-inline" role="math" aria-label="$n$">n</span> as a sum of positive integers, order ignored.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Labeled balls, labeled boxes</td>
+<td><span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> (with replacement), <span class="math math-inline" role="math" aria-label="$P(m,n)=m!/(m-n)!$">P(m,n)=m!/(m-n)!</span> (without)</td>
+<td>Each object independently picks a slot.</td>
+</tr>
+<tr>
+<td>Stirling recurrence</td>
+<td><span class="math math-inline" role="math" aria-label="$S(n,k) = k\cdot S(n-1,k) + S(n-1,k-1)$">S(n,k) = k· S(n-1,k) + S(n-1,k-1)</span></td>
+<td>Building up set partitions.</td>
+</tr>
+<tr>
+<td>Bell number</td>
+<td><span class="math math-inline" role="math" aria-label="$B_n = \sum_{k=0}^n S(n,k)$">B<sub>n</sub> = sum<sub>k=0</sub><sup>n</sup> S(n,k)</span></td>
+<td>All set partitions of <span class="math math-inline" role="math" aria-label="$n$">n</span> elements.</td>
+</tr>
+<tr>
+<td>Stars and bars</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k}$">C(n+k-1,k)</span> (nonempty: <span class="math math-inline" role="math" aria-label="$\binom{n-1}{k-1}$">C(n-1,k-1)</span>)</td>
+<td>Identical objects into distinct boxes.</td>
+</tr>
+<tr>
+<td>Integer partitions</td>
+<td><span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> — no simple closed form</td>
+<td>Identical objects into identical boxes.</td>
+</tr>
+<tr>
+<td>Surjections (onto)</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{j=0}^m (-1)^j \binom mj (m-j)^n$">sum<sub>j=0</sub><sup>m</sup> (-1)<sup>j</sup> C(m,j) (m-j)<sup>n</sup></span></td>
+<td>Every slot must be nonempty.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table-the-4-cell-matrix">Formula table — the 4-cell matrix</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Objects  Slots</th>
+<th>Distinguishable slots</th>
+<th>Indistinguishable slots</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Distinguishable</strong></td>
+<td><span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> (with replacement)&lt;br&gt;<span class="math math-inline" role="math" aria-label="$P(m,n)$">P(m,n)</span> (one per slot)&lt;br&gt;<span class="math math-inline" role="math" aria-label="$\frac{n!}{k_1!\cdots k_m!}$">(n!)/(k<sub>1</sub>!⋯ k<sub>m</sub>!)</span> (fixed counts)&lt;br&gt;<span class="math math-inline" role="math" aria-label="$\sum(-1)^j\binom mj(m-j)^n$">∑(-1)<sup>j</sup>C(m,j)(m-j)<sup>n</sup></span> (surjective)</td>
+<td><span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> into exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> groups&lt;br&gt;<span class="math math-inline" role="math" aria-label="$B_n = \sum_k S(n,k)$">B<sub>n</sub> = sum<sub>k</sub> S(n,k)</span> into any number</td>
+</tr>
+<tr>
+<td><strong>Indistinguishable</strong></td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k}$">C(n+k-1,k)</span> (stars and bars)&lt;br&gt;<span class="math math-inline" role="math" aria-label="$\binom{n-1}{k-1}$">C(n-1,k-1)</span> (no empty slot)</td>
+<td><span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> (integer partitions)&lt;br&gt;<span class="math math-inline" role="math" aria-label="$p(n,k)$">p(n,k)</span> (exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> parts)</td>
+</tr>
+</tbody></table></div>
+<p>Where: <span class="math math-inline" role="math" aria-label="$n$">n</span> = number of objects, <span class="math math-inline" role="math" aria-label="$m$">m</span> = number of slots, <span class="math math-inline" role="math" aria-label="$k$">k</span> = number of nonempty groups.</p>
+<h2 id="cell-by-cell-detail">Cell-by-cell detail</h2>
+<h3 id="1-distinguishable-objects-distinguishable-slots-labeled-balls-labeled-boxes">1. Distinguishable objects, Distinguishable slots (labeled balls → labeled boxes)</h3>
+<p>Each of <span class="math math-inline" role="math" aria-label="$n$">n</span> objects independently chooses one of <span class="math math-inline" role="math" aria-label="$m$">m</span> slots:</p>
+<ul><li><strong>With replacement</strong> (slots can hold multiple): <span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span>.</li><li><strong>Without replacement</strong> (at most one per slot, <span class="math math-inline" role="math" aria-label="$m\ge n$">m≥ n</span>): <span class="math math-inline" role="math" aria-label="$P(m,n) = \frac{m!}{(m-n)!}$">P(m,n) = (m!)/((m-n)!)</span>.</li><li><strong>Fixed slot counts</strong> <span class="math math-inline" role="math" aria-label="$k_1,\dots,k_m$">k<sub>1</sub>,dots,k<sub>m</sub></span> (<span class="math math-inline" role="math" aria-label="$\sum k_i = n$">∑ k<sub>i</sub> = n</span>): multinomial <span class="math math-inline" role="math" aria-label="$\frac{n!}{k_1!k_2!\cdots k_m!}$">(n!)/(k<sub>1</sub>!k<sub>2</sub>!⋯ k<sub>m</sub>!)</span>.</li><li><strong>Surjective</strong> (every slot nonempty): inclusion–exclusion <span class="math math-inline" role="math" aria-label="$\sum_{j=0}^m (-1)^j \binom mj (m-j)^n$">sum<sub>j=0</sub><sup>m</sup> (-1)<sup>j</sup> C(m,j) (m-j)<sup>n</sup></span>.</li></ul>
+<h3 id="2-distinguishable-objects-indistinguishable-slots-labeled-balls-unlabeled-boxes">2. Distinguishable objects, Indistinguishable slots (labeled balls → unlabeled boxes)</h3>
+<p>Only the grouping matters:</p>
+<ul><li><strong>Exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> nonempty groups</strong>: Stirling number <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span>.</li><li><strong>Any number of nonempty groups</strong>: Bell number <span class="math math-inline" role="math" aria-label="$B_n = \sum_{k=0}^n S(n,k)$">B<sub>n</sub> = sum<sub>k=0</sub><sup>n</sup> S(n,k)</span>.</li><li><strong>Recurrence</strong>: <span class="math math-inline" role="math" aria-label="$S(n,k) = k\cdot S(n-1,k) + S(n-1,k-1)$">S(n,k) = k· S(n-1,k) + S(n-1,k-1)</span>, with <span class="math math-inline" role="math" aria-label="$S(n,1)=S(n,n)=1$">S(n,1)=S(n,n)=1</span>.</li><li>Special: <span class="math math-inline" role="math" aria-label="$S(n,2) = 2^{n-1}-1$">S(n,2) = 2<sup>n-1</sup>-1</span>.</li></ul>
+<h3 id="3-indistinguishable-objects-distinguishable-slots-identical-balls-labeled-boxes">3. Indistinguishable objects, Distinguishable slots (identical balls → labeled boxes)</h3>
+<p>Stars and bars — arrange <span class="math math-inline" role="math" aria-label="$n$">n</span> identical stars and <span class="math math-inline" role="math" aria-label="$k-1$">k-1</span> bars:</p>
+<ul><li><strong>Slots may be empty</strong>: <span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k-1} = \binom{n+k-1}{n}$">C(n+k-1,k-1) = C(n+k-1,n)</span> solutions to <span class="math math-inline" role="math" aria-label="$x_1+\cdots+x_k = n$">x<sub>1</sub>+⋯+x<sub>k</sub> = n</span>, <span class="math math-inline" role="math" aria-label="$x_i\ge0$">x<sub>i</sub>ge0</span>.</li><li><strong>No empty slot</strong> (<span class="math math-inline" role="math" aria-label="$x_i\ge1$">x<sub>i</sub>ge1</span>): <span class="math math-inline" role="math" aria-label="$\binom{n-1}{k-1}$">C(n-1,k-1)</span> solutions.</li><li><strong>Upper bounds</strong>: inclusion–exclusion over slots exceeding capacity.</li></ul>
+<h3 id="4-indistinguishable-objects-indistinguishable-slots-identical-balls-unlabeled-boxes">4. Indistinguishable objects, Indistinguishable slots (identical balls → unlabeled boxes)</h3>
+<p>Only the multiset of slot-occupancies matters:</p>
+<ul><li>This is <strong>integer partitions</strong>: <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> = number of ways to write <span class="math math-inline" role="math" aria-label="$n$">n</span> as a sum of positive integers, order ignored.</li><li><strong>Exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> parts</strong>: <span class="math math-inline" role="math" aria-label="$p(n,k)$">p(n,k)</span>.</li><li>No simple closed form; computed via recurrence or generating functions.</li><li><strong>Generating function</strong>: <span class="math math-inline" role="math" aria-label="$\sum_{n\ge0} p(n) x^n = \prod_{i=1}^{\infty} \frac{1}{1-x^i}$">sum<sub>nge0</sub> p(n) x<sup>n</sup> = prod<sub>i=1</sub><sup>∞</sup> (1)/(1-x<sup>i</sup>)</span>.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Confusing &quot;distinguishable objects&quot; with &quot;distinguishable slots&quot; — they are independent choices.</li><li>Using <span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> when each slot must get exactly one object (that&#x27;s <span class="math math-inline" role="math" aria-label="$P(m,n)$">P(m,n)</span>, not <span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span>).</li><li>Forgetting that <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> requires <strong>nonempty</strong> groups — empty groups aren&#x27;t counted.</li><li>Using stars and bars when objects are distinguishable — stars and bars is ONLY for identical objects.</li><li>Assuming integer partitions have a closed formula — they don&#x27;t; use recurrence or generating functions.</li><li>Dividing by <span class="math math-inline" role="math" aria-label="$k!$">k!</span> when slots are distinguishable — don&#x27;t; <span class="math math-inline" role="math" aria-label="$k!$">k!</span> division is only for indistinguishable groups.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Labeled balls, labeled boxes</strong>: 5 distinct books on 3 distinct shelves (any number per shelf). Answer: <span class="math math-inline" role="math" aria-label="$3^5 = 243$">3<sup>5</sup> = 243</span>.</li><li><strong>Stars and bars</strong>: 10 identical candies to 4 children (each may get zero). Answer: <span class="math math-inline" role="math" aria-label="$\binom{10+4-1}{4-1} = \binom{13}{3} = 286$">C(10+4-1,4-1) = C(13,3) = 286</span>.</li><li><strong>Set partitions</strong>: Partition 5 distinct people into exactly 3 nonempty unlabeled groups. Answer: <span class="math math-inline" role="math" aria-label="$S(5,3) = 25$">S(5,3) = 25</span>.</li><li><strong>Bell number</strong>: All ways to partition 4 distinct elements. Answer: <span class="math math-inline" role="math" aria-label="$B_4 = 1+7+6+1 = 15$">B<sub>4</sub> = 1+7+6+1 = 15</span>.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="../pages/topic-counting.html">&lt;code&gt;/topics/counting/&lt;/code&gt;</a></li><li>Topic: <a href="../pages/topic-binomial-theorem.html">&lt;code&gt;/topics/binomial-theorem/&lt;/code&gt;</a></li><li>Topic: <a href="../pages/topic-inclusion-exclusion.html">&lt;code&gt;/topics/inclusion-exclusion/&lt;/code&gt;</a></li><li>Derivation: <a href="../derivations/stars-and-bars.html">Stars and bars</a></li><li>Derivation: <a href="../derivations/stirling-numbers.html">Stirling numbers</a></li><li>Derivation: <a href="../derivations/integer-partitions.html">Integer partitions</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -4,8 +4,7 @@ This page collects the polynomial formulas used across the polynomials workthrou
 
 ---
 
-## 1. Polynomial notation and degree
-
+## Polynomial notation and degree
 **Formula:** $$P(x) = a_n x^n + \cdots + a_1 x + a_0,\quad \deg P = n$$
 
 **Variables:** $a_0, \ldots, a_n$ are coefficients (in $\mathbb{Q}$, $\mathbb{R}$, or a field); $a_n \ne 0$; $n$ is the degree; $[x^k]P(x) = a_k$ is the coefficient of $x^k$.
@@ -19,8 +18,7 @@ This page collects the polynomial formulas used across the polynomials workthrou
 
 ---
 
-## 2. Polynomial division (division algorithm for polynomials)
-
+## Polynomial division (division algorithm for polynomials)
 **Formula:** $$N = QM + R,\quad \deg R < \deg M$$
 
 **Variables:** $N, M, Q, R$ are polynomials; $M \ne 0$ is the divisor; $Q$ is the quotient; $R$ is the remainder.
@@ -32,8 +30,7 @@ This page collects the polynomial formulas used across the polynomials workthrou
 
 ---
 
-## 3. Root-factor theorem
-
+## Root-factor theorem
 **Formula:** $$x - x_0 \mid P(x) \iff P(x_0) = 0$$
 
 **Variables:** $x_0$ is a candidate root (number in the coefficient field); $P(x)$ is a polynomial.
@@ -47,8 +44,7 @@ This page collects the polynomial formulas used across the polynomials workthrou
 
 ---
 
-## 4. Degree of a product
-
+## Degree of a product
 **Formula:** $$\deg(PQ) = \deg P + \deg Q$$
 
 **Variables:** $P, Q$ are non-zero polynomials.
@@ -62,8 +58,7 @@ This page collects the polynomial formulas used across the polynomials workthrou
 
 ---
 
-## 5. Rational root theorem
-
+## Rational root theorem
 **Formula:** $$a/b \text{ (in lowest terms) is a rational root of } P(x) = c_n x^n + \cdots + c_0 \;\Rightarrow\; a \mid c_0 \text{ and } b \mid c_n$$
 
 **Variables:** $a/b$ is a rational number in lowest terms ($\gcd(a, b) = 1$); $c_0, \ldots, c_n$ are integer coefficients.

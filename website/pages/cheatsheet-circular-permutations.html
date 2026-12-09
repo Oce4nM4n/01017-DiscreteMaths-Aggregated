@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Circular Permutations cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Circular Permutations cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Circular Permutations cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Circular Permutations cheatsheet</h1>
+  </header>
+  <h1 id="circular-permutations-cheatsheet">Circular Permutations cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Circular permutation</td>
+<td>en cirkulær permutation</td>
+<td>Arrangement of <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct objects around a circle where rotations are identified: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span></td>
+</tr>
+<tr>
+<td>Necklace / bracelet</td>
+<td>halskede / armbånd</td>
+<td>Circular arrangement where rotations AND reflections are identified: <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$n \ge 3$">n ≥ 3</span></td>
+</tr>
+<tr>
+<td>Oriented seating</td>
+<td>orienteret siddeplads</td>
+<td>Left and right neighbors are distinguished (clockwise vs counterclockwise matter).</td>
+</tr>
+<tr>
+<td>Unoriented seating</td>
+<td>uorienteret siddeplads</td>
+<td>Left and right neighbors are NOT distinguished (mirror images are the same).</td>
+</tr>
+<tr>
+<td>Two-table seating</td>
+<td>to-bords siddeplads</td>
+<td>People split between two tables, each table arranged circularly.</td>
+</tr>
+<tr>
+<td>Fixing argument</td>
+<td>fikseringsargument</td>
+<td>Fix one object to break rotational symmetry, then arrange remaining <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> linearly.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Circular arrangements</td>
+<td><span class="math math-inline" role="math" aria-label="$n$">n</span> distinct objects on a circle <span class="math math-inline" role="math" aria-label="$\Rightarrow (n-1)!$">⇒ (n-1)!</span></td>
+<td>Seatings around a round table; rotations identified.</td>
+</tr>
+<tr>
+<td>Reflections identified</td>
+<td><span class="math math-inline" role="math" aria-label="$n \ge 3$">n ≥ 3</span> on necklace <span class="math math-inline" role="math" aria-label="$\Rightarrow (n-1)!/2$">⇒ (n-1)!/2</span></td>
+<td>Each arrangement and mirror image are the same.</td>
+</tr>
+<tr>
+<td>Choose-then-arrange</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk (k-1)!$">C(n,k) (k-1)!</span></td>
+<td>Choose <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span>, then seat them circularly.</td>
+</tr>
+<tr>
+<td>Two-table (oriented)</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{3n}{n} (n-1)! (2n-1)!$">C(3n,n) (n-1)! (2n-1)!</span></td>
+<td><span class="math math-inline" role="math" aria-label="$3n$">3n</span> people, tables of <span class="math math-inline" role="math" aria-label="$n$">n</span> and <span class="math math-inline" role="math" aria-label="$2n$">2n</span>, left/right matters.</td>
+</tr>
+<tr>
+<td>Two-table (unoriented)</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{3n}{n} \frac{(n-1)!}{2} \frac{(2n-1)!}{2}$">C(3n,n) ((n-1)!)/(2) ((2n-1)!)/(2)</span></td>
+<td><span class="math math-inline" role="math" aria-label="$3n$">3n</span> people, tables of <span class="math math-inline" role="math" aria-label="$n$">n</span> and <span class="math math-inline" role="math" aria-label="$2n$">2n</span>, reflections identified (<span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>).</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span></td>
+<td>Circular permutations of <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct objects (rotations identified).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span></td>
+<td>Circular with reflections identified (necklace/bracelet).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom{3n}{n}(n-1)!(2n-1)!$">C(3n,n)(n-1)!(2n-1)!</span></td>
+<td>Two-table seating, oriented: pick who sits at table <span class="math math-inline" role="math" aria-label="$n$">n</span>, arrange both circles.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom{3n}{n}\frac{(n-1)!}{2}\frac{(2n-1)!}{2}$">C(3n,n)((n-1)!)/(2)((2n-1)!)/(2)</span></td>
+<td>Two-table seating, unoriented: reflections identified within each table.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$n!$">n!</span></td>
+<td>Linear arrangements of <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct objects (baseline for comparison).</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Fixing argument</strong>: To count circular arrangements, fix ONE person&#x27;s seat to remove rotational symmetry. Then arrange the remaining <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> people linearly in the remaining seats: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span>.</li><li><strong>Why not <span class="math math-inline" role="math" aria-label="$n!$">n!</span>?</strong>: In a circle, shifting everyone one seat over gives the same arrangement. There are <span class="math math-inline" role="math" aria-label="$n$">n</span> such rotations, so <span class="math math-inline" role="math" aria-label="$n!/n = (n-1)!$">n!/n = (n-1)!</span>.</li><li><strong>Necklace (reflections identified)</strong>: Each circular arrangement has a mirror image. Since reversing the circle gives the same necklace, divide by 2: <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> (valid for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>; for <span class="math math-inline" role="math" aria-label="$n=2$">n=2</span> it&#x27;s just 1).</li><li><strong>Two-table seating — step by step</strong>:<ol><li>Choose which <span class="math math-inline" role="math" aria-label="$n$">n</span> of the <span class="math math-inline" role="math" aria-label="$3n$">3n</span> people sit at the smaller table: <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}$">C(3n,n)</span>.</li><li>Arrange those <span class="math math-inline" role="math" aria-label="$n$">n</span> people around table 1 circularly: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span>.</li><li>Arrange the remaining <span class="math math-inline" role="math" aria-label="$2n$">2n</span> people around table 2 circularly: <span class="math math-inline" role="math" aria-label="$(2n-1)!$">(2n-1)!</span>.</li><li>Multiply: <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}(n-1)!(2n-1)!$">C(3n,n)(n-1)!(2n-1)!</span>.</li></ol></li><li><strong>Two-table unoriented</strong>: Same as above, but divide each circular arrangement by 2 (reflections identified): <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}\frac{(n-1)!}{2}\frac{(2n-1)!}{2}$">C(3n,n)((n-1)!)/(2)((2n-1)!)/(2)</span>.</li></ul>
+<h2 id="the-two-table-problem-in-detail">The two-table problem in detail</h2>
+<p><strong>Problem</strong>: <span class="math math-inline" role="math" aria-label="$3n$">3n</span> people are seated around two tables — one with <span class="math math-inline" role="math" aria-label="$n$">n</span> seats and one with <span class="math math-inline" role="math" aria-label="$2n$">2n</span> seats. Find the number of seatings.</p>
+<p><strong>Case A — Oriented (left/right neighbor matters)</strong>:</p>
+<ul><li>Choose the <span class="math math-inline" role="math" aria-label="$n$">n</span> people for table 1: <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}$">C(3n,n)</span> ways.</li><li>Seat them around table 1: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> ways (rotations identified, but left/right neighbor is preserved).</li><li>Seat the remaining <span class="math math-inline" role="math" aria-label="$2n$">2n</span> around table 2: <span class="math math-inline" role="math" aria-label="$(2n-1)!$">(2n-1)!</span> ways.</li><li><strong>Total</strong>: <span class="math math-inline" role="math" aria-label="$\displaystyle \binom{3n}{n}(n-1)!(2n-1)!$"> C(3n,n)(n-1)!(2n-1)!</span></li></ul>
+<p><strong>Case B — Unoriented (left/right neighbor does NOT matter)</strong>:</p>
+<ul><li>Same choices, but reflections identified at each table.</li><li>Table 1: <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> arrangements (for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>).</li><li>Table 2: <span class="math math-inline" role="math" aria-label="$(2n-1)!/2$">(2n-1)!/2</span> arrangements (for <span class="math math-inline" role="math" aria-label="$2n\ge3$">2nge3</span>).</li><li><strong>Total</strong>: <span class="math math-inline" role="math" aria-label="$\displaystyle \binom{3n}{n}\frac{(n-1)!}{2}\frac{(2n-1)!}{2}$"> C(3n,n)((n-1)!)/(2)((2n-1)!)/(2)</span></li></ul>
+<p><strong>Example</strong> (<span class="math math-inline" role="math" aria-label="$n=2$">n=2</span>, 6 people, tables of 2 and 4):</p>
+<ul><li>Case A: <span class="math math-inline" role="math" aria-label="$\binom62 \cdot 1! \cdot 3! = 15 \cdot 1 \cdot 6 = 90$">C(6,2) · 1! · 3! = 15 · 1 · 6 = 90</span>.</li><li>Case B: table of 2 has <span class="math math-inline" role="math" aria-label="$1!/2$">1!/2</span> — but <span class="math math-inline" role="math" aria-label="$n=2 &lt; 3$">n=2 &lt; 3</span>, so necklace formula doesn&#x27;t apply directly; a 2-person circle with reflections identified is just 1 arrangement. Table of 4: <span class="math math-inline" role="math" aria-label="$3!/2 = 3$">3!/2 = 3</span>. Total: <span class="math math-inline" role="math" aria-label="$15 \cdot 1 \cdot 3 = 45$">15 · 1 · 3 = 45</span>.</li></ul>
+<h2 id="n-people-at-one-table-not-sharing-neighbors">N people at one table — not sharing neighbors</h2>
+<p><strong>Problem</strong>: Arrange <span class="math math-inline" role="math" aria-label="$n$">n</span> people around a table. How many arrangements where no two people share the same left and right neighbor?</p>
+<p><strong>Oriented version</strong> (left vs right matters):</p>
+<ul><li>Total circular arrangements: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span>.</li><li>Two arrangements &quot;share neighbors&quot; if each person has the same left neighbor and same right neighbor in both. This means one arrangement is a rotation of the other — but rotations are already identified in circular permutations. So in the oriented case, each distinct circular arrangement already has unique neighbor pairs.</li><li>Actually, the question is usually about <strong>derangements of neighbors</strong>: given a reference arrangement, how many circular arrangements give every person a different left neighbor AND a different right neighbor?</li><li>This is the <strong>problème des ménages</strong> (married couples problem) variant — no simple closed form, computed via inclusion–exclusion or rook polynomials.</li></ul>
+<p><strong>Unoriented version</strong> (left vs right does NOT matter):</p>
+<ul><li>Two arrangements are &quot;the same neighbor pattern&quot; if each person has the same set of two neighbors, regardless of which side.</li><li>This identifies arrangements related by reflection (reversing the circle).</li><li>Count: <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> (each neighbor pattern appears twice — once in each orientation — among oriented circular arrangements).</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Using <span class="math math-inline" role="math" aria-label="$n!$">n!</span> instead of <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> for circular arrangements. Rotations are identical — fix one person.</li><li>Forgetting that <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> only applies for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>; for <span class="math math-inline" role="math" aria-label="$n=2$">n=2</span> it&#x27;s just 1, not <span class="math math-inline" role="math" aria-label="$1/2$">1/2</span>.</li><li>In two-table problems, forgetting to choose WHICH people go to which table (the <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}$">C(3n,n)</span> factor).</li><li>Dividing by 2 for reflections when the problem says left/right neighbor matters (oriented) — don&#x27;t divide.</li><li>Confusing &quot;share left AND right neighbor&quot; with &quot;share at least one neighbor&quot; — these are different conditions.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Circular</strong>: 5 people at a round table. How many seatings? Answer: <span class="math math-inline" role="math" aria-label="$(5-1)! = 24$">(5-1)! = 24</span>.</li><li><strong>Necklace</strong>: 6 distinct beads, reflections identified. Answer: <span class="math math-inline" role="math" aria-label="$(6-1)!/2 = 60$">(6-1)!/2 = 60</span>.</li><li><strong>Two-table, oriented</strong>: 6 people, tables of 2 and 4. Answer: <span class="math math-inline" role="math" aria-label="$\binom62 \cdot 1! \cdot 3! = 15 \cdot 6 = 90$">C(6,2) · 1! · 3! = 15 · 6 = 90</span>.</li><li><strong>Two-table, unoriented</strong>: 9 people (<span class="math math-inline" role="math" aria-label="$n=3$">n=3</span>), tables of 3 and 6. Answer: <span class="math math-inline" role="math" aria-label="$\binom93 \cdot \frac{2!}{2} \cdot \frac{5!}{2} = 84 \cdot 1 \cdot 60 = 5040$">C(9,3) · (2!)/(2) · (5!)/(2) = 84 · 1 · 60 = 5040</span>.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="../pages/topic-counting.html">&lt;code&gt;/topics/counting/&lt;/code&gt;</a></li><li>Guide: <a href="../pages/guide-circular-seating.html">&lt;code&gt;/guides/circular-seating/&lt;/code&gt;</a></li><li>Guide: <a href="../pages/guide-odd-even-subsets.html">&lt;code&gt;/guides/odd-even-subsets/&lt;/code&gt;</a></li><li>Derivation: <a href="../derivations/circular-arrangement.html">Circular arrangement</a></li><li>Derivation: <a href="../derivations/two-table-seating.html">Two-table seating</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

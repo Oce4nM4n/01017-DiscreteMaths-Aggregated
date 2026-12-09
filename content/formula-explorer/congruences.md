@@ -4,8 +4,7 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 ---
 
-## 1. Definition of congruence
-
+## Definition of congruence
 **Formula:** $$a \equiv b \pmod m \iff m \mid (a - b)$$
 
 **Variables:** $a, b$ are integers; $m$ is the modulus (positive integer).
@@ -19,8 +18,7 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 ---
 
-## 2. Cancellation in congruences
-
+## Cancellation in congruences
 **Formula:** $$ac \equiv bc \pmod m,\ \gcd(c, m) = 1 \;\Rightarrow\; a \equiv b \pmod m$$
 
 **Variables:** $a, b, c$ are integers; $m$ is the modulus.
@@ -36,8 +34,7 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 ---
 
-## 3. Modular inverse
-
+## Modular inverse
 **Formula:** $$a^{-1} \pmod m \text{ exists } \iff \gcd(a, m) = 1$$
 
 **Variables:** $a$ is an integer; $m$ is the modulus.
@@ -51,8 +48,7 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 ---
 
-## 4. Solvability of linear congruences
-
+## Solvability of linear congruences
 **Formula:** $$ax \equiv b \pmod m \text{ is solvable } \iff d \mid b,\quad d = \gcd(a, m)$$
 
 **Variables:** $a, b, m$ are integers; $x$ is the unknown; $d = \gcd(a, m)$.
@@ -68,8 +64,7 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 ---
 
-## 5. Fermat's little theorem
-
+## Fermat's little theorem
 **Formula:** $$a^{p-1} \equiv 1 \pmod p\quad\text{for prime } p,\ p \nmid a$$
 
 **Variables:** $p$ is prime; $a$ is an integer not divisible by $p$.

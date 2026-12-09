@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Partitions in combinatorics — guided walkthrough · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -106,7 +101,7 @@
 <h2 id="exam-traps">Exam traps</h2>
 <ul><li><strong><span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> vs <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span>.</strong> <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> handles <em>labelled</em> elements into blocks; <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> handles an integer as a sum — different numbers (<span class="math math-inline" role="math" aria-label="$S(4,2)=7$">S(4,2)=7</span>, <span class="math math-inline" role="math" aria-label="$p(4)=5$">p(4)=5</span>).</li><li><strong>Blocks are unordered</strong> — the <span class="math math-inline" role="math" aria-label="$m_j!$">m<sub>j</sub>!</span> factor in the cycle-type denominator exists because same-size blocks are interchangeable; omitting it overcounts.</li><li><strong>Bell sums over all <span class="math math-inline" role="math" aria-label="$k$">k</span>; Stirling is exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> blocks</strong> — read the question carefully.</li><li><strong>Integer partitions list non-increasing</strong> to avoid counting <span class="math math-inline" role="math" aria-label="$3+2$">3+2</span> and <span class="math math-inline" role="math" aria-label="$2+3$">2+3</span> twice.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Topic guide: <a href="topic-relations.html">Relations</a> — equivalence classes induced by partitions</li><li>Other guides: <a href="guide-circular-seating.html">circular-seating</a> (cycles are circular seatings of blocks — the <span class="math math-inline" role="math" aria-label="$(j-1)!$">(j-1)!</span> bridge), <a href="guide-restricted-permutations.html">restricted-permutations</a> (permutations with constraints)</li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li><li>Topic guide: <a href="../pages/topic-relations.html">Relations</a> — equivalence classes induced by partitions</li><li>Other guides: <a href="guide-circular-seating.html">circular-seating</a> (cycles are circular seatings of blocks — the <span class="math math-inline" role="math" aria-label="$(j-1)!$">(j-1)!</span> bridge), <a href="guide-restricted-permutations.html">restricted-permutations</a> (permutations with constraints)</li></ul>
 <h2 id="calculator">Calculator</h2>
 <pre class="language-python"><code>from discrete_tools import set_partitions_count, integer_partition_count
 

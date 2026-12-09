@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 8 · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -87,7 +82,7 @@
 <p><strong>Answer:</strong> Gyldig (den logiske ækvivalens holder).</p>
 <h2 id="formula-sheet">Formula sheet</h2>
 <p>Every formula used, with meaning, conditions, and when to use it.</p>
-<ul><li><strong>Equivalence via tableau:</strong> A ≡ B is valid iff ¬(A ↔ B) is unsatisfiable iff a tableau for {A, ¬B} (and symmetrically {B, ¬A}) closes on every branch.<ul><li>When to use: proving quantified equivalences with the tableau method.</li><li>Link: <a href="topic-logic-and-proofs.html">Logic and Proofs topic guide</a>, <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs cheatsheet</a></li></ul></li><li><strong>Quantifier negation:</strong> ¬∀x P(x) ≡ ∃x ¬P(x);   ¬∃x P(x) ≡ ∀x ¬P(x)<ul><li>When to use: decomposing ¬∀y ∀x P(x, y) into ∃y ∃x ¬P(x, y).</li><li>Link: same as above</li></ul></li><li><strong>Universal instantiation:</strong> ∀x P(x) ⇒ P(a) for any term a.<ul><li>When to use: getting P(a, b) from ∀x ∀y P(x, y).</li><li>Link: same as above</li></ul></li><li><strong>Same-type quantifiers commute:</strong> ∀x ∀y P(x, y) ≡ ∀y ∀x P(x, y), and ∃x ∃y P(x, y) ≡ ∃y ∃x P(x, y). Mixed order does not commute: ∀x ∃y P(x, y) ≢ ∃y ∀x P(x, y).<ul><li>When to use: the core result of this question; contrast with question 6.</li><li>Link: same as above</li></ul></li><li><strong>Vacuous truth:</strong> a universal statement over an empty domain is true.<ul><li>When to use: checking the empty-domain edge case for the equivalence.</li><li>Link: same as above</li></ul></li></ul>
+<ul><li><strong>Equivalence via tableau:</strong> A ≡ B is valid iff ¬(A ↔ B) is unsatisfiable iff a tableau for {A, ¬B} (and symmetrically {B, ¬A}) closes on every branch.<ul><li>When to use: proving quantified equivalences with the tableau method.</li><li>Link: <a href="../pages/topic-logic-and-proofs.html">Logic and Proofs topic guide</a>, <a href="../pages/cheatsheet-logic-and-proofs.html">Logic and Proofs cheatsheet</a></li></ul></li><li><strong>Quantifier negation:</strong> ¬∀x P(x) ≡ ∃x ¬P(x);   ¬∃x P(x) ≡ ∀x ¬P(x)<ul><li>When to use: decomposing ¬∀y ∀x P(x, y) into ∃y ∃x ¬P(x, y).</li><li>Link: same as above</li></ul></li><li><strong>Universal instantiation:</strong> ∀x P(x) ⇒ P(a) for any term a.<ul><li>When to use: getting P(a, b) from ∀x ∀y P(x, y).</li><li>Link: same as above</li></ul></li><li><strong>Same-type quantifiers commute:</strong> ∀x ∀y P(x, y) ≡ ∀y ∀x P(x, y), and ∃x ∃y P(x, y) ≡ ∃y ∃x P(x, y). Mixed order does not commute: ∀x ∃y P(x, y) ≢ ∃y ∀x P(x, y).<ul><li>When to use: the core result of this question; contrast with question 6.</li><li>Link: same as above</li></ul></li><li><strong>Vacuous truth:</strong> a universal statement over an empty domain is true.<ul><li>When to use: checking the empty-domain edge case for the equivalence.</li><li>Link: same as above</li></ul></li></ul>
 <h3 id="formulae-used">Formulae used</h3>
 <p>¬(A ↔ B) unsatisfiable ⟺ A ≡ B; quantifier negation ¬∀x P ≡ ∃x ¬P; universal instantiation; ∀x ∀y P(x, y) ≡ ∀y ∀x P(x, y).</p>
 <h2 id="common-traps">Common traps</h2>
@@ -95,7 +90,7 @@
 <h2 id="if-the-condition-changed">If the condition changed</h2>
 <ul><li><strong>Existentials instead:</strong> ∃x ∃y P(x, y) ≡ ∃y ∃x P(x, y) — the same proof shape, also valid (existentials commute).</li><li><strong>Mixed quantifiers:</strong> ∀x ∃y P(x, y) ≡ ∃y ∀x P(x, y) is <strong>not valid</strong>: over ℝ, P(x, y) = &quot;y &gt; x&quot; makes the left side true (for every x there is a larger y) and the right side false (no single y is larger than every x).</li><li><strong>Specific relation P(x, y) = &quot;x = y&quot;:</strong> both sides are true trivially; P(x, y) = &quot;x &lt; y&quot;: both sides false (over ℕ, ∀x∀y x &lt; y fails since x = y is a counterexample) — false ≡ false, so equivalence still holds.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Previous: <a href="workthrough-sample2011-q7.html">Sample Exam 1, question 7</a> — translating &quot;π is not rational&quot; into predicate logic</li><li>Question on the site: 01017 Discrete Mathematics Sample Exam 1, question 8</li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Previous: <a href="workthrough-sample2011-q7.html">Sample Exam 1, question 7</a> — translating &quot;π is not rational&quot; into predicate logic</li><li>Question on the site: 01017 Discrete Mathematics Sample Exam 1, question 8</li></ul>
   <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
 </article>
 

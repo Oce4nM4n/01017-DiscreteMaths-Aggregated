@@ -7,11 +7,6 @@
   <meta name="color-scheme" content="dark light">
   <title>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 21 · 01017 Discrete Mathematics</title>
   <link rel="stylesheet" href="../assets/css/site.css">
-  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
-       unstyled; the JS below is deferred and auto-renders math on load. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
   
 </head>
@@ -81,7 +76,7 @@
 <h2 id="if-the-condition-changed">If the condition changed</h2>
 <ul><li><strong>Derangements of 1..8 ending with 1,2,3,4 in some order:</strong> last four positions <span class="math math-inline" role="math" aria-label="$\{1,2,3,4\}$">{1,2,3,4}</span> (auto non-fixed since indices 5..8), first four positions <span class="math math-inline" role="math" aria-label="$\{5,6,7,8\}$">{5,6,7,8}</span>, position 4 can&#x27;t get 4 but 4 isn&#x27;t in the first four values... actually values in first four are <span class="math math-inline" role="math" aria-label="$\{5,6,7,8\}$">{5,6,7,8}</span>, position 4 gets one of those, never 4, so no restriction: <span class="math math-inline" role="math" aria-label="$4!\times4!$">4!times4!</span>. Different structure.</li><li><strong>Derangements of 1..7 where position 4 must NOT get value 4 (no ending restriction):</strong> total derangements <span class="math math-inline" role="math" aria-label="$D_7$">D<sub>7</sub></span> minus those with position 4 fixed... more complex inclusion-exclusion.</li><li><strong>If the last three positions were {4,5,6} instead:</strong> then position 4 holds a value from {1,2,3,7} in the first four positions... structure changes; re-derive which positions can be fixed.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Notebook: <a href="../notebooks/counting.ipynb">counting.ipynb</a></li><li>Calculator: derangements_count</li><li>Question on the site: 01017 Discrete Mathematics E24 Exam, question 21</li></ul>
+<ul><li>Topic guide: <a href="../pages/topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li><li>Notebook: <a href="../notebooks/counting.ipynb">counting.ipynb</a></li><li>Calculator: derangements_count</li><li>Question on the site: 01017 Discrete Mathematics E24 Exam, question 21</li></ul>
   <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
 </article>
 

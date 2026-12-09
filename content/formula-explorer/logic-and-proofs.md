@@ -4,7 +4,7 @@ This page collects the core logical equivalences and inference rules used across
 
 ---
 
-## 1. Implication rewrite
+## Implication rewrite
 
 **Formula:** $$p \to q \equiv \neg p \lor q$$
 
@@ -17,7 +17,7 @@ This page collects the core logical equivalences and inference rules used across
 
 ---
 
-## 2. Negation of an implication
+## Negation of an implication
 
 **Formula:** $$\neg(p \to q) \equiv p \land \neg q$$
 
@@ -30,7 +30,7 @@ This page collects the core logical equivalences and inference rules used across
 
 ---
 
-## 3. Contrapositive
+## Contrapositive
 
 **Formula:** $$p \to q \equiv \neg q \to \neg p$$
 
@@ -47,7 +47,7 @@ Same single failing case, so equivalent.
 
 ---
 
-## 4. Biconditional expansion
+## Biconditional expansion
 
 **Formula:** $$p \leftrightarrow q \equiv (p \to q) \land (q \to p)$$
 
@@ -58,8 +58,7 @@ Same single failing case, so equivalent.
 
 ---
 
-## 5. De Morgan's laws
-
+## De Morgan's laws
 **Formulas:** $$\neg(p \land q) \equiv \neg p \lor \neg q$$ and $$\neg(p \lor q) \equiv \neg p \land \neg q$$
 
 **Variables:** $p, q$ are any propositional formulas.
@@ -71,8 +70,7 @@ Same single failing case, so equivalent.
 
 ---
 
-## 6. Quantifier negation
-
+## Quantifier negation
 **Formulas:** $$\neg \forall x\, P(x) \equiv \exists x\, \neg P(x)$$ and $$\neg \exists x\, P(x) \equiv \forall x\, \neg P(x)$$
 
 **Variables:** $x$ is a variable; $P(x)$ is a predicate (formula with free variable $x$). The domain of discourse must be fixed and non-empty.
@@ -82,8 +80,7 @@ Same single failing case, so equivalent.
 
 ---
 
-## 7. Modus ponens
-
+## Modus ponens
 **Rule:** $$p,\quad p \to q \;\Rightarrow\; q$$
 
 **Variables:** $p, q$ are any propositional formulas.
@@ -95,8 +92,7 @@ Same single failing case, so equivalent.
 
 ---
 
-## 8. Modus tollens
-
+## Modus tollens
 **Rule:** $$p \to q,\quad \neg q \;\Rightarrow\; \neg p$$
 
 **Variables:** $p, q$ are any propositional formulas.

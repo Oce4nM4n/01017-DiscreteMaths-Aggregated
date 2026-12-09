@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Graph Theory Identities cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Graph Theory Identities cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Graph Theory Identities cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Graph Theory Identities cheatsheet</h1>
+  </header>
+  <h1 id="graph-theory-identities-cheatsheet">Graph Theory Identities cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Degree of a vertex</td>
+<td>grad af et hjørne</td>
+<td>Number of edges incident to <span class="math math-inline" role="math" aria-label="$v$">v</span>; loops count twice.</td>
+</tr>
+<tr>
+<td>Handshaking Lemma</td>
+<td>håndtrykslemmaet</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{v\in V}\deg(v) = 2|E|$">sum<sub>v∈ V</sub>°(v) = 2|E|</span>.</td>
+</tr>
+<tr>
+<td>Complete graph</td>
+<td>komplet graf</td>
+<td><span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span>: every pair of distinct vertices adjacent; <span class="math math-inline" role="math" aria-label="$|E| = \binom n2$">|E| = binom n2</span>.</td>
+</tr>
+<tr>
+<td>Bipartite graph</td>
+<td>biparit graf</td>
+<td>Vertices split into two parts; edges only across parts.</td>
+</tr>
+<tr>
+<td>Tree</td>
+<td>træ</td>
+<td>Connected acyclic graph; <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices <span class="math math-inline" role="math" aria-label="$\Rightarrow n-1$">⇒ n-1</span> edges.</td>
+</tr>
+<tr>
+<td>Planar plan</td>
+<td>plan graf</td>
+<td>Can be drawn in the plane without edge crossings.</td>
+</tr>
+<tr>
+<td>Euler characteristic</td>
+<td>Eulers karakteristik</td>
+<td><span class="math math-inline" role="math" aria-label="$V - E + F = 2$">V - E + F = 2</span> for connected planar graphs.</td>
+</tr>
+<tr>
+<td>Graph complement</td>
+<td>komplementær graf</td>
+<td>Same vertices; edge iff NOT an edge in original.</td>
+</tr>
+<tr>
+<td>Odd-degree vertex</td>
+<td>uligegrads hjørne</td>
+<td>Vertex with odd degree; their count is always even.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Handshaking Lemma</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{v\in V}\deg(v) = 2|E|$">sum<sub>v∈ V</sub>°(v) = 2|E|</span></td>
+<td>Relating degrees to edge count.</td>
+</tr>
+<tr>
+<td>Directed handshaking</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum\outdeg(v) = \sum\indeg(v) = |E|$">∑outdeg(v) = ∑indeg(v) = |E|</span></td>
+<td>Directed graphs: in-degree equals out-degree totals.</td>
+</tr>
+<tr>
+<td>Complete graph size</td>
+<td><span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> has <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span> edges</td>
+<td>Maximum edges in a simple graph on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices.</td>
+</tr>
+<tr>
+<td>Tree edge count</td>
+<td>Tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices has <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges</td>
+<td>Recognizing trees; spanning trees.</td>
+</tr>
+<tr>
+<td>Euler&#x27;s formula</td>
+<td><span class="math math-inline" role="math" aria-label="$V - E + F = 2$">V - E + F = 2</span> (connected planar)</td>
+<td>Planar graph face counting.</td>
+</tr>
+<tr>
+<td>Bipartite max edges</td>
+<td>Max <span class="math math-inline" role="math" aria-label="$|E| = a\cdot b$">|E| = a· b</span> for parts of size <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span></td>
+<td>Dense bipartite graphs.</td>
+</tr>
+<tr>
+<td>Complement edge count</td>
+<td><span class="math math-inline" role="math" aria-label="$|E(\bar G)| = \binom n2 - |E(G)|$">|E(bar G)| = binom n2 - |E(G)|</span></td>
+<td>Working with complements.</td>
+</tr>
+<tr>
+<td>Odd-degree count even</td>
+<td>Number of odd-degree vertices is even</td>
+<td>Parity arguments on degree sequences.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{v\in V}\deg(v) = 2|E|$">sum<sub>v∈ V</sub>°(v) = 2|E|</span></td>
+<td>Handshaking Lemma — each edge contributes 2 to degree sum.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\deg(v) \le n-1$">°(v) ≤ n-1</span></td>
+<td>Max degree in simple graph on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$|E| \le \binom n2 = n(n-1)/2$">|E| ≤ binom n2 = n(n-1)/2</span></td>
+<td>Max edges in simple graph.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$V - E + F = 2$">V - E + F = 2</span></td>
+<td>Euler&#x27;s formula for connected planar graphs.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$|E(\bar G)| = \binom n2 - |E(G)|$">|E(bar G)| = binom n2 - |E(G)|</span></td>
+<td>Edges in complement graph.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$n-1$">n-1</span></td>
+<td>Edges in a tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a\cdot b$">a· b</span></td>
+<td>Max edges in bipartite graph with parts <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="derivations-why-they-work">Derivations &amp; why they work</h2>
+<p><strong>Handshaking Lemma</strong>: Each edge <span class="math math-inline" role="math" aria-label="$\{u,v\}$">{u,v}</span> contributes exactly 1 to <span class="math math-inline" role="math" aria-label="$\deg(u)$">°(u)</span> and 1 to <span class="math math-inline" role="math" aria-label="$\deg(v)$">°(v)</span>. So summing degrees over all vertices counts each edge exactly twice. Hence <span class="math math-inline" role="math" aria-label="$\sum\deg = 2|E|$">∑° = 2|E|</span>.</p>
+<p><strong>Consequence — even number of odd-degree vertices</strong>: Since <span class="math math-inline" role="math" aria-label="$2|E|$">2|E|</span> is even, the sum of degrees is even. Even-degree vertices contribute even amounts, so the sum of odd degrees must be even — meaning there&#x27;s an even number of odd-degree vertices.</p>
+<p><strong>Tree edges</strong>: A tree is minimally connected — removing any edge disconnects it. Adding vertices one at a time, each new vertex needs exactly one new edge to stay connected without cycles. <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices <span class="math math-inline" role="math" aria-label="$\Rightarrow n-1$">⇒ n-1</span> edges.</p>
+<p><strong>Euler&#x27;s formula</strong>: Build the planar graph by adding edges one at a time. Each edge either splits a face (increasing <span class="math math-inline" role="math" aria-label="$F$">F</span> by 1, increasing <span class="math math-inline" role="math" aria-label="$E$">E</span> by 1, net change 0 to <span class="math math-inline" role="math" aria-label="$V-E+F$">V-E+F</span>) or connects two components. Starting from a single vertex (<span class="math math-inline" role="math" aria-label="$V=1,E=0,F=1$">V=1,E=0,F=1</span>), <span class="math math-inline" role="math" aria-label="$V-E+F$">V-E+F</span> stays 2 throughout.</p>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Forgetting loops count as degree 2 in the Handshaking Lemma.</li><li>Applying <span class="math math-inline" role="math" aria-label="$|E| \le \binom n2$">|E| ≤ binom n2</span> to multigraphs — it only holds for simple graphs.</li><li>Confusing <span class="math math-inline" role="math" aria-label="$V-E+F=2$">V-E+F=2</span> (planar, connected) with other Euler characteristics.</li><li>Assuming a graph with <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges is a tree — it could be disconnected with cycles.</li><li>Forgetting that bipartite graphs have no odd cycles.</li><li>Counting each edge only once in the degree sum — it&#x27;s counted twice.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Handshaking</strong>: A graph has 10 edges. What is <span class="math math-inline" role="math" aria-label="$\sum\deg(v)$">∑°(v)</span>? Answer: <span class="math math-inline" role="math" aria-label="$2\cdot 10 = 20$">2· 10 = 20</span>.</li><li><strong>Complete graph</strong>: <span class="math math-inline" role="math" aria-label="$K_7$">K<sub>7</sub></span> has how many edges? Answer: <span class="math math-inline" role="math" aria-label="$\binom72 = 21$">C(7,2) = 21</span>.</li><li><strong>Tree</strong>: A tree with 15 vertices has how many edges? Answer: <span class="math math-inline" role="math" aria-label="$14$">14</span>.</li><li><strong>Planar</strong>: Connected planar graph with <span class="math math-inline" role="math" aria-label="$V=8, E=12$">V=8, E=12</span>. How many faces? Answer: <span class="math math-inline" role="math" aria-label="$F = 2 - V + E = 2 - 8 + 12 = 6$">F = 2 - V + E = 2 - 8 + 12 = 6</span>.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="../pages/topic-graphs.html">&lt;code&gt;/topics/graphs/&lt;/code&gt;</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-number-theory.html">Number theory</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-modular-arithmetic.html">Modular arithmetic</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>
