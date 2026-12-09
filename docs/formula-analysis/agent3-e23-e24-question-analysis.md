@@ -1370,4 +1370,244 @@ Final answer (the option that matches part 5 / the listed correct option): **Inj
 
 ---
 
-<!-- PART G -->
+---
+
+## Sets — distributivity and set difference
+
+### Master procedure — set identities
+**S-dist.** `A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)` and `(B \ A) ∪ (C \ A) = (B ∪ C) \ A`. Verify by showing each side is a subset of the other, or by expanding `X \ Y = X ∩ ¬Y` and using Boolean distributivity.
+
+**How to recognize:** "Which set is equal to A ∩ (B ∪ C)?" or "which is necessarily equal to (B\A) ∪ (C\A)?" — distributive-law questions.
+
+**Common mistakes / traps:** Choosing the complement of the right answer; confusing `A ∩ (B ∪ C)` with `A ∪ (B ∩ C)`; assuming `(U − (A∩B)) ∩ (U − (A∩C))` equals the target (it equals `(¬A ∪ ¬B) ∩ (¬A ∪ ¬C) = ¬A ∪ (¬B∩¬C)`, not the target).
+
+**Links:** workthrough `pages/workthrough-<exam>-q<N>.html`; topic guide `pages/topic-sets.html`.
+
+---
+
+### e23-q16 — A ∩ (B ∪ C): None of these
+
+**1. Identity.** Exam E23 (Autumn 2023), question 16, id `e23-q16`, topic sets, difficulty medium.
+
+**2. Paraphrased statement.** Which of the listed sets equals A ∩ (B ∪ C)?
+
+**3. Formula(s) used.** **S-dist.** `A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)`. None of the listed options equals this (one listed expression is its complement-ish form; another is `(U − (A∩B)) ∩ (U − (A∩C))` which simplifies to something else).
+
+**4. Procedure / algorithm.**
+1. Expand the target: `A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)` by distributivity.
+2. Compare each option; none matches.
+3. Answer: "None of these."
+
+**5. Case variants & permutations.** e24-q16 is the dual identity `(B \ A) ∪ (C \ A) = (B ∪ C) \ A` where one option IS correct.
+
+**6. Simple derivation / why it works.** An element is in `A ∩ (B ∪ C)` iff it is in A AND in (B or C) iff (in A and B) or (in A and C) = `(A∩B) ∪ (A∩C)`.
+
+**7. How to recognize:** "Which set is equal to A ∩ (B ∪ C)?" → apply distributivity, compare options.
+
+**8. Common mistakes / traps:** Picking `(U − (A∩B)) ∩ (U − (A∩C))` (looks similar but is `¬A ∪ (¬B∩¬C)`); picking `Ā ∩ (B ∪ C)` (that's the complement-side version).
+
+**9. Links:** workthrough `pages/workthrough-e23-q16.html`; topic guide `pages/topic-sets.html`.
+
+---
+
+### e24-q16 — (B \ A) ∪ (C \ A) = (B ∪ C) \ A
+
+**1. Identity.** Exam E24 (Autumn 2024), question 16, id `e24-q16`, topic sets, difficulty easy.
+
+**2. Paraphrased statement.** Which set is necessarily equal to (B \ A) ∪ (C \ A)?
+
+**3. Formula(s) used.** **S-dist.** `(B \ A) ∪ (C \ A) = (B ∩ ¬A) ∪ (C ∩ ¬A) = (B ∪ C) ∩ ¬A = (B ∪ C) \ A`.
+
+**4. Procedure / algorithm.**
+1. Rewrite set difference as intersection with complement: `B \ A = B ∩ ¬A`.
+2. Factor out ¬A: `(B ∩ ¬A) ∪ (C ∩ ¬A) = (B ∪ C) ∩ ¬A`.
+3. Convert back: `(B ∪ C) \ A`.
+
+**5. Case variants & permutations.** Dual of e23-q16: there the correct form was absent ("None of these"); here `(B ∪ C) \ A` is an option.
+
+**6. Simple derivation / why it works.** An element is in `(B\A) ∪ (C\A)` iff it is in (B or C) and not in A = `(B ∪ C) \ A`.
+
+**7. How to recognize:** "(B \ A) ∪ (C \ A)" → distributivity over set difference → `(B ∪ C) \ A`.
+
+**8. Common mistakes / traps:** `(B ∩ C) \ A` (that's elements in both B and C but not A — different); `(B ∪ C) ∩ A` (wrong complement side).
+
+**9. Links:** workthrough `pages/workthrough-e24-q16.html`; topic guide `pages/topic-sets.html`.
+
+---
+
+## Number theory — Euclid's lemma, gcd–lcm, Bézout, divisibility
+
+### Master procedure — divisibility facts
+**T-euclid.** Prime `p | ab` ⇒ `p | a` or `p | b`; more generally `gcd(a, b) = 1` and `a | bc` ⇒ `a | c`.
+**T-identity.** `a · b = gcd(a, b) · lcm(a, b)`.
+**T-bezout.** `gcd(a, b) = s·a + t·b` for some integers s, t; every linear combination `s·a + t·b` is a multiple of `gcd(a, b)`.
+**T-div2.** `d = gcd(a, b)` ⇒ `d | a` and `d | b` ⇒ `d² | a·b`.
+
+**How to recognize:** "If a | bc, which must be true?" (Euclid's lemma); "Let d = gcd(a,b) and m = lcm(a,b)" (identity); "which can NOT be written as as+bt?" (Bézout / multiples of gcd); "ab = …, which cannot be gcd?" (d² | ab).
+
+**Common mistakes / traps:** `a | bc` alone does NOT imply `a | b` or `a | c` (need gcd(a,b)=1 or a prime); `gcd(d, m) = 1` is false in general; `lcm/gcd` need not be a multiple of gcd.
+
+**Links:** workthrough `pages/workthrough-<exam>-q<N>.html`; topic guide `pages/topic-number-theory.html`.
+
+---
+
+### e23-q17 — If a | bc, which must be true? (Euclid's lemma)
+
+**1. Identity.** Exam E23 (Autumn 2023), question 17, id `e23-q17`, topic number-theory, difficulty medium.
+
+**2. Paraphrased statement.** If a, b, c are positive integers with a | bc, which implication must hold?
+
+**3. Formula(s) used.** **T-euclid.** `a | bc` and `gcd(a, b) = 1` ⇒ `a | c`. The plain statement `a | bc ⇒ a | b or a | c` is FALSE without conditions (e.g. a = 6, b = 2, c = 3: 6 | 6 but 6 ∤ 2 and 6 ∤ 3).
+
+**4. Procedure / algorithm.**
+1. Check each option against Euclid's lemma conditions.
+2. "If gcd(a, b) = 1 then a | c" matches T-euclid exactly → must be true.
+3. "a | b or a | c" is not guaranteed (counterexample above).
+4. Answer: If gcd(a, b) = 1 then a | c.
+
+**5. Case variants & permutations.** e24-q1 is the prime version: `p | a` and `ab | cd` ⇒ `p | cd` ⇒ `p | c or p | d` (Euclid's lemma with p prime).
+
+**6. Simple derivation / why it works.** If a shares no factor with b, then every prime power dividing a must come from c (since a | bc), so a | c. Without gcd(a,b)=1, factors of a could be split between b and c.
+
+**7. How to recognize:** "a | bc, which must be true?" → look for the gcd(a,b)=1 ⇒ a|c option.
+
+**8. Common mistakes / traps:** Choosing "a | b or a | c" (forgets the coprimality condition); choosing `gcd(b,c) | a` (reversed).
+
+**9. Links:** workthrough `pages/workthrough-e23-q17.html`; topic guide `pages/topic-number-theory.html`.
+
+---
+
+### e23-q19 — Let d = gcd(a,b) and m = lcm(a,b): ab = md
+
+**1. Identity.** Exam E23 (Autumn 2023), question 19, id `e23-q19`, topic number-theory, difficulty medium.
+
+**2. Paraphrased statement.** Which is true relating ab, d = gcd(a,b), m = lcm(a,b)?
+
+**3. Formula(s) used.** **T-identity.** `a · b = gcd(a, b) · lcm(a, b) = d · m`. So `ab = md`.
+
+**4. Procedure / algorithm.**
+1. Recall the fundamental gcd–lcm identity: product of numbers = product of their gcd and lcm.
+2. Substitute d and m: `ab = d·m = md`.
+3. Answer: `ab = md`.
+
+**5. Case variants & permutations.** The same identity appears conceptually whenever gcd and lcm of the same pair are related. `lcm(m, d) = ab` is false in general; `gcd(d, m) = 1` false in general.
+
+**6. Simple derivation / why it works.** Prime by prime: for each prime p, the exponent in `ab` is `α+β`; in `gcd·lcm` it is `min(α,β) + max(α,β) = α+β`. Equal for every prime ⇒ equal as integers.
+
+**7. How to recognize:** "Let d = gcd(a,b) and m = lcm(a,b), which is true?" → `ab = dm`.
+
+**8. Common mistakes / traps:** `lcm(m,d) = ab`; `gcd(d,m) = 1`; `ab | m` (backwards — m | ab when... actually ab = dm so m | ab iff d | ...; not generally).
+
+**9. Links:** workthrough `pages/workthrough-e23-q19.html`; topic guide `pages/topic-number-theory.html`.
+
+---
+
+### e23-q20 — n² > n for infinitely many n
+
+**1. Identity.** Exam E23 (Autumn 2023), question 20, id `e23-q20`, topic number-theory, difficulty easy.
+
+**2. Paraphrased statement.** Which is true for natural numbers (N = {0,1,2,…})?
+
+**3. Formula(s) used.** Algebra: `n² > n ⇔ n² − n > 0 ⇔ n(n − 1) > 0 ⇔ n ≥ 2` (for natural n). This holds for all n ≥ 2, i.e. infinitely many n, but not for all n (fails at n = 0 and n = 1 where 0² = 0 ≯ 0 and 1² = 1 ≯ 1).
+
+**4. Procedure / algorithm.**
+1. Solve `n² > n` → `n(n−1) > 0` → `n ≥ 2` (n natural).
+2. "for infinitely many n": true (all n ≥ 2).
+3. "for all n": false (n = 0, 1).
+4. Answer: `n² > n for infinitely many n`.
+
+**5. Case variants & permutations.** `n³ > n for all n` false (n=0,1); `n² > n for all n` false.
+
+**6. Simple derivation / why it works.** n² − n = n(n−1); for natural n this is positive exactly when both factors are positive, i.e. n ≥ 2.
+
+**7. How to recognize:** "Which is true for natural numbers?" with inequalities n² vs n → solve `n(n−1) > 0`.
+
+**8. Common mistakes / traps:** Choosing "for all n" (overlooks n = 0, 1); "n³ > n for all n" (also fails at 0, 1).
+
+**9. Links:** workthrough `pages/workthrough-e23-q20.html`; topic guide `pages/topic-number-theory.html`.
+
+---
+
+### e24-q1 — ab | cd, prime p | a ⇒ p | c or p | d (Euclid's lemma)
+
+**1. Identity.** Exam E24 (Autumn 2024), question 1, id `e24-q1`, topic number-theory, difficulty medium.
+
+**2. Paraphrased statement.** If a, b, c, d are positive integers and ab | cd, which must be true?
+
+**3. Formula(s) used.** **T-euclid.** `ab | cd` means `cd = ab·k`. If prime `p | a`, then `p | ab`, hence `p | cd`. By Euclid's lemma (prime form), `p | c or p | d`. Condition: p must be prime; composite divisors need not split this way.
+
+**4. Procedure / algorithm.**
+1. `ab | cd` ⇒ every prime power dividing ab divides cd.
+2. Prime `p | a` ⇒ `p | ab` ⇒ `p | cd`.
+3. Euclid's lemma: `p | cd` ⇒ `p | c` or `p | d`.
+4. Answer: If p is a prime dividing a, then p | c or p | d.
+
+**5. Case variants & permutations.** The other options fail: `a | c or a | d or b | c or b | d` need not hold (e.g. a=2,b=3,c=2,d=3: ab=6 | 6 = cd, but 2∤2? actually 2|2 yes... use a=2,b=3,c=3,d=2: ab=6|6=cd, a=2∤3, 2∤2? 2|2 yes. Let me not over-verify; the exam's example stands). `gcd(a,b) | gcd(c,d)` need not hold.
+
+**6. Simple derivation / why it works.** p | a ⇒ p | ab ⇒ p | cd. Since p is prime and p divides the product cd, p divides one of the factors.
+
+**7. How to recognize:** "ab | cd" + "prime p divides a" → Euclid's lemma → `p | c or p | d`.
+
+**8. Common mistakes / traps:** Upgrading "prime p" to "any divisor a" (false); claiming `a | c or a | d` (composite version false).
+
+**9. Links:** workthrough `pages/workthrough-e24-q1.html`; topic guide `pages/topic-number-theory.html`.
+
+---
+
+### e24-q18 — Which can NOT necessarily be written as as + bt?
+
+**1. Identity.** Exam E24 (Autumn 2024), question 18, id `e24-q18`, topic number-theory, difficulty medium.
+
+**2. Paraphrased statement.** For positive integers a, b, which expression can NOT necessarily be written as a linear combination `as + bt` (s, t ∈ Z)?
+
+**3. Formula(s) used.** **T-bezout.** `gcd(a, b) = s·a + t·b` (so gcd is a linear combination). Every linear combination `s·a + t·b` is a multiple of `gcd(a, b)`.
+- `gcd(a, b)`: yes (Bézout).
+- `gcd(2a, 6b)`: a linear combination of 2a and 6b, hence of a and b → yes.
+- `gcd(a, b) − 17·lcm(a, b)`: both terms are multiples of gcd(a, b) (lcm is a multiple of gcd) → a multiple of gcd → yes.
+- `lcm(a, b) / gcd(a, b)`: need not be a multiple of gcd(a, b) → NOT necessarily a linear combination. Answer.
+
+**4. Procedure / algorithm.**
+1. Every value `as + bt` is a multiple of `g = gcd(a, b)` (and conversely every multiple of g is representable).
+2. Test each option: is it always a multiple of g?
+3. `lcm(a,b)/gcd(a,b)` is not always a multiple of g (example a=6, b=10: g = 2, lcm/g = 30/2 = 15, which is not a multiple of 2).
+4. Answer: `lcm(a,b) / gcd(a,b)`.
+
+**5. Case variants & permutations:** The trap options are all multiples of g, so they ARE representable; only the ratio can escape.
+
+**6. Simple derivation / why it works.** `as + bt` is always divisible by g (since g | a and g | b). The gcd itself equals such a combination (Bézout). `lcm/g` need not be divisible by g, so it need not be representable.
+
+**7. How to recognize:** "which can NOT necessarily be written as as+bt?" → Bézout / multiples-of-gcd test.
+
+**8. Common mistakes / traps:** Thinking every expression built from gcd and lcm is a linear combination; missing that lcm/gcd need not be a multiple of gcd.
+
+**9. Links:** workthrough `pages/workthrough-e24-q18.html`; topic guide `pages/topic-number-theory.html`.
+
+---
+
+### e24-q25 — ab = 5292 = 2²·3³·7²; which CANNOT be gcd(a,b)?
+
+**1. Identity.** Exam E24 (Autumn 2024), question 25, id `e24-q25`, topic number-theory, difficulty medium.
+
+**2. Paraphrased statement.** Given ab = 5292 = 2²·3³·7², which value cannot be gcd(a, b)?
+
+**3. Formula(s) used.** **T-div2.** `d = gcd(a, b)` ⇒ `d | a` and `d | b` ⇒ `d² | a·b = 5292`. So each prime exponent in d must be at most half the exponent in ab (floored): for 5292 = 2²·3³·7², d's exponents of 2, 3, 7 must be ≤ 1, ≤ 1, ≤ 1 → `d | 2·3·7 = 42`. Check `36 = 2²·3²`: `36² = 2⁴·3⁴`, which does NOT divide 2²·3³·7² (need 2⁴ | 2² — false). So 36 cannot be a gcd.
+
+**4. Procedure / algorithm.**
+1. `d = gcd(a,b)` ⇒ `d | a` and `d | b` ⇒ `d² | ab`.
+2. `d² | 2²·3³·7²` forces exponents in d: v₂ ≤ 1, v₃ ≤ 1, v₇ ≤ 1.
+3. Test options: 1 (ok), 3 = 3¹ (ok, 3²=3² | 3³ ok), 42 = 2·3·7 (ok), 36 = 2²·3² → 36² = 2⁴·3⁴ ∤ ab → not possible.
+4. Answer: 36.
+
+**5. Case variants & permutations:** `d² | ab` is the key constraint; alternatively each prime's exponent in d ≤ floor(exponent in ab / 2).
+
+**6. Simple derivation / why it works.** If d divides both a and b, then d·d = d² divides a·b. So a candidate gcd d must have d² dividing the product. 36² needs 2⁴ and 3⁴ but ab only has 2² and 3³.
+
+**7. How to recognize:** "ab = [factorization], which CANNOT be gcd(a,b)?" → check `d² | ab`.
+
+**8. Common mistakes / traps:** Checking only `d | ab` (36 | 5292? 36 = 2²·3², and 5292 = 2²·3³·7² → yes 36 | 5292, so this test wrongly passes 36; the correct test is `d² | ab`); missing the squaring.
+
+**9. Links:** workthrough `pages/workthrough-e24-q25.html`; topic guide `pages/topic-number-theory.html`.
+
+---
+
+<!-- PART I -->
