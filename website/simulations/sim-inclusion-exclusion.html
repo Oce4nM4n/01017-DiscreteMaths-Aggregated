@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inclusion–exclusion — overlapping sets</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  h2{font-size:1.08rem;margin:0 0 10px;color:var(--acc)}
+  p{margin:8px 0}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+  input,select{background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  input.num{width:110px}
+  button.go{background:#1f6feb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;font-family:inherit}
+  button.go:hover{background:#388bfd}
+  button.ghost{background:none;color:var(--mut);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;font-family:inherit}
+  button.ghost:hover{color:var(--ink);border-color:var(--mut)}
+  table{border-collapse:collapse;margin:10px 0;width:100%}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:.85rem}
+  td.n{font-family:ui-monospace,Menlo,monospace;text-align:right}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .ladder{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.85}
+  .note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--mut);margin:12px 0}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  .mut{color:var(--mut)}
+  .big{font-size:1.12rem}
+  .hide{display:none}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem;margin:4px 0}
+  .chk input{width:auto}
+  .venn{display:flex;gap:24px;justify-content:center;align-items:center;margin:14px 0}
+  .set{position:relative;width:150px;height:150px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;flex-direction:column}
+  .set.A{border-color:var(--acc);background:rgba(121,192,255,.1)}
+  .set.B{border-color:var(--ok);background:rgba(126,231,135,.1)}
+  .set.C{border-color:var(--warn);background:rgba(227,179,65,.1)}
+  .label{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-weight:700;font-size:.85rem}
+  .inter{position:absolute;font-size:.7rem;font-weight:700}
+  .union{margin-top:8px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Inclusion–exclusion</h1>
+<p class="sub">Count the union of overlapping sets. Add singles, subtract pairwise intersections, add back triple intersections, … alternating signs.</p>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label>Number of sets</label>
+      <select id="k"><option value="2">2 sets</option><option value="3">3 sets</option></select>
+    </div>
+    <div id="inputs2" class="row" style="margin-top:10px">
+      <div><label>|A|</label><input type="number" id="a" class="num" value="10"></div>
+      <div><label>|B|</label><input type="number" id="b" class="num" value="8"></div>
+      <div><label>|A∩B|</label><input type="number" id="ab" class="num" value="3"></div>
+    </div>
+    <div id="inputs3" class="row hide" style="margin-top:10px">
+      <div><label>|A|</label><input type="number" id="a3" class="num" value="10"></div>
+      <div><label>|B|</label><input type="number" id="b3" class="num" value="8"></div>
+      <div><label>|C|</label><input type="number" id="c3" class="num" value="7"></div>
+      <div><label>|A∩B|</label><input type="number" id="ab3" class="num" value="3"></div>
+      <div><label>|A∩C|</label><input type="number" id="ac3" class="num" value="2"></div>
+      <div><label>|B∩C|</label><input type="number" id="bc3" class="num" value="2"></div>
+      <div><label>|A∩B∩C|</label><input type="number" id="abc3" class="num" value="1"></div>
+    </div>
+    <button class="go" id="go">Recount</button>
+  </div>
+  <div style="margin-top:12px" class="row">
+    <div style="flex:1">
+      <h2 id="result">|A ∪ B| = 15</h2>
+      <p class="sub" id="steps"></p>
+    </div>
+    <div class="venn" id="venn"></div>
+  </div>
+</div>
+
+<div class="card">
+  <details><summary>Formula &amp; derivation</summary>
+  <div class="ladder">
+2 sets: |A ∪ B| = |A| + |B| − |A ∩ B|.
+  The intersection is counted twice (once in |A|, once in |B|), so subtract it once.
+3 sets: |A ∪ B ∪ C| = Σ|single| − Σ|pairwise| + |triple|.
+  Singles over-count elements in 2 or 3 sets; pairwise subtraction fixes 2-set elements but over-subtracts the triple (counted C(3,2)=3 times in singles, subtracted C(3,2)=3 times in pairs → net 0, so add back once).
+k sets: |∪ Aᵢ| = Σ|single| − Σ|pairwise| + Σ|triple| − … + (−1)ᵏ⁺¹ |∩ all|.
+An element in exactly r sets contributes: C(r,1) − C(r,2) + C(r,3) − … + (−1)ʳ⁺¹ C(r,r) = 1. ✓
+  </div>
+  <table>
+    <tr><th>Sets</th><th>Formula</th></tr>
+    <tr><td class="n">2</td><td class="n">|A| + |B| − |A∩B|</td></tr>
+    <tr><td class="n">3</td><td class="n">Σ|single| − Σ|pair| + |A∩B∩C|</td></tr>
+  </table>
+  <div class="note">Core idea: every element must be counted exactly once overall. Alternating signs achieve that regardless of how many sets it belongs to.</div>
+  </details>
+</div>
+
+<div class="card">
+  <h2 id="why">Why this works — step by step</h2>
+  <ol>
+    <li>Sum the sizes of all individual sets: elements in exactly one set are counted once ✓, but elements in 2 sets are counted twice ✗.</li>
+    <li>Subtract all pairwise intersections: this fixes elements in exactly 2 sets (2−1=1 ✓), but elements in 3 sets were counted 3 times in singles and subtracted C(3,2)=3 times → net 0 ✗.</li>
+    <li>Add back the triple intersection: elements in exactly 3 sets now net 0+1=1 ✓.</li>
+    <li>Continue alternating: for an element in r sets, net contribution C(r,1)−C(r,2)+C(r,3)−…+(−1)ʳ⁺¹C(r,r) = 1.</li>
+  </ol>
+  <p class="sub">Exam use: "at least one of several properties" → count the union via inclusion–exclusion; "none" → total − union (complement).</p>
+</div>
+
+<p class="mut" style="margin-top:10px">Venn diagram is schematic; the count uses your exact inputs.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const kEl=$('k'),inputs2=$('inputs2'),inputs3=$('inputs3'),goEl=$('go');
+const resultEl=$('result'),stepsEl=$('steps'),venn=$('venn');
+function showInputs(){
+  inputs2.className=kEl.value==='2'?'row':'row hide';
+  inputs3.className=kEl.value==='3'?'row':'row hide';
+}
+kEl.addEventListener('change',showInputs);
+function gv(id){return parseInt($(id).value||'0',10)||0;}
+function update(){
+  const k=kEl.value;
+  let union,step;
+  if(k==='2'){
+    const A=gv('a'),B=gv('b'),AB=gv('ab');
+    union=A+B-AB;
+    step=`|A| + |B| − |A∩B| = ${A} + ${B} − ${AB} = ${union}`;
+  }else{
+    const A=gv('a3'),B=gv('b3'),C=gv('c3'),AB=gv('ab3'),AC=gv('ac3'),BC=gv('bc3'),ABC=gv('abc3');
+    union=A+B+C-AB-AC-BC+ABC;
+    step=`(|A|+|B|+|C|) − (|A∩B|+|A∩C|+|B∩C|) + |A∩B∩C| = ${A+B+C} − ${AB+AC+BC} + ${ABC} = ${union}`;
+  }
+  resultEl.textContent=`|∪| = ${union}`;
+  stepsEl.textContent=step;
+  // venn schematic
+  venn.innerHTML='';
+  const sets=[];
+  if(k==='2'){
+    const A=document.createElement('div');A.className='set A';
+    A.innerHTML='<div class="label">A</div>';
+    const B=document.createElement('div');B.className='set B';
+    B.innerHTML='<div class="label">B</div>';
+    const inter=document.createElement('div');inter.className='inter';inter.style.left='50%';inter.style.top='50%';inter.style.transform='translate(-50%,-50%)';inter.textContent='A∩B';
+    A.appendChild(inter.cloneNode(true));
+    venn.appendChild(A);venn.appendChild(B);
+    const u=document.createElement('div');u.className='union';u.textContent='|A ∪ B| = '+union;venn.appendChild(u);
+  }else{
+    // 3-set schematic: place three overlapping circles approx
+    const positions=[{cx:70,cy:75},{cx:180,cy:75},{cx:125,cy:145}];
+    const names=['A','B','C'];
+    positions.forEach((p,i)=>{
+      const s=document.createElement('div');s.className='set '+['A','B','C'][i].toLowerCase();
+      s.style.left=p.cx+'px';s.style.top=p.cy+'px';
+      s.innerHTML='<div class="label">'+names[i]+'</div>';
+      venn.appendChild(s);
+    });
+    const u=document.createElement('div');u.className='union';u.style.textAlign='center';u.style.marginTop='10px';u.textContent='|A ∪ B ∪ C| = '+union;venn.appendChild(u);
+  }
+}
+goEl.addEventListener('click',update);
+[...document.querySelectorAll('input,select')].forEach(el=>el.addEventListener('input',update));
+showInputs();update();
+</script>
+</body>
+</html>

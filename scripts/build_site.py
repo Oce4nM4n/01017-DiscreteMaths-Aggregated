@@ -130,12 +130,20 @@ GUIDE_TOPICS: dict[str, tuple[str, ...]] = {
 GUIDE_SIMULATIONS: dict[str, str] = {
     "euclidean-algorithm": "euclid",
     "odd-even-subsets": "subsets",
+    "counting": "sim-circular",
+    "sets": "sim-inclusion-exclusion",
 }
 
 # Titles for the standalone simulations, which carry no heading of their own.
 SIMULATION_TITLES: dict[str, str] = {
     "euclid": "Extended Euclidean algorithm",
     "subsets": "Subset explorer",
+    "sim-circular": "Circular arrangements — rotations &amp; reflections",
+    "sim-adjacency": "Adjacency &amp; neighbour restrictions",
+    "sim-derangement": "Derangements — no fixed points",
+    "sim-balls-boxes": "Balls into boxes — stars &amp; bars",
+    "sim-inclusion-exclusion": "Inclusion–exclusion — overlapping sets",
+    "sim-probability": "Theory vs simulation",
 }
 
 SIMULATION_DESCRIPTIONS: dict[str, str] = {
@@ -146,6 +154,30 @@ SIMULATION_DESCRIPTIONS: dict[str, str] = {
     "subsets": (
         "Toggle the members of a set and count the subsets by size and by parity of "
         "their sum."
+    ),
+    "sim-circular": (
+        "Seat n distinct objects around a circle. Toggle rotations and reflections to "
+        "move between linear (n!), circular ((n−1)!) and bracelet ((n−1)!/2) counts."
+    ),
+    "sim-adjacency": (
+        "Count arrangements where two specified objects are adjacent (block method) or "
+        "not adjacent (complement), in a row or around a circle."
+    ),
+    "sim-derangement": (
+        "Permutations with no fixed point: Dₙ by inclusion–exclusion, Dₙ/n! → 1/e, with "
+        "fixed points highlighted."
+    ),
+    "sim-balls-boxes": (
+        "Distribute n balls into m distinct boxes: distinguishable vs identical, empty "
+        "allowed vs nonempty, stars &amp; bars."
+    ),
+    "sim-inclusion-exclusion": (
+        "Union of 2 or 3 overlapping sets: add singles, subtract pairwise intersections, "
+        "add back the triple."
+    ),
+    "sim-probability": (
+        "Compare exact theoretical probability with a Monte Carlo simulation and watch "
+        "the simulated fraction converge to theory."
     ),
 }
 

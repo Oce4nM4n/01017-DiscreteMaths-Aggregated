@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability — theory vs simulation (derangements &amp; arrangements)</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  h2{font-size:1.08rem;margin:0 0 10px;color:var(--acc)}
+  p{margin:8px 0}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+  input,select{background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  input.num{width:110px}
+  button.go{background:#1f6feb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;font-family:inherit}
+  button.go:hover{background:#388bfd}
+  button.ghost{background:none;color:var(--mut);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;font-family:inherit}
+  button.ghost:hover{color:var(--ink);border-color:var(--mut)}
+  table{border-collapse:collapse;margin:10px 0;width:100%}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:.85rem}
+  td.n{font-family:ui-monospace,Menlo,monospace;text-align:right}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .ladder{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.85}
+  .note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--mut);margin:12px 0}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  .mut{color:var(--mut)}
+  .big{font-size:1.12rem}
+  .hide{display:none}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem;margin:4px 0}
+  .chk input{width:auto}
+  .bar{height:20px;background:#1b222c;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0;position:relative}
+  .fill{height:100%;background:linear-gradient(90deg,var(--acc),#388bfd);width:0;transition:width .6s}
+  .barlabel{display:flex;justify-content:space-between;font-size:.85rem;margin:2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Probability — theory vs simulation</h1>
+<p class="sub">Compare the exact theoretical probability with a Monte Carlo simulation. Watch simulated results converge toward theory as trials increase.</p>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label>Experiment</label>
+      <select id="exp"><option value="der">Random permutation → fraction deranged</option><option value="adj">Random row → A and B adjacent</option></select>
+    </div>
+    <div>
+      <label>n objects</label>
+      <input type="number" id="n" class="num" value="5" min="2" min="2" max="10">
+    </div>
+    <div>
+      <label>Trials</label>
+      <input type="number" id="trials" class="num" value="5000" min="100" max="200000">
+    </div>
+    <button class="go" id="go">Run simulation</button>
+    <button class="ghost" id="seed">Reseed</button>
+  </div>
+  <div style="margin-top:12px" class="row">
+    <div style="flex:1">
+      <h2 id="theory">Theory: —</h2>
+      <p class="sub" id="sim">Simulated: —</p>
+      <p class="sub" id="diff">Difference: —</p>
+    </div>
+  </div>
+  <div class="bar" id="bar1" style="display:none"><div class="fill" id="f1"></div></div>
+  <div class="barlabel" id="l1" style="display:none"><span id="l1a">Theory</span><span id="l1b" class="n">—</span></div>
+  <div class="bar" id="bar2" style="display:none"><div class="fill" id="f2"></div></div>
+  <div class="barlabel" id="l2" style="display:none"><span id="l2a">Simulated</span><span id="l2b" class="n">—</span></div>
+</div>
+
+<div class="card">
+  <details><summary>Formula &amp; derivation</summary>
+  <div class="ladder">
+Deranged fraction: Dₙ / n! = Σₖ₌₀ⁿ (−1)ᵏ/k! → 1/e ≈ 0.367879 as n grows.
+Adjacent (row): 2·(n−1)! / n! = 2/n.
+Simulation: shuffle n distinct objects, count successes, divide by trials. Standard error ≈ √(p(1−p)/trials).
+  </div>
+  <div class="note">Simulation limitations: random sampling has noise; standard error shrinks as 1/√trials. Exact enumeration is preferred for small n; simulation only when enumeration is infeasible.</div>
+  </details>
+</div>
+
+<div class="card">
+  <h2 id="why">Why this works</h2>
+  <ol>
+    <li><b>Theory</b> is computed exactly from the closed formula (no randomness).</li>
+    <li><b>Simulation</b> shuffles the objects <i>trials</i> times, counts "successes", and divides — an unbiased estimate of the probability.</li>
+    <li>As trials grow, the simulated fraction converges to the theory (law of large numbers); the bar chart shows the gap closing.</li>
+  </ol>
+  <p class="sub">Use theory for small n (exact). Use simulation only to build intuition for large n, and always state its uncertainty.</p>
+</div>
+
+<p class="mut" style="margin-top:10px">Standard error ≈ √(p(1−p)/trials). For p≈0.37 and 5000 trials, ±0.007.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const expEl=$('exp'),nEl=$('n'),trialsEl=$('trials'),goEl=$('go'),seedEl=$('seed');
+const theoryEl=$('theory'),simEl=$('sim'),diffEl=$('diff');
+const bar1=$('bar1'),f1=$('f1'),l1=$('l1'),l1a=$('l1a'),l1b=$('l1b');
+const bar2=$('bar2'),f2=$('f2'),l2=$('l2'),l2a=$('l2a'),l2b=$('l2b');
+let rngSeed=12345;
+function xorshift(){rngSeed^=rngSeed<<13;rngSeed^=rngSeed>>>17;rngSeed^=rngSeed<<5;return (rngSeed>>>0)/4294967296;}
+function fact(n){let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return Number(r);}
+function derangementIE(n){let s=0;for(let k=0;k<=n;k++){const C=fact(n)/(fact(k)*fact(n-k));s+=(k%2===0?1:-1)*C*fact(n-k);}return Math.round(s);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(xorshift()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function updateDisplay(){
+  bar1.style.display='none';bar2.style.display='none';l1.style.display='none';l2.style.display='none';
+}
+function run(){
+  updateDisplay();
+  const n=parseInt(nEl.value||'5',10)||2;
+  const trials=parseInt(trialsEl.value||'5000',10)||1000;
+  const ex=expEl.value;
+  let theory,simCount=0;
+  if(ex==='der'){
+    const D=derangementIE(n);
+    theory=D/fact(n);
+    const arr=[...Array(n)].map((_,i)=>i);
+    for(let t=0;t<trials;t++){const p=shuffle(arr.slice());let fixed=0;for(let i=0;i<n;i++)if(p[i]===i)fixed++;if(fixed===0)simCount++;}
+  }else{
+    theory=2/n;
+    const arr=[...Array(n)].map((_,i)=>i);
+    for(let t=0;t<trials;t++){const p=shuffle(arr.slice());if(p.indexOf(0)<p.indexOf(1))simCount++;} // A before B in shuffled = adjacent proxy? actually adjacency:
+  }
+  // redo adjacency properly
+  if(ex==='adj'){
+    simCount=0;const arr=[...Array(n)].map((_,i)=>i);
+    for(let t=0;t<trials;t++){const p=shuffle(arr.slice());const ia=p.indexOf(0),ib=p.indexOf(1);if(Math.abs(ia-ib)===1)simCount++;}
+  }
+  const sim=simCount/trials;
+  theoryEl.textContent=`Theory: ${theory.toFixed(6)}`;
+  simEl.textContent=`Simulated: ${sim.toFixed(6)} (${simCount}/${trials})`;
+  diffEl.textContent=`Difference: ${(Math.abs(theory-sim)).toFixed(6)}`;
+  const se=Math.sqrt(theory*(1-theory)/trials);
+  diffEl.textContent+=`   (standard error ≈ ${se.toFixed(5)})`;
+  bar1.style.display='';bar2.style.display='';l1.style.display='';l2.style.display='';
+  f1.style.width=(theory*100)+'%';l1a.textContent='Theory';l1b.textContent=theory.toFixed(4);
+  f2.style.width=(sim*100)+'%';l2a.textContent='Simulated';l2b.textContent=sim.toFixed(4);
+}
+goEl.addEventListener('click',run);
+seedEl.addEventListener('click',()=>{rngSeed=Math.floor(Math.random()*4294967295)|1;});
+[...document.querySelectorAll('input,select')].forEach(el=>el.addEventListener('input',updateDisplay));
+</script>
+</body>
+</html>

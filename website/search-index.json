@@ -10640,6 +10640,125 @@
   {
     "aliases": [],
     "fields": {
+      "description": "Interactive simulation for the 01017 course material.",
+      "title": "Simulations — interactive discrete math tools"
+    },
+    "id": "index",
+    "search_text": "Simulations — interactive discrete math tools\nInteractive simulation for the 01017 course material.",
+    "snippet": "Interactive simulation for the 01017 course material.",
+    "tags": [
+      "simulation"
+    ],
+    "text": "Simulations — interactive discrete math tools\nInteractive simulation for the 01017 course material.",
+    "title": "Simulations — interactive discrete math tools",
+    "type": "simulation",
+    "url": "simulations/index.html"
+  },
+  {
+    "aliases": [],
+    "fields": {
+      "description": "Count arrangements where two specified objects are adjacent (block method) or not adjacent (complement), in a row or around a circle.",
+      "title": "Adjacency &amp; neighbour restrictions — block method"
+    },
+    "id": "sim-adjacency",
+    "search_text": "Adjacency &amp; neighbour restrictions — block method\nCount arrangements where two specified objects are adjacent (block method) or not adjacent (complement), in a row or around a circle.",
+    "snippet": "Count arrangements where two specified objects are adjacent (block method) or not adjacent (complement), in a row or around a circle.",
+    "tags": [
+      "simulation"
+    ],
+    "text": "Adjacency &amp; neighbour restrictions — block method\nCount arrangements where two specified objects are adjacent (block method) or not adjacent (complement), in a row or around a circle.",
+    "title": "Adjacency &amp; neighbour restrictions — block method",
+    "type": "simulation",
+    "url": "simulations/sim-adjacency.html"
+  },
+  {
+    "aliases": [],
+    "fields": {
+      "description": "Distribute n balls into m distinct boxes: distinguishable vs identical, empty allowed vs nonempty, stars &amp; bars.",
+      "title": "Balls into boxes — distinguishable vs identical, stars &amp; bars"
+    },
+    "id": "sim-balls-boxes",
+    "search_text": "Balls into boxes — distinguishable vs identical, stars &amp; bars\nDistribute n balls into m distinct boxes: distinguishable vs identical, empty allowed vs nonempty, stars &amp; bars.",
+    "snippet": "Distribute n balls into m distinct boxes: distinguishable vs identical, empty allowed vs nonempty, stars &amp; bars.",
+    "tags": [
+      "simulation"
+    ],
+    "text": "Balls into boxes — distinguishable vs identical, stars &amp; bars\nDistribute n balls into m distinct boxes: distinguishable vs identical, empty allowed vs nonempty, stars &amp; bars.",
+    "title": "Balls into boxes — distinguishable vs identical, stars &amp; bars",
+    "type": "simulation",
+    "url": "simulations/sim-balls-boxes.html"
+  },
+  {
+    "aliases": [],
+    "fields": {
+      "description": "Seat n distinct objects around a circle. Toggle rotations and reflections to move between linear (n!), circular ((n−1)!) and bracelet ((n−1)!/2) counts.",
+      "title": "Circular Arrangements — rotations, reflections, necklaces &amp; bracelets"
+    },
+    "id": "sim-circular",
+    "search_text": "Circular Arrangements — rotations, reflections, necklaces &amp; bracelets\nSeat n distinct objects around a circle. Toggle rotations and reflections to move between linear (n!), circular ((n−1)!) and bracelet ((n−1)!/2) counts.",
+    "snippet": "Seat n distinct objects around a circle. Toggle rotations and reflections to move between linear (n!), circular ((n−1)!) and bracelet ((n−1)!/2) counts.",
+    "tags": [
+      "simulation"
+    ],
+    "text": "Circular Arrangements — rotations, reflections, necklaces &amp; bracelets\nSeat n distinct objects around a circle. Toggle rotations and reflections to move between linear (n!), circular ((n−1)!) and bracelet ((n−1)!/2) counts.",
+    "title": "Circular Arrangements — rotations, reflections, necklaces &amp; bracelets",
+    "type": "simulation",
+    "url": "simulations/sim-circular.html"
+  },
+  {
+    "aliases": [],
+    "fields": {
+      "description": "Permutations with no fixed point: Dₙ by inclusion–exclusion, Dₙ/n! → 1/e, with fixed points highlighted.",
+      "title": "Derangements — permutations with no fixed points"
+    },
+    "id": "sim-derangement",
+    "search_text": "Derangements — permutations with no fixed points\nPermutations with no fixed point: Dₙ by inclusion–exclusion, Dₙ/n! → 1/e, with fixed points highlighted.",
+    "snippet": "Permutations with no fixed point: Dₙ by inclusion–exclusion, Dₙ/n! → 1/e, with fixed points highlighted.",
+    "tags": [
+      "simulation"
+    ],
+    "text": "Derangements — permutations with no fixed points\nPermutations with no fixed point: Dₙ by inclusion–exclusion, Dₙ/n! → 1/e, with fixed points highlighted.",
+    "title": "Derangements — permutations with no fixed points",
+    "type": "simulation",
+    "url": "simulations/sim-derangement.html"
+  },
+  {
+    "aliases": [],
+    "fields": {
+      "description": "Union of 2 or 3 overlapping sets: add singles, subtract pairwise intersections, add back the triple.",
+      "title": "Inclusion–exclusion — overlapping sets"
+    },
+    "id": "sim-inclusion-exclusion",
+    "search_text": "Inclusion–exclusion — overlapping sets\nUnion of 2 or 3 overlapping sets: add singles, subtract pairwise intersections, add back the triple.",
+    "snippet": "Union of 2 or 3 overlapping sets: add singles, subtract pairwise intersections, add back the triple.",
+    "tags": [
+      "simulation"
+    ],
+    "text": "Inclusion–exclusion — overlapping sets\nUnion of 2 or 3 overlapping sets: add singles, subtract pairwise intersections, add back the triple.",
+    "title": "Inclusion–exclusion — overlapping sets",
+    "type": "simulation",
+    "url": "simulations/sim-inclusion-exclusion.html"
+  },
+  {
+    "aliases": [],
+    "fields": {
+      "description": "Compare exact theoretical probability with a Monte Carlo simulation and watch the simulated fraction converge to theory.",
+      "title": "Probability — theory vs simulation (derangements &amp; arrangements)"
+    },
+    "id": "sim-probability",
+    "search_text": "Probability — theory vs simulation (derangements &amp; arrangements)\nCompare exact theoretical probability with a Monte Carlo simulation and watch the simulated fraction converge to theory.",
+    "snippet": "Compare exact theoretical probability with a Monte Carlo simulation and watch the simulated fraction converge to theory.",
+    "tags": [
+      "simulation"
+    ],
+    "text": "Probability — theory vs simulation (derangements &amp; arrangements)\nCompare exact theoretical probability with a Monte Carlo simulation and watch the simulated fraction converge to theory.",
+    "title": "Probability — theory vs simulation (derangements &amp; arrangements)",
+    "type": "simulation",
+    "url": "simulations/sim-probability.html"
+  },
+  {
+    "aliases": [],
+    "fields": {
       "description": "Toggle the members of a set and count the subsets by size and by parity of their sum.",
       "title": "Odd &amp; Even Subsets — parity explorer"
     },

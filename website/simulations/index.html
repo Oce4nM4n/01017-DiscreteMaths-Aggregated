@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulations — interactive discrete math tools</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  p.sub{color:var(--mut);margin:0 0 24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+  .card h3{margin:0 0 8px;font-size:1.05rem;color:var(--acc)}
+  .card p{font-size:.92rem;color:var(--mut);margin:0 0 12px}
+  .card a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}
+  .card a:hover{border-bottom-color:var(--acc);color:var(--acc)}
+  .tag{display:inline-block;font-size:.72rem;border:1px solid var(--line);border-radius:4px;padding:2px 8px;margin-right:6px;color:var(--mut)}
+  .back{margin-top:22px}
+  .back a{color:var(--mut);text-decoration:none}
+  .back a:hover{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Interactive simulations</h1>
+<p class="sub">Change inputs and see results immediately. Small cases use exact enumeration; larger cases note the limits of simulation.</p>
+<div class="grid">
+  <article class="card">
+    <span class="tag">Counting</span><span class="tag">Exact</span>
+    <h3><a href="sim-circular.html">Circular arrangements</a></h3>
+    <p>Seat n distinct objects around a circle. Toggle rotations and reflections to move between linear (n!), circular ((n−1)!), and bracelet ((n−1)!/2) counts. Exact enumeration for n ≤ 7.</p>
+  </article>
+  <article class="card">
+    <span class="tag">Counting</span><span class="tag">Exact</span>
+    <h3><a href="sim-adjacency.html">Adjacency &amp; neighbour restrictions</a></h3>
+    <p>Row or circle. Count arrangements where two specified objects are adjacent (block method) or not adjacent (complement). Visualizes A and B.</p>
+  </article>
+  <article class="card">
+    <span class="tag">Counting</span><span class="tag">Exact</span>
+    <h3><a href="sim-derangement.html">Derangements</a></h3>
+    <p>Permutations with no fixed point. Shows Dₙ via inclusion–exclusion, Dₙ/n! → 1/e, and lists permutations with fixed points highlighted (n ≤ 8).</p>
+  </article>
+  <article class="card">
+    <span class="tag">Counting</span><span class="tag">Exact</span>
+    <h3><a href="sim-balls-boxes.html">Balls into boxes</a></h3>
+    <p>Distribute n balls into m distinct boxes. Distinguishable vs identical; empty allowed vs nonempty (stars &amp; bars); one-per-box (injective).</p>
+  </article>
+  <article class="card">
+    <span class="tag">Sets</span><span class="tag">Exact</span>
+    <h3><a href="sim-inclusion-exclusion.html">Inclusion–exclusion</a></h3>
+    <p>Union of 2 or 3 overlapping sets. Add singles, subtract pairwise intersections, add back the triple. Schematic Venn with exact count from your inputs.</p>
+  </article>
+  <article class="card">
+    <span class="tag">Probability</span><span class="tag">Simulation</span>
+    <h3><a href="sim-probability.html">Theory vs simulation</a></h3>
+    <p>Compare exact theoretical probability with a Monte Carlo simulation (deranged fraction → 1/e; adjacency → 2/n). Convergence bars and standard error.</p>
+  </article>
+</div>
+<p class="back"><a href="../index.html">← Back to the study site</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circular Arrangements — rotations, reflections, necklaces &amp; bracelets</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  h2{font-size:1.08rem;margin:0 0 10px;color:var(--acc)}
+  p{margin:8px 0}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+  input,select{background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  input.num{width:110px}
+  button.go{background:#1f6feb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;font-family:inherit}
+  button.go:hover{background:#388bfd}
+  button.ghost{background:none;color:var(--mut);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;font-family:inherit}
+  button.ghost:hover{color:var(--ink);border-color:var(--mut)}
+  button.active{background:#1f6feb;color:#fff;border-color:#1f6feb}
+  table{border-collapse:collapse;margin:10px 0;width:100%}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:.85rem}
+  td.n{font-family:ui-monospace,Menlo,monospace;text-align:right}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .ladder{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.85}
+  .note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--mut);margin:12px 0}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  .mut{color:var(--mut)}
+  .big{font-size:1.12rem}
+  .hide{display:none}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem;margin:4px 0}
+  .chk input{width:auto}
+  .stage{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+  .circle{position:relative;width:260px;height:260px;margin:auto;border:1px dashed var(--line);border-radius:50%}
+  .dot{position:absolute;width:22px;height:22px;background:var(--acc);border-radius:50%;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;color:#001522;user-select:none}
+  .dot.fixed{background:var(--ok)}
+  .dot.highlight{box-shadow:0 0 0 4px rgba(121,192,255,.35)}
+  canvas{display:block;margin-top:10px;background:#0b0e14;border:1px solid var(--line);border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Circular arrangements</h1>
+<p class="sub">Seat <i>n</i> distinct objects around a circle. Rotations are identical by default; add reflections to get necklaces/bracelets.</p>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label>n distinct objects</label>
+      <input type="number" id="n" class="num" value="6" min="1" max="10">
+    </div>
+    <div class="chk"><input type="checkbox" id="rot" checked><label for="rot">Rotations identified</label></div>
+    <div class="chk"><input type="checkbox" id="ref"><label for="ref">Reflections identified (necklace/bracelet)</label></div>
+    <button class="go" id="go">Recount</button>
+  </div>
+  <div style="margin-top:12px" class="row">
+    <div style="flex:1">
+      <h2 id="result">Result: (6−1)! = 120</h2>
+      <p class="sub" id="formula">(n−1)! for n = 6</p>
+    </div>
+    <div class="circle" id="circle"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Enumeration (exact, small n)</h2>
+  <p id="enum-note">Showing all distinct arrangements for n = 6 (rotations identified, reflections distinct).</p>
+  <div id="enum-list" class="ladder hide"></div>
+  <div id="enum-count" class="sub"></div>
+</div>
+
+<div class="card">
+  <details><summary>Formula &amp; derivation</summary>
+  <div class="ladder">
+Linear arrangements of n distinct objects: n!
+Each circular seating corresponds to n rotations, so divide: n! / n = (n−1)!
+Fix one object to remove rotational symmetry, then arrange the remaining n−1 relative to it: (n−1)!
+If reflections are also identified (necklace/bracelet, n ≥ 3): divide by 2 → (n−1)! / 2
+  </div>
+  <table>
+    <tr><th>Convention</th><th>Formula</th><th>Condition</th></tr>
+    <tr><td class="n">Row (linear)</td><td class="n">n!</td><td class="n">order matters, positions fixed</td></tr>
+    <tr><td class="n">Circle, rotations identified</td><td class="n">(n−1)!</td><td class="n">relative order only</td></tr>
+    <tr><td class="n">Circle, rotations + reflections identified (bracelet)</td><td class="n">(n−1)! / 2</td><td class="n">n ≥ 3; flipping allowed</td></tr>
+  </table>
+  <div class="note">Exam trap: a round-table seating keeps reflections distinct unless the problem says "necklace", "bracelet", or "flipping allowed".</div>
+  </details>
+</div>
+
+<div class="card">
+  <h2 id="why">Why this works — step by step</h2>
+  <ol>
+    <li>Count linear arrangements of n distinct objects: <b>n!</b>.</li>
+    <li>Each unique circular seating appears <b>n</b> times among those line-ups (once for each choice of which object is "first" / where we cut the circle).</li>
+    <li>So divide by n: <b>n! / n = (n−1)!</b>.</li>
+    <li>Equivalently: fix one object's seat (kills rotational freedom), arrange the other n−1 relative to it: <b>(n−1)!</b>.</li>
+    <li>If reflections are identified too, each bracelet is counted twice (clockwise and counter-clockwise), so divide once more by 2: <b>(n−1)! / 2</b> (valid for n ≥ 3).</li>
+  </ol>
+  <p class="sub">Reconstruct in an exam: "circular, relative order" → fix one object → (n−1)!; add "flipping allowed" → /2.</p>
+</div>
+
+<p class="mut" style="margin-top:10px">Exact enumeration shown for n ≤ 7. For larger n use the formula directly.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const nEl=$('n'), rotEl=$('rot'), refEl=$('ref'), goEl=$('go');
+const resultEl=$('result'), formulaEl=$('formula'), enumNote=$('enum-note');
+const enumList=$('enum-list'), enumCount=$('enum-count'), circle=$('circle');
+
+function fact(n){let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return r;}
+function permCircle(arr){
+  // generate all linear perms via Heap, canonicalize by rotation (+optional reflection)
+  const perms=[];
+  const a=arr.slice();
+  function generate(k){
+    if(k===1){perms.push(a.slice());return;}
+    for(let i=0;i<k;i++){generate(k-1); const j = k%2===0?i:0; const t=a[j];a[j]=a[k-1];a[k-1]=t;}
+  }
+  generate(arr.length);
+  return perms;
+}
+function rotations(p){
+  const rots=[];const n=p.length;
+  for(let s=0;s<n;s++)rots.push(p.slice(s).concat(p.slice(0,s)));
+  return rots;
+}
+function reverseArr(p){return p.slice().reverse();}
+function canonical(p, identifyRot, identifyRef){
+  let best=p.slice();const n=p.length;
+  const candidates=identifyRot?rotations(p):[p];
+  if(identifyRef){const revs=[];for(const c of candidates)revs.push(reverseArr(c));candidates.push(...revs);}
+  for(const c of candidates){for(let i=0;i<n;i++){if(c[i]<best[i]){best=c;break;}if(c[i]>best[i])break;}}
+  return best;
+}
+function drawCircle(n){
+  circle.innerHTML='';
+  const cx=130,cy=130,r=100;
+  for(let i=0;i<n;i++){
+    const ang=-Math.PI/2 + (2*Math.PI/n)*i;
+    const x=cx+r*Math.cos(ang), y=cy+r*Math.sin(ang);
+    const d=document.createElement('div');d.className='dot';
+    d.textContent=i+1;d.style.left=(x-11)+'px';d.style.top=(y-11)+'px';
+    circle.appendChild(d);
+  }
+}
+function update(){
+  const n=parseInt(nEl.value||'6',10)||1;
+  const identifyRot=rotEl.checked, identifyRef=refEl.checked;
+  resultEl.textContent=identifyRef?`Result: (n−1)!/2 = ${Number(fact(n-1))/2} (n=${n})`:`Result: (n−1)! = ${Number(fact(n-1))} (n=${n})`;
+  formulaEl.textContent=identifyRef?`(n−1)! / 2 for n = ${n}`:`(n−1)! for n = ${n}`;
+  drawCircle(n);
+  if(n<=7){
+    enumNote.textContent=`All distinct arrangements for n = ${n} (`+ (identifyRot?'rotations identified':'rotations distinct') + (identifyRef?' ; reflections identified':' ; reflections distinct') + '):';
+    enumList.className='ladder';enumList.textContent='';
+    const objs=Array.from({length:n},(_,i)=>i+1);
+    const all=permCircle(objs);
+    const seen=new Set();
+    for(const p of all){
+      const can=canonical(p,identifyRot,identifyRef);
+      const key=can.join(',');
+      if(seen.has(key))continue;seen.add(key);
+      const line=document.createElement('div');line.textContent='('+can.join(', ')+')';
+      enumList.appendChild(line);
+    }
+    enumCount.textContent=`Total distinct: ${seen.size}`;
+  }else{
+    enumList.className='ladder hide';enumCount.textContent='';
+    enumNote.textContent='Exact enumeration hidden for n > 7 (use the formula above).';
+  }
+}
+goEl.addEventListener('click',update);
+[...document.querySelectorAll('input,select')].forEach(el=>el.addEventListener('input',update));
+update();
+</script>
+</body>
+</html>

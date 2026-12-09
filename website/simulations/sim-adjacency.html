@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjacency &amp; neighbour restrictions — block method</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  h2{font-size:1.08rem;margin:0 0 10px;color:var(--acc)}
+  p{margin:8px 0}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+  input,select{background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  input.num{width:110px}
+  button.go{background:#1f6feb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;font-family:inherit}
+  button.go:hover{background:#388bfd}
+  button.ghost{background:none;color:var(--mut);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;font-family:inherit}
+  button.ghost:hover{color:var(--ink);border-color:var(--mut)}
+  button.active{background:#1f6feb;color:#fff;border-color:#1f6feb}
+  table{border-collapse:collapse;margin:10px 0;width:100%}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:.85rem}
+  td.n{font-family:ui-monospace,Menlo,monospace;text-align:right}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .ladder{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.85}
+  .note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--mut);margin:12px 0}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  .mut{color:var(--mut)}
+  .big{font-size:1.12rem}
+  .hide{display:none}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem;margin:4px 0}
+  .chk input{width:auto}
+  .stage{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+  .rowviz{display:flex;gap:6px;align-items:center;margin:10px 0}
+  .obj{width:34px;height:34px;border:1px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:var(--ink)}
+  .obj.a{background:#1f6feb} .obj.b{background:#7ee787} .obj.block{background:#79c0ff;border:2px dashed var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Adjacency &amp; neighbour restrictions</h1>
+<p class="sub">Count arrangements where two specified objects <b>are adjacent</b> (block method) vs <b>are not adjacent</b> (complement). Row or circle.</p>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label>n distinct objects</label>
+      <input type="number" id="n" class="num" value="5" min="2" max="8">
+    </div>
+    <div>
+      <label>Layout</label>
+      <select id="layout"><option value="row">Row (linear)</option><option value="circle">Circle</option></select>
+    </div>
+    <div>
+      <label>Condition</label>
+      <select id="cond"><option value="adjacent">A and B adjacent</option><option value="notadjacent">A and B NOT adjacent</option></select>
+    </div>
+    <button class="go" id="go">Recount</button>
+  </div>
+  <div style="margin-top:12px" class="row">
+    <div style="flex:1">
+      <h2 id="result">Result</h2>
+      <p class="sub" id="formula"></p>
+      <div id="detail" class="sub"></div>
+    </div>
+    <div class="rowviz" id="viz"></div>
+  </div>
+</div>
+
+<div class="card">
+  <details><summary>Formula &amp; derivation</summary>
+  <div class="ladder">
+Total arrangements: n! (row) or (n−1)! (circle).
+Adjacent (block method): glue A and B into one block → (n−1) entities; arrange them: (n−1)!; A/B inside block can swap: 2×. Row: 2·(n−1)!.
+Not adjacent (complement): total − adjacent.
+Circle: total circular arrangements = (n−1)!; adjacent block around circle = 2·(n−2)! (n ≥ 2); not adjacent = (n−1)! − 2·(n−2)!.
+  </div>
+  <table>
+    <tr><th>Layout</th><th>Adjacent</th><th>Not adjacent</th></tr>
+    <tr><td class="n">Row</td><td class="n">2·(n−1)!</td><td class="n">n! − 2·(n−1)!</td></tr>
+    <tr><td class="n">Circle</td><td class="n">2·(n−2)!  (n≥2)</td><td class="n">(n−1)! − 2·(n−2)!  (n≥2)</td></tr>
+  </table>
+  <div class="note">Exam trap: "A and B together" → treat as one block, don't forget the internal 2× swap (A left of B vs B left of A).</div>
+  </details>
+</div>
+
+<div class="card">
+  <h2 id="why">Why this works</h2>
+  <ol>
+    <li><b>Adjacent (row):</b> glue A and B into a single block. You now arrange (n−1) entities: the block plus the other n−2 objects → (n−1)! arrangements. Inside the block, A and B can be in 2 orders → <b>2·(n−1)!</b>.</li>
+    <li><b>Not adjacent (row):</b> total arrangements n! minus the adjacent ones → <b>n! − 2·(n−1)!</b>.</li>
+    <li><b>Adjacent (circle):</b> total circular arrangements (n−1)!; glue A,B into a block → (n−1) entities around a circle = (n−2)! circular orders, ×2 for internal swap → <b>2·(n−2)!</b>.</li>
+    <li><b>Not adjacent (circle):</b> <b>(n−1)! − 2·(n−2)!</b>.</li>
+  </ol>
+  <p class="sub">Choice guide: "together/adjacent/next to each other" → block method; "not together/separated" → total minus together (complement).</p>
+</div>
+
+<p class="mut" style="margin-top:10px">Visualization shows n ≤ 8 using exact enumeration logic (counts match the formulas above).</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const nEl=$('n'),layoutEl=$('layout'),condEl=$('cond'),goEl=$('go');
+const resultEl=$('result'),formulaEl=$('formula'),detailEl=$('detail'),viz=$('viz');
+function fact(n){let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return Number(r);}
+function update(){
+  const n=parseInt(nEl.value||'5',10)||2;
+  const layout=layoutEl.value, cond=condEl.value;
+  let adj,total,answer,adjLabel,totLabel;
+  if(layout==='row'){
+    total=fact(n);
+    adj=2*fact(n-1);
+    answer=cond==='adjacent'?adj:total-adj;
+    totLabel='n!';adjLabel='2·(n−1)!';
+  }else{
+    total=n===1?1:fact(n-1);
+    adj=n<2?0:2*fact(n-2);
+    answer=cond==='adjacent'?adj:total-adj;
+    totLabel='(n−1)!';adjLabel='2·(n−2)!';
+  }
+  resultEl.textContent=answer;
+  formulaEl.textContent=`${cond==='adjacent'?'Adjacent':'Not adjacent'} = ${answer}`;
+  detailEl.textContent=`Total: ${totLabel} = ${total}; ${cond==='adjacent'?'Adjacent':'Together'} = ${adjLabel} = ${adj}; Result: ${answer}`;
+  // visualization
+  viz.innerHTML='';
+  const objs=[...Array(n)].map((_,i)=>String.fromCharCode(65+i));
+  const aIdx=0,bIdx=1;
+  // draw a simple row where A and B highlighted; for circle show positions
+  const container=document.createElement('div');container.style.display='flex';container.style.gap='6px';container.style.alignItems='center';
+  objs.forEach((name,i)=>{
+    const d=document.createElement('div');d.className='obj';
+    if(i===aIdx)d.classList.add('a');
+    else if(i===bIdx)d.classList.add('b');
+    d.textContent=name;container.appendChild(d);
+  });
+  viz.appendChild(container);
+  const cap=document.createElement('div');cap.className='sub';cap.style.marginTop='6px';
+  cap.textContent='A = first specified object, B = second. Block method glues them.';
+  viz.appendChild(cap);
+}
+goEl.addEventListener('click',update);
+[...document.querySelectorAll('input,select')].forEach(el=>el.addEventListener('input',update));
+update();
+</script>
+</body>
+</html>

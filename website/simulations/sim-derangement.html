@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derangements — permutations with no fixed points</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  h2{font-size:1.08rem;margin:0 0 10px;color:var(--acc)}
+  p{margin:8px 0}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+  input,select{background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  input.num{width:110px}
+  button.go{background:#1f6feb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;font-family:inherit}
+  button.go:hover{background:#388bfd}
+  button.ghost{background:none;color:var(--mut);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;font-family:inherit}
+  button.ghost:hover{color:var(--ink);border-color:var(--mut)}
+  table{border-collapse:collapse;margin:10px 0;width:100%}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:.85rem}
+  td.n{font-family:ui-monospace,Menlo,monospace;text-align:right}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .ladder{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.85}
+  .note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--mut);margin:12px 0}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  .mut{color:var(--mut)}
+  .big{font-size:1.12rem}
+  .hide{display:none}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem;margin:4px 0}
+  .chk input{width:auto}
+  .permrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+  .obj{width:30px;height:30px;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:var(--ink)}
+  .obj.fixed{background:#ff7b72;color:#001522} .obj.ok{background:#7ee787;color:#001522}
+  .permwrap{max-height:300px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Derangements</h1>
+<p class="sub">Permutations of n objects where <b>no object stays in its original position</b>. Counted by Dₙ via inclusion–exclusion.</p>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label>n objects</label>
+      <input type="number" id="n" class="num" value="5" min="1" max="8">
+    </div>
+    <div>
+      <label>Show</label>
+      <select id="mode"><option value="count">Count only</option><option value="all">All permutations</option><option value="der">Only derangements</option></select>
+    </div>
+    <button class="go" id="go">Recount</button>
+  </div>
+  <div style="margin-top:12px" class="row">
+    <div style="flex:1">
+      <h2 id="result">D₅ = 44</h2>
+      <p class="sub" id="formula"></p>
+      <p class="sub" id="approx"></p>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2 id="perm-list">Permutations</h2>
+  <div id="perm-container" class="permwrap hide"></div>
+</div>
+
+<div class="card">
+  <details><summary>Formula &amp; derivation (inclusion–exclusion)</summary>
+  <div class="ladder">
+Start with all n! permutations.
+Subtract those fixing object i: for each i, (n−1)! permutations fix i → subtract C(n,1)·(n−1)!.
+Add back those fixing two specified objects i,j: C(n,2)·(n−2)!.
+Subtract C(n,3)·(n−3)!, add C(n,4)·(n−4)!, … alternating signs.
+Dₙ = n! − C(n,1)(n−1)! + C(n,2)(n−2)! − … + (−1)ⁿ C(n,n)·0!
+   = n! Σₖ₌₀ⁿ (−1)ᵏ/k!  ≈  n!/e.
+Recurrence: Dₙ = (n−1)(Dₙ₋₁ + Dₙ₋₂), D₁ = 0, D₂ = 1.
+  </div>
+  <table>
+    <tr><th>n</th><th>Dₙ</th><th>Dₙ/n!</th></tr>
+    <tr><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
+    <tr><td class="n">2</td><td class="n">1</td><td class="n">0.5</td></tr>
+    <tr><td class="n">3</td><td class="n">2</td><td class="n">0.667</td></tr>
+    <tr><td class="n">4</td><td class="n">9</td><td class="n">0.375</td></tr>
+    <tr><td class="n">5</td><td class="n">44</td><td class="n">0.367</td></tr>
+    <tr><td class="n">6</td><td class="n">265</td><td class="n">0.368</td></tr>
+  </table>
+  <div class="note">Dₙ/n! → 1/e ≈ 0.3679 as n grows. A random permutation has ~37% chance of being a derangement.</div>
+  </details>
+</div>
+
+<div class="card">
+  <h2 id="why">Why this works — step by step</h2>
+  <ol>
+    <li>Universe: all n! permutations.</li>
+    <li>Property Pᵢ: object i is fixed (stays in position i).</li>
+    <li>We want permutations with NONE of the properties → inclusion–exclusion.</li>
+    <li>For a chosen set of k objects to be fixed: arrange the other n−k freely → (n−k)! permutations. Choose which k: C(n,k). Term: (−1)ᵏ C(n,k)(n−k)!.</li>
+    <li>Sum over k = 0 … n: <b>Dₙ = Σₖ₌₀ⁿ (−1)ᵏ C(n,k)(n−k)! = n! Σₖ₌₀ⁿ (−1)ᵏ/k!.</b></li>
+    <li>Divide by n!: each term (−1)ᵏ/k! → the familiar series for e⁻¹, so Dₙ/n! → 1/e.</li>
+  </ol>
+  <p class="sub">Small values: D₁=0 (one object must fix itself), D₂=1 (swap them), D₃=2, D₄=9.</p>
+</div>
+
+<p class="mut" style="margin-top:10px">Exact enumeration for n ≤ 8. Fixed points shown in red.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const nEl=$('n'),modeEl=$('mode'),goEl=$('go');
+const resultEl=$('result'),formulaEl=$('formula'),approxEl=$('approx');
+const permContainer=$('perm-container'),permList=$('perm-list');
+function fact(n){let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return Number(r);}
+function derangementIE(n){
+  let sum=0;
+  for(let k=0;k<=n;k++){
+    const c=fact(n)/(fact(k)*fact(n-k));
+    const term=(k%2===0?1:-1)*c*fact(n-k);
+    sum+=term;
+  }
+  return Math.round(sum);
+}
+function perms(n){
+  const out=[];const a=[...Array(n)].map((_,i)=>i);
+  function gen(k){if(k===1){out.push(a.slice());return;}
+    for(let i=0;i<k;i++){gen(k-1);const j=k%2===0?i:0;const t=a[j];a[j]=a[k-1];a[k-1]=t;}}
+  gen(n);return out;
+}
+function fixedPoints(p){return p.reduce((c,x,i)=>(x===i?c+1:c),0);}
+function update(){
+  const n=parseInt(nEl.value||'5',10)||1;
+  const mode=modeEl.value;
+  const d=derangementIE(n);
+  resultEl.textContent=`D${n} = ${d}`;
+  formulaEl.textContent=`D${n} = ${n}! · Σₖ₌₀^${n} (−1)ᵏ/k!`;
+  approxEl.textContent=`D${n}/${n}! = ${(d/fact(n)).toFixed(4)}  (→ 1/e ≈ 0.3679)`;
+  permContainer.className='permwrap';
+  permList.textContent=`Showing permutations for n=${n} (mode: ${mode})`;
+  const all=perms(n);
+  const der=all.filter(p=>fixedPoints(p)===0);
+  const show = mode==='all'?all:(mode==='der'?der:[]);
+  permContainer.innerHTML='';
+  const list=document.createElement('div');list.style.display='flex';list.style.flexWrap='wrap';list.style.gap='8px';
+  const limit = mode==='count'?0:(n<=7?show.length:Math.min(show.length,40));
+  for(let i=0;i<limit;i++){
+    const p=show[i];const fp=fixedPoints(p);
+    const row=document.createElement('div');row.className='permrow';
+    const head=document.createElement('div');head.className='sub';head.style.minWidth='120px';head.textContent=`${i+1}. `;row.appendChild(head);
+    p.forEach((x,j)=>{
+      const o=document.createElement('div');o.className='obj'+(x===j?' fixed':' ok');o.textContent=x+1;row.appendChild(o);
+    });
+    const tag=document.createElement('div');tag.className='sub';tag.textContent=fp===0?'DERANGEMENT':`${fp} fixed`;row.appendChild(tag);
+    list.appendChild(row);
+  }
+  permContainer.appendChild(list);
+  const note=document.createElement('div');note.className='sub';note.style.marginTop='6px';
+  note.textContent=`Total: ${all.length} permutations · Derangements: ${der.length} (D${n}=${d})`;
+  permContainer.appendChild(note);
+}
+goEl.addEventListener('click',update);
+[...document.querySelectorAll('input,select')].forEach(el=>el.addEventListener('input',update));
+update();
+</script>
+</body>
+</html>

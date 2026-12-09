@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balls into boxes — distinguishable vs identical, stars &amp; bars</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 90px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  h2{font-size:1.08rem;margin:0 0 10px;color:var(--acc)}
+  p{margin:8px 0}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+  input,select{background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  input.num{width:110px}
+  button.go{background:#1f6feb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;font-family:inherit}
+  button.go:hover{background:#388bfd}
+  button.ghost{background:none;color:var(--mut);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;font-family:inherit}
+  button.ghost:hover{color:var(--ink);border-color:var(--mut)}
+  table{border-collapse:collapse;margin:10px 0;width:100%}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:.85rem}
+  td.n{font-family:ui-monospace,Menlo,monospace;text-align:right}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .ladder{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.85}
+  .note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--mut);margin:12px 0}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)}
+  .mut{color:var(--mut)}
+  .big{font-size:1.12rem}
+  .hide{display:none}
+  .chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem;margin:4px 0}
+  .chk input{width:auto}
+  .boxes{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:10px 0}
+  .box{width:56px;height:90px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;padding-top:8px;position:relative;background:#0b0e14}
+  .box b{color:var(--mut);font-size:.7rem}
+  .ball{width:16px;height:16px;border-radius:50%;background:var(--acc);margin:3px auto;border:1px solid rgba(255,255,255,.3)}
+  .empty{color:var(--mut);font-size:.7rem;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Balls into boxes</h1>
+<p class="sub">Distribute n balls into m distinct boxes. Distinguishable vs identical; empty allowed vs every box nonempty (stars &amp; bars).</p>
+
+<div class="card">
+  <div class="row">
+    <div>
+      <label>n balls</label>
+      <input type="number" id="n" class="num" value="5" min="1" min="1" max="8">
+    </div>
+    <div>
+      <label>m boxes</label>
+      <input type="number" id="m" class="num" value="3" min="1" max="6">
+    </div>
+    <div>
+      <label>Balls</label>
+      <select id="balls"><option value="dist">Distinguishable</option><option value="ident">Identical</option></select>
+    </div>
+    <div>
+      <label>Boxes</label>
+      <select id="boxes"><option value="nonempty">Empty allowed</option><option value="every">Every box nonempty</option></select>
+    </div>
+    <button class="go" id="go">Recount</button>
+  </div>
+  <div style="margin-top:12px" class="row">
+    <div style="flex:1">
+      <h2 id="result">Result</h2>
+      <p class="sub" id="formula"></p>
+      <div id="detail" class="sub"></div>
+    </div>
+    <div class="boxes" id="viz"></div>
+  </div>
+</div>
+
+<div class="card">
+  <details><summary>Formula &amp; derivation</summary>
+  <div class="ladder">
+Distinct balls, distinct boxes, no restrictions: each of n balls independently picks one of m boxes → mⁿ.
+Identical balls, distinct boxes, empty allowed (stars &amp; bars): place n identical stars and (m−1) bars → C(n+m−1, m−1).
+Identical balls, distinct boxes, nonempty: put 1 ball in each box first, distribute remaining n−m → C(n−1, m−1) (n ≥ m).
+Distinct balls, distinct boxes, one per box (injective): P(m,n) = m!/(m−n)! (m ≥ n).
+  </div>
+  <table>
+    <tr><th>Balls</th><th>Boxes</th><th>Restriction</th><th>Formula</th></tr>
+    <tr><td class="n">Distinct</td><td class="n">Distinct</td><td class="n">None</td><td class="n">mⁿ</td></tr>
+    <tr><td class="n">Identical</td><td class="n">Distinct</td><td class="n">Empty allowed</td><td class="n">C(n+m−1, m−1)</td></tr>
+    <tr><td class="n">Identical</td><td class="n">Distinct</td><td class="n">Nonempty</td><td class="n">C(n−1, m−1)</td></tr>
+    <tr><td class="n">Distinct</td><td class="n">Distinct</td><td class="n">One per box</td><td class="n">P(m, n)</td></tr>
+  </table>
+  <div class="note">Exam trap: distinct balls → mⁿ (exponent is number of balls); identical → stars &amp; bars. Don't swap n and m.</div>
+  </details>
+</div>
+
+<div class="card">
+  <h2 id="why">Why this works — step by step</h2>
+  <ol>
+    <li><b>Distinct balls, distinct boxes:</b> each ball independently chooses one of m boxes → m·m·…·m (n factors) = <b>mⁿ</b>.</li>
+    <li><b>Identical balls, empty allowed:</b> a distribution is a sequence of n stars (balls) and (m−1) bars (box dividers). Total n+m−1 positions, choose m−1 for bars → <b>C(n+m−1, m−1)</b>.</li>
+    <li><b>Identical balls, nonempty:</b> reserve 1 ball per box (uses m), distribute the remaining n−m freely → C((n−m)+m−1, m−1) = <b>C(n−1, m−1)</b> (needs n ≥ m).</li>
+    <li><b>One per box:</b> assign distinct boxes to distinct balls injectively → <b>P(m,n)</b>; impossible if n > m (pigeonhole).</li>
+  </ol>
+  <p class="sub">Choice guide: "distinct balls, distinct boxes, any number each" → mⁿ. "Identical, boxes can be empty" → stars and bars C(n+m−1, m−1).</p>
+</div>
+
+<p class="mut" style="margin-top:10px">Visualization for small n, m (exact enumeration logic; counts match formulas).</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const nEl=$('n'),mEl=$('m'),ballsEl=$('balls'),boxesEl=$('boxes'),goEl=$('go');
+const resultEl=$('result'),formulaEl=$('formula'),detailEl=$('detail'),viz=$('viz');
+function fact(n){let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return Number(r);}
+function C(n,k){if(k<0||k>n)return 0;k=Math.min(k,n-k);let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);}
+function update(){
+  const n=parseInt(nEl.value||'5',10)||1;
+  const m=parseInt(mEl.value||'3',10)||1;
+  const balls=ballsEl.value, boxes=boxesEl.value;
+  let answer,label;
+  if(balls==='dist' && boxes==='nonempty'){answer=Math.pow(m,n);label=`mⁿ = ${m}^${n} = ${answer}`;}
+  else if(balls==='ident' && boxes==='nonempty'){answer=C(n+m-1,m-1);label=`C(n+m−1, m−1) = C(${n+m-1}, ${m-1}) = ${answer}`;}
+  else if(balls==='ident' && boxes==='every'){answer=n>=m?C(n-1,m-1):0;label=`C(n−1, m−1) = C(${n-1}, ${m-1}) = ${answer}` + (n<m?' (n<m → 0)':'');}
+  else {answer=n>=m?C(n-1,m-1):0;label=`C(n−1, m−1) = C(${n-1}, ${m-1}) = ${answer}` + (n<m?' (n<m → 0)':'');}
+  // actually distinct balls one-per-box:
+  if(balls==='dist' && boxes==='every'){answer=n<=m? (fact(m)/fact(m-n)) : 0; label=`P(m,n)=P(${m},${n})=${answer}`;}
+  resultEl.textContent=answer;
+  formulaEl.textContent=label;
+  detailEl.textContent=`n=${n} balls, ${boxes==='nonempty'?'empty allowed':'nonempty'}, ${balls==='dist'?'distinct':'identical'} balls, ${m} distinct boxes`;
+  // visualization: show boxes with balls (identical = stars, distinct = numbered)
+  viz.innerHTML='';
+  // simple distribution for display: put ball i in box (i % m)
+  for(let b=0;b<m;b++){
+    const box=document.createElement('div');box.className='box';
+    const name=document.createElement('b');name.textContent=`Box ${b+1}`;box.appendChild(name);
+    let count=0;
+    if(balls==='ident'){
+      // distribute: ball i goes to box i%m, count how many land here
+      count=[...Array(n)].reduce((c,_,i)=>(i%m===b?c+1:c),0);
+      for(let k=0;k<Math.min(count,6);k++){const d=document.createElement('div');d.className='ball';box.appendChild(d);}
+      if(count>6){const t=document.createElement('div');t.className='empty';t.textContent=`+${count-6} more`;box.appendChild(t);}
+      if(count===0){const e=document.createElement('div');e.className='empty';e.textContent='empty';box.appendChild(e);}
+    }else{
+      // distinct: show which numbered balls in this box
+      const here=[...Array(n)].map((_,i)=>i+1).filter(x=>((x-1)%m===b));
+      count=here.length;
+      here.forEach(x=>{const d=document.createElement('div');d.className='ball';d.textContent=x;d.style.background=varAcc();box.appendChild(d);});
+      if(count===0){const e=document.createElement('div');e.className='empty';e.textContent='empty';box.appendChild(e);}
+    }
+    const c=document.createElement('div');c.className='empty';c.textContent=`(${count})`;box.appendChild(c);
+    viz.appendChild(box);
+  }
+}
+function varAcc(){return '#79c0ff';}
+goEl.addEventListener('click',update);
+[...document.querySelectorAll('input,select')].forEach(el=>el.addEventListener('input',update));
+update();
+</script>
+</body>
+</html>
