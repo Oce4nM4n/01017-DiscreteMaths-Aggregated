@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 4 (Q4).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 4 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 4</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 4</h1>
+    <p class="question-ref no-print">Guides Q4 — <a href="exam-e24.html#e24-q4">E24 · Q4</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e24-exam-question-4">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 4</h1>
+<p><strong>Question id:</strong> e24-q4 <strong>Topic:</strong> graphs <strong>Exam:</strong> 01017 Discrete Mathematics E24 Exam <strong>Worked solution in one line:</strong> (a) and (b) and (c) are all true</p>
+<h2 id="the-question">The question</h2>
+<p>Consider the complete graph <span class="math math-inline" role="math" aria-label="$K_{2n}$">K<sub>2n</sub></span>. (a): <span class="math math-inline" role="math" aria-label="$K_{2n}$">K<sub>2n</sub></span> has <span class="math math-inline" role="math" aria-label="$\binom{2n}{2}$">C(2n,2)</span> edges; (b): <span class="math math-inline" role="math" aria-label="$K_{2n}$">K<sub>2n</sub></span> has <span class="math math-inline" role="math" aria-label="$2\binom{n}{2}+n^{2}$">2C(n,2)+n<sup>2</sup></span> edges; (c): <span class="math math-inline" role="math" aria-label="$K_{2n}$">K<sub>2n</sub></span> has <span class="math math-inline" role="math" aria-label="$n(2n-1)$">n(2n-1)</span> edges.</p>
+<h3 id="options">Options</h3>
+<ul><li>(a) and (b) are true, but (c) is false</li><li>(a) and (b) and (c) are all true <strong>(correct)</strong></li><li>(a) and (c) are true, but (b) is false</li><li>(b) and (c) are true, but (a) is false</li><li>Precisely one of (a),(b),(c) is true</li></ul>
+<h2 id="strategy">Strategy</h2>
+<p>This is a graphs question. Use the handshaking lemma <span class="math math-inline" role="math" aria-label="\(\sum_v \deg(v) = 2|E|\)">sum<sub>v</sub> °(v) = 2|E|</span> to find the edge count or reject an impossible degree sequence, and use <span class="math math-inline" role="math" aria-label="\(|E| \le \binom n2\)">|E| ≤ binom n2</span> for the maximum edges in a simple graph. The plan leads to (a) and (b) and (c) are all true.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><span class="math math-inline" role="math" aria-label="$\binom{2n}{2} = \frac{2n(2n-1)}{2} = n(2n-1)$">C(2n,2) = (2n(2n-1))/(2) = n(2n-1)</span>, so (a) and (c) state the same number of edges.</li><li><span class="math math-inline" role="math" aria-label="$2\binom{n}{2}+n^2 = n(n-1)+n^2 = 2n^2-n = n(2n-1) = \binom{2n}{2}$">2C(n,2)+n<sup>2</sup> = n(n-1)+n<sup>2</sup> = 2n<sup>2</sup>-n = n(2n-1) = C(2n,2)</span>, so (b) states the same number of edges too. All three of (a), (b) and (c) are true.</li><li>Final answer: (a) and (b) and (c) are all true</li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$\displaystyle \sum_{v \in V} \deg(v) = 2 \lvert E \rvert$"> sum<sub>v ∈ V</sub> °(v) = 2 | E |</span></li><li>Number of odd-degree vertices is even</li><li><span class="math math-inline" role="math" aria-label="$\lvert E \rvert \le \binom n2 = \dfrac{n(n-1)}2$">| E | ≤ binom n2 = (n(n-1))/(2)</span></li><li><span class="math math-inline" role="math" aria-label="$\lvert E(K_n) \rvert = \binom n2$">| E(K<sub>n</sub>) | = binom n2</span>, <span class="math math-inline" role="math" aria-label="$\deg(v) = n-1$">°(v) = n-1</span></li><li><span class="math math-inline" role="math" aria-label="$\lvert E \rvert = n-1$">| E | = n-1</span> for a tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices</li><li>Euler circuit: connected and all degrees even</li><li>Euler path: connected and exactly <span class="math math-inline" role="math" aria-label="\(0\)">0</span> or <span class="math math-inline" role="math" aria-label="\(2\)">2</span> odd-degree vertices</li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Using the handshaking lemma as a sufficient condition: an even degree sum is necessary, not sufficient, for a graph to exist.</li><li>Forgetting loops count twice toward a vertex&#x27;s degree.</li><li>Applying Dirac&#x27;s theorem to prove nonexistence; it only proves existence of a Hamilton circuit.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-graphs.html">Graphs</a></li><li>Cheatsheet: <a href="cheatsheet-graphs.html">Graphs</a></li><li>Question on the site: 01017 Discrete Mathematics E24 Exam, question 4</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

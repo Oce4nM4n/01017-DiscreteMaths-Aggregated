@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Counting cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Counting cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Counting cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Counting cheatsheet</h1>
+  </header>
+  <h1 id="counting-cheatsheet">Counting cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Sum rule</td>
+<td>sumprincippet</td>
+<td>Mutually exclusive alternatives: add the counts.</td>
+</tr>
+<tr>
+<td>Product rule</td>
+<td>produktprincippet</td>
+<td>Sequential independent choices: multiply the counts.</td>
+</tr>
+<tr>
+<td>Permutation</td>
+<td>en permutation</td>
+<td>Ordered selection of <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct from <span class="math math-inline" role="math" aria-label="$n$">n</span>: <span class="math math-inline" role="math" aria-label="$P(n,k)=n!/(n-k)!$">P(n,k)=n!/(n-k)!</span>.</td>
+</tr>
+<tr>
+<td>Combination</td>
+<td>en kombination</td>
+<td>Unordered selection of <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span>: <span class="math math-inline" role="math" aria-label="$\binom nk = n!/(k!(n-k)!)$">C(n,k) = n!/(k!(n-k)!)</span>.</td>
+</tr>
+<tr>
+<td>Circular permutation</td>
+<td>en cirkulær permutation</td>
+<td>Arrangements on a circle: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> (rotations identified).</td>
+</tr>
+<tr>
+<td>Necklace/bracelet</td>
+<td>halskede/armbånd</td>
+<td>Circular with reflections identified: <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>.</td>
+</tr>
+<tr>
+<td>Derangement</td>
+<td>en permutation uden faste pladser</td>
+<td>Permutation with no fixed points: <span class="math math-inline" role="math" aria-label="$D_n = n!\sum_{k=0}^n (-1)^k/k!$">D<sub>n</sub> = n!sum<sub>k=0</sub><sup>n</sup> (-1)<sup>k</sup>/k!</span>.</td>
+</tr>
+<tr>
+<td>Binomial coefficient</td>
+<td>et binomialkoefficient</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span>: ways to choose <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span>.</td>
+</tr>
+<tr>
+<td>Stirling numbers 2nd kind</td>
+<td>Stirling-tal 2. type</td>
+<td><span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span>: partitions of <span class="math math-inline" role="math" aria-label="$n$">n</span> labelled elements into <span class="math math-inline" role="math" aria-label="$k$">k</span> unordered nonempty blocks.</td>
+</tr>
+<tr>
+<td>Bell number</td>
+<td>Bells tal</td>
+<td><span class="math math-inline" role="math" aria-label="$B_n = \sum_{k=0}^n S(n,k)$">B<sub>n</sub> = sum<sub>k=0</sub><sup>n</sup> S(n,k)</span>: all set partitions of <span class="math math-inline" role="math" aria-label="$n$">n</span> elements.</td>
+</tr>
+<tr>
+<td>Integer partition</td>
+<td>en heltalspartition</td>
+<td>Writing <span class="math math-inline" role="math" aria-label="$n$">n</span> as sum of positive integers, order ignored.</td>
+</tr>
+<tr>
+<td>Bijection principle</td>
+<td>bijectionsprincippet</td>
+<td>Two finite sets have same size iff there is a bijection between them.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Sum rule</td>
+<td>Disjoint cases <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> total = sum of case counts</td>
+<td>&quot;Either/or&quot; with mutually exclusive options.</td>
+</tr>
+<tr>
+<td>Product rule</td>
+<td>Sequential independent choices <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> total = product</td>
+<td>Multi-step construction; split if later depends on earlier.</td>
+</tr>
+<tr>
+<td>Circular arrangements</td>
+<td><span class="math math-inline" role="math" aria-label="$n$">n</span> distinct objects on a circle <span class="math math-inline" role="math" aria-label="$\Rightarrow (n-1)!$">⇒ (n-1)!</span></td>
+<td>Fix one to break rotational symmetry.</td>
+</tr>
+<tr>
+<td>Reflections identified</td>
+<td><span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> on necklace <span class="math math-inline" role="math" aria-label="$\Rightarrow (n-1)!/2$">⇒ (n-1)!/2</span></td>
+<td>Each arrangement and mirror image are same.</td>
+</tr>
+<tr>
+<td>Derangements</td>
+<td><span class="math math-inline" role="math" aria-label="$D_n = n!\sum_{k=0}^n (-1)^k/k!$">D<sub>n</sub> = n!sum<sub>k=0</sub><sup>n</sup> (-1)<sup>k</sup>/k!</span></td>
+<td>Permutations with no fixed points (inclusion–exclusion).</td>
+</tr>
+<tr>
+<td>Subsets of <span class="math math-inline" role="math" aria-label="$n$">n</span>-set</td>
+<td><span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span></td>
+<td>Each element independently in/out.</td>
+</tr>
+<tr>
+<td>Functions <span class="math math-inline" role="math" aria-label="$A\to B$">A→ B</span></td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert B\rvert^{\lvert A\rvert}$">| B|<sup>| A|</sup></span></td>
+<td>Each domain element chooses any codomain element.</td>
+</tr>
+<tr>
+<td>Injective functions <span class="math math-inline" role="math" aria-label="$A\to B$">A→ B</span></td>
+<td><span class="math math-inline" role="math" aria-label="$P(\lvert B\rvert,\lvert A\rvert)$">P(| B|,| A|)</span> for <span class="math math-inline" role="math" aria-label="$\lvert A\rvert\le\lvert B\rvert$">| A|≤| B|</span></td>
+<td>Ordered choices without repetition.</td>
+</tr>
+<tr>
+<td>Choose-then-arrange</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk (k-1)!$">C(n,k) (k-1)!</span></td>
+<td>Choose <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span>, then seat circularly.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$n_1 n_2 \cdots n_m$">n<sub>1</sub> n<sub>2</sub> ⋯ n<sub>m</sub></span></td>
+<td>Product rule for <span class="math math-inline" role="math" aria-label="$m$">m</span> sequential choices.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N_1 + N_2 + \cdots + N_t$">N<sub>1</sub> + N<sub>2</sub> + ⋯ + N<sub>t</sub></span></td>
+<td>Sum rule for <span class="math math-inline" role="math" aria-label="$t$">t</span> mutually exclusive alternatives.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$P(n,k) = n!/(n-k)!$">P(n,k) = n!/(n-k)!</span></td>
+<td>Ordered selections of <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct from <span class="math math-inline" role="math" aria-label="$n$">n</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk = n!/(k!(n-k)!)$">C(n,k) = n!/(k!(n-k)!)</span></td>
+<td>Unordered selections of <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span></td>
+<td>Circular permutations (rotations identified).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span></td>
+<td>Circular with reflections identified (necklace).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span></td>
+<td>All subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span></td>
+<td>All functions from <span class="math math-inline" role="math" aria-label="$n$">n</span>-domain to <span class="math math-inline" role="math" aria-label="$m$">m</span>-codomain.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$P(m,n) = m!/(m-n)!$">P(m,n) = m!/(m-n)!</span> for <span class="math math-inline" role="math" aria-label="$m\ge n$">m≥ n</span></td>
+<td>Injective functions <span class="math math-inline" role="math" aria-label="$n\to m$">n→ m</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\frac{n!}{m_1! m_2! \cdots m_k!}$">(n!)/(m<sub>1</sub>! m<sub>2</sub>! ⋯ m<sub>k</sub>!)</span></td>
+<td>Arrangements with <span class="math math-inline" role="math" aria-label="$k$">k</span> types of indistinguishable objects.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$D_n = n!\sum_{k=0}^n (-1)^k/k!$">D<sub>n</sub> = n!sum<sub>k=0</sub><sup>n</sup> (-1)<sup>k</sup>/k!</span></td>
+<td>Derangements (no fixed points).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k}$">C(n+k-1,k)</span></td>
+<td>Multiset coefficient (stars and bars): <span class="math math-inline" role="math" aria-label="$k$">k</span> items from <span class="math math-inline" role="math" aria-label="$n$">n</span> types with repetition.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Choose model FIRST</strong>: Identify (1) ordered vs unordered, (2) repetition allowed?, (3) distinct vs identical objects, (4) restrictions.</li><li><strong>Sum vs product</strong>: &quot;Either A or B&quot; (mutually exclusive) <span class="math math-inline" role="math" aria-label="$\to$">→</span> ADD. &quot;First A then B&quot; (sequential) <span class="math math-inline" role="math" aria-label="$\to$">→</span> MULTIPLY. If later choices depend on earlier, SPLIT INTO CASES.</li><li><strong>Circular arrangements</strong>: Fix ONE object <span class="math math-inline" role="math" aria-label="$\to$">→</span> linear arrangements of remaining <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span>: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span>. For reflections identified (necklace): divide by 2 <span class="math math-inline" role="math" aria-label="$\to$">→</span> <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> (<span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>).</li><li><strong>Choose-then-arrange two-stage</strong>: <span class="math math-inline" role="math" aria-label="$\binom nk \cdot (k-1)!$">C(n,k) · (k-1)!</span> for choosing <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span> and seating circularly.</li><li><strong>Together as block</strong>: If <span class="math math-inline" role="math" aria-label="$r$">r</span> specific people must sit together, glue into 1 block <span class="math math-inline" role="math" aria-label="$\to$">→</span> <span class="math math-inline" role="math" aria-label="$(n-r+1-1)! = (n-r)!$">(n-r+1-1)! = (n-r)!</span> circular arrangements of blocks, times <span class="math math-inline" role="math" aria-label="$r!$">r!</span> internal orders.</li><li><strong>Derangements via inclusion–exclusion</strong>: <span class="math math-inline" role="math" aria-label="$D_n = n! - \binom n1(n-1)! + \binom n2(n-2)! - \cdots + (-1)^n$">D<sub>n</sub> = n! - binom n1(n-1)! + binom n2(n-2)! - ⋯ + (-1)<sup>n</sup></span>. Round <span class="math math-inline" role="math" aria-label="$n!/e$">n!/e</span> to nearest integer.</li><li><strong>Multiset / stars and bars</strong>: Number of solutions to <span class="math math-inline" role="math" aria-label="$x_1+\cdots+x_n=k$">x<sub>1</sub>+⋯+x<sub>n</sub>=k</span> with <span class="math math-inline" role="math" aria-label="$x_i\ge0$">x<sub>i</sub>ge0</span> is <span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k}$">C(n+k-1,k)</span>. With <span class="math math-inline" role="math" aria-label="$x_i\ge1$">x<sub>i</sub>ge1</span>: <span class="math math-inline" role="math" aria-label="$\binom{k-1}{n-1}$">C(k-1,n-1)</span>.</li><li><strong>Surjections by inclusion–exclusion</strong>: Onto functions <span class="math math-inline" role="math" aria-label="$m\to n$">m→ n</span>: <span class="math math-inline" role="math" aria-label="$\sum_{j=0}^n (-1)^j \binom nj (n-j)^m$">sum<sub>j=0</sub><sup>n</sup> (-1)<sup>j</sup> C(n,j) (n-j)<sup>m</sup></span>.</li><li><strong>Parity of subsets</strong>: For <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>, exactly <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> even-sized and <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> odd-sized subsets. Proof: toggle one fixed element.</li><li><strong>Calculator</strong>: <code>get_r_combinations(&quot;ABCD&quot;, 2)</code> for <span class="math math-inline" role="math" aria-label="$\binom42$">C(4,2)</span>; <code>get_r_permutations(&quot;ABCDE&quot;, 3)</code> for <span class="math math-inline" role="math" aria-label="$P(5,3)$">P(5,3)</span>; <code>circular_permutations(5)</code> returns 24; <code>circular_permutations_with_reflections(6)</code> returns 60.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Using <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> when order matters. &quot;President and vice-president&quot; is permutation; &quot;choose committee&quot; is combination.</li><li>Using <span class="math math-inline" role="math" aria-label="$P(n,k)$">P(n,k)</span> when order does not matter. Extra <span class="math math-inline" role="math" aria-label="$k!$">k!</span> counts each group repeatedly.</li><li>Applying product rule when alternatives are &quot;either/or&quot;. Mutually exclusive <span class="math math-inline" role="math" aria-label="$\to$">→</span> sum rule.</li><li>Forgetting later choices may depend on earlier. Split into cases instead of multiplying blindly.</li><li>Counting only <span class="math math-inline" role="math" aria-label="$\binom42\binom31$">C(4,2)C(3,1)</span> for &quot;at least two math students&quot;. Must also count the all-math case.</li><li>Dividing by wrong symmetry factor. Divide by <span class="math math-inline" role="math" aria-label="$k!$">k!</span> for unordered group of <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct objects.</li><li>Treating rotations as different in circular seating. Fix one object to remove rotations.</li><li>Assuming &quot;or&quot; is exclusive. In counting, &quot;or&quot; normally includes both.</li><li>Forgetting zero/one special case. Committee with exactly one chair needs separate counting.</li><li>Computing <span class="math math-inline" role="math" aria-label="$2^n-1$">2<sup>n</sup>-1</span> when empty subset is allowed. <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> includes it; subtract 1 only when empty excluded.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Committee</strong>: Choose 3 from 4 math + 3 other, at least 2 math.   Answer: <span class="math math-inline" role="math" aria-label="$\binom42\binom31 + \binom43\binom30 = 6\cdot3 + 4\cdot1 = 22$">C(4,2)C(3,1) + C(4,3)C(3,0) = 6cdot3 + 4cdot1 = 22</span>.</li><li><strong>Circular</strong>: 5 people at round table. How many seatings?   Answer: <span class="math math-inline" role="math" aria-label="$(5-1)! = 24$">(5-1)! = 24</span>.</li><li><strong>Necklace</strong>: 6 distinct beads, reflections identified.   Answer: <span class="math math-inline" role="math" aria-label="$(6-1)!/2 = 60$">(6-1)!/2 = 60</span>.</li><li><strong>Derangements</strong>: <span class="math math-inline" role="math" aria-label="$D_5 = ?$">D<sub>5</sub> = ?</span>   Answer: <span class="math math-inline" role="math" aria-label="$5!(1 - 1 + 1/2 - 1/6 + 1/24 - 1/120) = 120 - 120 + 60 - 20 + 5 - 1 = 44$">5!(1 - 1 + 1/2 - 1/6 + 1/24 - 1/120) = 120 - 120 + 60 - 20 + 5 - 1 = 44</span>.</li><li><strong>Calculator</strong>: <code>circular_permutations(5)</code> returns 24; <code>derangements_count(5)</code> returns 44.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">&lt;code&gt;/topics/counting/&lt;/code&gt;</a></li><li>Guide: <a href="guide-circular-seating.html">&lt;code&gt;/guides/circular-seating/&lt;/code&gt;</a></li><li>Guide: <a href="guide-partitions-in-combinatorics.html">&lt;code&gt;/guides/partitions-in-combinatorics/&lt;/code&gt;</a></li><li>Guide: <a href="guide-restricted-permutations.html">&lt;code&gt;/guides/restricted-permutations/&lt;/code&gt;</a></li><li>Guide: <a href="guide-odd-even-subsets.html">&lt;code&gt;/guides/odd-even-subsets/&lt;/code&gt;</a></li><li>Topic: <a href="topic-binomial-theorem.html">&lt;code&gt;/topics/binomial-theorem/&lt;/code&gt;</a></li><li>Topic: <a href="topic-inclusion-exclusion.html">&lt;code&gt;/topics/inclusion-exclusion/&lt;/code&gt;</a></li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

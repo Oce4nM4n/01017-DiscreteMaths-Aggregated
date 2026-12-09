@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 25 (Q25).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 25 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 25</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 25</h1>
+    <p class="question-ref no-print">Guides Q25 — <a href="exam-e20.html#e20-q25">E20 · Q25</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e20-exam-question-25">Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 25</h1>
+<p><strong>Question id:</strong> e20-q25 <strong>Topic:</strong> sets <strong>Exam:</strong> 01017 Discrete Mathematics E20 Exam <strong>Worked solution in one line:</strong> 5</p>
+<h2 id="the-question">The question</h2>
+<p>(Arrange the sentences of the proof of <span class="math math-inline" role="math" aria-label="$A \cap (B - C) \subseteq (A \cap B) - (A \cap C)$">A ∩ (B - C) ⊆ (A ∩ B) - (A ∩ C)</span> in the correct order.) Det betyder at <span class="math math-inline" role="math" aria-label="$x \in (A \cap B) - (A \cap C)$">x ∈ (A ∩ B) - (A ∩ C)</span>.</p>
+<h3 id="options">Options</h3>
+<ul><li>1</li><li>2</li><li>3</li><li>4</li><li>5 <strong>(correct)</strong></li><li>6</li></ul>
+<h2 id="strategy">Strategy</h2>
+<p>This is a sets question. Translate the claim into membership logic using <span class="math math-inline" role="math" aria-label="\(A \subseteq B \iff \forall x\, (x \in A \Rightarrow x \in B)\)">A ⊆ B ⟺ ∀ x  (x ∈ A ⇒ x ∈ B)</span> and prove equality by mutual inclusion, or compute unions/intersections/complements directly. The plan is to unwind the definitions and arrive at 5.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>Having <span class="math math-inline" role="math" aria-label="$x \in A \cap B$">x ∈ A ∩ B</span> and <span class="math math-inline" role="math" aria-label="$x \notin A \cap C$">x ∉ A ∩ C</span> is exactly the definition of <span class="math math-inline" role="math" aria-label="$x \in (A \cap B) - (A \cap C)$">x ∈ (A ∩ B) - (A ∩ C)</span>.</li><li>This is the definition of set difference applied to the two sets derived above.</li><li>Hence this sentence is number 5.</li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$A \cup B = \{x : x \in A \text{ or } x \in B\}$">A ∪ B = {x : x ∈ A  or  x ∈ B}</span></li><li><span class="math math-inline" role="math" aria-label="$A \cap B = \{x : x \in A \text{ and } x \in B\}$">A ∩ B = {x : x ∈ A  and  x ∈ B}</span></li><li><span class="math math-inline" role="math" aria-label="$A \setminus B = \{x : x \in A \text{ and } x \notin B\}$">A ∖ B = {x : x ∈ A  and  x ∉ B}</span></li><li><span class="math math-inline" role="math" aria-label="$A \subseteq B \iff \forall x\, (x \in A \Rightarrow x \in B)$">A ⊆ B ⟺ ∀ x  (x ∈ A ⇒ x ∈ B)</span></li><li><span class="math math-inline" role="math" aria-label="$A = B \iff \forall x\, (x \in A \leftrightarrow x \in B)$">A = B ⟺ ∀ x  (x ∈ A ↔ x ∈ B)</span></li><li><span class="math math-inline" role="math" aria-label="$\overline{A \cap B} = \overline A \cup \overline B$">A ∩ B = overline A ∪ overline B</span></li><li><span class="math math-inline" role="math" aria-label="$\lvert \mathcal P(A) \rvert = 2^{\lvert A \rvert}$">| mathcal P(A) | = 2<sup>| A |</sup></span></li><li><span class="math math-inline" role="math" aria-label="$\lvert A \times B \rvert = \lvert A \rvert \lvert B \rvert$">| A × B | = | A | | B |</span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Confusing an element with a subset: <span class="math math-inline" role="math" aria-label="\(x \in A\)">x ∈ A</span> is not the same as <span class="math math-inline" role="math" aria-label="\(\{x\} \subseteq A\)">{x} ⊆ A</span>.</li><li>Mixing up <span class="math math-inline" role="math" aria-label="\(\emptyset\)">∅</span> and <span class="math math-inline" role="math" aria-label="\(\{\emptyset\}\)">{∅}</span>: the latter contains one element (the empty set).</li><li>Assuming set difference is symmetric: <span class="math math-inline" role="math" aria-label="\(A \setminus B \ne B \setminus A\)">A ∖ B ≠ B ∖ A</span> in general.</li><li>Forgetting that set equality requires both inclusions (<span class="math math-inline" role="math" aria-label="\(A \subseteq B\)">A ⊆ B</span> and <span class="math math-inline" role="math" aria-label="\(B \subseteq A\)">B ⊆ A</span>).</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-sets.html">Sets</a></li><li>Cheatsheet: <a href="cheatsheet-sets.html">Sets</a></li><li>Question on the site: 01017 Discrete Mathematics E20 Exam, question 25</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

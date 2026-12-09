@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 18 (Q18).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 18 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 18</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 18</h1>
+    <p class="question-ref no-print">Guides Q18 — <a href="exam-e19.html#e19-q18">E19 · Q18</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-18">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 18</h1>
+<p><strong>Question id:</strong> e19-q18 <strong>Topic:</strong> induction-and-recursion <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$f(n) = \frac{n}{n+1}$">f(n) = (n)/(n+1)</span></p>
+<h2 id="the-question">The question</h2>
+<p>Før et induktionsbevis for at <span class="math math-inline" role="math" aria-label="$f(n) = \frac{n}{n+1}$">f(n) = (n)/(n+1)</span>, for <span class="math math-inline" role="math" aria-label="$n = 1, 2, 3, \ldots$">n = 1, 2, 3, …</span>.</p>
+<h2 id="strategy">Strategy</h2>
+<p>This is an induction/recursion question. Prove the base case <span class="math math-inline" role="math" aria-label="\(P(b)\)">P(b)</span>, assume <span class="math math-inline" role="math" aria-label="\(P(k)\)">P(k)</span> for an arbitrary fixed <span class="math math-inline" role="math" aria-label="\(k \ge b\)">k ≥ b</span>, derive <span class="math math-inline" role="math" aria-label="\(P(k+1)\)">P(k+1)</span> with the relevant summation or recurrence identity, and conclude <span class="math math-inline" role="math" aria-label="\(\forall n \ge b\, P(n)\)">∀ n ≥ b  P(n)</span>. The result is <span class="math math-inline" role="math" aria-label="$f(n) = \frac{n}{n+1}$">f(n) = (n)/(n+1)</span>.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>Induction proving f(n) = n/(n+1).</li><li>Base n = 1: f(1) = 1/2 = 1/(1+1). Holds.</li><li>Hypothesis: f(n) = n/(n+1).</li><li>Step: f(n+1) = f(n) + <span class="math math-inline" role="math" aria-label="$\frac{1}{(n+1)(n+2)}$">(1)/((n+1)(n+2))</span> = <span class="math math-inline" role="math" aria-label="$\frac{n}{n+1}$">(n)/(n+1)</span> + <span class="math math-inline" role="math" aria-label="$\frac{1}{(n+1)(n+2)}$">(1)/((n+1)(n+2))</span> = <span class="math math-inline" role="math" aria-label="$\frac{n(n+2)+1}{(n+1)(n+2)}$">(n(n+2)+1)/((n+1)(n+2))</span> = <span class="math math-inline" role="math" aria-label="$\frac{(n+1)^2}{(n+1)(n+2)}$">((n+1)<sup>2</sup>)/((n+1)(n+2))</span> = <span class="math math-inline" role="math" aria-label="$\frac{n+1}{n+2}$">(n+1)/(n+2)</span>.</li><li>By induction, f(n) = n/(n+1) for all n.</li><li>Final answer: <span class="math math-inline" role="math" aria-label="$f(n) = \frac{n}{n+1}$">f(n) = (n)/(n+1)</span></li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$[P(b) \land \forall k \ge b\, (P(k) \Rightarrow P(k+1))] \Rightarrow \forall n \ge b\, P(n)$">[P(b) ∧ ∀ k ≥ b  (P(k) ⇒ P(k+1))] ⇒ ∀ n ≥ b  P(n)</span></li><li><span class="math math-inline" role="math" aria-label="$P(k) \Rightarrow P(k+1)$">P(k) ⇒ P(k+1)</span></li><li><span class="math math-inline" role="math" aria-label="$\displaystyle \sum_{k=1}^{n} k = \frac{n(n+1)}2$"> sum<sub>k=1</sub><sup>n</sup> k = (n(n+1))/(2)</span></li><li><span class="math math-inline" role="math" aria-label="$\displaystyle \sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}6$"> sum<sub>k=1</sub><sup>n</sup> k<sup>2</sup> = (n(n+1)(2n+1))/(6)</span></li><li><span class="math math-inline" role="math" aria-label="$\displaystyle \sum_{k=0}^{n} r^k = \frac{r^{n+1}-1}{r-1}$"> sum<sub>k=0</sub><sup>n</sup> r<sup>k</sup> = (r<sup>n+1</sup>-1)/(r-1)</span> for <span class="math math-inline" role="math" aria-label="$r \ne 1$">r ≠ 1</span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Using the wrong base case; the base must match the smallest claimed <span class="math math-inline" role="math" aria-label="\(n\)">n</span>.</li><li>Assuming <span class="math math-inline" role="math" aria-label="\(P(k+1)\)">P(k+1)</span> (what you must prove) instead of deriving it from <span class="math math-inline" role="math" aria-label="\(P(k)\)">P(k)</span>.</li><li>Skipping the algebra that connects the inductive hypothesis to the inductive step.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li>Cheatsheet: <a href="cheatsheet-induction-and-recursion.html">Induction and Recursion</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 18</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

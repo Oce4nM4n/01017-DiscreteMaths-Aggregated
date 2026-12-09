@@ -9,6 +9,7 @@ from discrete_tools import (
     bipartite_degree_check,
     check_totient_options,
     classify_function_finite,
+    mod_inverse,
     classify_linear_function_descriptor,
     classify_relation,
     coefficient_matches_options,
@@ -49,6 +50,57 @@ from discrete_tools import (
     subset_parity_counts_1_to_n,
     tautology_checker,
     totient_prime_product,
+    transitive_closure,
+    truth_table_logic,
+    valid_argument,
+    # Additional new functions needed by notebooks
+    complement_graph,
+    complete_graph,
+    cycle_graph,
+    degree_sequence,
+    eulerian_type,
+    handshake_lemma_holds,
+    prime_factorization,
+    euler_totient,
+    polynomial_divide,
+    polynomial_roots,
+    remainder_theorem,
+    factor_theorem_check,
+    lagrange_interpolation,
+    relation_matrix,
+    reflexive_closure,
+    symmetric_closure,
+    equivalence_classes,
+    hasse_edges,
+    cartesian_product,
+    image_of,
+    preimage_of,
+    compose_functions,
+    binomial_expansion_terms,
+    binomial_term_coefficient,
+    binomial_theorem_check,
+    pascal_row,
+    fibonacci,
+    summation_identity_check,
+    verify_identity,
+    linear_recurrence,
+    stars_and_bars,
+    stars_and_bars_positive,
+    pigeonhole_min_boxes,
+    multinomial_coefficient,
+    permutations_with_repetition,
+    permutations_count_r,
+    derangements_inclusion_exclusion,
+    is_connected,
+    inclusion_exclusion_union,
+    onto_functions_count,
+    is_contradiction,
+    is_contingency,
+    logical_equivalence,
+    power_set,
+    linear_congruence_steps,
+    crt_general,
+    mod_power,
 )
 
 x, y = symbols("x y")
@@ -96,6 +148,27 @@ def test_totient_prime_product_invalid():
         totient_prime_product(4, 6)
     with pytest.raises(ValueError):
         totient_prime_product(5, 3)  # p > q
+
+
+def test_mod_inverse_exists():
+    assert mod_inverse(3, 8) == 3      # 3*3 = 9 ≡ 1 mod 8
+    assert mod_inverse(5, 8) == 5      # 5*5 = 25 ≡ 1 mod 8
+    assert mod_inverse(5, 6) == 5      # 5*5 = 25 ≡ 1 mod 6
+    assert mod_inverse(1, 7) == 1
+    assert mod_inverse(2, 7) == 4      # 2*4 = 8 ≡ 1 mod 7
+
+
+def test_mod_inverse_none():
+    assert mod_inverse(4, 8) is None   # gcd(4,8) = 4
+    assert mod_inverse(2, 6) is None   # gcd(2,6) = 2
+    assert mod_inverse(0, 6) is None   # gcd(0,6) = 6
+
+
+def test_mod_inverse_invalid_modulus():
+    with pytest.raises(ValueError):
+        mod_inverse(3, 0)
+    with pytest.raises(ValueError):
+        mod_inverse(3, -5)
 
 
 def test_check_totient_options():
@@ -521,3 +594,1385 @@ def test_seating_two_tables_no_lr_distinction():
 def test_seating_invalid_n():
     with pytest.raises(ValueError):
         seating_count_two_tables(0)
+
+
+# Inclusion-exclusion and Cantor-Schroeder-Bernstein helpers
+def test_inclusion_exclusion_count():
+    import discrete_tools
+
+    count_union = getattr(discrete_tools, "inclusion_exclusion_count", None)
+    assert callable(count_union), "inclusion_exclusion_count is missing"
+
+    a = {1, 2, 3}
+    b = {3, 4}
+    c = {4, 5}
+    assert count_union([a, b, c]) == 5
+    assert count_union([]) == 0
+
+
+def test_cantor_schroeder_bernstein_bijection():
+    import discrete_tools
+
+    build_bijection = getattr(
+        discrete_tools, "cantor_schroeder_bernstein_bijection", None
+    )
+    assert callable(build_bijection), (
+        "cantor_schroeder_bernstein_bijection is missing"
+    )
+
+    a = {1, 2, 3}
+    b = {4, 5, 6}
+    f = {1: 4, 2: 5, 3: 6}
+    g = {4: 2, 5: 3, 6: 1}
+
+    h = build_bijection(a, b, f, g)
+    assert set(h) == a
+    assert set(h.values()) == b
+    assert len(h) == len(a)
+
+
+def test_cantor_schroeder_bernstein_rejects_non_injections():
+    import discrete_tools
+
+    build_bijection = getattr(
+        discrete_tools, "cantor_schroeder_bernstein_bijection", None
+    )
+    assert callable(build_bijection), (
+        "cantor_schroeder_bernstein_bijection is missing"
+    )
+
+    a = {1, 2, 3}
+    b = {4, 5, 6}
+    bad_f = {1: 4, 2: 4, 3: 6}
+    good_g = {4: 2, 5: 3, 6: 1}
+    with pytest.raises(ValueError):
+        build_bijection(a, b, bad_f, good_g)
+
+
+# Linear congruence solver
+def test_solve_linear_congruence():
+    import discrete_tools
+
+    solve_linear_congruence = getattr(discrete_tools, "solve_linear_congruence", None)
+    assert callable(solve_linear_congruence), "solve_linear_congruence is missing"
+
+    assert solve_linear_congruence(6, 3, 27) == (5, 9)
+    assert solve_linear_congruence(3, 4, 5) == (3, 5)
+    assert solve_linear_congruence(5, 1, 27) == (11, 27)
+    assert solve_linear_congruence(6, 4, 27) is None
+    assert solve_linear_congruence(0, 9, 3) == (0, 1)
+
+    with pytest.raises(ValueError):
+        solve_linear_congruence(2, 1, 0)
+
+
+# ---------------------------------------------------------------------------
+# Circular arrangements
+# ---------------------------------------------------------------------------
+
+
+def test_circular_permutations():
+    from discrete_tools import circular_permutations
+
+    assert circular_permutations(1) == 1
+    assert circular_permutations(2) == 1
+    assert circular_permutations(3) == 2
+    assert circular_permutations(4) == 6
+    assert circular_permutations(5) == 24
+    assert circular_permutations(6) == 120
+
+    with pytest.raises(ValueError):
+        circular_permutations(-1)
+
+
+def test_circular_permutations_with_reflections():
+    from discrete_tools import circular_permutations_with_reflections
+
+    assert circular_permutations_with_reflections(3) == 1
+    assert circular_permutations_with_reflections(4) == 3
+    assert circular_permutations_with_reflections(5) == 12
+    assert circular_permutations_with_reflections(2) == 1
+
+
+def test_circular_seating_with_gap():
+    from discrete_tools import circular_seating_with_gap
+
+    assert circular_seating_with_gap(4, 0) == 6
+    assert circular_seating_with_gap(5, 1) == 24
+    assert circular_seating_with_gap(3, 1) == 2
+
+
+# ---------------------------------------------------------------------------
+# Partitions
+# ---------------------------------------------------------------------------
+
+
+def test_integer_partitions():
+    from discrete_tools import integer_partitions
+
+    assert integer_partitions(4) == [[4], [3, 1], [2, 2], [2, 1, 1], [1, 1, 1, 1]]
+    assert integer_partitions(0) == [[]]
+    assert len(integer_partitions(7)) == 15
+
+    with pytest.raises(ValueError):
+        integer_partitions(-1)
+
+
+def test_integer_partition_count():
+    from discrete_tools import integer_partition_count
+
+    assert [integer_partition_count(n) for n in range(8)] == [1, 1, 2, 3, 5, 7, 11, 15]
+
+
+def test_partition_of_n_into_k_parts():
+    from discrete_tools import partition_of_n_into_k_parts
+
+    assert partition_of_n_into_k_parts(5, 2) == [[4, 1], [3, 2]]
+    assert partition_of_n_into_k_parts(5, 1) == [[5]]
+    assert partition_of_n_into_k_parts(5, 5) == [[1, 1, 1, 1, 1]]
+
+
+def test_set_partitions_count():
+    from discrete_tools import set_partitions_count
+
+    assert set_partitions_count(4, 2) == 7
+    assert set_partitions_count(4, 1) == 1
+    assert set_partitions_count(4, 4) == 1
+    assert set_partitions_count(4, 5) == 0
+    assert set_partitions_count(0, 0) == 1
+    assert set_partitions_count(3, 2) == 3
+
+
+def test_set_partitions_enumeration():
+    from discrete_tools import set_partitions
+
+    partitions = set_partitions(3, 2)
+    assert len(partitions) == 3
+    assert [[0, 1], [2]] in partitions
+    assert [[0, 2], [1]] in partitions
+    assert [[0], [1, 2]] in partitions
+
+
+# ---------------------------------------------------------------------------
+# Pigeonhole
+# ---------------------------------------------------------------------------
+
+
+def test_pigeonhole_minimum_draws():
+    from discrete_tools import pigeonhole_minimum_draws
+
+    assert pigeonhole_minimum_draws(10, 3) == 8
+    assert pigeonhole_minimum_draws(5, 5) == 1
+    assert pigeonhole_minimum_draws(3, 10) == 0
+
+    with pytest.raises(ValueError):
+        pigeonhole_minimum_draws(3, 0)
+
+
+def test_pigeonhole_minimum_holes():
+    from discrete_tools import pigeonhole_minimum_holes
+
+    assert pigeonhole_minimum_holes(6) == 5
+    assert pigeonhole_minimum_holes(1) == 1
+
+
+# ---------------------------------------------------------------------------
+# Graphs
+# ---------------------------------------------------------------------------
+
+
+def test_degree_sequence_is_graphical():
+    from discrete_tools import degree_sequence_is_graphical
+
+    assert degree_sequence_is_graphical([2, 2, 2]) is True
+    assert degree_sequence_is_graphical([1, 1, 1, 1]) is True
+    assert degree_sequence_is_graphical([3, 3, 2, 2]) is True
+    assert degree_sequence_is_graphical([3, 3, 3, 1]) is False
+    assert degree_sequence_is_graphical([1, 1, 1]) is False
+    assert degree_sequence_is_graphical([4, 1, 1]) is False
+
+
+def test_graph_euler_trail_conditions():
+    from discrete_tools import graph_euler_trail_conditions
+
+    circuit = graph_euler_trail_conditions([2, 2, 2, 2])
+    assert circuit["odd_vertices"] == 0
+    assert circuit["euler_circuit"] is True
+    assert circuit["euler_trail"] is True
+
+    path = graph_euler_trail_conditions([1, 1, 2, 2])
+    assert path["odd_vertices"] == 2
+    assert path["euler_circuit"] is False
+    assert path["euler_trail"] is True
+
+    neither = graph_euler_trail_conditions([1, 1, 1, 1])
+    assert neither["euler_trail"] is False
+
+
+def test_graph_has_hamiltonian_cycle():
+    from discrete_tools import graph_has_hamiltonian_cycle
+
+    triangle = [[0, 1, 1], [1, 0, 1], [1, 1, 0]]
+    assert graph_has_hamiltonian_cycle(triangle) is True
+
+    path_graph = [[0, 1, 0], [1, 0, 1], [0, 1, 0]]
+    assert graph_has_hamiltonian_cycle(path_graph) is False
+
+
+def test_graph_edge_count():
+    from discrete_tools import graph_edge_count
+
+    assert graph_edge_count([2, 2, 2, 2]) == 4
+    assert graph_edge_count([3, 3, 3, 3]) == 6
+
+
+def test_complete_graph_info():
+    from discrete_tools import complete_graph_info
+
+    assert complete_graph_info(8) == {"vertices": 8, "edges": 28, "degree": 7}
+    assert complete_graph_info(1) == {"vertices": 1, "edges": 0, "degree": 0}
+
+
+# ---------------------------------------------------------------------------
+# Logic
+# ---------------------------------------------------------------------------
+
+
+def test_logic_truth_table():
+    from discrete_tools import logic_truth_table
+
+    table = logic_truth_table("(p & q) | ~p", ["p", "q"])
+    assert len(table) == 4
+    assert table[0]["result"] is True
+    assert table[2]["result"] is False
+
+    contradiction = logic_truth_table("p & ~p", ["p"])
+    assert all(row["result"] is False for row in contradiction)
+
+    with pytest.raises(ValueError):
+        logic_truth_table("p", [])
+
+
+def test_logic_evaluate():
+    from discrete_tools import logic_evaluate
+
+    assert logic_evaluate("(p & q) | ~p", {"p": False, "q": False}) is True
+    assert logic_evaluate("(p & q) | ~p", {"p": True, "q": False}) is False
+
+
+# ---------------------------------------------------------------------------
+# Induction and recursion
+# ---------------------------------------------------------------------------
+
+
+def test_recursion_evaluate():
+    from discrete_tools import recursion_evaluate
+
+    def fib(value, rec):
+        if value < 2:
+            return value
+        return rec(value - 1) + rec(value - 2)
+
+    assert recursion_evaluate(fib, 10) == 55
+    assert recursion_evaluate(fib, 0) == 0
+
+    def factorial(value, rec):
+        if value <= 1:
+            return 1
+        return value * rec(value - 1)
+
+    assert recursion_evaluate(factorial, 5) == 120
+
+    with pytest.raises(ValueError):
+        recursion_evaluate(fib, -1)
+
+
+def test_induction_base_and_step():
+    from discrete_tools import induction_base_and_step
+
+    result = induction_base_and_step(lambda n: 1, 5)
+    assert result["is_constant"] is True
+    assert result["constant_value"] == 1
+
+    varying = induction_base_and_step(lambda n: n * (n + 1) // 2, 4)
+    assert varying["is_constant"] is False
+    assert varying["values"] == [0, 1, 3, 6, 10]
+
+
+def test_sum_of_powers():
+    from discrete_tools import sum_of_powers
+
+    assert sum_of_powers(4, 1) == 10
+    assert sum_of_powers(3, 2) == 14
+    assert sum_of_powers(3, 0) == 3
+
+
+def test_binomial_coefficient():
+    from discrete_tools import binomial_coefficient
+
+    assert binomial_coefficient(10, 5) == 252
+    assert binomial_coefficient(5, 0) == 1
+    assert binomial_coefficient(5, 6) == 0
+
+
+def test_binomial_expansion_coefficients():
+    from discrete_tools import binomial_expansion_coefficients
+
+    assert binomial_expansion_coefficients(4) == [1, 4, 6, 4, 1]
+    assert binomial_expansion_coefficients(0) == [1]
+
+
+def test_combinations_count():
+    from discrete_tools import combinations_count
+
+    assert combinations_count(10, 5) == 252
+    assert combinations_count(96, 2) == 4560
+    assert combinations_count(5, 0) == 1
+    assert combinations_count(5, 6) == 0
+
+    with pytest.raises(ValueError):
+        combinations_count(-1, 2)
+
+
+def test_permutations_count():
+    from discrete_tools import permutations_count
+
+    assert permutations_count(5, 2) == 20
+    assert permutations_count(4, 4) == 24
+    assert permutations_count(4, 5) == 0
+
+
+def test_mod_inverse():
+    from discrete_tools import mod_inverse
+
+    assert mod_inverse(3, 17) == 6
+    assert mod_inverse(6, 17) == 3
+    assert mod_inverse(7, 17) == 5
+    assert mod_inverse(8, 17) == 15
+    assert mod_inverse(2, 4) is None
+
+    with pytest.raises(ValueError):
+        mod_inverse(3, 0)
+
+
+# ---------------------------------------------------------------------------
+# Binomial and Combinatorial Calculators (New Functions)
+# ---------------------------------------------------------------------------
+
+
+def test_binomial_simplify():
+    from discrete_tools import binomial_simplify
+
+    # Basic case
+    result = binomial_simplify(5, 2)
+    assert result["value"] == 10
+    assert result["defined"] is True
+    assert result["symmetry"] is True
+    assert result["factorial_form"] == "5! / (2! * 3!)"
+    assert "5 * 4" in result["product_form"]
+
+    # Edge case k=0
+    result = binomial_simplify(5, 0)
+    assert result["value"] == 1
+    assert result["defined"] is True
+    assert result["product_form"] == "1 (empty product)"
+
+    # Edge case k=n
+    result = binomial_simplify(5, 5)
+    assert result["value"] == 1
+    assert result["defined"] is True
+
+    # k > n -> 0
+    result = binomial_simplify(5, 6)
+    assert result["value"] == 0
+    assert result["defined"] is False
+
+    # k < 0 -> 0
+    result = binomial_simplify(5, -1)
+    assert result["value"] == 0
+    assert result["defined"] is False
+
+    # n=0
+    result = binomial_simplify(0, 0)
+    assert result["value"] == 1
+    assert result["defined"] is True
+
+    with pytest.raises(ValueError):
+        binomial_simplify(-1, 2)
+
+
+def test_binomial_expansion():
+    from discrete_tools import binomial_expansion
+
+    # (x+y)^3
+    result = binomial_expansion(3)
+    assert result["value"] == 8  # (1+1)^3
+    assert result["coefficients"] == [1, 3, 3, 1]
+    assert len(result["terms"]) == 4
+    assert result["terms"][0]["coefficient"] == 1
+    assert result["terms"][1]["coefficient"] == 3
+    assert result["terms"][2]["coefficient"] == 3
+    assert result["terms"][3]["coefficient"] == 1
+
+    # Custom x, y
+    result = binomial_expansion(2, x=2, y=3)
+    assert result["value"] == 25  # (2+3)^2
+
+    # n=0
+    result = binomial_expansion(0)
+    assert result["value"] == 1
+    assert result["coefficients"] == [1]
+
+    with pytest.raises(ValueError):
+        binomial_expansion(-1)
+
+
+def test_binomial_identity_check():
+    from discrete_tools import binomial_identity_check
+
+    # Standard Vandermonde: C(3+4, 2) = C(3,0)C(4,2) + C(3,1)C(4,1) + C(3,2)C(4,0)
+    result = binomial_identity_check(3, 4, 2)
+    assert result["form_a_sum"] == 21  # C(7,2) = 21
+    assert result["form_b_sum"] == 21
+    assert result["right_side"] == 21
+    assert result["form_a_matches"] is True
+    assert result["form_b_matches"] is True
+    assert result["lower_limit_a"] == -1  # r - min(n,m) = 2 - 3 = -1
+
+    # r > n+m
+    result = binomial_identity_check(2, 2, 5)
+    assert result["right_side"] == 0
+    assert result["form_a_matches"] is True
+    assert result["form_b_matches"] is True
+
+    with pytest.raises(ValueError):
+        binomial_identity_check(-1, 2, 3)
+
+
+def test_multiset_coefficient():
+    from discrete_tools import multiset_coefficient
+
+    # Choose 3 from 2 types with repetition: C(2+3-1, 3) = C(4,3) = 4
+    result = multiset_coefficient(2, 3)
+    assert result["value"] == 4
+    assert "C(2 + 3 - 1, 3)" in result["closed_form"]
+
+    # n=0, k=0
+    result = multiset_coefficient(0, 0)
+    assert result["value"] == 1
+
+    # n=0, k>0
+    result = multiset_coefficient(0, 3)
+    assert result["value"] == 0
+
+    with pytest.raises(ValueError):
+        multiset_coefficient(-1, 2)
+
+
+def test_hockey_stick():
+    from discrete_tools import hockey_stick
+
+    # sum_{i=2}^4 C(i,2) = C(2,2)+C(3,2)+C(4,2) = 1+3+6 = 10 = C(5,3)
+    result = hockey_stick(4, 2)
+    assert result["sum"] == 10
+    assert result["closed_form"] == 10
+    assert result["agrees"] is True
+
+    # r > n -> empty sum = 0
+    result = hockey_stick(3, 5)
+    assert result["sum"] == 0
+    assert result["closed_form"] == 0
+    assert result["agrees"] is True
+
+    # r = n
+    result = hockey_stick(5, 5)
+    assert result["sum"] == 1  # C(5,5) = 1
+    assert result["closed_form"] == 1  # C(6,6) = 1
+    assert result["agrees"] is True
+
+    with pytest.raises(ValueError):
+        hockey_stick(-1, 2)
+
+
+def test_binom_row():
+    from discrete_tools import binom_row
+
+    assert binom_row(0) == [1]
+    assert binom_row(1) == [1, 1]
+    assert binom_row(4) == [1, 4, 6, 4, 1]
+    assert binom_row(5) == [1, 5, 10, 10, 5, 1]
+
+    with pytest.raises(ValueError):
+        binom_row(-1)
+
+
+def test_choose_arrange_breakdown():
+    from discrete_tools import choose_arrange_breakdown
+
+    # n=5, k=2, r=2: C(5,2)*P(2,2) = 10*2 = 20 = 5!/(3!*0!) = 20
+    result = choose_arrange_breakdown(5, 2, 2)
+    assert result["choose"] == 10
+    assert result["arrange"] == 2
+    assert result["product"] == 20
+    assert result["factorial_ratio"] == 20
+
+    # r < k: arrange r of the k chosen -> P(k,r) = k!/(k-r)!
+    result = choose_arrange_breakdown(5, 2, 1)
+    assert result["choose"] == 10
+    assert result["arrange"] == 2  # P(2,1)
+    assert result["product"] == 20
+    assert result["factorial_ratio"] == 20  # 5!/(3!*1!) = 20
+
+    result = choose_arrange_breakdown(10, 3, 2)
+    assert result["choose"] == 120
+    assert result["arrange"] == 6  # P(3,2)
+    assert result["product"] == 720
+    assert result["factorial_ratio"] == 720  # 10!/(7!*1!) = 720
+
+    # r > k is not meaningful: no arrangements
+    result = choose_arrange_breakdown(5, 2, 3)
+    assert result["choose"] == 10
+    assert result["arrange"] == 0
+    assert result["product"] == 0
+    assert result["factorial_ratio"] is None
+
+    # k > n -> 0
+    result = choose_arrange_breakdown(3, 5, 2)
+    assert result["choose"] == 0
+    assert result["product"] == 0
+
+    with pytest.raises(ValueError):
+        choose_arrange_breakdown(-1, 2, 2)
+
+
+def test_circular_permutation_count():
+    from discrete_tools import circular_permutation_count
+
+    # rotations identical, left/right distinguished -> (n-1)!
+    result = circular_permutation_count(5, distinguish_left_right=True, rotations_identical=True)
+    assert result["value"] == 24  # 4!
+    assert result["formula"] == "(n-1)!"
+    assert "Rotations identical, left/right distinguished" in result["convention"]
+
+    # rotations identical, left/right NOT distinguished -> (n-1)!/2
+    result = circular_permutation_count(5, distinguish_left_right=False, rotations_identical=True)
+    assert result["value"] == 12  # 4!/2
+    assert result["formula"] == "(n-1)!/2"
+    assert "reflections also identical" in result["convention"]
+
+    # rotations NOT identical -> n!
+    result = circular_permutation_count(5, distinguish_left_right=True, rotations_identical=False)
+    assert result["value"] == 120  # 5!
+    assert result["formula"] == "n!"
+    assert "Seats are fixed/labeled" in result["convention"]
+
+    # n=1
+    result = circular_permutation_count(1)
+    assert result["value"] == 1
+
+    # n=0
+    result = circular_permutation_count(0)
+    assert result["value"] == 1
+
+    # n=2 edge cases
+    result = circular_permutation_count(2, distinguish_left_right=False, rotations_identical=True)
+    assert result["value"] == 1
+
+    with pytest.raises(ValueError):
+        circular_permutation_count(-1)
+
+
+def test_surjection_count():
+    from discrete_tools import surjection_count
+
+    # n=3, k=2: 2! * S(3,2) = 2 * 3 = 6
+    result = surjection_count(3, 2)
+    assert result["inclusion_exclusion"] == 6
+    assert result["stirling_sum"] == 6
+    assert result["value"] == 6
+    assert result["agrees"] is True
+
+    # n=4, k=2: 2! * S(4,2) = 2 * 7 = 14
+    result = surjection_count(4, 2)
+    assert result["value"] == 14
+    assert result["agrees"] is True
+
+    # k > n -> 0
+    result = surjection_count(2, 5)
+    assert result["value"] == 0
+    assert result["agrees"] is True
+
+    # k = 0
+    result = surjection_count(0, 0)
+    assert result["value"] == 1
+    result = surjection_count(3, 0)
+    assert result["value"] == 0
+
+    with pytest.raises(ValueError):
+        surjection_count(-1, 2)
+
+
+def test_derangement_count():
+    from discrete_tools import derangement_count
+
+    # D(4) = 9
+    result = derangement_count(4)
+    assert result["inclusion_exclusion"] == 9
+    assert result["recursive"] == 9
+    assert result["value"] == 9
+    assert result["agrees"] is True
+
+    # D(5) = 44
+    result = derangement_count(5)
+    assert result["value"] == 44
+
+    # D(0) = 1
+    result = derangement_count(0)
+    assert result["value"] == 1
+
+    # D(1) = 0
+    result = derangement_count(1)
+    assert result["value"] == 0
+
+    with pytest.raises(ValueError):
+        derangement_count(-1)
+
+
+def test_binomial_example_table():
+    from discrete_tools import binomial_example_table
+
+    table = binomial_example_table([0, 1, 2, 3, 4, 5])
+    assert len(table) == 6
+
+    # Check n=4
+    row4 = next(r for r in table if r["n"] == 4)
+    assert row4["n"] == 4
+    assert row4["binom_row"] == "1 4 6 4 1"
+    assert row4["n_factorial"] == 24
+    assert row4["derangements"] == 9
+    assert row4["partitions"] == 5  # p(4) = 5
+    assert row4["multiset_coefficient"] == 10  # C(5,2)
+    assert row4["circular"] == 6  # (4-1)!
+    assert row4["surjections_to_2"] == 14  # 2^4 - 2
+    assert row4["agrees"] is True
+
+    # Check all agree
+    for row in table:
+        assert row["agrees"] is True
+
+
+def test_binom_sanity_check():
+    from discrete_tools import binom_sanity_check
+
+    # Normal case
+    result = binom_sanity_check(10, 3)
+    assert result["iterative_product"] == 120
+    assert result["math_comb"] == 120
+    assert result["factorial_ratio"] == 120
+    assert result["agrees"] is True
+
+    # Edge k=0
+    result = binom_sanity_check(5, 0)
+    assert result["iterative_product"] == 1
+    assert result["math_comb"] == 1
+    assert result["factorial_ratio"] == 1
+    assert result["agrees"] is True
+
+    # Edge k=n
+    result = binom_sanity_check(5, 5)
+    assert result["iterative_product"] == 1
+    assert result["math_comb"] == 1
+    assert result["factorial_ratio"] == 1
+    assert result["agrees"] is True
+
+    # k > n -> 0
+    result = binom_sanity_check(5, 6)
+    assert result["iterative_product"] == 0
+    assert result["math_comb"] == 0
+    assert result["factorial_ratio"] == 0
+    assert result["agrees"] is True
+
+    # k < 0 -> 0
+    result = binom_sanity_check(5, -1)
+    assert result["iterative_product"] == 0
+    assert result["agrees"] is True
+
+    with pytest.raises(ValueError):
+        binom_sanity_check(-1, 2)
+
+
+def test_binomial_coefficient_series():
+    from discrete_tools import binomial_coefficient_series
+
+    result = binomial_coefficient_series(4)
+    assert result == {0: 1, 1: 4, 2: 6, 3: 4, 4: 1}
+
+    result = binomial_coefficient_series(0)
+    assert result == {0: 1}
+
+    with pytest.raises(ValueError):
+        binomial_coefficient_series(-1)
+
+
+def test_mod_inverse_defined_once():
+    import inspect
+
+    import discrete_tools
+
+    source = inspect.getsource(discrete_tools)
+    assert source.count("def mod_inverse(") == 1
+
+
+def test_mod_inverse_brief_values():
+    assert mod_inverse(3, 8) == 3    # 3*3 = 9 ≡ 1 mod 8
+    assert mod_inverse(5, 8) == 5    # 5*5 = 25 ≡ 1 mod 8
+    assert mod_inverse(2, 5) == 3    # 2*3 = 6 ≡ 1 mod 5
+
+
+def test_mod_inverse_nonexistent_for_non_coprime():
+    assert mod_inverse(4, 8) is None   # gcd(4, 8) = 4
+    assert mod_inverse(6, 9) is None   # gcd(6, 9) = 3
+
+
+def test_classify_relation_covering_hasse_edges():
+    S = {"a", "b", "c", "d"}
+    R = {("a", "b"), ("b", "c"), ("c", "d")}
+    c = classify_relation(S, R)
+    assert "Hasse / covering relation" in c["classification"]
+    assert not c["reflexive"]
+
+
+def test_classify_relation_partial_order_not_total():
+    S = {"a", "b", "c", "d"}
+    R = {("a", "a"), ("b", "b"), ("c", "c"), ("d", "d"), ("d", "c")}
+    c = classify_relation(S, R)
+    assert "Partial order" in c["classification"]
+    assert "Total order" not in c["classification"]
+    assert c["reflexive"] and c["antisymmetric"] and c["transitive"]
+
+
+def test_classify_relation_total_order():
+    S = {"a", "b", "c"}
+    R = {
+        ("a", "a"), ("b", "b"), ("c", "c"),
+        ("a", "b"), ("a", "c"), ("b", "c"),
+    }
+    c = classify_relation(S, R)
+    # On a finite set every total order is a well order.
+    assert "Well order" in c["classification"]
+    assert all((a, b) in R or (b, a) in R for a in S for b in S)
+
+
+def test_classify_relation_not_transitive_none():
+    S = {"a", "b", "c"}
+    R = {("a", "a"), ("b", "b"), ("c", "c"), ("a", "b"), ("b", "c")}
+    c = classify_relation(S, R)
+    assert "None of the above" in c["classification"]
+
+
+# ---------------------------------------------------------------------------
+# Counting calculators
+# ---------------------------------------------------------------------------
+
+
+def test_permutations_count_r():
+    assert permutations_count_r(5, 2) == 20
+    assert permutations_count_r(4, 4) == 24
+    assert permutations_count_r(5, 0) == 1
+    assert permutations_count_r(0, 0) == 1
+
+    with pytest.raises(ValueError):
+        permutations_count_r(3, 5)  # r > n
+    with pytest.raises(ValueError):
+        permutations_count_r(-1, 2)
+
+
+def test_stars_and_bars():
+    # x1+x2+x3 = 5 -> C(5+3-1, 3-1) = C(7,2) = 21
+    assert stars_and_bars(5, 3) == 21
+    # n=0 -> C(k-1, k-1) = 1
+    assert stars_and_bars(0, 3) == 1
+    # k=1 -> C(n, 0) = 1
+    assert stars_and_bars(5, 1) == 1
+
+    with pytest.raises(ValueError):
+        stars_and_bars(-1, 3)
+    with pytest.raises(ValueError):
+        stars_and_bars(5, 0)
+
+
+def test_stars_and_bars_positive():
+    # x1+x2+x3 = 5, all positive -> C(4, 2) = 6
+    assert stars_and_bars_positive(5, 3) == 6
+    # n < k -> impossible -> 0
+    assert stars_and_bars_positive(2, 5) == 0
+    # n == k -> exactly 1 solution (all 1s)
+    assert stars_and_bars_positive(3, 3) == 1
+
+    with pytest.raises(ValueError):
+        stars_and_bars_positive(-1, 3)
+    with pytest.raises(ValueError):
+        stars_and_bars_positive(5, 0)
+
+
+def test_multinomial_coefficient():
+    # 6! / (2!*2!*2!) = 720/8 = 90
+    assert multinomial_coefficient(6, (2, 2, 2)) == 90
+    # 7! / (3!*3!*1!) = 5040/36 = 140
+    assert multinomial_coefficient(7, (3, 3, 1)) == 140
+
+    with pytest.raises(ValueError):
+        multinomial_coefficient(5, (2, 2))  # parts don't sum to n
+    with pytest.raises(ValueError):
+        multinomial_coefficient(-1, (1,))
+
+
+def test_permutations_with_repetition():
+    # 11! / (1!*4!*4!*2!) = 39916800 / 1152 = 34650
+    assert permutations_with_repetition((1, 4, 4, 2)) == 34650
+    # All same: n! / n! = 1
+    assert permutations_with_repetition((5,)) == 1
+    # Empty: 0! = 1
+    assert permutations_with_repetition(()) == 1
+
+    with pytest.raises(ValueError):
+        permutations_with_repetition((1, -1))
+
+
+def test_pigeonhole_min_boxes():
+    # 2 share birthday among 365 days: 365+1 = 366
+    assert pigeonhole_min_boxes(365, 2) == 366
+    # 3 share birthday: 2*365+1 = 731
+    assert pigeonhole_min_boxes(365, 3) == 731
+    # 2 of same suit among 4 suits: 4+1 = 5
+    assert pigeonhole_min_boxes(4, 2) == 5
+    # min_share=3, holes=10: 2*10+1 = 21
+    assert pigeonhole_min_boxes(10, 3) == 21
+
+    with pytest.raises(ValueError):
+        pigeonhole_min_boxes(0, 2)
+    with pytest.raises(ValueError):
+        pigeonhole_min_boxes(5, 0)
+
+
+# ---------------------------------------------------------------------------
+# Graph calculators
+# ---------------------------------------------------------------------------
+
+
+def test_complete_graph():
+    verts, edges = complete_graph(5)
+    assert verts == [0, 1, 2, 3, 4]
+    assert len(edges) == 10  # C(5,2)
+    assert (0, 1) in edges
+    assert (3, 4) in edges
+
+    verts1, edges1 = complete_graph(1)
+    assert verts1 == [0]
+    assert edges1 == []
+
+    with pytest.raises(ValueError):
+        complete_graph(0)
+
+
+def test_cycle_graph():
+    cv, ce = cycle_graph(5)
+    assert cv == [0, 1, 2, 3, 4]
+    assert len(ce) == 5
+    assert (0, 1) in ce
+    assert (4, 0) in ce
+
+    with pytest.raises(ValueError):
+        cycle_graph(2)
+
+
+def test_complement_graph():
+    # Complement of K_5 has 0 edges
+    verts, edges = complete_graph(5)
+    comp = complement_graph(verts, edges)
+    assert comp == []
+
+    # Complement of C_5 is also C_5 (5 edges)
+    cv, ce = cycle_graph(5)
+    comp = complement_graph(cv, ce)
+    assert len(comp) == 5
+
+
+def test_is_connected():
+    assert is_connected([], []) is True
+    assert is_connected([1], []) is True
+    verts, edges = complete_graph(4)
+    assert is_connected(verts, edges) is True
+
+    # Disconnected: two isolated vertices
+    assert is_connected([1, 2], []) is False
+
+
+def test_degree_sequence():
+    verts, edges = complete_graph(3)
+    deg = degree_sequence(verts, edges)
+    assert deg == {0: 2, 1: 2, 2: 2}
+
+    cv, ce = cycle_graph(4)
+    deg = degree_sequence(cv, ce)
+    assert all(d == 2 for d in deg.values())
+
+
+def test_eulerian_type():
+    # C_5: all degree 2, connected -> Eulerian circuit
+    cv, ce = cycle_graph(5)
+    assert eulerian_type(cv, ce) == "Eulerian circuit"
+
+    # Path 0-1-2: degrees [1,2,1], 2 odd -> Eulerian trail
+    assert eulerian_type([0, 1, 2], [(0, 1), (1, 2)]) == "Eulerian trail"
+
+    # Disconnected graph -> Not Eulerian
+    assert eulerian_type([1, 2], []) == "Not Eulerian"
+
+
+def test_handshake_lemma_holds():
+    verts, edges = complete_graph(4)
+    assert handshake_lemma_holds(edges) is True
+    cv, ce = cycle_graph(5)
+    assert handshake_lemma_holds(ce) is True
+
+
+# ---------------------------------------------------------------------------
+# Inclusion-exclusion calculators
+# ---------------------------------------------------------------------------
+
+
+def test_inclusion_exclusion_union():
+    A = {1, 2, 3}
+    B = {2, 3, 4}
+    C = {3, 4, 5}
+    # |A U B U C| = |{1,2,3,4,5}| = 5
+    assert inclusion_exclusion_union([A, B, C]) == 5
+    assert inclusion_exclusion_union([]) == 0
+
+
+def test_onto_functions_count():
+    # onto_functions_count(5, 3) = 3^5 - C(3,1)2^5 + C(3,2)1^5 = 243-96+3 = 150
+    assert onto_functions_count(5, 3) == 150
+    # onto_functions_count(4, 3) = 3^4 - C(3,1)2^4 + C(3,2)1^4 = 81-48+3 = 36
+    assert onto_functions_count(4, 3) == 36
+    # k > n -> 0
+    assert onto_functions_count(2, 5) == 0
+    # empty domain, non-empty codomain -> 0
+    assert onto_functions_count(0, 3) == 0
+
+    with pytest.raises(ValueError):
+        onto_functions_count(3, 0)
+    with pytest.raises(ValueError):
+        onto_functions_count(-1, 2)
+
+
+def test_derangements_inclusion_exclusion():
+    assert derangements_inclusion_exclusion(6) == 265
+    assert derangements_inclusion_exclusion(5) == 44
+    assert derangements_inclusion_exclusion(0) == 1
+    assert derangements_inclusion_exclusion(1) == 0
+
+    with pytest.raises(ValueError):
+        derangements_inclusion_exclusion(-1)
+
+
+# ---------------------------------------------------------------------------
+# Induction and recursion calculators
+# ---------------------------------------------------------------------------
+
+
+def test_verify_identity():
+    # sum(k*k!) = (n+1)! - 1
+    lhs = lambda n: sum(k * __import__("math").factorial(k) for k in range(n + 1))
+    rhs = lambda n: __import__("math").factorial(n + 1) - 1
+    assert verify_identity(lhs, rhs, 30) is True
+
+    # False identity: n^2 != n+n for n>=2
+    assert verify_identity(lambda n: n * n, lambda n: n + n, 10) is False
+
+    with pytest.raises(ValueError):
+        verify_identity(lambda n: n, lambda n: n, -1)
+
+
+def test_summation_identity_check():
+    # sum(k) = n(n+1)/2
+    assert summation_identity_check(
+        lambda k: k, lambda n: n * (n + 1) // 2, 50
+    ) is True
+    # sum(k^2) = n(n+1)(2n+1)/6
+    assert summation_identity_check(
+        lambda k: k * k, lambda n: n * (n + 1) * (2 * n + 1) // 6, 50
+    ) is True
+
+    with pytest.raises(ValueError):
+        summation_identity_check(lambda k: k, lambda n: n, -1)
+
+
+def test_fibonacci():
+    assert fibonacci(0) == 0
+    assert fibonacci(1) == 1
+    assert fibonacci(2) == 1
+    assert fibonacci(3) == 2
+    assert fibonacci(10) == 55
+    assert [fibonacci(i) for i in range(11)] == [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+
+    with pytest.raises(ValueError):
+        fibonacci(-1)
+
+
+def test_linear_recurrence():
+    # a_n = 3a_{n-1} - 2a_{n-2}, a_0=1, a_1=2 -> a_n = 2^n
+    for i in range(9):
+        assert linear_recurrence(i, (1, 2), (3, -2)) == 2 ** i
+
+    # a_n = a_{n-1} + 2a_{n-2}, a_0=1, a_1=1
+    vals = [linear_recurrence(i, (1, 1), (1, 2)) for i in range(9)]
+    assert vals == [1, 1, 3, 5, 11, 21, 43, 85, 171]
+
+    with pytest.raises(ValueError):
+        linear_recurrence(-1, (0, 1), (1, 1))
+
+
+# ---------------------------------------------------------------------------
+# Logic calculators
+# ---------------------------------------------------------------------------
+
+
+def test_truth_table_logic():
+    table = truth_table_logic("(p => q) <=> (not p or q)")
+    assert len(table) == 4
+    assert all(row["result"] is True for row in table)  # tautology
+
+    table = truth_table_logic("p and not p")
+    assert len(table) == 2
+    assert all(row["result"] is False for row in table)  # contradiction
+
+    with pytest.raises(ValueError):
+        truth_table_logic("p & q")  # & not supported
+
+
+def test_is_contradiction():
+    assert is_contradiction("p and not p") is True
+    assert is_contradiction("p <=> q") is False
+
+
+def test_is_contingency():
+    assert is_contingency("p <=> q") is True
+    assert is_contingency("p or not p") is False  # tautology
+    assert is_contingency("p and not p") is False  # contradiction
+
+
+def test_logical_equivalence():
+    assert logical_equivalence("not (p and q)", "not p or not q") is True  # De Morgan
+    assert logical_equivalence("(p => q)", "(not q => not p)") is True  # contrapositive
+    assert logical_equivalence("p", "q") is False
+
+
+def test_valid_argument():
+    # Modus ponens: [p, p=>q] |= q
+    assert valid_argument(["p", "p => q"], "q") is True
+    # Affirming the consequent: [p=>q, q] |= p is invalid
+    assert valid_argument(["p => q", "q"], "p") is False
+    # Modus tollens: [p=>q, not q] |= not p
+    assert valid_argument(["p => q", "not q"], "not p") is True
+    # Disjunctive syllogism: [p or q, not p] |= q
+    assert valid_argument(["p or q", "not p"], "q") is True
+
+
+# ---------------------------------------------------------------------------
+# Number theory calculators
+# ---------------------------------------------------------------------------
+
+
+def test_prime_factorization():
+    assert prime_factorization(360) == {2: 3, 3: 2, 5: 1}
+    assert prime_factorization(840) == {2: 3, 3: 1, 5: 1, 7: 1}
+    assert prime_factorization(13) == {13: 1}
+    assert prime_factorization(1) == {}
+
+    with pytest.raises(ValueError):
+        prime_factorization(0)
+
+
+def test_euler_totient():
+    assert euler_totient(7) == 6
+    assert euler_totient(100) == 40
+    assert euler_totient(13) == 12
+    assert euler_totient(1) == 1
+
+    # Product formula check for 360 = 2^3 * 3^2 * 5
+    phi = 360
+    for p in prime_factorization(360):
+        phi = phi // p * (p - 1)
+    assert euler_totient(360) == phi
+
+    with pytest.raises(ValueError):
+        euler_totient(0)
+
+
+# ---------------------------------------------------------------------------
+# Polynomial calculators
+# ---------------------------------------------------------------------------
+
+
+def test_polynomial_divide():
+    f = x**3 - 2 * x**2 + 4 * x - 8
+    g = x - 2
+    q, r = polynomial_divide(f, g)
+    assert sp.simplify(q * g + r - f) == 0
+    assert r == 0
+
+    f1 = x**3 - 3 * x + 2
+    g1 = x - 1
+    q1, r1 = polynomial_divide(f1, g1)
+    assert sp.simplify(q1 * g1 + r1 - f1) == 0
+
+
+def test_polynomial_roots():
+    assert polynomial_roots(x**2 - 2 * x + 1) == {1: 2}
+    roots = polynomial_roots(x**3 - 2 * x**2 + 4 * x - 8)
+    assert 2 in roots  # x=2 is a root
+
+
+def test_remainder_theorem():
+    f = x**3 - 2 * x**2 + 4 * x - 8
+    assert remainder_theorem(f, 2) == 0  # f(2) = 0
+    assert remainder_theorem(x**2 + 1, 0) == 1
+
+
+def test_factor_theorem_check():
+    f = x**3 - 2 * x**2 + 4 * x - 8
+    assert factor_theorem_check(f, 2) is True  # (x-2) divides f
+    assert factor_theorem_check(f, 1) is False  # (x-1) does not divide f
+    assert factor_theorem_check(x - 1, 1) is True
+
+
+def test_lagrange_interpolation():
+    # Points on y = x^2
+    interp = lagrange_interpolation([(1, 1), (2, 4), (3, 9)])
+    assert sp.simplify(interp - x**2) == 0
+
+    # Points (0,1), (1,3), (2,7) -> x^2 + x + 1
+    interp = lagrange_interpolation([(0, 1), (1, 3), (2, 7)])
+    assert sp.simplify(interp - (x**2 + x + 1)) == 0
+
+    # Repeated x-coordinates raise ValueError
+    with pytest.raises(ValueError):
+        lagrange_interpolation([(1, 2), (1, 3)])
+
+
+# ---------------------------------------------------------------------------
+# Relations calculators
+# ---------------------------------------------------------------------------
+
+
+def test_relation_matrix():
+    S = [1, 2, 3, 4]
+    R = {(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1)}
+    M = relation_matrix(S, R)
+    assert M == [
+        [1, 1, 0, 0],
+        [1, 1, 0, 0],
+        [0, 0, 1, 0],
+        [0, 0, 0, 1],
+    ]
+
+
+def test_reflexive_closure():
+    S = {1, 2, 3, 4}
+    R2 = {(1, 2), (2, 3)}
+    closure = reflexive_closure(S, R2)
+    assert (1, 1) in closure
+    assert (2, 2) in closure
+    assert (3, 3) in closure
+    assert (4, 4) in closure
+    assert (1, 2) in closure
+    assert (2, 3) in closure
+
+
+def test_symmetric_closure():
+    S = {1, 2, 3, 4}
+    R2 = {(1, 2), (2, 3)}
+    closure = symmetric_closure(S, R2)
+    assert (1, 2) in closure
+    assert (2, 1) in closure
+    assert (2, 3) in closure
+    assert (3, 2) in closure
+
+
+def test_transitive_closure():
+    S = {1, 2, 3, 4}
+    R4 = {(1, 2), (2, 3), (3, 4)}
+    tc = transitive_closure(S, R4)
+    assert (1, 2) in tc
+    assert (2, 3) in tc
+    assert (3, 4) in tc
+    assert (1, 3) in tc
+    assert (1, 4) in tc
+    assert (2, 4) in tc
+
+
+def test_equivalence_classes():
+    S = {1, 2, 3, 4}
+    R = {(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (2, 1), (2, 3), (3, 2), (1, 3), (3, 1)}
+    classes = equivalence_classes(S, R)
+    # {1,2,3} and {4}
+    assert len(classes) == 2
+    class_sizes = sorted(len(c) for c in classes)
+    assert class_sizes == [1, 3]
+
+
+def test_hasse_edges():
+    S = {1, 2, 3, 4}
+    R = {(1, 1), (2, 2), (3, 3), (4, 4), (1, 2), (1, 3), (1, 4), (2, 4), (3, 4)}
+    edges = hasse_edges(S, R)
+    # (1,4) is not a cover because 1<2<4 and 1<3<4
+    assert (1, 4) not in edges
+    assert (1, 2) in edges
+    assert (1, 3) in edges
+    assert (2, 4) in edges
+    assert (3, 4) in edges
+
+    # Not a partial order -> empty
+    assert hasse_edges({1, 2}, {(1, 2), (2, 1)}) == []
+
+
+# ---------------------------------------------------------------------------
+# Sets and functions calculators
+# ---------------------------------------------------------------------------
+
+
+def test_power_set():
+    ps = power_set(["a", "b", "c"])
+    assert len(ps) == 8
+    assert frozenset() in ps
+    assert frozenset(["a", "b", "c"]) in ps
+
+
+def test_cartesian_product():
+    A = {1, 2}
+    B = {"x", "y"}
+    prod = cartesian_product(A, B)
+    assert prod == {(1, "x"), (1, "y"), (2, "x"), (2, "y")}
+    assert len(prod) == 4
+
+
+def test_image_of():
+    domain = range(-5, 6)
+    f = lambda t: t * t
+    assert image_of(domain, f) == {0, 1, 4, 9, 16, 25}
+
+
+def test_preimage_of():
+    domain = range(-5, 6)
+    f = lambda t: t * t
+    assert preimage_of(domain, f, 4) == {-2, 2}
+    assert preimage_of(domain, f, 100) == set()
+
+
+def test_compose_functions():
+    f = lambda t: t * t
+    g = lambda u: u + 3
+    h = compose_functions(f, g)
+    assert h(2) == 25  # f(g(2)) = f(5) = 25
+
+
+# ---------------------------------------------------------------------------
+# Binomial theorem calculators
+# ---------------------------------------------------------------------------
+
+
+def test_binomial_expansion_terms():
+    terms = binomial_expansion_terms(4)
+    assert len(terms) == 5
+    assert terms[0] == {"k": 0, "x_power": 4, "y_power": 0, "coefficient": 1}
+    assert terms[2] == {"k": 2, "x_power": 2, "y_power": 2, "coefficient": 6}
+    assert sum(t["coefficient"] for t in terms) == 16  # 2^4
+
+    # With coefficients: (2x - 3y)^4
+    terms = binomial_expansion_terms(4, 2, -3)
+    assert terms[0]["coefficient"] == 1 * 2**4  # 16
+
+    with pytest.raises(ValueError):
+        binomial_expansion_terms(-1)
+
+
+def test_binomial_term_coefficient():
+    # Coeff of x^15 y^20 in (2x^3 - y^4)^10: k=5, C(10,5)*2^5*(-1)^5 = -8064
+    coeff = binomial_term_coefficient(3, 4, 10, 15, 20, 2, -1)
+    assert coeff == -8064
+
+    # Coeff of x^3 y^5 in (x + 2y)^8: k=3, C(8,3)*1^3*2^5 = 56*32 = 1792
+    coeff = binomial_term_coefficient(1, 1, 8, 3, 5, 1, 2)
+    assert coeff == 1792
+
+    # Out of range
+    coeff = binomial_term_coefficient(1, 1, 2, 3, 0, 1, 1)
+    assert coeff == 0
+
+
+def test_binomial_theorem_check():
+    assert binomial_theorem_check(10) is True
+    assert binomial_theorem_check(0) is True
+
+    with pytest.raises(ValueError):
+        binomial_theorem_check(-1)
+
+
+def test_pascal_row():
+    assert pascal_row(0) == [1]
+    assert pascal_row(1) == [1, 1]
+    assert pascal_row(4) == [1, 4, 6, 4, 1]
+    assert pascal_row(10) == [1, 10, 45, 120, 210, 252, 210, 120, 45, 10, 1]
+
+    with pytest.raises(ValueError):
+        pascal_row(-1)
+
+
+# ---------------------------------------------------------------------------
+# Congruence calculators
+# ---------------------------------------------------------------------------
+
+
+def test_linear_congruence_steps():
+    s = linear_congruence_steps(2, 6, 8)
+    assert s["gcd"] == 2
+    assert s["solvable"] is True
+    assert s["solutions"] == [3, 7]  # 2x ≡ 6 (mod 8) -> x ≡ 3 (mod 4)
+
+    s = linear_congruence_steps(2, 5, 8)
+    assert s["gcd"] == 2
+    assert s["solvable"] is False  # 2 does not divide 5
+    assert s["solutions"] == []
+
+    with pytest.raises(ValueError):
+        linear_congruence_steps(2, 3, 0)
+
+
+def test_crt_general():
+    # x ≡ 1 (mod 4), x ≡ 3 (mod 6) -> x ≡ 7 (mod 12)? Let's check: 7%4=3, no.
+    # Actually: x ≡ 1 (mod 4), x ≡ 3 (mod 6). gcd(4,6)=2, (3-1)%2=0 -> solvable.
+    # x = 1 + 4t. 1+4t ≡ 3 (mod 6) -> 4t ≡ 2 (mod 6) -> 2t ≡ 1 (mod 3) -> t ≡ 2 (mod 3)
+    # x = 1 + 4*2 = 9. Check: 9%4=1, 9%6=3. ✓
+    result = crt_general([[1, 4], [3, 6]])
+    assert result is not None
+    x, M = result
+    assert x % 4 == 1
+    assert x % 6 == 3
+
+    # Inconsistent: x ≡ 1 (mod 4), x ≡ 3 (mod 4)
+    result = crt_general([[1, 4], [3, 4]])
+    assert result is None
+
+
+def test_mod_power():
+    assert mod_power(3, 100, 7) == 4  # 3^6 ≡ 1 mod 7, 3^100 ≡ 3^4 ≡ 4 mod 7
+    assert mod_power(5, 0, 7) == 1
+    assert mod_power(2, 10, 1000) == 24  # 1024 mod 1000 = 24
+
+    with pytest.raises(ValueError):
+        mod_power(2, 3, 0)
+
+
+

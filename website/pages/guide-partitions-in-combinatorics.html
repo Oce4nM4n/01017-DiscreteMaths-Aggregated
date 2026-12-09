@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Worked walkthrough of Partitions in combinatorics — guided walkthrough for Counting (Tælling).">
+  <meta name="color-scheme" content="dark light">
+  <title>Partitions in combinatorics — guided walkthrough · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="guide-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html" aria-current="page">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../guides.html">Guides</a></li><li aria-current="page">Partitions in combinatorics — guided walkthrough</li></ol></nav>
+<article class="guide-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided walkthrough</p>
+    
+    <div class="tag-list" aria-label="Related topics"><a class="tag" href="topic-counting.html">counting</a></div>
+  </header>
+  <h1 id="partitions-in-combinatorics-guided-walkthrough">Partitions in combinatorics — guided walkthrough</h1>
+<h2 id="the-question">The question</h2>
+<p>How many ways can you split a set into blocks (set partitions, counted by Bell and Stirling numbers), and how many ways can you write an integer as a sum of positive integers (integer partitions)? And how do these connect to circular seating — the cycle type of a permutation? This guide covers set partitions, integer partitions, and the cycle-type bridge between them.</p>
+<h2 id="why-it-comes-up-on-the-exam">Why it comes up on the exam</h2>
+<p>The 01017 exam asks for Stirling numbers of the second kind <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span>, Bell numbers <span class="math math-inline" role="math" aria-label="$B_n$">B<sub>n</sub></span>, integer partitions <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span>, and cycle-type counting of permutations — topic slug <code>counting</code> (with <code>relations</code> for equivalence classes induced by partitions). The profile formula for counting permutations of a given cycle type is a standard exam computation.</p>
+<h2 id="the-method">The method</h2>
+<p><strong>Set partitions:</strong> A partition of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set into exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> non-empty unordered blocks is counted by the Stirling number of the second kind <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span>. The Bell number <span class="math math-inline" role="math" aria-label="$B_n=\sum_{k=0}^n S(n,k)$">B<sub>n</sub>=sum<sub>k=0</sub><sup>n</sup> S(n,k)</span> counts all set partitions (any number of blocks).</p>
+<p><strong>Integer partitions:</strong> <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> counts the ways to write <span class="math math-inline" role="math" aria-label="$n$">n</span> as a sum of positive integers, order ignored (non-increasing). A partition&#x27;s <em>profile</em> records how many parts of each size: <span class="math math-inline" role="math" aria-label="$1^{m_1}2^{m_2}\cdots$">1<sup>m<sub>1</sub></sup>2<sup>m<sub>2</sub></sup>⋯</span> with <span class="math math-inline" role="math" aria-label="$\sum j\,m_j=n$">∑ j m<sub>j</sub>=n</span>.</p>
+<p><strong>Cycle-type bridge:</strong> A permutation&#x27;s cycles are like circular seatings of its blocks — a block of size <span class="math math-inline" role="math" aria-label="$j$">j</span> can be seated in a circle in <span class="math math-inline" role="math" aria-label="$(j-1)!$">(j-1)!</span> ways. The number of permutations of <span class="math math-inline" role="math" aria-label="$n$">n</span> with profile <span class="math math-inline" role="math" aria-label="$1^{m_1}2^{m_2}\cdots$">1<sup>m<sub>1</sub></sup>2<sup>m<sub>2</sub></sup>⋯</span> is</p>
+<span class="math math-display" role="math" aria-label="$$\frac{n!}{\prod_j (j!)^{m_j}\,m_j!}.$$">(n!)/(prod<sub>j</sub> (j!)<sup>m<sub>j</sub></sup> m<sub>j</sub>!).</span>
+<p>The denominator divides out: within each block of size <span class="math math-inline" role="math" aria-label="$j$">j</span>, the <span class="math math-inline" role="math" aria-label="$j!$">j!</span> orderings collapse to <span class="math math-inline" role="math" aria-label="$(j-1)!$">(j-1)!</span> cycles (factor <span class="math math-inline" role="math" aria-label="$j$">j</span>), and the <span class="math math-inline" role="math" aria-label="$m_j$">m<sub>j</sub></span> blocks of the same size are unordered (factor <span class="math math-inline" role="math" aria-label="$m_j!$">m<sub>j</sub>!</span>), giving <span class="math math-inline" role="math" aria-label="$j^{m_j}m_j!$">j<sup>m<sub>j</sub></sup>m<sub>j</sub>!</span> per size — equivalently the formula above.</p>
+<h2 id="worked-solution">Worked solution</h2>
+<h3 id="example-1-set-partitions-of-1-2-3-4-into-2-blocks">Example 1 — set partitions of <span class="math math-inline" role="math" aria-label="$\{1,2,3,4\}$">{1,2,3,4}</span> into 2 blocks</h3>
+<p><span class="math math-inline" role="math" aria-label="$S(4,2)=7$">S(4,2)=7</span> — the 7 partitions are:</p>
+<span class="math math-display" role="math" aria-label="\{\{1\},\{2,3,4\}\},\ \{\{2\},\{1,3,4\}\},\ \{\{3\},\{1,2,4\}\},\ \{\{4\},\{1,2,3\}\},\ \{\{1,2\},\{3,4\}\},\ \{\{1,3\},\{2,4\}\},\ \{\{1,4\},\{2,3\}\}.">{{1},{2,3,4}}, {{2},{1,3,4}}, {{3},{1,2,4}}, {{4},{1,2,3}}, {{1,2},{3,4}}, {{1,3},{2,4}}, {{1,4},{2,3}}.</span>
+<p>So <strong>7</strong> ways to split 4 elements into 2 non-empty unordered blocks.</p>
+<h3 id="example-2-bell-number-b4">Example 2 — Bell number <span class="math math-inline" role="math" aria-label="$B_4$">B<sub>4</sub></span></h3>
+<p><span class="math math-inline" role="math" aria-label="$B_4 = S(4,0)+S(4,1)+S(4,2)+S(4,3)+S(4,4) = 0+1+7+6+1 = 15$">B<sub>4</sub> = S(4,0)+S(4,1)+S(4,2)+S(4,3)+S(4,4) = 0+1+7+6+1 = 15</span>.</p>
+<p>So <strong>15</strong> set partitions of a 4-element set (any number of blocks).</p>
+<h3 id="example-3-integer-partitions-of-5">Example 3 — integer partitions of 5</h3>
+<p>The partitions of 5 (non-increasing):</p>
+<span class="math math-display" role="math" aria-label="$$5,\ 4+1,\ 3+2,\ 3+1+1,\ 2+2+1,\ 2+1+1+1,\ 1+1+1+1+1.$$">5, 4+1, 3+2, 3+1+1, 2+2+1, 2+1+1+1, 1+1+1+1+1.</span>
+<p>So <span class="math math-inline" role="math" aria-label="$p(5)=\mathbf{7}$">p(5)=7</span>.</p>
+<h3 id="example-4-cycle-type-of-permutations-of-4">Example 4 — cycle type of permutations of 4</h3>
+<p>How many permutations of 4 elements have cycle type <span class="math math-inline" role="math" aria-label="$(2,2)$">(2,2)</span> — i.e. two 2-cycles? Profile <span class="math math-inline" role="math" aria-label="$m_2=2$">m<sub>2</sub>=2</span>, all other <span class="math math-inline" role="math" aria-label="$m_j=0$">m<sub>j</sub>=0</span>:</p>
+<span class="math math-display" role="math" aria-label="\frac{4!}{(2!)^2\cdot 2!} = \frac{24}{4\cdot 2} = \frac{24}{8} = 3.">(4!)/((2!)<sup>2</sup>· 2!) = (24)/(4· 2) = (24)/(8) = 3.</span>
+<p>These are <span class="math math-inline" role="math" aria-label="$(1\,2)(3\,4)$">(1 2)(3 4)</span>, <span class="math math-inline" role="math" aria-label="$(1\,3)(2\,4)$">(1 3)(2 4)</span>, <span class="math math-inline" role="math" aria-label="$(1\,4)(2\,3)$">(1 4)(2 3)</span> — <strong>3</strong> permutations.</p>
+<h3 id="example-5-cycle-type-3-1-of-permutations-of-4">Example 5 — cycle type <span class="math math-inline" role="math" aria-label="$(3,1)$">(3,1)</span> of permutations of 4</h3>
+<p>Profile <span class="math math-inline" role="math" aria-label="$m_3=1, m_1=1$">m<sub>3</sub>=1, m<sub>1</sub>=1</span>:</p>
+<span class="math math-display" role="math" aria-label="\frac{4!}{(3!)^1\cdot 1!\cdot(1!)^1\cdot 1!} = \frac{24}{6} = 4.">(4!)/((3!)<sup>1</sup>· 1!·(1!)<sup>1</sup>· 1!) = (24)/(6) = 4.</span>
+<p>So <strong>4</strong> permutations of cycle type <span class="math math-inline" role="math" aria-label="$(3,1)$">(3,1)</span> — the 3-cycles fixing one point.</p>
+<h2 id="your-turn">Your turn</h2>
+<ol><li>Compute <span class="math math-inline" role="math" aria-label="$S(5,2)$">S(5,2)</span> (partitions of 5 elements into 2 blocks).</li><li>Compute <span class="math math-inline" role="math" aria-label="$B_3$">B<sub>3</sub></span> (all set partitions of a 3-element set).</li><li>How many permutations of 5 elements have cycle type <span class="math math-inline" role="math" aria-label="$(2,2,1)$">(2,2,1)</span> — two 2-cycles and one fixed point?</li></ol>
+<p>&lt;details&gt; &lt;summary&gt;Answers&lt;/summary&gt;</p>
+<ol><li><span class="math math-inline" role="math" aria-label="$S(5,2) = 2^{5-1}-1 = 15$">S(5,2) = 2<sup>5-1</sup>-1 = 15</span> (or <span class="math math-inline" role="math" aria-label="$S(5,2)=S(4,1)+2S(4,2)=1+2\cdot7=15$">S(5,2)=S(4,1)+2S(4,2)=1+2cdot7=15</span>). Answer: <strong>15</strong>.</li><li><span class="math math-inline" role="math" aria-label="$B_3 = S(3,0)+S(3,1)+S(3,2)+S(3,3) = 0+1+3+1 = \mathbf{5}$">B<sub>3</sub> = S(3,0)+S(3,1)+S(3,2)+S(3,3) = 0+1+3+1 = 5</span>.</li><li>Profile <span class="math math-inline" role="math" aria-label="$m_2=2, m_1=1$">m<sub>2</sub>=2, m<sub>1</sub>=1</span>: <span class="math math-inline" role="math" aria-label="$\dfrac{5!}{(2!)^2\cdot2!\cdot(1!)^1\cdot1!} = \dfrac{120}{4\cdot2} = \dfrac{120}{8} = \mathbf{15}$">(5!)/((2!)<sup>2</sup>cdot2!·(1!)<sup>1</sup>cdot1!) = (120)/(4cdot2) = (120)/(8) = 15</span>.</li></ol>
+<p>&lt;/details&gt;</p>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li>Stirling numbers of the second kind <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span>: partitions of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set into exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> non-empty unordered blocks; recurrence <span class="math math-inline" role="math" aria-label="$S(n,k)=k\,S(n-1,k)+S(n-1,k-1)$">S(n,k)=k S(n-1,k)+S(n-1,k-1)</span>, with <span class="math math-inline" role="math" aria-label="$S(0,0)=1$">S(0,0)=1</span>, <span class="math math-inline" role="math" aria-label="$S(n,0)=S(0,n)=0$">S(n,0)=S(0,n)=0</span> for <span class="math math-inline" role="math" aria-label="$n&gt;0$">n&gt;0</span>.</li><li>Bell number: <span class="math math-inline" role="math" aria-label="$B_n=\sum_{k=0}^n S(n,k)$">B<sub>n</sub>=sum<sub>k=0</sub><sup>n</sup> S(n,k)</span> — all set partitions of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set.</li><li>Integer partitions <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span>: ways to write <span class="math math-inline" role="math" aria-label="$n$">n</span> as a non-increasing sum of positive integers; order ignored.</li><li>Cycle-type profile formula: permutations of <span class="math math-inline" role="math" aria-label="$n$">n</span> with profile <span class="math math-inline" role="math" aria-label="$1^{m_1}2^{m_2}\cdots$">1<sup>m<sub>1</sub></sup>2<sup>m<sub>2</sub></sup>⋯</span> (<span class="math math-inline" role="math" aria-label="$\sum j\,m_j=n$">∑ j m<sub>j</sub>=n</span>) number <span class="math math-display" role="math" aria-label="$$\frac{n!}{\prod_j (j!)^{m_j}\,m_j!}.$$">(n!)/(prod<sub>j</sub> (j!)<sup>m<sub>j</sub></sup> m<sub>j</sub>!).</span></li><li>Cycle bridge: a block of size <span class="math math-inline" role="math" aria-label="$j$">j</span> becomes <span class="math math-inline" role="math" aria-label="$(j-1)!$">(j-1)!</span> cycles; <span class="math math-inline" role="math" aria-label="$m_j$">m<sub>j</sub></span> equal-sized blocks are unordered, giving the <span class="math math-inline" role="math" aria-label="$m_j!$">m<sub>j</sub>!</span> denominator.</li></ul>
+<h2 id="additional-worked-examples">Additional worked examples</h2>
+<h3 id="example-6-stirling-recurrence-compute-s-5-2-two-ways">Example 6 — Stirling recurrence: compute <span class="math math-inline" role="math" aria-label="$S(5,2)$">S(5,2)</span> two ways</h3>
+<ul><li>Direct formula <span class="math math-inline" role="math" aria-label="$S(n,2)=2^{n-1}-1$">S(n,2)=2<sup>n-1</sup>-1</span>: <span class="math math-inline" role="math" aria-label="$S(5,2)=2^4-1=\mathbf{15}$">S(5,2)=2<sup>4</sup>-1=15</span>.</li><li>Recurrence check: <span class="math math-inline" role="math" aria-label="$S(5,2)=2\cdot S(4,2)+S(4,1) = 2\cdot7+1 = 15$">S(5,2)=2· S(4,2)+S(4,1) = 2cdot7+1 = 15</span>. ✓</li></ul>
+<h3 id="example-7-exam-style-mcq-bell-vs-stirling">Example 7 — exam-style MCQ: Bell vs Stirling</h3>
+<p><strong>Question.</strong> <span class="math math-inline" role="math" aria-label="$B_4$">B<sub>4</sub></span> counts set partitions of a 4-element set. Which value is it?</p>
+<ul><li>(A) 7</li><li>(B) 14</li><li>(C) 15</li><li>(D) 16</li></ul>
+<p><strong>Solution.</strong> <span class="math math-inline" role="math" aria-label="$B_4 = S(4,1)+S(4,2)+S(4,3)+S(4,4) = 1+7+6+1 = \mathbf{15}$">B<sub>4</sub> = S(4,1)+S(4,2)+S(4,3)+S(4,4) = 1+7+6+1 = 15</span> (the <span class="math math-inline" role="math" aria-label="$S(4,0)=0$">S(4,0)=0</span> term is empty). Option (A) 7 is just <span class="math math-inline" role="math" aria-label="$S(4,2)$">S(4,2)</span> — exactly <span class="math math-inline" role="math" aria-label="$2$">2</span> blocks; option (D) 16 is <span class="math math-inline" role="math" aria-label="$2^4$">2<sup>4</sup></span>, the number of subsets, not partitions.</p>
+<p><strong>Answer: (C).</strong></p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Confusing <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> with <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span>.</strong> <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> is for <em>labelled</em> elements split into blocks; <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> is for an integer written as a sum. They give different numbers (e.g. <span class="math math-inline" role="math" aria-label="$S(4,2)=7$">S(4,2)=7</span> and <span class="math math-inline" role="math" aria-label="$p(4)=5$">p(4)=5</span> happen to differ).</li><li><strong>Forgetting blocks are unordered.</strong> The <span class="math math-inline" role="math" aria-label="$m_j!$">m<sub>j</sub>!</span> factor in the cycle-type denominator accounts for the blocks of the same size being interchangeable — omitting it overcounts.</li><li><strong>Bell vs Stirling.</strong> <span class="math math-inline" role="math" aria-label="$B_n$">B<sub>n</sub></span> sums over all <span class="math math-inline" role="math" aria-label="$k$">k</span>; <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> is for exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> blocks. Read the question carefully.</li><li><strong>Integer partitions are order-independent.</strong> <span class="math math-inline" role="math" aria-label="$3+2$">3+2</span> and <span class="math math-inline" role="math" aria-label="$2+3$">2+3</span> are the same partition; list them non-increasing to avoid duplicates.</li></ul>
+<h2 id="exam-traps">Exam traps</h2>
+<ul><li><strong><span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> vs <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span>.</strong> <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> handles <em>labelled</em> elements into blocks; <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> handles an integer as a sum — different numbers (<span class="math math-inline" role="math" aria-label="$S(4,2)=7$">S(4,2)=7</span>, <span class="math math-inline" role="math" aria-label="$p(4)=5$">p(4)=5</span>).</li><li><strong>Blocks are unordered</strong> — the <span class="math math-inline" role="math" aria-label="$m_j!$">m<sub>j</sub>!</span> factor in the cycle-type denominator exists because same-size blocks are interchangeable; omitting it overcounts.</li><li><strong>Bell sums over all <span class="math math-inline" role="math" aria-label="$k$">k</span>; Stirling is exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> blocks</strong> — read the question carefully.</li><li><strong>Integer partitions list non-increasing</strong> to avoid counting <span class="math math-inline" role="math" aria-label="$3+2$">3+2</span> and <span class="math math-inline" role="math" aria-label="$2+3$">2+3</span> twice.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Topic guide: <a href="topic-relations.html">Relations</a> — equivalence classes induced by partitions</li><li>Other guides: <a href="guide-circular-seating.html">circular-seating</a> (cycles are circular seatings of blocks — the <span class="math math-inline" role="math" aria-label="$(j-1)!$">(j-1)!</span> bridge), <a href="guide-restricted-permutations.html">restricted-permutations</a> (permutations with constraints)</li></ul>
+<h2 id="calculator">Calculator</h2>
+<pre class="language-python"><code>from discrete_tools import set_partitions_count, integer_partition_count
+
+# Example 1: S(4,2) = 7.
+print(set_partitions_count(4, 2))   # -&gt; 7
+
+# Example 3: p(5) = 7.
+print(integer_partition_count(5))   # -&gt; 7
+
+# Your turn Q3: cycle type (2,2,1) of S_5 -&gt; 15 (computed via the profile formula).
+import math
+print(math.factorial(5) // ((2**2) * math.factorial(2) * (1**1) * math.factorial(1)))   # -&gt; 15</code></pre>
+  
+  <section class="related-guides"><h2>Related walkthroughs</h2><ul><li><a href="guide-circular-seating.html"><strong>Circular seating — guided walkthrough</strong></a><span>In how many ways can k people be seated around a round table, where rotations of the same arrangement are identical but reflections (clockwise vs…</span></li><li><a href="guide-inclusion-exclusion-applications.html"><strong>Inclusion–exclusion — guided walkthrough</strong></a><span>How do you count the size of a union of overlapping sets without double-counting — and the related problems of counting onto functions, derangements…</span></li><li><a href="guide-odd-even-subsets.html"><strong>Odd and even subsets — guided walkthrough</strong></a><span>Of all 2^n subsets of {1,dots,n}, how many have even size and how many have odd size? More generally, if you split elements into types and track the…</span></li><li><a href="guide-restricted-permutations.html"><strong>Restricted permutations — guided walkthrough</strong></a><span>How many permutations of the letters A,B,C,D,E contain none of the consecutive blocks AB, BC, or CD? That is, count permutations of ABCDE in which A…</span></li></ul></section>
+  <section class="practice-list"><h2>Exam questions on this topic</h2><ul><li><a href="exam-e19.html#e19-q14">E19 · Q14</a><span>Hvor mange forskellige hænder med 3 kort er der, hvor der er 2 hjerter og 1 klør. Der skelnes ikke mellem rækkefølge af de tre kort på hånden. Angiv l</span></li><li><a href="exam-e19.html#e19-q15">E19 · Q15</a><span>Lad M = 1, 2, , 180 angive de positive heltal mellem 1 og 180. Beregn hvor mange af elementerne der er delelige med 6 eller 9 (eller begge dele). Retf</span></li><li><a href="exam-e20.html#e20-q28">E20 · Q28</a><span>(4%) Vi betragter et kvadratisk skema med 4 gange 4 felter. På hvor mange måder kan vi udfylde skemaet med tal fra mængden {1, 2, 3, 4}, når vi kræver</span></li><li><a href="exam-e20.html#e20-q29">E20 · Q29</a><span>(5%) Lad R 1 = {1, 2, 3, 4}, R 2 = {1, 2, 5, 6} og M = {1, 2, 3, , 100}. Afgør hvor mange delmængder K M der findes så K = 6, (R 1 K) (R 2 K).</span></li><li><a href="exam-e23.html#e23-q8">E23 · Q8</a><span>Define f(3) = 1 and f(n) = {(n-1)(n-2)}{2} + f(n-1) for n 3. Which function is equal to f?</span></li><li><a href="exam-e23.html#e23-q21">E23 · Q21</a><span>Consider all permutations of abcde (5! = 120 total). How many do not contain abc?</span></li><li><a href="exam-e23.html#e23-q22">E23 · Q22</a><span>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc?</span></li><li><a href="exam-e23.html#e23-q23">E23 · Q23</a><span>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc but not abc?</span></li><li><a href="exam-e23.html#e23-q25">E23 · Q25</a><span>The number D 6 of derangements of 6 elements is</span></li><li><a href="exam-e23.html#e23-q32">E23 · Q32</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have size precisely 20?</span></li><li><a href="exam-e23.html#e23-q33">E23 · Q33</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have no element greater than 60?</span></li><li><a href="exam-e23.html#e23-q34">E23 · Q34</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have an even number of elements?</span></li><li><a href="exam-e23.html#e23-q35">E23 · Q35</a><span>6 people A,B,C,D,E,F seated around a round table (rotating counts as a different arrangement), so 6! total arrangements. In how many ways can they be </span></li><li><a href="exam-e23.html#e23-q36">E23 · Q36</a><span>6 people A,B,C,D,E,F seated around a round table (rotating counts as a different arrangement), so 6! total arrangements. In how many ways can they be </span></li><li><a href="exam-e24.html#e24-q13">E24 · Q13</a><span>The least number of cables to connect 10 computers to 5 printers so that any 5 computers can access 5 different printers is</span></li><li><a href="exam-e24.html#e24-q17">E24 · Q17</a><span>20 people are seated around a round table.</span></li><li><a href="exam-e24.html#e24-q19">E24 · Q19</a><span>Recursive definition of f(n)= n3 for n 3 .</span></li><li><a href="exam-e24.html#e24-q21">E24 · Q21</a><span>Derangements of 1..7 ending with 1,2,3 in some order.</span></li><li><a href="exam-e24.html#e24-q26">E24 · Q26</a><span>n+1 distinguishable balls into n distinct boxes.</span></li><li><a href="exam-e25.html#e25-q4">E25 · Q4</a><span>Consider all permutations of ABCDE.</span></li><li><a href="exam-e25.html#e25-q14">E25 · Q14</a><span>Consider the set of all 99 positive integers not exceeding 99.</span></li><li><a href="exam-e25.html#e25-q17">E25 · Q17</a><span>Consider all possible seatings of 3n people around two tables, one with n seats and one with 2n.</span></li><li><a href="exam-sample2011.html#sample2011-q1">SAMPLE2011 · Q1</a><span>1. Skriv 1/(1 − 4x^2) på formen A/(1 − 2x) + B/(1 + 2x) for visse tal A og B.</span></li><li><a href="exam-sample2011.html#sample2011-q2">SAMPLE2011 · Q2</a><span>2. Bestem en talfølge a0, a1, a2, ... således at 1/(1-4x^2) = {i=0}^{ } a i x^i .</span></li></ul></section>
+  <p class="back-link no-print"><a href="../guides.html">← All guided walkthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

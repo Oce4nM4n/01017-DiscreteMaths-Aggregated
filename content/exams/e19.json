@@ -1,0 +1,490 @@
+{
+  "exam_id": "e19",
+  "title": "01017 Discrete Mathematics E19 Exam",
+  "term": "Efteråret 2019 (Autumn 2019)",
+  "source": "Diskret Matematik Eksamen 2019 - Skriftlig Prøve, Kursus 01017.pdf",
+  "answer_key_note": "Free-response paper: correct_answer is the final result; full derivation in solution. Model answers taken from the pre-extracted exam dump and verified by computation.",
+  "questions": [
+    {
+      "id": "e19-q1",
+      "number": 1,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "$\\forall x(P(L(x), Y(x)))$ er en formel i prædikatlogik når $L$ og $Y$ er unære prædikatsymboler og $P$ er et binært prædikatsymbol.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "False",
+      "solution": [
+        "P and L(x), Y(x): predicate vs. term mismatch — the expression is not a formula.",
+        "L and Y are unary predicate symbols, so L(x) and Y(x) are formulas, not terms. P is a binary predicate and requires terms as arguments, so P(L(x), Y(x)) is ill-formed; hence the whole is not a formula.",
+        "Final answer: False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q2",
+      "number": 2,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "$\\forall x(P(x, y, f(x, y)))$ er en formel i prædikatlogik når $P$ er et ternæt (3-ært) prædikatsymbol og $f$ er et binært funktionssymbol.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "x, y, f(x, y) are all terms and P is ternary, so it is well formed.",
+        "x, y and f(x, y) are all terms, and P takes three terms; $\\forall x$ binds x (y may remain free). So it is a well-formed formula.",
+        "Final answer: True"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q4",
+      "number": 4,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "$(A - B) \\cap (C - D) \\cap (D - A) = \\emptyset$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "Any element of (A−B) lies in A, while any element of (D−A) lies outside A.",
+        "(A − B) requires membership in A; (D − A) requires non-membership in A. An element in both would have to be in A and not in A — impossible. So (A−B)$\\cap$(D−A) = $\\emptyset$, and the triple intersection is $\\emptyset$.",
+        "Final answer: True"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q5",
+      "number": 5,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "$(A - B) \\cup (B - C) \\cup (C - D) = A - D$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "False",
+      "solution": [
+        "The union identity is not valid — counterexample with A = {1}, D = {1}.",
+        "Not an identity. Counterexample: A={1}, B=$\\emptyset$, C=$\\emptyset$, D={1}. Then 1 $\\in$ A−B so 1 is in the LHS, but 1 $\\notin$ A−D (since 1 $\\in$ D), so RHS does not contain 1.",
+        "Final answer: False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q6",
+      "number": 6,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Formlen $((p \\lor r) \\land (r \\to q) \\land \\lnot p) \\to q$ er gyldig.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "With ¬p the antecedent reduces to r ∧ (r → q), which implies q.",
+        "With $\\lnot$ p true, p is false, so (p$\\lor$ r)=r and the antecedent becomes r $\\land$ (r$\\to$ q) = r $\\land$ q. Then (r $\\land$ q) $\\to$ q is a tautology."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q7",
+      "number": 7,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "$\\forall xP(x, y)$ er en lukket formel.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "False",
+      "solution": [
+        "y occurs free, so the formula is not closed.",
+        "A closed formula has no free variables; here y is free, so it is not closed (it is open).",
+        "Final answer: False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q8",
+      "number": 8,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "$\\forall xP(x, y)$ er en åben formel.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "y occurs free, so the formula is open.",
+        "y is a free variable, so the formula is open.",
+        "Final answer: True"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q9",
+      "number": 9,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "x er erstattelig med y i formlen: $\\forall y(Q(y) \\to \\forall xP(x, y)) \\to R(f(x), g(y))$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "The only free x is outside the scope of ∀y, so no capture occurs.",
+        "The only free occurrence of x is in R(f(x), g(y)), which is outside the scope of $\\forall y$ (that quantifier binds y only in the antecedent). Replacing x by y causes no capture, so y is free for x.",
+        "Final answer: True"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q10",
+      "number": 10,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Lad $A$ være formlen $P(x, y)$. Da gælder $A[y/x] = A[x/y]$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "False",
+      "solution": [
+        "A[y/x] = P(y, y) while A[x/y] = P(x, x); not the same formula.",
+        "A[y/x] = P(y, y), while A[x/y] = P(x, x); these are not equal (different free variables).",
+        "Final answer: False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q11",
+      "number": 11,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Tableau med rod $A \\to B : T$. Da gælder at $B$ ikke er en logisk konsekvens af $A$, hvis og kun hvis vi kan få tableauet til at lukke.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "False",
+      "solution": [
+        "A closed tableau means A → B is valid, i.e. B is a consequence of A — the statement says the reverse.",
+        "The tableau closes iff A $\\to$ B is valid iff A $\\models$ B (B IS a logical consequence of A). The statement says the opposite, so it is false."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q12",
+      "number": 12,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Paul siger: \"Enten er vi begge sandsigere eller også vi begge løgnere.\" Det følger heraf at Susan er sandsiger.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "Paul's statement is P ↔ S; a truth-teller's utterance is true, forcing Susan to be truth-telling.",
+        "Let P = Paul is a truth-teller, S = Susan is a truth-teller. Paul’s statement is P $\\leftrightarrow$ S, and a truth-teller’s statement is true, so P $\\equiv$ (P $\\leftrightarrow$ S). Checking both P=true and P=false gives S=true in every consistent case, so Susan is a truth-teller."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q13",
+      "number": 13,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Vi kan formalisere \"alle, som elsker nogen, elsker sig selv\" som $\\forall x \\exists y (E(x, y) \\to E(x, x))$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "False",
+      "solution": [
+        "The quantifier must be ∀x(∃y E(x,y) → E(x,x)); the given form is weaker.",
+        "The correct formalization is $\\forall x$ ($\\exists y$ E(x, y) $\\to$ E(x, x)). The given $\\forall x$ $\\exists y$ (E(x, y) $\\to$ E(x, x)) is weaker and not equivalent (one can pick a y not loved by x to make the implication vacuously true).",
+        "Final answer: False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q14",
+      "number": 14,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Hvor mange forskellige hænder med 3 kort er der, hvor der er 2 hjerter og 1 klør. Der skelnes ikke mellem rækkefølge af de tre kort på hånden. Angiv løsningen med en formel, og husk at argumentere kort for dit svar.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "$\\binom{13}{2} \\cdot \\binom{13}{1} = 78 \\cdot 13 = 1014$",
+      "solution": [
+        "Choose 2 of the 13 hearts and 1 of the 13 clubs; order irrelevant.",
+        "A hand has 3 cards: 2 Hearts and 1 Club, order irrelevant.\nChoose 2 of the 13 Hearts: $\\binom{13}{2}$; choose 1 of the 13 Clubs: $\\binom{13}{1}$.\nBy the product rule: $\\binom{13}{2}$ $\\cdot$ $\\binom{13}{1}$ = 78 $\\cdot$ 13 = 1014."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q15",
+      "number": 15,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Lad $M = \\{1, 2, \\ldots, 180\\}$ angive de positive heltal mellem 1 og 180. Beregn hvor mange af elementerne der er delelige med 6 eller 9 (eller begge dele). Retfærdiggør dit svar.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "40",
+      "solution": [
+        "Inclusion-exclusion for multiples of 6 and 9 in {1, ..., 180}.",
+        "Let A = multiples of 6 in M: |A| = $\\lfloor$ 180/6 $\\rfloor$ = 30.\nLet B = multiples of 9 in M: |B| = $\\lfloor$ 180/9 $\\rfloor$ = 20.\nA $\\cap$ B = multiples of lcm(6,9)=18: |A $\\cap$ B| = $\\lfloor$ 180/18 $\\rfloor$ = 10.\nBy inclusion-exclusion: |A $\\cup$ B| = 30 + 20 - 10 = 40."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q16",
+      "number": 16,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "$f(n) = \\sum_{k=1}^{n} \\frac{1}{k(k+1)}$. Udregn værdierne af $f(1)$, $f(2)$ og $f(3)$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "$f(1) = \\frac{1}{2}, f(2) = \\frac{2}{3}, f(3) = \\frac{3}{4}$",
+      "solution": [
+        "Direct evaluation of f(1), f(2), f(3) from the sum.",
+        "f(1) = 1/(1$\\cdot$ 2) = 1/2.\nf(2) = 1/2 + 1/(2$\\cdot$ 3) = 1/2 + 1/6 = 2/3.\nf(3) = 2/3 + 1/(3$\\cdot$ 4) = 2/3 + 1/12 = 3/4.",
+        "Final answer: $f(1) = \\frac{1}{2}, f(2) = \\frac{2}{3}, f(3) = \\frac{3}{4}$"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q17",
+      "number": 17,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "Vis at for $n = 1, 2, 3, \\ldots$ gælder $f(n+1) = \\frac{1}{(n+1)(n+2)} + f(n)$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "$f(n+1) = \\frac{1}{(n+1)(n+2)} + f(n)$",
+      "solution": [
+        "Peel off the final summand: f(n+1) = f(n) + 1/((n+1)(n+2)).",
+        "By definition, $f(n+1) = \\sum_{k=1}^{n+1} \\frac{1}{k(k+1)} = \\left(\\sum_{k=1}^{n} \\frac{1}{k(k+1)}\\right) + \\frac{1}{(n+1)(n+2)} = f(n) + \\frac{1}{(n+1)(n+2)}$.",
+        "Final answer: $f(n+1) = \\frac{1}{(n+1)(n+2)} + f(n)$"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q18",
+      "number": 18,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "Før et induktionsbevis for at $f(n) = \\frac{n}{n+1}$, for $n = 1, 2, 3, \\ldots$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "$f(n) = \\frac{n}{n+1}$",
+      "solution": [
+        "Induction proving f(n) = n/(n+1).",
+        "Base n = 1: f(1) = 1/2 = 1/(1+1). Holds.\nHypothesis: f(n) = n/(n+1).\nStep: f(n+1) = f(n) + $\\frac{1}{(n+1)(n+2)}$ = $\\frac{n}{n+1}$ + $\\frac{1}{(n+1)(n+2)}$ = $\\frac{n(n+2)+1}{(n+1)(n+2)}$ = $\\frac{(n+1)^2}{(n+1)(n+2)}$ = $\\frac{n+1}{n+2}$.\nBy induction, f(n) = n/(n+1) for all n."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e19-q19",
+      "number": 19,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "Forbind med en streg hvert tal i venstre kolonne med sin multiplikative invers (mod 5) i højre kolonne. Tegn ikke andre linjer.$\\n$ $\\nVenstre$ kolonne: 1, 2, 3, 4. Højre kolonne: 1, 2, 3, 4.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "$1 \\leftrightarrow 1,\\; 2 \\leftrightarrow 3,\\; 3 \\leftrightarrow 2,\\; 4 \\leftrightarrow 4$",
+      "solution": [
+        "Modulo 5: 1·1, 2·3, 3·2, 4·4 are all ≡ 1.",
+        "Multiplicative inverses mod 5: $1\\cdot1=1 \\equiv 1$; $2\\cdot3=6 \\equiv 1$; $3\\cdot2=6 \\equiv 1$; $4\\cdot4=16 \\equiv 1$ (mod 5).\nSo 1↔1, 2↔3, 3↔2, 4↔4."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e19-q20",
+      "number": 20,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "Angiv løsningsmængden til $34x \\equiv 4 \\pmod{44}$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "$\\{4, 26\\}$ (i.e. $x \\equiv 4 \\pmod{22}$)",
+      "solution": [
+        "gcd(34, 44) = 2 divides 4, so two solutions mod 44 after dividing through.",
+        "gcd(34, 44) = 2, and $2 \\mid 4$, so there are 2 solutions mod 44.\nDivide by 2: $17x \\equiv 2 \\pmod{22}$. The inverse of 17 mod 22 is 13 ($17\\cdot13 = 221 \\equiv 1$).\n$x \\equiv 2\\cdot13 = 26 \\equiv 4 \\pmod{22}$.\nSolutions mod 44: x = 4 and x = 4+22 = 26. Check: $34\\cdot4 = 136 \\equiv 4$, $34\\cdot26 = 884 \\equiv 4$ (mod 44).",
+        "Final answer: $\\{4, 26\\}$ (i.e. $x \\equiv 4 \\pmod{22}$)"
+      ],
+      "calculator": "solve_linear_congruence",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e19-q21",
+      "number": 21,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "$N(x)$ og $M(x)$ har ingen fælles rødder.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "False",
+      "solution": [
+        "N = (x−2)^2(x+2) and M = (3x+2)(x−2) share root 2, so the claim is false.",
+        "False: N(x) = (x-2)^2(x+2) and M(x) = (3x+2)(x-2), so they share the root x = 2."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e19-q22",
+      "number": 22,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "$M(x)$ går op i $N(x)$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "False",
+      "solution": [
+        "M has the factor (3x+2), which is not a factor of N — false.",
+        "False: M(x) = (3x+2)(x-2) has factor (3x+2) which is not a factor of N(x) = (x-2)^2(x+2), so M does not divide N."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e19-q23",
+      "number": 23,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "$R2(x)$ går op i $R1(x)$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "R2 = −32/9(x−2) and R1 = M = (x−2)(3x+2), so R2 | R1 — true.",
+        "True: R1 = M = (x-2)(3x+2) and R2 = -$\\frac{32}{9}$(x-2); since (x-2) $\\mid$ M, R2 divides R1."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e19-q24",
+      "number": 24,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "$R2(x)$ er en største fælles divisor for $N(x)$, $M(x)$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "R2 is a non-zero constant multiple of the monic gcd x−2 — true.",
+        "True: R2 = -$\\frac{32}{9}$(x-2) is a non-zero constant multiple of the gcd (x-2), so it is a gcd (gcd defined up to a unit)."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e19-q25",
+      "number": 25,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "$D(x) = x - 2$ er en største fælles divisor for $N(x)$, $M(x)$.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "gcd(N, M) = x−2 exactly — true.",
+        "True: gcd(N, M) = x - 2 (monic), since N = (x-2)^2(x+2) and M = (3x+2)(x-2) share exactly the factor (x-2)."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e19-q26",
+      "number": 26,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "$N(x)$ har en dobbeltrod.",
+      "parts": [],
+      "options": [],
+      "correct_answer": "True",
+      "solution": [
+        "Root x = 2 has multiplicity 2 in N — true.",
+        "True: N(x) = (x-2)^2(x+2), so the root x = 2 has multiplicity 2 — a double root."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e19-q27",
+      "number": 27,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "$\\lnot p \\to \\lnot q, \\lnot(p \\land \\lnot r), \\lnot r \\models q$",
+      "parts": [],
+      "options": [],
+      "correct_answer": "Ikke gyldig.",
+      "solution": [
+        "Premises all true with p = q = r = false while the conclusion q is false.",
+        "From $\\lnot$ r, r is false. Then $\\lnot$(p $\\land$ $\\lnot$ r) = $\\lnot$(p $\\land$ $\\top$) = $\\lnot$ p, so p is false.\nThen $\\lnot$ p $\\to$ $\\lnot$ q is $\\top$ $\\to$ $\\lnot$ q, which forces q false.\nSo all premises are true with p=F, q=F, r=F, while the conclusion q is false — a counterexample. Hence the claim does not hold.",
+        "Final answer: Ikke gyldig."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    }
+  ]
+}

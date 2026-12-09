@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Polynomials cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Polynomials cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Polynomials cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Polynomials cheatsheet</h1>
+  </header>
+  <h1 id="polynomials-cheatsheet">Polynomials cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Polynomial</td>
+<td>et polynomium</td>
+<td><span class="math math-inline" role="math" aria-label="$P(x)=a_nx^n+\cdots+a_1x+a_0$">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>1</sub>x+a<sub>0</sub></span>, <span class="math math-inline" role="math" aria-label="$a_n\ne0$">a<sub>n</sub>ne0</span>, coefficients in a field.</td>
+</tr>
+<tr>
+<td>Degree</td>
+<td>grad</td>
+<td><span class="math math-inline" role="math" aria-label="$\deg P = n$">° P = n</span> for <span class="math math-inline" role="math" aria-label="$P\ne0$">Pne0</span>; <span class="math math-inline" role="math" aria-label="$\deg 0 = -1$">° 0 = -1</span> (course convention).</td>
+</tr>
+<tr>
+<td>Leading coefficient</td>
+<td>ledende koefficient</td>
+<td><span class="math math-inline" role="math" aria-label="$a_n$">a<sub>n</sub></span> (coefficient of highest degree term).</td>
+</tr>
+<tr>
+<td>Monic</td>
+<td>monisk</td>
+<td>Leading coefficient is <span class="math math-inline" role="math" aria-label="$1$">1</span>.</td>
+</tr>
+<tr>
+<td>Root / zero</td>
+<td>en rod / nul</td>
+<td><span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> with <span class="math math-inline" role="math" aria-label="$P(x_0)=0$">P(x<sub>0</sub>)=0</span>.</td>
+</tr>
+<tr>
+<td>Multiplicity</td>
+<td>multiplicitet</td>
+<td>Largest <span class="math math-inline" role="math" aria-label="$m$">m</span> with <span class="math math-inline" role="math" aria-label="$(x-x_0)^m \mid P(x)$">(x-x<sub>0</sub>)<sup>m</sup> ∣ P(x)</span>.</td>
+</tr>
+<tr>
+<td>Polynomial division</td>
+<td>polynomisk division</td>
+<td><span class="math math-inline" role="math" aria-label="$N = QM + R$">N = QM + R</span> with <span class="math math-inline" role="math" aria-label="$\deg R &lt; \deg M$">° R &lt; ° M</span>; unique <span class="math math-inline" role="math" aria-label="$Q,R$">Q,R</span>.</td>
+</tr>
+<tr>
+<td>Factor theorem</td>
+<td>faktorsætningen</td>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0 \mid P(x) \iff P(x_0)=0$">x-x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>)=0</span>.</td>
+</tr>
+<tr>
+<td>Remainder theorem</td>
+<td>rest-sætningen</td>
+<td>Remainder of <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> divided by <span class="math math-inline" role="math" aria-label="$x-x_0$">x-x<sub>0</sub></span> is <span class="math math-inline" role="math" aria-label="$P(x_0)$">P(x<sub>0</sub>)</span>.</td>
+</tr>
+<tr>
+<td>Polynomial gcd</td>
+<td>største fælles divisor</td>
+<td><span class="math math-inline" role="math" aria-label="$D\mid N$">D∣ N</span>, <span class="math math-inline" role="math" aria-label="$D\mid M$">D∣ M</span>, maximal degree; unique up to scalar multiple. Monic gcd is standard.</td>
+</tr>
+<tr>
+<td>Bézout identity</td>
+<td>Bézout-identiteten</td>
+<td><span class="math math-inline" role="math" aria-label="$D = sN + tM$">D = sN + tM</span> for some polynomials <span class="math math-inline" role="math" aria-label="$s,t$">s,t</span>.</td>
+</tr>
+<tr>
+<td>Extended Euclidean algorithm (EEA)</td>
+<td>udvidede Euclid-algoritme</td>
+<td>Computes gcd and Bézout coefficients <span class="math math-inline" role="math" aria-label="$s_i,t_i$">s<sub>i</sub>,t<sub>i</sub></span> with <span class="math math-inline" role="math" aria-label="$r_i = s_iN + t_iM$">r<sub>i</sub> = s<sub>i</sub>N + t<sub>i</sub>M</span>.</td>
+</tr>
+<tr>
+<td>Rational root theorem</td>
+<td>rationel-rod-sætningen</td>
+<td>Reduced <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> root of integer polynomial <span class="math math-inline" role="math" aria-label="$\Rightarrow a\mid c_0$">⇒ a∣ c<sub>0</sub></span>, <span class="math math-inline" role="math" aria-label="$b\mid c_n$">b∣ c<sub>n</sub></span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Division algorithm</td>
+<td><span class="math math-inline" role="math" aria-label="$\forall N,M\ne0\ \exists! Q,R:\ N=QM+R,\ \deg R&lt;\deg M$">∀ N,Mne0 ∃! Q,R: N=QM+R, ° R&lt;° M</span></td>
+<td>Divide polynomials; find quotient/remainder.</td>
+</tr>
+<tr>
+<td>Factor theorem</td>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x) \iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x) ⟺ P(x<sub>0</sub>)=0</span></td>
+<td>Test roots; factor polynomials.</td>
+</tr>
+<tr>
+<td>Remainder theorem</td>
+<td><span class="math math-inline" role="math" aria-label="$P(x) = Q(x)(x-x_0) + P(x_0)$">P(x) = Q(x)(x-x<sub>0</sub>) + P(x<sub>0</sub>)</span></td>
+<td>Quick remainder evaluation.</td>
+</tr>
+<tr>
+<td>Polynomial EEA</td>
+<td>Works like integer EEA; remainders decrease in degree</td>
+<td>Find gcd and Bézout coefficients.</td>
+</tr>
+<tr>
+<td>Bézout identity</td>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(N,M) = sN + tM$">gcd(N,M) = sN + tM</span></td>
+<td>Prove gcd is linear combination; find inverses.</td>
+</tr>
+<tr>
+<td>Common root criterion</td>
+<td><span class="math math-inline" role="math" aria-label="$N,M$">N,M</span> have common root <span class="math math-inline" role="math" aria-label="$\iff \gcd(N,M)$">⟺ gcd(N,M)</span> has a root <span class="math math-inline" role="math" aria-label="$\iff \gcd$">⟺ gcd</span> nonconstant</td>
+<td>Check common roots without factoring.</td>
+</tr>
+<tr>
+<td>Rational root theorem</td>
+<td><span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> reduced root of <span class="math math-inline" role="math" aria-label="$c_nx^n+\cdots+c_0 \in\mathbb Z[x] \Rightarrow a\mid c_0,\ b\mid c_n$">c<sub>n</sub>x<sup>n</sup>+⋯+c<sub>0</sub> ∈mathbb Z[x] ⇒ a∣ c<sub>0</sub>, b∣ c<sub>n</sub></span></td>
+<td>List candidate rational roots.</td>
+</tr>
+<tr>
+<td>Field gcd uniqueness</td>
+<td>Over a field, gcds unique up to nonzero constant; monic normalizes</td>
+<td>Compare gcds from different computations.</td>
+</tr>
+<tr>
+<td>Degree of product</td>
+<td><span class="math math-inline" role="math" aria-label="$\deg(PQ) = \deg P + \deg Q$">°(PQ) = ° P + ° Q</span> for nonzero <span class="math math-inline" role="math" aria-label="$P,Q$">P,Q</span></td>
+<td>Compute degree without expanding.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$P(x)=a_nx^n+\cdots+a_0,\ \deg P=n$">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>0</sub>, ° P=n</span></td>
+<td>Identify degree and coefficients.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$[x^k]P(x)$">[x<sup>k</sup>]P(x)</span></td>
+<td>Read one coefficient without full expansion.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N=QM+R,\ \deg R&lt;\deg M$">N=QM+R, ° R&lt;° M</span></td>
+<td>Polynomial division; <span class="math math-inline" role="math" aria-label="$Q,R$">Q,R</span> unique.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x) \iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x) ⟺ P(x<sub>0</sub>)=0</span></td>
+<td>Root <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> linear factor.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\deg(PQ)=\deg P+\deg Q$">°(PQ)=° P+° Q</span> for nonzero</td>
+<td>Degree of product.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$D\mid N\land D\mid M$">D∣ N∧ D∣ M</span></td>
+<td>Check candidate gcd divisibility.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(r_0,s_0,t_0)=(N,1,0),\ (r_1,s_1,t_1)=(M,0,1)$">(r<sub>0</sub>,s<sub>0</sub>,t<sub>0</sub>)=(N,1,0), (r<sub>1</sub>,s<sub>1</sub>,t<sub>1</sub>)=(M,0,1)</span></td>
+<td>Initialize polynomial EEA table.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$r_i = r_{i-2} - q_i r_{i-1}$">r<sub>i</sub> = r<sub>i-2</sub> - q<sub>i</sub> r<sub>i-1</sub></span></td>
+<td>Next remainder (<span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span> quotient from division).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$s_i = s_{i-2} - q_i s_{i-1},\ t_i = t_{i-2} - q_i t_{i-1}$">s<sub>i</sub> = s<sub>i-2</sub> - q<sub>i</sub> s<sub>i-1</sub>, t<sub>i</sub> = t<sub>i-2</sub> - q<sub>i</sub> t<sub>i-1</sub></span></td>
+<td>Update Bézout coefficients.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$r_i = s_i N + t_i M$">r<sub>i</sub> = s<sub>i</sub> N + t<sub>i</sub> M</span> for all rows</td>
+<td>Invariant; proves final Bézout identity.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$D=r_{n-1}=s_{n-1}N+t_{n-1}M$">D=r<sub>n-1</sub>=s<sub>n-1</sub>N+t<sub>n-1</sub>M</span></td>
+<td>Read last nonzero remainder and coefficients.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$D(x_0)=0 \iff N(x_0)=M(x_0)=0$">D(x<sub>0</sub>)=0 ⟺ N(x<sub>0</sub>)=M(x<sub>0</sub>)=0</span></td>
+<td>Common root test via gcd.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> reduced root <span class="math math-inline" role="math" aria-label="$\Rightarrow a\mid c_0,\ b\mid c_n$">⇒ a∣ c<sub>0</sub>, b∣ c<sub>n</sub></span></td>
+<td>Rational root candidates.</td>
+</tr>
+<tr>
+<td>Integer EEA: <span class="math math-inline" role="math" aria-label="$r_i=r_{i-2}-q_i r_{i-1}$">r<sub>i</sub>=r<sub>i-2</sub>-q<sub>i</sub> r<sub>i-1</sub></span> with <span class="math math-inline" role="math" aria-label="$q_i\in\mathbb Z$">q<sub>i</sub>∈mathbb Z</span></td>
+<td>Compare structure with polynomial EEA.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Polynomial division recipe</strong>:<ol><li>Divide leading term of <span class="math math-inline" role="math" aria-label="$N$">N</span> by leading term of <span class="math math-inline" role="math" aria-label="$M$">M</span> to get quotient term.</li><li>Multiply <span class="math math-inline" role="math" aria-label="$M$">M</span> by that term, subtract from <span class="math math-inline" role="math" aria-label="$N$">N</span>.</li><li>Repeat until degree of remainder <span class="math math-inline" role="math" aria-label="$&lt;$">&lt;</span> degree of <span class="math math-inline" role="math" aria-label="$M$">M</span>.</li><li>Result: <span class="math math-inline" role="math" aria-label="$N = QM + R$">N = QM + R</span>.</li></ol></li><li><strong>EEA table structure</strong> (identical to integer EEA):<ul><li>Columns: <span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span> (quotient), <span class="math math-inline" role="math" aria-label="$r_i$">r<sub>i</sub></span> (remainder), <span class="math math-inline" role="math" aria-label="$s_i$">s<sub>i</sub></span>, <span class="math math-inline" role="math" aria-label="$t_i$">t<sub>i</sub></span>.</li><li>Start: <span class="math math-inline" role="math" aria-label="$(r_0,s_0,t_0)=(N,1,0)$">(r<sub>0</sub>,s<sub>0</sub>,t<sub>0</sub>)=(N,1,0)</span>, <span class="math math-inline" role="math" aria-label="$(r_1,s_1,t_1)=(M,0,1)$">(r<sub>1</sub>,s<sub>1</sub>,t<sub>1</sub>)=(M,0,1)</span>.</li><li>For <span class="math math-inline" role="math" aria-label="$i\ge2$">ige2</span>: divide <span class="math math-inline" role="math" aria-label="$r_{i-2}$">r<sub>i-2</sub></span> by <span class="math math-inline" role="math" aria-label="$r_{i-1}$">r<sub>i-1</sub></span> to get <span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span> and <span class="math math-inline" role="math" aria-label="$r_i$">r<sub>i</sub></span>.</li><li>Update: <span class="math math-inline" role="math" aria-label="$(r_i,s_i,t_i) = (r_{i-2},s_{i-2},t_{i-2}) - q_i(r_{i-1},s_{i-1},t_{i-1})$">(r<sub>i</sub>,s<sub>i</sub>,t<sub>i</sub>) = (r<sub>i-2</sub>,s<sub>i-2</sub>,t<sub>i-2</sub>) - q<sub>i</sub>(r<sub>i-1</sub>,s<sub>i-1</sub>,t<sub>i-1</sub>)</span>.</li><li>Last nonzero <span class="math math-inline" role="math" aria-label="$r_i$">r<sub>i</sub></span> is gcd; its <span class="math math-inline" role="math" aria-label="$s_i,t_i$">s<sub>i</sub>,t<sub>i</sub></span> are Bézout coefficients.</li></ul></li><li><strong>Monic normalization</strong>: Last nonzero remainder <span class="math math-inline" role="math" aria-label="$D$">D</span> may not be monic. Monic gcd = <span class="math math-inline" role="math" aria-label="$D/\text{LC}(D)$">D/LC(D)</span>; scale <span class="math math-inline" role="math" aria-label="$s,t$">s,t</span> by <span class="math math-inline" role="math" aria-label="$1/\text{LC}(D)$">1/LC(D)</span>.</li><li><strong>Constant gcd <span class="math math-inline" role="math" aria-label="$\neq$">≠</span> common root</strong>: If gcd is nonzero constant (e.g., <span class="math math-inline" role="math" aria-label="$3$">3</span> or <span class="math math-inline" role="math" aria-label="$1$">1</span>), polynomials have NO common roots. Only nonconstant gcd detects common roots.</li><li><strong>Polynomial inverse modulo <span class="math math-inline" role="math" aria-label="$M$">M</span></strong>: If <span class="math math-inline" role="math" aria-label="$\gcd(N,M)=1$">gcd(N,M)=1</span>, EEA gives <span class="math math-inline" role="math" aria-label="$sN+tM=1 \Rightarrow sN\equiv1\pmod M$">sN+tM=1 ⇒ sNequiv1 mod M</span>. So <span class="math math-inline" role="math" aria-label="$N^{-1}\equiv s\pmod M$">N<sup>-1</sup>≡ s mod M</span>.</li><li><strong>Rational root candidates</strong>: For <span class="math math-inline" role="math" aria-label="$2x^2+x-1$">2x<sup>2</sup>+x-1</span>, <span class="math math-inline" role="math" aria-label="$c_0=-1$">c<sub>0</sub>=-1</span>, <span class="math math-inline" role="math" aria-label="$c_2=2$">c<sub>2</sub>=2</span>. <span class="math math-inline" role="math" aria-label="$a\mid-1$">a∣-1</span>, <span class="math math-inline" role="math" aria-label="$b\mid2 \Rightarrow \pm1,\pm1/2$">bmid2 ⇒ pm1,pm1/2</span>.</li><li><strong>Difference from integer EEA</strong>:<ul><li>Integer: remainders decrease numerically; gcd positive.</li><li>Polynomial: remainders decrease in degree; gcd monic; coefficients in field.</li></ul></li><li><strong>Calculator</strong>: <code>polynomial_extended_gcd(x**3+x+1, x**2+x+1)</code> returns <span class="math math-inline" role="math" aria-label="$g=1$">g=1</span>, <span class="math math-inline" role="math" aria-label="$s=-x/3+1/3$">s=-x/3+1/3</span>, <span class="math math-inline" role="math" aria-label="$t=x^2/3-2x/3+2/3$">t=x<sup>2</sup>/3-2x/3+2/3</span> (monic gcd). <code>polynomial_gcd(N, M)</code> returns monic gcd.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Giving degree of zero polynomial as <span class="math math-inline" role="math" aria-label="$0$">0</span>. Course convention: <span class="math math-inline" role="math" aria-label="$\deg 0 = -1$">° 0 = -1</span>.</li><li>Stopping division when remainder &quot;looks small&quot; instead of checking <span class="math math-inline" role="math" aria-label="$\deg R &lt; \deg M$">° R &lt; ° M</span>.</li><li>Using <span class="math math-inline" role="math" aria-label="$x+x_0$">x+x<sub>0</sub></span> instead of <span class="math math-inline" role="math" aria-label="$x-x_0$">x-x<sub>0</sub></span> in factor theorem.</li><li>Reading gcd from zero row. Gcd is the <strong>last nonzero</strong> remainder.</li><li>Reporting <span class="math math-inline" role="math" aria-label="$3$">3</span> as monic gcd in <span class="math math-inline" role="math" aria-label="$x^3+x+1$">x<sup>3</sup>+x+1</span>, <span class="math math-inline" role="math" aria-label="$x^2+x+1$">x<sup>2</sup>+x+1</span> example. Literal table gcd is <span class="math math-inline" role="math" aria-label="$3$">3</span>; monic is <span class="math math-inline" role="math" aria-label="$1$">1</span>.</li><li>Forgetting gcds over a field are unique only up to nonzero constant.</li><li>Using quotient where remainder belongs, or indexing <span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span> one step too early.</li><li>Updating only remainders and forgetting corresponding <span class="math math-inline" role="math" aria-label="$s_i,t_i$">s<sub>i</sub>,t<sub>i</sub></span> updates.</li><li>Losing track of which polynomial is <span class="math math-inline" role="math" aria-label="$N$">N</span> and which is <span class="math math-inline" role="math" aria-label="$M$">M</span> in Bézout identity.</li><li>Believing constant gcd means common root. Constant gcd has no root; nonconstant gcd does.</li><li>Reversing rational root theorem: numerator divides <strong>constant</strong> term, denominator divides <strong>leading</strong> coefficient.</li><li>Listing non-reduced fractions as separate candidates or omitting negative candidates.</li><li>Treating polynomial EEA as if integer remainders must decrease numerically. Polynomial remainders decrease by degree.</li><li>Applying field gcd rules without checking coefficient domain; this course works over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>, <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>, <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Divide</strong> <span class="math math-inline" role="math" aria-label="$x^3+x+1$">x<sup>3</sup>+x+1</span> by <span class="math math-inline" role="math" aria-label="$x^2+x+1$">x<sup>2</sup>+x+1</span>.   Answer: Quotient <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>, remainder <span class="math math-inline" role="math" aria-label="$x+2$">x+2</span>. (Check: <span class="math math-inline" role="math" aria-label="$(x-1)(x^2+x+1)+x+2 = x^3-1+x+2 = x^3+x+1$">(x-1)(x<sup>2</sup>+x+1)+x+2 = x<sup>3</sup>-1+x+2 = x<sup>3</sup>+x+1</span>.)</li><li><strong>EEA</strong> for <span class="math math-inline" role="math" aria-label="$N=x^3+x+1$">N=x<sup>3</sup>+x+1</span>, <span class="math math-inline" role="math" aria-label="$M=x^2+x+1$">M=x<sup>2</sup>+x+1</span>. Find monic gcd and Bézout.   Answer: Table gives last nonzero <span class="math math-inline" role="math" aria-label="$r_3=3$">r<sub>3</sub>=3</span>. Monic gcd = <span class="math math-inline" role="math" aria-label="$1$">1</span>. Bézout: <span class="math math-inline" role="math" aria-label="$1 = \frac{1-x}{3}N + \frac{x^2-2x+2}{3}M$">1 = (1-x)/(3)N + (x<sup>2</sup>-2x+2)/(3)M</span>.</li><li><strong>Common roots?</strong> <span class="math math-inline" role="math" aria-label="$\gcd(x^3+x+1,\ x^2+x+1)$">gcd(x<sup>3</sup>+x+1, x<sup>2</sup>+x+1)</span>.   Answer: Monic gcd = <span class="math math-inline" role="math" aria-label="$1$">1</span> (constant) <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> no common roots.</li><li><strong>Rational roots</strong> of <span class="math math-inline" role="math" aria-label="$2x^2+x-1$">2x<sup>2</sup>+x-1</span>.   Answer: Candidates <span class="math math-inline" role="math" aria-label="$\pm1,\pm1/2$">pm1,pm1/2</span>. Roots: <span class="math math-inline" role="math" aria-label="$-1$">-1</span> and <span class="math math-inline" role="math" aria-label="$1/2$">1/2</span>. Factors: <span class="math math-inline" role="math" aria-label="$(2x-1)(x+1)$">(2x-1)(x+1)</span>.</li><li><strong>Calculator</strong>: <code>polynomial_extended_gcd(x**3+x+1, x**2+x+1)</code> returns monic gcd <span class="math math-inline" role="math" aria-label="$1$">1</span> and coefficients.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-polynomials.html">&lt;code&gt;/topics/polynomials/&lt;/code&gt;</a></li><li>Guide: <a href="guide-euclidean-algorithm.html">&lt;code&gt;/guides/euclidean-algorithm/&lt;/code&gt;</a> (integer and polynomial EEA parallels)</li><li>Topic: <a href="topic-number-theory.html">&lt;code&gt;/topics/number-theory/&lt;/code&gt;</a> (integer EEA)</li><li>Topic: <a href="topic-congruences.html">&lt;code&gt;/topics/congruences/&lt;/code&gt;</a> (polynomial modular arithmetic)</li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Sets cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Sets cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Sets cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Sets cheatsheet</h1>
+  </header>
+  <h1 id="sets-cheatsheet">Sets cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Set</td>
+<td>en mængde</td>
+<td>Unordered collection of distinct elements.</td>
+</tr>
+<tr>
+<td>Empty set</td>
+<td>den tomme mængde</td>
+<td><span class="math math-inline" role="math" aria-label="$\varnothing$">∅</span>; size 0. <span class="math math-inline" role="math" aria-label="$\{\varnothing\}$">{∅}</span> has size 1.</td>
+</tr>
+<tr>
+<td>Subset</td>
+<td>undermængde</td>
+<td><span class="math math-inline" role="math" aria-label="$A \subseteq B$">A ⊆ B</span>: every element of <span class="math math-inline" role="math" aria-label="$A$">A</span> is in <span class="math math-inline" role="math" aria-label="$B$">B</span>.</td>
+</tr>
+<tr>
+<td>Proper subset</td>
+<td>en stram undermængde</td>
+<td><span class="math math-inline" role="math" aria-label="$A \subsetneq B$">A ⊊ B</span>: <span class="math math-inline" role="math" aria-label="$A \subseteq B$">A ⊆ B</span> and <span class="math math-inline" role="math" aria-label="$A \ne B$">A ≠ B</span>.</td>
+</tr>
+<tr>
+<td>Union</td>
+<td>foreningen</td>
+<td><span class="math math-inline" role="math" aria-label="$A \cup B = \{x: x\in A \lor x\in B\}$">A ∪ B = {x: x∈ A ∨ x∈ B}</span>.</td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td>snitmængden</td>
+<td><span class="math math-inline" role="math" aria-label="$A \cap B = \{x: x\in A \land x\in B\}$">A ∩ B = {x: x∈ A ∧ x∈ B}</span>.</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td>forskellen</td>
+<td><span class="math math-inline" role="math" aria-label="$A \setminus B = \{x: x\in A \land x\notin B\}$">A ∖ B = {x: x∈ A ∧ x∉ B}</span>.</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td>komplementet</td>
+<td><span class="math math-inline" role="math" aria-label="$\overline A = U \setminus A$">overline A = U ∖ A</span> relative to universe <span class="math math-inline" role="math" aria-label="$U$">U</span>.</td>
+</tr>
+<tr>
+<td>Cartesian product</td>
+<td>det cartesiske produkt</td>
+<td><span class="math math-inline" role="math" aria-label="$A \times B = \{(a,b): a\in A, b\in B\}$">A × B = {(a,b): a∈ A, b∈ B}</span>.</td>
+</tr>
+<tr>
+<td>Power set</td>
+<td>potensmængden</td>
+<td><span class="math math-inline" role="math" aria-label="$\mathcal P(A) = \{X: X \subseteq A\}$">mathcal P(A) = {X: X ⊆ A}</span>; size <span class="math math-inline" role="math" aria-label="$2^{\lvert A\rvert}$">2<sup>| A|</sup></span>.</td>
+</tr>
+<tr>
+<td>Symmetric difference</td>
+<td>symmetrisk differens</td>
+<td><span class="math math-inline" role="math" aria-label="$A \triangle B = (A\setminus B) \cup (B\setminus A)$">A △ B = (A∖ B) ∪ (B∖ A)</span>.</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>en opdeling</td>
+<td>Pairwise disjoint subsets whose union is the whole set.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Extensionality</td>
+<td><span class="math math-inline" role="math" aria-label="$A=B \iff \forall x\,(x\in A \leftrightarrow x\in B)$">A=B ⟺ ∀ x (x∈ A ↔ x∈ B)</span></td>
+<td>Prove set equality by mutual inclusion.</td>
+</tr>
+<tr>
+<td>De Morgan (sets)</td>
+<td><span class="math math-inline" role="math" aria-label="$\overline{A \cap B} = \overline A \cup \overline B$">A ∩ B = overline A ∪ overline B</span>; <span class="math math-inline" role="math" aria-label="$\overline{A \cup B} = \overline A \cap \overline B$">A ∪ B = overline A ∩ overline B</span></td>
+<td>Negate intersections/unions relative to <span class="math math-inline" role="math" aria-label="$U$">U</span>.</td>
+</tr>
+<tr>
+<td>Distributivity</td>
+<td><span class="math math-inline" role="math" aria-label="$A \cap (B \cup C) = (A\cap B) \cup (A\cap C)$">A ∩ (B ∪ C) = (A∩ B) ∪ (A∩ C)</span>; <span class="math math-inline" role="math" aria-label="$A \cup (B \cap C) = (A\cup B) \cap (A\cup C)$">A ∪ (B ∩ C) = (A∪ B) ∩ (A∪ C)</span></td>
+<td>Restructure set expressions.</td>
+</tr>
+<tr>
+<td>Inclusion–exclusion (2 sets)</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A \cup B\rvert = \lvert A\rvert + \lvert B\rvert - \lvert A \cap B\rvert$">| A ∪ B| = | A| + | B| - | A ∩ B|</span></td>
+<td>Count union without double-counting overlap.</td>
+</tr>
+<tr>
+<td>Power set size</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert\mathcal P(A)\rvert = 2^{\lvert A\rvert}$">|mathcal P(A)| = 2<sup>| A|</sup></span></td>
+<td>Count all subsets of a finite set.</td>
+</tr>
+<tr>
+<td>Cartesian product size</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A \times B\rvert = \lvert A\rvert \lvert B\rvert$">| A × B| = | A| | B|</span></td>
+<td>Count ordered pairs.</td>
+</tr>
+<tr>
+<td>Symmetric difference</td>
+<td><span class="math math-inline" role="math" aria-label="$A \triangle B = (A \cup B) \setminus (A \cap B)$">A △ B = (A ∪ B) ∖ (A ∩ B)</span></td>
+<td>Elements in exactly one of <span class="math math-inline" role="math" aria-label="$A,B$">A,B</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$A \subseteq B \iff \forall x\,(x\in A \Rightarrow x\in B)$">A ⊆ B ⟺ ∀ x (x∈ A ⇒ x∈ B)</span></td>
+<td>Prove subset relation.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$A = B \iff A \subseteq B \land B \subseteq A$">A = B ⟺ A ⊆ B ∧ B ⊆ A</span></td>
+<td>Prove set equality.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\overline{A \cap B} = \overline A \cup \overline B$">A ∩ B = overline A ∪ overline B</span></td>
+<td>De Morgan: complement of intersection.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\overline{A \cup B} = \overline A \cap \overline B$">A ∪ B = overline A ∩ overline B</span></td>
+<td>De Morgan: complement of union.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</span></td>
+<td>Distribute <span class="math math-inline" role="math" aria-label="$\cap$">∩</span> over <span class="math math-inline" role="math" aria-label="$\cup$">∪</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$">A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</span></td>
+<td>Distribute <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> over <span class="math math-inline" role="math" aria-label="$\cap$">∩</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A \cup B\rvert = \lvert A\rvert + \lvert B\rvert - \lvert A \cap B\rvert$">| A ∪ B| = | A| + | B| - | A ∩ B|</span></td>
+<td>Two-set union count.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A \setminus B\rvert = \lvert A\rvert - \lvert A \cap B\rvert$">| A ∖ B| = | A| - | A ∩ B|</span></td>
+<td>Count part of <span class="math math-inline" role="math" aria-label="$A$">A</span> outside <span class="math math-inline" role="math" aria-label="$B$">B</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert\mathcal P(A)\rvert = 2^{\lvert A\rvert}$">|mathcal P(A)| = 2<sup>| A|</sup></span></td>
+<td>Number of subsets of <span class="math math-inline" role="math" aria-label="$A$">A</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A \times B\rvert = \lvert A\rvert \lvert B\rvert$">| A × B| = | A| | B|</span></td>
+<td>Ordered pairs count.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$A \triangle B = (A \setminus B) \cup (B \setminus A)$">A △ B = (A ∖ B) ∪ (B ∖ A)</span></td>
+<td>Symmetric difference.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Rewrite differences/complements first</strong>: <span class="math math-inline" role="math" aria-label="$A \setminus B = A \cap \overline B$">A ∖ B = A ∩ overline B</span>; <span class="math math-inline" role="math" aria-label="$\overline A = U \setminus A$">overline A = U ∖ A</span>. Then apply distributivity.</li><li><strong>De Morgan on sets</strong>: <span class="math math-inline" role="math" aria-label="$\overline{A \cap B} = \overline A \cup \overline B$">A ∩ B = overline A ∪ overline B</span>; <span class="math math-inline" role="math" aria-label="$\overline{A \cup B} = \overline A \cap \overline B$">A ∪ B = overline A ∩ overline B</span>. Always flip <span class="math math-inline" role="math" aria-label="$\cap \leftrightarrow \cup$">∩ ↔ ∪</span> and complement each set.</li><li><strong>Distributivity both ways</strong>: <span class="math math-inline" role="math" aria-label="$A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$">A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)</span> AND <span class="math math-inline" role="math" aria-label="$A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$">A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)</span>.</li><li><strong>Absorption</strong>: <span class="math math-inline" role="math" aria-label="$A \cup (A \cap B) = A$">A ∪ (A ∩ B) = A</span>; <span class="math math-inline" role="math" aria-label="$A \cap (A \cup B) = A$">A ∩ (A ∪ B) = A</span>.</li><li><strong>Double complement</strong>: <span class="math math-inline" role="math" aria-label="$\overline{\overline A} = A$">overline A = A</span> (relative to fixed <span class="math math-inline" role="math" aria-label="$U$">U</span>).</li><li><strong>Set difference identities</strong>: <span class="math math-inline" role="math" aria-label="$A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C)$">A ∖ (B ∪ C) = (A ∖ B) ∩ (A ∖ C)</span>; <span class="math math-inline" role="math" aria-label="$A \setminus (B \cap C) = (A \setminus B) \cup (A \setminus C)$">A ∖ (B ∩ C) = (A ∖ B) ∪ (A ∖ C)</span>.</li><li><strong>Prove <span class="math math-inline" role="math" aria-label="$A = B$">A = B</span></strong>: Show <span class="math math-inline" role="math" aria-label="$A \subseteq B$">A ⊆ B</span> and <span class="math math-inline" role="math" aria-label="$B \subseteq A$">B ⊆ A</span> (mutual inclusion). Or use algebraic laws to transform one side into the other.</li><li><strong>Inclusion–exclusion re-expression</strong>: For 3 sets: <span class="math math-inline" role="math" aria-label="$\lvert A \cup B \cup C\rvert = \sum\lvert A\rvert - \sum\lvert A\cap B\rvert + \lvert A\cap B\cap C\rvert$">| A ∪ B ∪ C| = ∑| A| - ∑| A∩ B| + | A∩ B∩ C|</span>. General: alternating sum over nonempty intersections.</li><li><strong>Power set trick</strong>: <span class="math math-inline" role="math" aria-label="$\mathcal P(A) \cap \mathcal P(B) = \mathcal P(A \cap B)$">mathcal P(A) ∩ mathcal P(B) = mathcal P(A ∩ B)</span>; <span class="math math-inline" role="math" aria-label="$\mathcal P(A) \cup \mathcal P(B) \subseteq \mathcal P(A \cup B)$">mathcal P(A) ∪ mathcal P(B) ⊆ mathcal P(A ∪ B)</span>.</li><li><strong>Calculator</strong>: <code>evaluate_set_expression(&quot;A inter ~(B without C)&quot;, {&quot;A&quot;: {0,2,4,6,8}, &quot;B&quot;: {1,2,3,4,5}, &quot;C&quot;: {3,4,5,6,7}}, set(range(10)))</code> returns <code>{0,4,6,8}</code>.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Confusing <span class="math math-inline" role="math" aria-label="$\varnothing$">∅</span> with <span class="math math-inline" role="math" aria-label="$\{\varnothing\}$">{∅}</span>. First has size 0; second has size 1.</li><li>Treating sets as ordered lists. <span class="math math-inline" role="math" aria-label="$\{1,2\} = \{2,1\}$">{1,2} = {2,1}</span>.</li><li>Taking complement relative to unspecified universe. Always use the <span class="math math-inline" role="math" aria-label="$U$">U</span> given in the question.</li><li>Reading <span class="math math-inline" role="math" aria-label="$A \setminus B$">A ∖ B</span> as &quot;all elements not in both&quot;. It means <span class="math math-inline" role="math" aria-label="$A \cap \overline B$">A ∩ overline B</span>.</li><li>Forgetting parentheses when mixing operations. Rewrite complements/differences explicitly, then combine.</li><li>Applying De Morgan without changing both the connective (<span class="math math-inline" role="math" aria-label="$\cap \leftrightarrow \cup$">∩ ↔ ∪</span>) and complementing each set.</li><li>Adding set sizes and forgetting overlap in <span class="math math-inline" role="math" aria-label="$\lvert A \cup B\rvert$">| A ∪ B|</span>.</li><li>Counting Cartesian product as <span class="math math-inline" role="math" aria-label="$\lvert A\rvert + \lvert B\rvert$">| A| + | B|</span>. It is multiplication.</li><li>Saying a finite set has <span class="math math-inline" role="math" aria-label="$2^{\lvert A\rvert -1}$">2<sup>| A| -1</sup></span> subsets. Number of subsets is <span class="math math-inline" role="math" aria-label="$2^{\lvert A\rvert}$">2<sup>| A|</sup></span>; <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> counts subsets of specified parity when <span class="math math-inline" role="math" aria-label="$n\ge 1$">n≥ 1</span>.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Simplify</strong> <span class="math math-inline" role="math" aria-label="$A \cap \overline{(B \setminus C)}$">A ∩ (B ∖ C)</span> using De Morgan.   Answer: <span class="math math-inline" role="math" aria-label="$A \cap (\overline B \cup C) = (A \cap \overline B) \cup (A \cap C)$">A ∩ (overline B ∪ C) = (A ∩ overline B) ∪ (A ∩ C)</span>.</li><li><strong>Prove</strong> <span class="math math-inline" role="math" aria-label="$\overline{A \cup B} = \overline A \cap \overline B$">A ∪ B = overline A ∩ overline B</span> by mutual inclusion.   Answer: <span class="math math-inline" role="math" aria-label="$x \in \overline{A \cup B} \iff x \notin A \cup B \iff x \notin A \land x \notin B \iff x \in \overline A \cap \overline B$">x ∈ A ∪ B ⟺ x ∉ A ∪ B ⟺ x ∉ A ∧ x ∉ B ⟺ x ∈ overline A ∩ overline B</span>.</li><li><strong>Count</strong>: <span class="math math-inline" role="math" aria-label="$\lvert A \cup B \cup C\rvert$">| A ∪ B ∪ C|</span> given <span class="math math-inline" role="math" aria-label="$\lvert A\rvert=10,\lvert B\rvert=12,\lvert C\rvert=8$">| A|=10,| B|=12,| C|=8</span>, pairwise intersections <span class="math math-inline" role="math" aria-label="$4,3,2$">4,3,2</span>, triple intersection <span class="math math-inline" role="math" aria-label="$1$">1</span>.   Answer: <span class="math math-inline" role="math" aria-label="$10+12+8-4-3-2+1 = 22$">10+12+8-4-3-2+1 = 22</span>.</li><li><strong>True/False</strong>: <span class="math math-inline" role="math" aria-label="$\mathcal P(A \cup B) = \mathcal P(A) \cup \mathcal P(B)$">mathcal P(A ∪ B) = mathcal P(A) ∪ mathcal P(B)</span>.   Answer: False. Counterexample: <span class="math math-inline" role="math" aria-label="$A=\{1\}, B=\{2\}$">A={1}, B={2}</span>. <span class="math math-inline" role="math" aria-label="$\{1,2\} \in \mathcal P(A\cup B)$">{1,2} ∈ mathcal P(A∪ B)</span> but not in <span class="math math-inline" role="math" aria-label="$\mathcal P(A)\cup\mathcal P(B)$">mathcal P(A)∪mathcal P(B)</span>.</li><li><strong>Calculator</strong>: Run <code>evaluate_set_expression(&quot;A inter ~(B without C)&quot;, ...)</code> from the topic guide.   Answer: Returns <code>{0, 4, 6, 8}</code>.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-sets.html">&lt;code&gt;/topics/sets/&lt;/code&gt;</a></li><li>Guide: <a href="guide-inclusion-exclusion-applications.html">&lt;code&gt;/guides/inclusion-exclusion-applications/&lt;/code&gt;</a></li><li>Guide: <a href="guide-odd-even-subsets.html">&lt;code&gt;/guides/odd-even-subsets/&lt;/code&gt;</a></li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

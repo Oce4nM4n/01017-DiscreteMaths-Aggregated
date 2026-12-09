@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Worked walkthrough of Circular seating — guided walkthrough for Counting (Tælling).">
+  <meta name="color-scheme" content="dark light">
+  <title>Circular seating — guided walkthrough · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="guide-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html" aria-current="page">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../guides.html">Guides</a></li><li aria-current="page">Circular seating — guided walkthrough</li></ol></nav>
+<article class="guide-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided walkthrough</p>
+    
+    <div class="tag-list" aria-label="Related topics"><a class="tag" href="topic-counting.html">counting</a></div>
+  </header>
+  <h1 id="circular-seating-guided-walkthrough">Circular seating — guided walkthrough</h1>
+<h2 id="the-question">The question</h2>
+<p>In how many ways can <span class="math math-inline" role="math" aria-label="$k$">k</span> people be seated around a round table, where rotations of the same arrangement are identical but reflections (clockwise vs counterclockwise order) count as different? And how does this change when you first choose which <span class="math math-inline" role="math" aria-label="$k$">k</span> of <span class="math math-inline" role="math" aria-label="$n$">n</span> people sit, or when reflections are identified (necklace/bracelet style)?</p>
+<h2 id="why-it-comes-up-on-the-exam">Why it comes up on the exam</h2>
+<p>The 01017 exam asks for circular permutations, &quot;choose then seat&quot; problems, and variants where reflections are identified. These sit under the topic slug <code>counting</code> and are a standard two-stage counting pattern: choose the people, then arrange them cyclically.</p>
+<h2 id="the-method">The method</h2>
+<ol><li><strong>Circular permutations of <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct people:</strong> <span class="math math-inline" role="math" aria-label="$(k-1)!$">(k-1)!</span>. Fix one person&#x27;s seat to break rotational symmetry, then permute the remaining <span class="math math-inline" role="math" aria-label="$k-1$">k-1</span> people in the remaining seats linearly.</li><li><strong>Reflections identified (necklace/bracelet):</strong> <span class="math math-inline" role="math" aria-label="$(k-1)!/2$">(k-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$k\ge3$">kge3</span>, because each arrangement and its mirror image were counted separately in <span class="math math-inline" role="math" aria-label="$(k-1)!$">(k-1)!</span>.</li><li><strong>Choose then arrange:</strong> choose the <span class="math math-inline" role="math" aria-label="$k$">k</span> people from <span class="math math-inline" role="math" aria-label="$n$">n</span> (<span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> ways), then seat them cyclically (<span class="math math-inline" role="math" aria-label="$(k-1)!$">(k-1)!</span> ways): total <span class="math math-inline" role="math" aria-label="$\binom nk(k-1)!$">C(n,k)(k-1)!</span>.</li><li>Two-stage problems multiply; the circular step always contributes <span class="math math-inline" role="math" aria-label="$(k-1)!$">(k-1)!</span> (or half that for reflections identified).</li></ol>
+<h2 id="worked-solution">Worked solution</h2>
+<h3 id="example-1-5-people-around-a-round-table">Example 1 — 5 people around a round table</h3>
+<p>Fix person A&#x27;s seat to remove rotational symmetry. Arrange the other 4 people in the remaining seats: <span class="math math-inline" role="math" aria-label="$4! = 24$">4! = 24</span>.</p>
+<p>So <strong>24</strong> distinct circular seatings. (Equivalently <span class="math math-inline" role="math" aria-label="$5!/5 = 24$">5!/5 = 24</span>: divide linear arrangements by the 5 rotations.)</p>
+<h3 id="example-2-choose-3-of-6-people-and-seat-them-at-a-round-table">Example 2 — choose 3 of 6 people and seat them at a round table</h3>
+<p>Stage 1: choose the 3 people: <span class="math math-inline" role="math" aria-label="$\binom63 = 20$">C(6,3) = 20</span>. Stage 2: seat the 3 chosen cyclically: <span class="math math-inline" role="math" aria-label="$(3-1)! = 2! = 2$">(3-1)! = 2! = 2</span>.</p>
+<p>Total: <span class="math math-inline" role="math" aria-label="$20\cdot2 = \mathbf{40}$">20cdot2 = 40</span>.</p>
+<h3 id="example-3-6-beads-on-a-necklace-reflections-identified">Example 3 — 6 beads on a necklace (reflections identified)</h3>
+<p>Linear arrangements of 6 distinct beads: <span class="math math-inline" role="math" aria-label="$6!$">6!</span>. Around a circle up to rotation: <span class="math math-inline" role="math" aria-label="$5! = 120$">5! = 120</span>. Up to rotation <em>and</em> reflection: <span class="math math-inline" role="math" aria-label="$5!/2 = 60$">5!/2 = 60</span>.</p>
+<p>So <strong>60</strong> distinct necklaces. (For <span class="math math-inline" role="math" aria-label="$k\le2$">kle2</span>, reflection identification changes nothing; the <span class="math math-inline" role="math" aria-label="$(k-1)!/2$">(k-1)!/2</span> formula applies for <span class="math math-inline" role="math" aria-label="$k\ge3$">kge3</span>.)</p>
+<h3 id="example-4-4-people-at-a-round-table-two-specific-people-must-sit-together">Example 4 — 4 people at a round table, two specific people must sit together</h3>
+<p>Glue the two people together as one block. Now arrange 5 entities (the block + 3 individuals) around the table: <span class="math math-inline" role="math" aria-label="$(5-1)! = 4! = 24$">(5-1)! = 4! = 24</span>. The block itself has 2 internal orders. Total: <span class="math math-inline" role="math" aria-label="$24\cdot2 = 48$">24cdot2 = 48</span>.</p>
+<p>So <strong>48</strong> seatings.</p>
+<h2 id="your-turn">Your turn</h2>
+<ol><li>How many circular seatings of 6 distinct people?</li><li>Choose 4 of 8 people and seat them at a round table.</li><li>How many distinct bracelets (reflections identified) can be made from 6 distinct beads?</li></ol>
+<p>&lt;details&gt; &lt;summary&gt;Answers&lt;/summary&gt;</p>
+<ol><li><span class="math math-inline" role="math" aria-label="$(6-1)! = 5! = \mathbf{120}$">(6-1)! = 5! = 120</span>.</li><li><span class="math math-inline" role="math" aria-label="$\binom84\cdot(4-1)! = 70\cdot6 = \mathbf{420}$">C(8,4)·(4-1)! = 70cdot6 = 420</span>.</li><li><span class="math math-inline" role="math" aria-label="$(6-1)!/2 = 120/2 = \mathbf{60}$">(6-1)!/2 = 120/2 = 60</span>.</li></ol>
+<p>&lt;/details&gt;</p>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li>Circular permutations of <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct people: <span class="math math-inline" role="math" aria-label="$(k-1)!$">(k-1)!</span> — fix one person&#x27;s seat to break rotational symmetry, permute the other <span class="math math-inline" role="math" aria-label="$k-1$">k-1</span> linearly; equivalently <span class="math math-inline" role="math" aria-label="$k!/k$">k!/k</span>.</li><li>Reflections identified (necklace/bracelet): <span class="math math-inline" role="math" aria-label="$(k-1)!/2$">(k-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$k\ge3$">kge3</span> (for <span class="math math-inline" role="math" aria-label="$k\le2$">kle2</span> the mirror is the same arrangement anyway).</li><li>Choose then arrange: <span class="math math-inline" role="math" aria-label="$\binom nk(k-1)!$">C(n,k)(k-1)!</span> — choose <span class="math math-inline" role="math" aria-label="$k$">k</span> of <span class="math math-inline" role="math" aria-label="$n$">n</span> people, then seat them cyclically.</li><li>Indistinguishable tables: divide by <span class="math math-inline" role="math" aria-label="$m!$">m!</span> when <span class="math math-inline" role="math" aria-label="$m$">m</span> identical round tables share the same role (each table&#x27;s arrangements were counted <span class="math math-inline" role="math" aria-label="$m!$">m!</span> times, once per labeling of the tables).</li><li>Block / gluing method: entities that must sit together count as one block; multiply by the block&#x27;s internal orders (<span class="math math-inline" role="math" aria-label="$2!$">2!</span> for a pair).</li><li>Multiplication principle: two-stage problems multiply — choose first, then arrange.</li></ul>
+<h2 id="additional-worked-examples">Additional worked examples</h2>
+<h3 id="example-5-8-people-two-specific-people-must-not-sit-together">Example 5 — 8 people, two specific people must NOT sit together</h3>
+<p>Total circular seatings of 8 people: <span class="math math-inline" role="math" aria-label="$(8-1)! = 7! = 5040$">(8-1)! = 7! = 5040</span>. Seatings where the two specific people sit together: glue them as one block → 7 entities around the table: <span class="math math-inline" role="math" aria-label="$(7-1)! = 6! = 720$">(7-1)! = 6! = 720</span>, times 2 internal orders = 1440. Subtract:</p>
+<span class="math math-display" role="math" aria-label="$$5040 - 1440 = \mathbf{3600}.$$">5040 - 1440 = 3600.</span>
+<p>So <strong>3600</strong> seatings keep them apart.</p>
+<h3 id="example-6-exam-style-mcq-necklaces-with-repeated-beads">Example 6 — exam-style MCQ: necklaces with repeated beads</h3>
+<p><strong>Question.</strong> How many distinct bracelets can be made from 4 beads where 2 are red and 2 are blue (reflections identified)?</p>
+<ul><li>(A) 2</li><li>(B) 3</li><li>(C) 4</li><li>(D) 6</li></ul>
+<p><strong>Solution.</strong> This is <em>not</em> <span class="math math-inline" role="math" aria-label="$(4-1)!/2 = 3$">(4-1)!/2 = 3</span> — that formula needs 4 <em>distinct</em> beads. With repeated colors, enumerate the circular patterns up to rotation and reflection:</p>
+<ol><li>RRBB adjacent (the two reds adjacent; equivalently the two blues adjacent) — one pattern.</li><li>RBRB alternating — one pattern.</li></ol>
+<p>So there are <strong>2</strong> distinct bracelets.</p>
+<p><strong>Answer: (A).</strong> Option (B) 3 would be the distinct-bead answer <span class="math math-inline" role="math" aria-label="$(4-1)!/2$">(4-1)!/2</span>; it wrongly treats identical beads as distinct.</p>
+<h3 id="example-7-indistinguishable-tables">Example 7 — indistinguishable tables</h3>
+<p>Seat 6 people at 2 identical round tables, 3 at each table (tables have no labels). Choose 3 of 6 for table 1: <span class="math math-inline" role="math" aria-label="$\binom63 = 20$">C(6,3) = 20</span>, but swapping the table labels gives the same arrangement, so divide by <span class="math math-inline" role="math" aria-label="$2!$">2!</span>: <span class="math math-inline" role="math" aria-label="$20/2 = 10$">20/2 = 10</span> splits. Each table of 3 seats <span class="math math-inline" role="math" aria-label="$(3-1)! = 2$">(3-1)! = 2</span> ways. Total: <span class="math math-inline" role="math" aria-label="$10\cdot2\cdot2 = \mathbf{40}$">10cdot2cdot2 = 40</span>.</p>
+<h2 id="exam-traps">Exam traps</h2>
+<ul><li><strong>The formula <span class="math math-inline" role="math" aria-label="$(k-1)!/2$">(k-1)!/2</span> needs distinct beads/people</strong> — with repeated colors it under/over-counts; enumerate patterns instead.</li><li><strong>Indistinguishable tables divide by <span class="math math-inline" role="math" aria-label="$m!$">m!</span></strong> — forgetting this double-counts table labelings.</li><li><strong>Choose before you arrange:</strong> <span class="math math-inline" role="math" aria-label="$\binom nk(k-1)!$">C(n,k)(k-1)!</span> — the circular factor applies to the chosen subset only.</li><li><strong>Together-block:</strong> one block = one entity around the table, so the entity count drops by 1; multiply by internal orders.</li><li><strong>Not-apart = total minus together</strong> — compute total circular seatings, then subtract the glued-block count.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Topic guide: <a href="topic-counting.html">Counting</a> — binomial coefficients used in the choose stage</li><li>Other guides: <a href="guide-restricted-permutations.html">restricted-permutations</a> (block method reappears as forbidden-consecutive gluing), <a href="guide-euclidean-algorithm.html">euclidean-algorithm</a> (both guides share the &quot;fix one thing to remove symmetry&quot; idea)</li></ul>
+<h2 id="calculator">Calculator</h2>
+<ul><li><strong>Forgetting to divide by rotations.</strong> Linear count <span class="math math-inline" role="math" aria-label="$k!$">k!</span> overcounts circular seatings by a factor of <span class="math math-inline" role="math" aria-label="$k$">k</span>; the answer is <span class="math math-inline" role="math" aria-label="$(k-1)!$">(k-1)!</span>, not <span class="math math-inline" role="math" aria-label="$k!$">k!</span>.</li><li><strong>Confusing reflections with rotations.</strong> Rotations are <em>always</em> identified in circular seating; reflections are identified only in the necklace/bracelet variant.</li><li><strong>Order of stages.</strong> You must choose the people <em>before</em> applying the circular-arrangement factor; <span class="math math-inline" role="math" aria-label="$\binom nk(k-1)!$">C(n,k)(k-1)!</span>, not <span class="math math-inline" role="math" aria-label="$(k-1)!\binom nk$">(k-1)!C(n,k)</span> applied backwards.</li><li><strong>The together-block trick.</strong> When two people must sit together, treat them as one block (so <span class="math math-inline" role="math" aria-label="$(k-1)$">(k-1)</span> entities around the table) and multiply by the block&#x27;s internal <span class="math math-inline" role="math" aria-label="$2!$">2!</span> orders.</li></ul>
+<h2 id="calculator-2">Calculator</h2>
+<pre class="language-python"><code>from discrete_tools import circular_permutations, circular_permutations_with_reflections
+
+# Example 1: 5 people around a table -&gt; 4! = 24.
+print(circular_permutations(5))   # -&gt; 24
+
+# Example 3: 6 beads, reflections identified -&gt; 5!/2 = 60.
+print(circular_permutations_with_reflections(6))   # -&gt; 60
+
+# Example 5: 8 people, two not together -&gt; total minus together: 7! - 2*6!
+import math
+print(math.factorial(7) - 2*math.factorial(6))   # -&gt; 3600</code></pre>
+  
+  <section class="related-guides"><h2>Related walkthroughs</h2><ul><li><a href="guide-inclusion-exclusion-applications.html"><strong>Inclusion–exclusion — guided walkthrough</strong></a><span>How do you count the size of a union of overlapping sets without double-counting — and the related problems of counting onto functions, derangements…</span></li><li><a href="guide-odd-even-subsets.html"><strong>Odd and even subsets — guided walkthrough</strong></a><span>Of all 2^n subsets of {1,dots,n}, how many have even size and how many have odd size? More generally, if you split elements into types and track the…</span></li><li><a href="guide-partitions-in-combinatorics.html"><strong>Partitions in combinatorics — guided walkthrough</strong></a><span>How many ways can you split a set into blocks (set partitions, counted by Bell and Stirling numbers), and how many ways can you write an integer as a…</span></li><li><a href="guide-restricted-permutations.html"><strong>Restricted permutations — guided walkthrough</strong></a><span>How many permutations of the letters A,B,C,D,E contain none of the consecutive blocks AB, BC, or CD? That is, count permutations of ABCDE in which A…</span></li></ul></section>
+  <section class="practice-list"><h2>Exam questions on this topic</h2><ul><li><a href="exam-e19.html#e19-q14">E19 · Q14</a><span>Hvor mange forskellige hænder med 3 kort er der, hvor der er 2 hjerter og 1 klør. Der skelnes ikke mellem rækkefølge af de tre kort på hånden. Angiv l</span></li><li><a href="exam-e19.html#e19-q15">E19 · Q15</a><span>Lad M = 1, 2, , 180 angive de positive heltal mellem 1 og 180. Beregn hvor mange af elementerne der er delelige med 6 eller 9 (eller begge dele). Retf</span></li><li><a href="exam-e20.html#e20-q28">E20 · Q28</a><span>(4%) Vi betragter et kvadratisk skema med 4 gange 4 felter. På hvor mange måder kan vi udfylde skemaet med tal fra mængden {1, 2, 3, 4}, når vi kræver</span></li><li><a href="exam-e20.html#e20-q29">E20 · Q29</a><span>(5%) Lad R 1 = {1, 2, 3, 4}, R 2 = {1, 2, 5, 6} og M = {1, 2, 3, , 100}. Afgør hvor mange delmængder K M der findes så K = 6, (R 1 K) (R 2 K).</span></li><li><a href="exam-e23.html#e23-q8">E23 · Q8</a><span>Define f(3) = 1 and f(n) = {(n-1)(n-2)}{2} + f(n-1) for n 3. Which function is equal to f?</span></li><li><a href="exam-e23.html#e23-q21">E23 · Q21</a><span>Consider all permutations of abcde (5! = 120 total). How many do not contain abc?</span></li><li><a href="exam-e23.html#e23-q22">E23 · Q22</a><span>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc?</span></li><li><a href="exam-e23.html#e23-q23">E23 · Q23</a><span>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc but not abc?</span></li><li><a href="exam-e23.html#e23-q25">E23 · Q25</a><span>The number D 6 of derangements of 6 elements is</span></li><li><a href="exam-e23.html#e23-q32">E23 · Q32</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have size precisely 20?</span></li><li><a href="exam-e23.html#e23-q33">E23 · Q33</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have no element greater than 60?</span></li><li><a href="exam-e23.html#e23-q34">E23 · Q34</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have an even number of elements?</span></li><li><a href="exam-e23.html#e23-q35">E23 · Q35</a><span>6 people A,B,C,D,E,F seated around a round table (rotating counts as a different arrangement), so 6! total arrangements. In how many ways can they be </span></li><li><a href="exam-e23.html#e23-q36">E23 · Q36</a><span>6 people A,B,C,D,E,F seated around a round table (rotating counts as a different arrangement), so 6! total arrangements. In how many ways can they be </span></li><li><a href="exam-e24.html#e24-q13">E24 · Q13</a><span>The least number of cables to connect 10 computers to 5 printers so that any 5 computers can access 5 different printers is</span></li><li><a href="exam-e24.html#e24-q17">E24 · Q17</a><span>20 people are seated around a round table.</span></li><li><a href="exam-e24.html#e24-q19">E24 · Q19</a><span>Recursive definition of f(n)= n3 for n 3 .</span></li><li><a href="exam-e24.html#e24-q21">E24 · Q21</a><span>Derangements of 1..7 ending with 1,2,3 in some order.</span></li><li><a href="exam-e24.html#e24-q26">E24 · Q26</a><span>n+1 distinguishable balls into n distinct boxes.</span></li><li><a href="exam-e25.html#e25-q4">E25 · Q4</a><span>Consider all permutations of ABCDE.</span></li><li><a href="exam-e25.html#e25-q14">E25 · Q14</a><span>Consider the set of all 99 positive integers not exceeding 99.</span></li><li><a href="exam-e25.html#e25-q17">E25 · Q17</a><span>Consider all possible seatings of 3n people around two tables, one with n seats and one with 2n.</span></li><li><a href="exam-sample2011.html#sample2011-q1">SAMPLE2011 · Q1</a><span>1. Skriv 1/(1 − 4x^2) på formen A/(1 − 2x) + B/(1 + 2x) for visse tal A og B.</span></li><li><a href="exam-sample2011.html#sample2011-q2">SAMPLE2011 · Q2</a><span>2. Bestem en talfølge a0, a1, a2, ... således at 1/(1-4x^2) = {i=0}^{ } a i x^i .</span></li></ul></section>
+  <p class="back-link no-print"><a href="../guides.html">← All guided walkthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

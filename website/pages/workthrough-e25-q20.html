@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20 (Q20).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20</h1>
+    <p class="question-ref no-print">Guides Q20 — <a href="exam-e25.html#e25-q20">E25 · Q20</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-20">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20</h1>
+<p><strong>Question id:</strong> e25-q20 <strong>Topic:</strong> binomial-theorem <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> a = r-m</p>
+<h2 id="the-question">The question</h2>
+<p>The formula <span class="math math-inline" role="math" aria-label="$\binom{m+n}{r} = \sum_{k=a}^{r} \binom{m}{r-k} \binom{n}{k}$">C(m+n,r) = sum<sub>k=a</sub><sup>r</sup> C(m,r-k) C(n,k)</span> is true for all integers m, n, r satisfying 0 &lt; m &lt; r &lt; n if we let the summation start with</p>
+<h3 id="options">Options</h3>
+<ul><li>a=n</li><li>a = n-r</li><li>a=r</li><li>none of these are true</li><li>a=m</li><li>a = r-m <strong>(correct)</strong></li></ul>
+<h2 id="strategy">Strategy</h2>
+<p>This is a binomial-theorem question. Use the expansion <span class="math math-inline" role="math" aria-label="\((x+y)^n = \sum_k \binom nk x^{n-k} y^k\)">(x+y)<sup>n</sup> = sum<sub>k</sub> C(n,k) x<sup>n-k</sup> y<sup>k</sup></span>, match the requested term to the general term (watch the <span class="math math-inline" role="math" aria-label="\(x^{n-k}y^k\)">x<sup>n-k</sup>y<sup>k</sup></span> orientation), and compute <span class="math math-inline" role="math" aria-label="\(\binom nk = n!/(k!(n-k)!)\)">C(n,k) = n!/(k!(n-k)!)</span>. The answer is a = r-m.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>The printed formula is <span class="math math-inline" role="math" aria-label="$\binom{m+n}{r} = \sum_{k=a}^{r}\binom{m}{r-k}\binom{n}{k}$">C(m+n,r) = sum<sub>k=a</sub><sup>r</sup>C(m,r-k)C(n,k)</span>.</li><li>Vandermonde&#x27;s identity says <span class="math math-inline" role="math" aria-label="$\sum_{k}\binom{m}{k}\binom{n}{r-k} = \binom{m+n}{r}$">sum<sub>k</sub>C(m,k)C(n,r-k) = C(m+n,r)</span>; reindexing with <span class="math math-inline" role="math" aria-label="$k&#x27; = r-k$">k' = r-k</span> turns it into <span class="math math-inline" role="math" aria-label="$\sum_{k&#x27;}\binom{m}{r-k&#x27;}\binom{n}{k&#x27;}$">sum<sub>k'</sub>C(m,r-k')C(n,k')</span>, which is exactly the printed form.</li><li>The term <span class="math math-inline" role="math" aria-label="$\binom{m}{r-k}$">C(m,r-k)</span> is nonzero only when <span class="math math-inline" role="math" aria-label="$r-k \le m$">r-k ≤ m</span>, i.e. <span class="math math-inline" role="math" aria-label="$k \ge r-m$">k ≥ r-m</span>, and <span class="math math-inline" role="math" aria-label="$\binom{n}{k}$">C(n,k)</span> is nonzero only when <span class="math math-inline" role="math" aria-label="$k \le n$">k ≤ n</span>; since <span class="math math-inline" role="math" aria-label="$m &lt; r &lt; n$">m &lt; r &lt; n</span> the admissible range is <span class="math math-inline" role="math" aria-label="$r-m \le k \le r$">r-m ≤ k ≤ r</span>. Hence the summation starts at <span class="math math-inline" role="math" aria-label="$a = r-m$">a = r-m</span>.</li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$(x + y)^n = \displaystyle \sum_{k=0}^n \binom nk x^{n-k} y^k$">(x + y)<sup>n</sup> =  sum<sub>k=0</sub><sup>n</sup> C(n,k) x<sup>n-k</sup> y<sup>k</sup></span></li><li><span class="math math-inline" role="math" aria-label="$\binom nk = \dfrac{n!}{k!(n-k)!}$">C(n,k) = (n!)/(k!(n-k)!)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom nk = \binom n{n-k}$">C(n,k) = binom nn-k</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{n+1}{k} = \binom n{k-1} + \binom nk$">C(n+1,k) = binom nk-1 + C(n,k)</span></li><li><span class="math math-inline" role="math" aria-label="$\displaystyle \binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$"> C(m+n,r) = sum<sub>k=0</sub><sup>r</sup> C(m,k) binom nr-k</span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Using the wrong power orientation: the general term is <span class="math math-inline" role="math" aria-label="\(\binom nk x^{n-k} y^k\)">C(n,k) x<sup>n-k</sup> y<sup>k</sup></span>, not <span class="math math-inline" role="math" aria-label="\(x^k y^{n-k}\)">x<sup>k</sup> y<sup>n-k</sup></span>.</li><li>Forgetting the coefficients inside the binomial (e.g. <span class="math math-inline" role="math" aria-label="\(2x\)">2x</span>) when extracting a coefficient.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-binomial-theorem.html">Binomial Theorem</a></li><li>Cheatsheet: <a href="cheatsheet-binomial-theorem.html">Binomial Theorem</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 20</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

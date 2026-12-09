@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Binomial Theorem cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Binomial Theorem cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Binomial Theorem cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Binomial Theorem cheatsheet</h1>
+  </header>
+  <h1 id="binomial-theorem-cheatsheet">Binomial Theorem cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Binomial theorem</td>
+<td>binomialformlen</td>
+<td><span class="math math-inline" role="math" aria-label="$(x+y)^n = \sum_{k=0}^n \binom nk x^{n-k}y^k$">(x+y)<sup>n</sup> = sum<sub>k=0</sub><sup>n</sup> C(n,k) x<sup>n-k</sup>y<sup>k</sup></span>.</td>
+</tr>
+<tr>
+<td>Binomial coefficient</td>
+<td>et binomialkoefficient</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk = n!/(k!(n-k)!)$">C(n,k) = n!/(k!(n-k)!)</span>; coefficient of <span class="math math-inline" role="math" aria-label="$x^{n-k}y^k$">x<sup>n-k</sup>y<sup>k</sup></span>.</td>
+</tr>
+<tr>
+<td>General term</td>
+<td>den generelle term</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk x^{n-k}y^k$">C(n,k) x<sup>n-k</sup>y<sup>k</sup></span> in <span class="math math-inline" role="math" aria-label="$(x+y)^n$">(x+y)<sup>n</sup></span>; or <span class="math math-inline" role="math" aria-label="$\binom nk a^k b^{n-k}$">C(n,k) a<sup>k</sup> b<sup>n-k</sup></span> in <span class="math math-inline" role="math" aria-label="$(a+b)^n$">(a+b)<sup>n</sup></span>.</td>
+</tr>
+<tr>
+<td>Pascal&#x27;s triangle</td>
+<td>Pascals trekant</td>
+<td>Array where each entry is sum of two above: <span class="math math-inline" role="math" aria-label="$\binom{n+1}{k}=\binom n{k-1}+\binom nk$">C(n+1,k)=binom nk-1+C(n,k)</span>.</td>
+</tr>
+<tr>
+<td>Vandermonde&#x27;s identity</td>
+<td>Vandermondes identitet</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$">C(m+n,r) = sum<sub>k=0</sub><sup>r</sup> C(m,k) binom nr-k</span>.</td>
+</tr>
+<tr>
+<td>Hockey-stick identity</td>
+<td>hockey-stick identitet</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=r}^n \binom kr = \binom{n+1}{r+1}$">sum<sub>k=r</sub><sup>n</sup> C(k,r) = C(n+1,r+1)</span>.</td>
+</tr>
+<tr>
+<td>Multiset coefficient</td>
+<td>multikoefficient</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k}$">C(n+k-1,k)</span>: combinations with repetition (stars and bars).</td>
+</tr>
+<tr>
+<td>Weighted binomial</td>
+<td>vægtet binomial</td>
+<td><span class="math math-inline" role="math" aria-label="$(ax^p + by^q)^n$">(ax<sup>p</sup> + by<sup>q</sup>)<sup>n</sup></span>: general term <span class="math math-inline" role="math" aria-label="$\binom nk a^k b^{n-k} x^{pk} y^{q(n-k)}$">C(n,k) a<sup>k</sup> b<sup>n-k</sup> x<sup>pk</sup> y<sup>q(n-k)</sup></span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Binomial theorem</td>
+<td><span class="math math-inline" role="math" aria-label="$(x+y)^n = \sum_{k=0}^n \binom nk x^{n-k}y^k$">(x+y)<sup>n</sup> = sum<sub>k=0</sub><sup>n</sup> C(n,k) x<sup>n-k</sup>y<sup>k</sup></span></td>
+<td>Expand or find coefficient of specific monomial.</td>
+</tr>
+<tr>
+<td>General term in weighted binomial</td>
+<td><span class="math math-inline" role="math" aria-label="$(ax^p+by^q)^n$">(ax<sup>p</sup>+by<sup>q</sup>)<sup>n</sup></span>: term <span class="math math-inline" role="math" aria-label="$k$">k</span> is <span class="math math-inline" role="math" aria-label="$\binom nk a^k b^{n-k} x^{pk} y^{q(n-k)}$">C(n,k) a<sup>k</sup> b<sup>n-k</sup> x<sup>pk</sup> y<sup>q(n-k)</sup></span></td>
+<td>Match exponents to find <span class="math math-inline" role="math" aria-label="$k$">k</span>; both equations must agree.</td>
+</tr>
+<tr>
+<td>Pascal&#x27;s identity</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+1}{k} = \binom n{k-1} + \binom nk$">C(n+1,k) = binom nk-1 + C(n,k)</span></td>
+<td>Recursive computation; build Pascal&#x27;s triangle.</td>
+</tr>
+<tr>
+<td>Symmetry</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk = \binom n{n-k}$">C(n,k) = binom nn-k</span></td>
+<td>Flip <span class="math math-inline" role="math" aria-label="$k$">k</span> to match orientation of general term.</td>
+</tr>
+<tr>
+<td>Sum of coefficients</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^n \binom nk = 2^n$">sum<sub>k=0</sub><sup>n</sup> C(n,k) = 2<sup>n</sup></span></td>
+<td>Set <span class="math math-inline" role="math" aria-label="$x=y=1$">x=y=1</span>; counts all subsets.</td>
+</tr>
+<tr>
+<td>Alternating sum</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^n (-1)^k \binom nk = 0$">sum<sub>k=0</sub><sup>n</sup> (-1)<sup>k</sup> C(n,k) = 0</span> for <span class="math math-inline" role="math" aria-label="$n&gt;0$">n&gt;0</span></td>
+<td>Set <span class="math math-inline" role="math" aria-label="$x=-1,y=1$">x=-1,y=1</span>; useful for parity arguments.</td>
+</tr>
+<tr>
+<td>Weighted sum <span class="math math-inline" role="math" aria-label="$2^k$">2<sup>k</sup></span></td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^n 2^k \binom nk = 3^n$">sum<sub>k=0</sub><sup>n</sup> 2<sup>k</sup> C(n,k) = 3<sup>n</sup></span></td>
+<td>Set <span class="math math-inline" role="math" aria-label="$x=1,y=2$">x=1,y=2</span>; weights by <span class="math math-inline" role="math" aria-label="$2^k$">2<sup>k</sup></span>.</td>
+</tr>
+<tr>
+<td>Vandermonde convolution</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$">C(m+n,r) = sum<sub>k=0</sub><sup>r</sup> C(m,k) binom nr-k</span></td>
+<td>Split selection between two disjoint groups.</td>
+</tr>
+<tr>
+<td>Hockey-stick</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=r}^n \binom kr = \binom{n+1}{r+1}$">sum<sub>k=r</sub><sup>n</sup> C(k,r) = C(n+1,r+1)</span></td>
+<td>Sum of diagonal in Pascal&#x27;s triangle.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$k\binom nk = n\binom{n-1}{k-1}$">kC(n,k) = nC(n-1,k-1)</span></td>
+<td>Absorption identity</td>
+<td>Manipulate binomial coefficient in counting/probability.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(x+y)^n = \sum_{k=0}^n \binom nk x^{n-k}y^k$">(x+y)<sup>n</sup> = sum<sub>k=0</sub><sup>n</sup> C(n,k) x<sup>n-k</sup>y<sup>k</sup></span></td>
+<td>Expand binomial or identify general term.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk = \frac{n!}{k!(n-k)!}$">C(n,k) = (n!)/(k!(n-k)!)</span></td>
+<td>Compute binomial coefficient numerically.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk = \binom n{n-k}$">C(n,k) = binom nn-k</span></td>
+<td>Replace <span class="math math-inline" role="math" aria-label="$k$">k</span> by <span class="math math-inline" role="math" aria-label="$n-k$">n-k</span> to match term orientation.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+1}{k} = \binom n{k-1} + \binom nk$">C(n+1,k) = binom nk-1 + C(n,k)</span></td>
+<td>Pascal&#x27;s identity; recursive build.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^n \binom nk = 2^n$">sum<sub>k=0</sub><sup>n</sup> C(n,k) = 2<sup>n</sup></span></td>
+<td>Sum of all coefficients; all subsets.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^n (-1)^k \binom nk = 0\ (n&gt;0)$">sum<sub>k=0</sub><sup>n</sup> (-1)<sup>k</sup> C(n,k) = 0 (n&gt;0)</span></td>
+<td>Alternating sum of coefficients.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^n 2^k \binom nk = 3^n$">sum<sub>k=0</sub><sup>n</sup> 2<sup>k</sup> C(n,k) = 3<sup>n</sup></span></td>
+<td>Weighted sum with <span class="math math-inline" role="math" aria-label="$2^k$">2<sup>k</sup></span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$k\binom nk = n\binom{n-1}{k-1}$">kC(n,k) = nC(n-1,k-1)</span></td>
+<td>Absorption; simplify <span class="math math-inline" role="math" aria-label="$k\binom nk$">kC(n,k)</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$">C(m+n,r) = sum<sub>k=0</sub><sup>r</sup> C(m,k) binom nr-k</span></td>
+<td>Vandermonde: split selection between two groups.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=r}^n \binom kr = \binom{n+1}{r+1}$">sum<sub>k=r</sub><sup>n</sup> C(k,r) = C(n+1,r+1)</span></td>
+<td>Hockey-stick; sum diagonal of Pascal.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k}$">C(n+k-1,k)</span></td>
+<td>Multiset coefficient: <span class="math math-inline" role="math" aria-label="$k$">k</span> items from <span class="math math-inline" role="math" aria-label="$n$">n</span> types with repetition.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>General term extraction</strong>: For <span class="math math-inline" role="math" aria-label="$(ax^p + by^q)^n$">(ax<sup>p</sup> + by<sup>q</sup>)<sup>n</sup></span>, term <span class="math math-inline" role="math" aria-label="$k$">k</span> is <span class="math math-inline" role="math" aria-label="$\binom nk a^k b^{n-k} x^{pk} y^{q(n-k)}$">C(n,k) a<sup>k</sup> b<sup>n-k</sup> x<sup>pk</sup> y<sup>q(n-k)</sup></span>. Write it FULLY before solving.</li><li><strong>Match BOTH exponents</strong>: Solve <span class="math math-inline" role="math" aria-label="$pk = \text{target}_x$">pk = target<sub>x</sub></span> and <span class="math math-inline" role="math" aria-label="$q(n-k) = \text{target}_y$">q(n-k) = target<sub>y</sub></span> for <span class="math math-inline" role="math" aria-label="$k$">k</span>. Both must give same integer <span class="math math-inline" role="math" aria-label="$k$">k</span> in <span class="math math-inline" role="math" aria-label="$0..n$">0..n</span>. If inconsistent <span class="math math-inline" role="math" aria-label="$\to$">→</span> coefficient is <span class="math math-inline" role="math" aria-label="$0$">0</span>.</li><li><strong>Constants matter</strong>: Don&#x27;t forget <span class="math math-inline" role="math" aria-label="$a^k$">a<sup>k</sup></span> and <span class="math math-inline" role="math" aria-label="$b^{n-k}$">b<sup>n-k</sup></span> (including signs like <span class="math math-inline" role="math" aria-label="$(-1)^{n-k}$">(-1)<sup>n-k</sup></span>). <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> alone is NOT the coefficient unless <span class="math math-inline" role="math" aria-label="$a=b=1$">a=b=1</span>.</li><li><strong>Symmetry flip</strong>: If your general term uses <span class="math math-inline" role="math" aria-label="$x^k y^{n-k}$">x<sup>k</sup> y<sup>n-k</sup></span> but binomial theorem writes <span class="math math-inline" role="math" aria-label="$x^{n-k}y^k$">x<sup>n-k</sup>y<sup>k</sup></span>, use <span class="math math-inline" role="math" aria-label="$\binom nk = \binom n{n-k}$">C(n,k) = binom nn-k</span> to match.</li><li><strong>Vandermonde in both conventions</strong>: <span class="math math-inline" role="math" aria-label="$\binom{m+n}{r} = \sum_k \binom mk \binom n{r-k}$">C(m+n,r) = sum<sub>k</sub> C(m,k) binom nr-k</span>. Index shift: <span class="math math-inline" role="math" aria-label="$\sum_k \binom m{r-k} \binom nk$">sum<sub>k</sub> binom mr-k C(n,k)</span> is the same sum.</li><li><strong>Multiset / stars and bars</strong>: Number of nonnegative integer solutions to <span class="math math-inline" role="math" aria-label="$x_1+\cdots+x_n=k$">x<sub>1</sub>+⋯+x<sub>n</sub>=k</span> is <span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k}$">C(n+k-1,k)</span>. With <span class="math math-inline" role="math" aria-label="$x_i\ge1$">x<sub>i</sub>ge1</span>: substitute <span class="math math-inline" role="math" aria-label="$y_i=x_i-1 \to \binom{k-1}{n-1}$">y<sub>i</sub>=x<sub>i</sub>-1 → C(k-1,n-1)</span>.</li><li><strong>Weighted sums</strong>: <span class="math math-inline" role="math" aria-label="$\sum \binom nk = 2^n$">∑ C(n,k) = 2<sup>n</sup></span>; <span class="math math-inline" role="math" aria-label="$\sum (-1)^k\binom nk = 0$">∑ (-1)<sup>k</sup>C(n,k) = 0</span>; <span class="math math-inline" role="math" aria-label="$\sum 2^k\binom nk = 3^n$">∑ 2<sup>k</sup>C(n,k) = 3<sup>n</sup></span>. Recognize the pattern: <span class="math math-inline" role="math" aria-label="$\sum \binom nk x^k = (1+x)^n$">∑ C(n,k) x<sup>k</sup> = (1+x)<sup>n</sup></span>.</li><li><strong>Hockey-stick</strong>: <span class="math math-inline" role="math" aria-label="$\sum_{k=r}^n \binom kr = \binom{n+1}{r+1}$">sum<sub>k=r</sub><sup>n</sup> C(k,r) = C(n+1,r+1)</span>. Visual: diagonal in Pascal&#x27;s triangle sums to entry below.</li><li><strong>Absorption</strong>: <span class="math math-inline" role="math" aria-label="$k\binom nk = n\binom{n-1}{k-1}$">kC(n,k) = nC(n-1,k-1)</span>. Useful when <span class="math math-inline" role="math" aria-label="$k$">k</span> multiplies binomial coefficient.</li><li><strong>Calculator</strong>: <code>coefficient_of_monomial((2*x**3 - y**4)**10, {&quot;x&quot;: 15, &quot;y&quot;: 20})</code> returns -8064 (matches guide example).</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Using <span class="math math-inline" role="math" aria-label="$k$">k</span> for <span class="math math-inline" role="math" aria-label="$x$">x</span>-factors in one place and <span class="math math-inline" role="math" aria-label="$y$">y</span>-factors in another. Write general term COMPLETELY before solving.</li><li>Matching only ONE exponent. Both equations must give same <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li>Forgetting constants <span class="math math-inline" role="math" aria-label="$a^k$">a<sup>k</sup></span>, <span class="math math-inline" role="math" aria-label="$b^{n-k}$">b<sup>n-k</sup></span>, and signs. <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> alone is not the coefficient.</li><li>Reporting the term instead of the coefficient. The term still contains <span class="math math-inline" role="math" aria-label="$x^{...}y^{...}$">x<sup>...</sup>y<sup>...</sup></span>.</li><li>Missing negative sign when exponent of negative term is odd.</li><li>Choosing <span class="math math-inline" role="math" aria-label="$k=n-5$">k=n-5</span> after already defining <span class="math math-inline" role="math" aria-label="$k$">k</span> as number of <span class="math math-inline" role="math" aria-label="$ax^p$">ax<sup>p</sup></span> factors.</li><li>Treating monomial with right total degree but wrong individual exponents as present.</li><li>Confusing <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> with <span class="math math-inline" role="math" aria-label="$n^k$">n<sup>k</sup></span>. First counts selections without order; second counts arbitrary functions.</li><li>Using <span class="math math-inline" role="math" aria-label="$\sum \binom nk = 2^n$">∑ C(n,k) = 2<sup>n</sup></span> when summand has extra factor <span class="math math-inline" role="math" aria-label="$2^k$">2<sup>k</sup></span>; that sum is <span class="math math-inline" role="math" aria-label="$3^n$">3<sup>n</sup></span>, not <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span>.</li><li>Applying <span class="math math-inline" role="math" aria-label="$\binom nk = 0$">C(n,k) = 0</span> without stating convention for <span class="math math-inline" role="math" aria-label="$k&lt;0$">k&lt;0</span> or <span class="math math-inline" role="math" aria-label="$k&gt;n$">k&gt;n</span>.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Coefficient</strong> of <span class="math math-inline" role="math" aria-label="$x^{15}y^{20}$">x<sup>15</sup>y<sup>20</sup></span> in <span class="math math-inline" role="math" aria-label="$(2x^3 - y^4)^{10}$">(2x<sup>3</sup> - y<sup>4</sup>)<sup>10</sup></span>.   Answer: Term <span class="math math-inline" role="math" aria-label="$k$">k</span>: <span class="math math-inline" role="math" aria-label="$\binom{10}{k}2^k(-1)^{10-k}x^{3k}y^{4(10-k)}$">C(10,k)2<sup>k</sup>(-1)<sup>10-k</sup>x<sup>3k</sup>y<sup>4(10-k)</sup></span>. <span class="math math-inline" role="math" aria-label="$3k=15\Rightarrow k=5$">3k=15⇒ k=5</span>; <span class="math math-inline" role="math" aria-label="$4(10-5)=20\Rightarrow k=5$">4(10-5)=20⇒ k=5</span>. Coeff: <span class="math math-inline" role="math" aria-label="$\binom{10}{5}2^5(-1)^5 = 252\cdot32\cdot(-1) = -8064$">C(10,5)2<sup>5</sup>(-1)<sup>5</sup> = 252cdot32·(-1) = -8064</span>.</li><li><strong>Sum</strong> <span class="math math-inline" role="math" aria-label="$\sum_{k=0}^5 \binom 5k 3^k$">sum<sub>k=0</sub><sup>5</sup> binom 5k 3<sup>k</sup></span>.   Answer: <span class="math math-inline" role="math" aria-label="$(1+3)^5 = 4^5 = 1024$">(1+3)<sup>5</sup> = 4<sup>5</sup> = 1024</span>.</li><li><strong>Vandermonde</strong>: <span class="math math-inline" role="math" aria-label="$\binom{7}{3}$">C(7,3)</span> as sum over split 4+3.   Answer: <span class="math math-inline" role="math" aria-label="$\binom{4}{0}\binom{3}{3}+\binom{4}{1}\binom{3}{2}+\binom{4}{2}\binom{3}{1}+\binom{4}{3}\binom{3}{0} = 1+12+18+4=35$">C(4,0)C(3,3)+C(4,1)C(3,2)+C(4,2)C(3,1)+C(4,3)C(3,0) = 1+12+18+4=35</span>.</li><li><strong>Hockey-stick</strong>: <span class="math math-inline" role="math" aria-label="$\binom{5}{2}+\binom{6}{2}+\binom{7}{2}$">C(5,2)+C(6,2)+C(7,2)</span>.   Answer: <span class="math math-inline" role="math" aria-label="$\binom{8}{3} = 56$">C(8,3) = 56</span>.</li><li><strong>Calculator</strong>: Run <code>coefficient_of_monomial((2*x**3 - y**4)**10, {&quot;x&quot;:15,&quot;y&quot;:20})</code>.   Answer: Returns -8064.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-binomial-theorem.html">&lt;code&gt;/topics/binomial-theorem/&lt;/code&gt;</a></li><li>Topic: <a href="topic-counting.html">&lt;code&gt;/topics/counting/&lt;/code&gt;</a></li><li>Guide: <a href="guide-odd-even-subsets.html">&lt;code&gt;/guides/odd-even-subsets/&lt;/code&gt;</a></li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

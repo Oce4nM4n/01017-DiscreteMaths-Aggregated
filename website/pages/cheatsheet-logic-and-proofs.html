@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Logic and Proofs cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Logic and Proofs cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Logic and Proofs cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Logic and Proofs cheatsheet</h1>
+  </header>
+  <h1 id="logic-and-proofs-cheatsheet">Logic and Proofs cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Proposition</td>
+<td>et udsagn</td>
+<td>A declarative sentence that is true or false, not both.</td>
+</tr>
+<tr>
+<td>Implication</td>
+<td>en implikation</td>
+<td><span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span>; false only when <span class="math math-inline" role="math" aria-label="$p=T, q=F$">p=T, q=F</span>.</td>
+</tr>
+<tr>
+<td>Biconditional</td>
+<td>en bikonditional</td>
+<td><span class="math math-inline" role="math" aria-label="$p \leftrightarrow q$">p ↔ q</span>; true when <span class="math math-inline" role="math" aria-label="$p,q$">p,q</span> have same truth value.</td>
+</tr>
+<tr>
+<td>Tautology</td>
+<td>en tautologi</td>
+<td>True for every valuation.</td>
+</tr>
+<tr>
+<td>Contradiction</td>
+<td>en kontradiktion</td>
+<td>False for every valuation.</td>
+</tr>
+<tr>
+<td>Contrapositive</td>
+<td>kontrapositionen</td>
+<td><span class="math math-inline" role="math" aria-label="$\neg q \to \neg p$">¬ q → ¬ p</span> of <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span>; logically equivalent.</td>
+</tr>
+<tr>
+<td>Converse</td>
+<td>den omvendte implikation</td>
+<td><span class="math math-inline" role="math" aria-label="$q \to p$">q → p</span>; not equivalent to original.</td>
+</tr>
+<tr>
+<td>Inverse</td>
+<td>den modsatte implikation</td>
+<td><span class="math math-inline" role="math" aria-label="$\neg p \to \neg q$">¬ p → ¬ q</span>; not equivalent to original.</td>
+</tr>
+<tr>
+<td>Quantifier</td>
+<td>kvantifikator</td>
+<td><span class="math math-inline" role="math" aria-label="$\forall$">∀</span> (for alle) or <span class="math math-inline" role="math" aria-label="$\exists$">∃</span> (der findes).</td>
+</tr>
+<tr>
+<td>Counterexample</td>
+<td>et mod eksempel</td>
+<td>A single case falsifying a universal statement.</td>
+</tr>
+<tr>
+<td>Modus ponens</td>
+<td>modus ponens</td>
+<td><span class="math math-inline" role="math" aria-label="$p, p\to q \Rightarrow q$">p, p→ q ⇒ q</span>.</td>
+</tr>
+<tr>
+<td>Modus tollens</td>
+<td>modus tollens</td>
+<td><span class="math math-inline" role="math" aria-label="$p\to q, \neg q \Rightarrow \neg p$">p→ q, ¬ q ⇒ ¬ p</span>.</td>
+</tr>
+<tr>
+<td>Proof by contradiction</td>
+<td>bevis ved kontradiktion</td>
+<td>Assume <span class="math math-inline" role="math" aria-label="$\neg P$">¬ P</span>, derive contradiction, conclude <span class="math math-inline" role="math" aria-label="$P$">P</span>.</td>
+</tr>
+<tr>
+<td>Proof by contraposition</td>
+<td>bevis ved kontraposition</td>
+<td>Prove <span class="math math-inline" role="math" aria-label="$\neg q \to \neg p$">¬ q → ¬ p</span> instead of <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Contrapositive equivalence</td>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg q \to \neg p$">p → q ≡ ¬ q → ¬ p</span></td>
+<td>Proving an implication by flipping and negating.</td>
+</tr>
+<tr>
+<td>De Morgan (propositional)</td>
+<td><span class="math math-inline" role="math" aria-label="$\neg(p \land q) \equiv \neg p \lor \neg q$">¬(p ∧ q) ≡ ¬ p ∨ ¬ q</span>; <span class="math math-inline" role="math" aria-label="$\neg(p \lor q) \equiv \neg p \land \neg q$">¬(p ∨ q) ≡ ¬ p ∧ ¬ q</span></td>
+<td>Pushing negation inside conjunctions/disjunctions.</td>
+</tr>
+<tr>
+<td>Quantifier negation</td>
+<td><span class="math math-inline" role="math" aria-label="$\neg\forall x\,P(x) \equiv \exists x\,\neg P(x)$">¬∀ x P(x) ≡ ∃ x ¬ P(x)</span>; <span class="math math-inline" role="math" aria-label="$\neg\exists x\,P(x) \equiv \forall x\,\neg P(x)$">¬∃ x P(x) ≡ ∀ x ¬ P(x)</span></td>
+<td>Negating universally/existentially quantified statements.</td>
+</tr>
+<tr>
+<td>Implication rewrite</td>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q$">p → q ≡ ¬ p ∨ q</span></td>
+<td>Converting implications to disjunctions for truth tables.</td>
+</tr>
+<tr>
+<td>Exclusive or</td>
+<td><span class="math math-inline" role="math" aria-label="$p \oplus q \equiv (p \land \neg q) \lor (\neg p \land q)$">p ⊕ q ≡ (p ∧ ¬ q) ∨ (¬ p ∧ q)</span></td>
+<td>&quot;Præcis én af&quot; statements.</td>
+</tr>
+<tr>
+<td>Modus ponens</td>
+<td><span class="math math-inline" role="math" aria-label="$p, p\to q \vdash q$">p, p→ q vdash q</span></td>
+<td>Direct deduction from premise and implication.</td>
+</tr>
+<tr>
+<td>Modus tollens</td>
+<td><span class="math math-inline" role="math" aria-label="$p\to q, \neg q \vdash \neg p$">p→ q, ¬ q vdash ¬ p</span></td>
+<td>Deduction by negating the conclusion.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q$">p → q ≡ ¬ p ∨ q</span></td>
+<td>Rewrite implication as disjunction.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\neg(p \to q) \equiv p \land \neg q$">¬(p → q) ≡ p ∧ ¬ q</span></td>
+<td>Negate an implication.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg q \to \neg p$">p → q ≡ ¬ q → ¬ p</span></td>
+<td>Contrapositive — use for proof by contraposition.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \leftrightarrow q \equiv (p \to q) \land (q \to p)$">p ↔ q ≡ (p → q) ∧ (q → p)</span></td>
+<td>Expand biconditional.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \oplus q \equiv (p \land \neg q) \lor (\neg p \land q)$">p ⊕ q ≡ (p ∧ ¬ q) ∨ (¬ p ∧ q)</span></td>
+<td>&quot;Exactly one of <span class="math math-inline" role="math" aria-label="$p,q$">p,q</span>&quot;.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\neg(p \land q) \equiv \neg p \lor \neg q$">¬(p ∧ q) ≡ ¬ p ∨ ¬ q</span></td>
+<td>De Morgan: negate conjunction.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\neg(p \lor q) \equiv \neg p \land \neg q$">¬(p ∨ q) ≡ ¬ p ∧ ¬ q</span></td>
+<td>De Morgan: negate disjunction.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\neg\forall x\,P(x) \equiv \exists x\,\neg P(x)$">¬∀ x P(x) ≡ ∃ x ¬ P(x)</span></td>
+<td>Negate universal quantifier.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\neg\exists x\,P(x) \equiv \forall x\,\neg P(x)$">¬∃ x P(x) ≡ ∀ x ¬ P(x)</span></td>
+<td>Negate existential quantifier.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p, p\to q \Rightarrow q$">p, p→ q ⇒ q</span></td>
+<td>Modus ponens.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p\to q, \neg q \Rightarrow \neg p$">p→ q, ¬ q ⇒ ¬ p</span></td>
+<td>Modus tollens.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Implication ↔ disjunction</strong>: <span class="math math-inline" role="math" aria-label="$p \to q \iff \neg p \lor q$">p → q ⟺ ¬ p ∨ q</span>. Use this to eliminate <span class="math math-inline" role="math" aria-label="$\to$">→</span> in truth tables or algebraic proofs.</li><li><strong>Contrapositive recipe</strong>: To prove <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span>, instead prove <span class="math math-inline" role="math" aria-label="$\neg q \to \neg p$">¬ q → ¬ p</span>. The hypotheses and conclusion are swapped and negated.</li><li><strong>Negation drill</strong>:<ul><li><span class="math math-inline" role="math" aria-label="$\neg(p \land q) \to \neg p \lor \neg q$">¬(p ∧ q) → ¬ p ∨ ¬ q</span></li><li><span class="math math-inline" role="math" aria-label="$\neg(p \lor q) \to \neg p \land \neg q$">¬(p ∨ q) → ¬ p ∧ ¬ q</span></li><li><span class="math math-inline" role="math" aria-label="$\neg(p \to q) \to p \land \neg q$">¬(p → q) → p ∧ ¬ q</span></li><li><span class="math math-inline" role="math" aria-label="$\neg(p \leftrightarrow q) \to (p \land \neg q) \lor (\neg p \land q)$">¬(p ↔ q) → (p ∧ ¬ q) ∨ (¬ p ∧ q)</span></li><li><span class="math math-inline" role="math" aria-label="$\neg\forall x\,P(x) \to \exists x\,\neg P(x)$">¬∀ x P(x) → ∃ x ¬ P(x)</span></li><li><span class="math math-inline" role="math" aria-label="$\neg\exists x\,P(x) \to \forall x\,\neg P(x)$">¬∃ x P(x) → ∀ x ¬ P(x)</span></li></ul></li><li><strong>Proof method checklist</strong>:<ul><li>Direct: Assume <span class="math math-inline" role="math" aria-label="$p$">p</span>, derive <span class="math math-inline" role="math" aria-label="$q$">q</span>.</li><li>Contraposition: Assume <span class="math math-inline" role="math" aria-label="$\neg q$">¬ q</span>, derive <span class="math math-inline" role="math" aria-label="$\neg p$">¬ p</span>.</li><li>Contradiction: Assume <span class="math math-inline" role="math" aria-label="$\neg(p \to q)$">¬(p → q)</span> i.e. <span class="math math-inline" role="math" aria-label="$p \land \neg q$">p ∧ ¬ q</span>, derive <span class="math math-inline" role="math" aria-label="$\bot$">⊥</span>.</li><li>Cases: Split on a disjunction <span class="math math-inline" role="math" aria-label="$r \lor \neg r$">r ∨ ¬ r</span> or cases of a variable.</li></ul></li><li><strong>Quantifier manipulation</strong>:<ul><li><span class="math math-inline" role="math" aria-label="$\forall x\,(P(x) \land Q(x)) \equiv (\forall x\,P(x)) \land (\forall x\,Q(x))$">∀ x (P(x) ∧ Q(x)) ≡ (∀ x P(x)) ∧ (∀ x Q(x))</span></li><li><span class="math math-inline" role="math" aria-label="$\exists x\,(P(x) \lor Q(x)) \equiv (\exists x\,P(x)) \lor (\exists x\,Q(x))$">∃ x (P(x) ∨ Q(x)) ≡ (∃ x P(x)) ∨ (∃ x Q(x))</span></li><li><span class="math math-inline" role="math" aria-label="$\forall x\,(P(x) \to Q(x)) \not\equiv (\forall x\,P(x)) \to (\forall x\,Q(x))$">∀ x (P(x) → Q(x)) ≢ (∀ x P(x)) → (∀ x Q(x))</span> — do NOT distribute <span class="math math-inline" role="math" aria-label="$\forall$">∀</span> over <span class="math math-inline" role="math" aria-label="$\to$">→</span>.</li></ul></li><li><strong>Counterexample search order</strong>: For <span class="math math-inline" role="math" aria-label="$\forall x\,P(x)$">∀ x P(x)</span>, test boundary values (<span class="math math-inline" role="math" aria-label="$0,1,n$">0,1,n</span>, empty set, singletons) first; a single counterexample suffices.</li><li><strong>Calculator</strong>: <code>tautology_checker(&quot;(p =&gt; q) &lt;=&gt; (not q =&gt; not p)&quot;)</code> returns <code>is_tautology=True</code>.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Reading <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span> as &quot;<span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot;. It is false ONLY for <span class="math math-inline" role="math" aria-label="$T \to F$">T → F</span>.</li><li>Treating ordinary &quot;or&quot; as exclusive-or. Unless &quot;but not both&quot; is stated, use inclusive-or.</li><li>Claiming <span class="math math-inline" role="math" aria-label="$p\to q$">p→ q</span>, <span class="math math-inline" role="math" aria-label="$q\to p$">q→ p</span>, <span class="math math-inline" role="math" aria-label="$\neg p\to\neg q$">¬ p→¬ q</span>, <span class="math math-inline" role="math" aria-label="$\neg q\to\neg p$">¬ q→¬ p</span> are all equivalent. Only statement and contrapositive are.</li><li>Negating &quot;for every&quot; as &quot;for every ... not&quot;. Correct: &quot;there exists ... not&quot;.</li><li>Moving negation past connective but forgetting to flip <span class="math math-inline" role="math" aria-label="$\forall \leftrightarrow \exists$">∀ ↔ ∃</span>.</li><li>Concluding a universal statement true after checking several cases. Only induction or general argument proves it.</li><li>Treating a statement with a free variable (e.g. &quot;<span class="math math-inline" role="math" aria-label="$x+1&gt;0$">x+1&gt;0</span>&quot;) as a proposition before domain/quantifiers are specified.</li><li>Selecting converse or inverse as a proof method. Reverse implication only after verifying the converse is true.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Negate</strong> <span class="math math-inline" role="math" aria-label="$\forall x\in\mathbb N\,(x^2 \ge x)$">∀ x∈mathbb N (x<sup>2</sup> ≥ x)</span>.   Answer: <span class="math math-inline" role="math" aria-label="$\exists x\in\mathbb N\,(x^2 &lt; x)$">∃ x∈mathbb N (x<sup>2</sup> &lt; x)</span>.</li><li><strong>Rewrite</strong> <span class="math math-inline" role="math" aria-label="$p \to (q \lor r)$">p → (q ∨ r)</span> using only <span class="math math-inline" role="math" aria-label="$\neg, \land, \lor$">¬, ∧, ∨</span>.   Answer: <span class="math math-inline" role="math" aria-label="$\neg p \lor q \lor r$">¬ p ∨ q ∨ r</span>.</li><li><strong>Prove by contraposition</strong>: If <span class="math math-inline" role="math" aria-label="$n^2$">n<sup>2</sup></span> is odd, then <span class="math math-inline" role="math" aria-label="$n$">n</span> is odd.   Answer: Assume <span class="math math-inline" role="math" aria-label="$n$">n</span> even (<span class="math math-inline" role="math" aria-label="$n=2k$">n=2k</span>), then <span class="math math-inline" role="math" aria-label="$n^2=4k^2$">n<sup>2</sup>=4k<sup>2</sup></span> even. Contrapositive proven.</li><li><strong>Is</strong> <span class="math math-inline" role="math" aria-label="$(p \to q) \to (\neg p \to \neg q)$">(p → q) → (¬ p → ¬ q)</span> a tautology?   Answer: No (inverse is not equivalent). Counterexample: <span class="math math-inline" role="math" aria-label="$p=F, q=T$">p=F, q=T</span>.</li><li><strong>Calculator check</strong>: Run <code>tautology_checker(&quot;(p =&gt; q) &lt;=&gt; (not q =&gt; not p)&quot;)</code>.   Answer: <code>True</code> — confirms contrapositive equivalence.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">&lt;code&gt;/topics/logic-and-proofs/&lt;/code&gt;</a></li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

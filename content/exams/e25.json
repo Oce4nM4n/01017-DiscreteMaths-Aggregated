@@ -1,0 +1,918 @@
+{
+  "exam_id": "e25",
+  "title": "01017 Discrete Mathematics E25 Exam",
+  "term": "Autumn 2025",
+  "source": "01017_Exam_E25.pdf",
+  "answer_key_note": "One correct answer per question; no negative marking.",
+  "questions": [
+    {
+      "id": "e25-q1",
+      "number": 1,
+      "topic": [
+        "binomial-theorem"
+      ],
+      "statement": "Find the coefficient of $x^{15}y^{20}$ in the polynomials below.",
+      "options": [
+        "$-\\binom{10}{5}2^5$",
+        "$\\binom{10}{5}2^{15}$",
+        "$-\\binom{10}{5}2^{15}$",
+        "0",
+        "None of these",
+        "$-\\binom{10}{5}2^{10}$",
+        "$-\\binom{10}{3}2^5$"
+      ],
+      "correct_answer": "$-\\binom{10}{5}2^5$",
+      "parts": [
+        {
+          "label": "(2x^3 - y^4)^{10}",
+          "options": [
+            "$-\\binom{10}{5}2^5$",
+            "$\\binom{10}{5}2^{15}$",
+            "$-\\binom{10}{5}2^{15}$",
+            "0",
+            "None of these",
+            "$-\\binom{10}{5}2^{10}$",
+            "$-\\binom{10}{3}2^5$"
+          ],
+          "correct_option": "$-\\binom{10}{5}2^5$",
+          "solution": [
+            "Use the binomial theorem and isolate the term containing $x^{15}y^{20}$.",
+            "For (2x^3 - y^4)^{10}, the term with $x^15y^20$ occurs when $3k=15$ and $4k=20$, so $k=5$.",
+            "The coefficient is $\\binom105$ times the coefficient powers, with sign $(-1)^5$ where applicable.",
+            "Numerically this is $-\\binom{10}{5}2^5 = -252 \\cdot 32 = -8064$.",
+            "The options $\\binom{10}{5}2^{15}$, $-\\binom{10}{5}2^{15}$, $0$, $-\\binom{10}{5}2^{10}$, and $-\\binom{10}{3}2^5$ do not equal $-8064$."
+          ]
+        },
+        {
+          "label": "(x^3 - 2y^4)^{10}",
+          "options": [
+            "$-\\binom{10}{5}2^5$",
+            "$\\binom{10}{5}2^{15}$",
+            "$-\\binom{10}{5}2^{15}$",
+            "0",
+            "None of these",
+            "$-\\binom{10}{5}2^{10}$",
+            "$-\\binom{10}{3}2^5$"
+          ],
+          "correct_option": "$-\\binom{10}{5}2^5$",
+          "solution": [
+            "Use the binomial theorem and isolate the term containing $x^{15}y^{20}$.",
+            "For (x^3 - 2y^4)^{10}, the term with $x^15y^20$ occurs when $3k=15$ and $4k=20$, so $k=5$.",
+            "The coefficient is $\\binom105$ times the coefficient powers, with sign $(-1)^5$ where applicable.",
+            "Numerically this is $-\\binom{10}{5}2^5 = -252 \\cdot 32 = -8064$.",
+            "The options $\\binom{10}{5}2^{15}$, $-\\binom{10}{5}2^{15}$, $0$, $-\\binom{10}{5}2^{10}$, and $-\\binom{10}{3}2^5$ do not equal $-8064$."
+          ]
+        },
+        {
+          "label": "(1 - 2x^3 y^4)^{10}",
+          "options": [
+            "$-\\binom{10}{5}2^5$",
+            "$\\binom{10}{5}2^{15}$",
+            "$-\\binom{10}{5}2^{15}$",
+            "0",
+            "None of these",
+            "$-\\binom{10}{5}2^{10}$",
+            "$-\\binom{10}{3}2^5$"
+          ],
+          "correct_option": "$-\\binom{10}{5}2^5$",
+          "solution": [
+            "Use the binomial theorem and isolate the term containing $x^{15}y^{20}$.",
+            "For (1 - 2x^3 y^4)^{10}, the term with $x^15y^20$ occurs when $3k=15$ and $4k=20$, so $k=5$.",
+            "The coefficient is $\\binom105$ times the coefficient powers, with sign $(-1)^5$ where applicable.",
+            "Numerically this is $-\\binom{10}{5}2^5 = -252 \\cdot 32 = -8064$.",
+            "The options $\\binom{10}{5}2^{15}$, $-\\binom{10}{5}2^{15}$, $0$, $-\\binom{10}{5}2^{10}$, and $-\\binom{10}{3}2^5$ do not equal $-8064$."
+          ]
+        }
+      ],
+      "solution": [
+        "All three polynomials contain the monomial $x^{15}y^{20}$ only through the $k=5$ binomial term.",
+        "For $(2x^3-y^4)^{10}$: $3a=15,4b=20,a+b=10\\Rightarrow a=b=5$, coefficient $\\binom{10}{5}2^5(-1)^5 = -8064$.",
+        "For $(x^3-2y^4)^{10}$: same exponents, coefficient $\\binom{10}{5}(-2)^5 = -8064$.",
+        "For $(1-2x^3y^4)^{10}$: $3k=15,4k=20\\Rightarrow k=5$, coefficient $\\binom{10}{5}(-2)^5 = -8064$.",
+        "So every part's correct option is $-\\binom{10}{5}2^5 = -8064$ (verified with discrete_tools.coefficient_of_monomial)."
+      ],
+      "calculator": "coefficient_of_monomial",
+      "tags": [
+        "binomial",
+        "coefficient"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q2",
+      "number": 2,
+      "topic": [
+        "sets"
+      ],
+      "statement": "Given a universal set $U$, which of the following is equal to the set $A \\cap (B \\setminus C)$?",
+      "options": [
+        "$A \\cap B \\cap C$",
+        "$A \\cap (C \\setminus B)$",
+        "None of these",
+        "$(A \\cap B) \\cup (A \\cap C)$",
+        "$A \\cap B \\cap \\overline{C}$",
+        "$(A \\cup B) \\cap (A \\cup C)$"
+      ],
+      "correct_answer": "$A \\cap B \\cap \\overline{C}$",
+      "solution": [
+        "By definition, $B \\setminus C = B \\cap \\overline{C}$.",
+        "So $A \\cap (B \\setminus C) = A \\cap B \\cap \\overline{C}$.",
+        "This is exactly the elements in $A$ and $B$ but not in $C$.",
+        "Option $A \\cap B \\cap C$ requires membership in $C$ (wrong); $A \\cap (C \\setminus B)$ is the wrong set; $(A\\cap B)\\cup(A\\cap C)$ adds elements of $C$ (wrong); $(A\\cup B)\\cap(A\\cup C)$ is too large by distributivity."
+      ],
+      "calculator": null,
+      "tags": [
+        "set-equality"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e25-q3",
+      "number": 3,
+      "topic": [
+        "sets"
+      ],
+      "statement": "The empty set is an element of which of the following sets?",
+      "options": [
+        "$\\{x \\in \\mathbb{R} : x < x\\}$",
+        "None of these sets",
+        "$\\emptyset$",
+        "$\\{\\emptyset\\}$",
+        "$\\{\\{\\emptyset\\}\\}$",
+        "All of these sets"
+      ],
+      "correct_answer": "$\\{\\emptyset\\}$",
+      "solution": [
+        "$\\{x \\in \\mathbb{R} : x < x\\}$ is itself $\\emptyset$ (no real number satisfies $x<x$), so $\\emptyset \\notin \\emptyset$.",
+        "$\\emptyset \\in \\emptyset$ fails: the empty set has no elements.",
+        "$\\emptyset \\in \\{\\emptyset\\}$ holds: the sole element of $\\{\\emptyset\\}$ is $\\emptyset$.",
+        "$\\emptyset \\in \\{\\{\\emptyset\\}\\}$ fails: the element is $\\{\\emptyset\\}$, not equal to $\\emptyset$.",
+        "Therefore only $\\{\\emptyset\\}$ contains $\\emptyset$ as an element; the answer is not \"All of these sets\"."
+      ],
+      "calculator": null,
+      "tags": [
+        "empty-set",
+        "membership"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e25-q4",
+      "number": 4,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Consider all permutations of ABCDE.",
+      "options": [
+        "12",
+        "24",
+        "36",
+        "48",
+        "50",
+        "64",
+        "None of these"
+      ],
+      "correct_answer": "64",
+      "parts": [
+        {
+          "label": "How many contain none of AB, BC, CD?",
+          "correct_option": "64",
+          "solution": [
+            "Total permutations of 5 letters: $5! = 120$.",
+            "Inclusion-exclusion on events $E_{AB},E_{BC},E_{CD}$ (pair appears as a contiguous block).",
+            "Each single block: treat as one object $\\Rightarrow 4! = 24$, sum $= 3\\cdot24 = 72$.",
+            "Pairwise: $E_{AB}\\cap E_{BC}$ gives block $ABC$ $\\Rightarrow 3! = 6$; likewise $E_{BC}\\cap E_{CD}=6$; $E_{AB}\\cap E_{CD}$ gives two blocks $AB,CD$ plus $E$ $\\Rightarrow 3! = 6$. Sum $= 18$.",
+            "Triple intersection gives block $ABCD$ $\\Rightarrow 2! = 2$.",
+            "Union $= 72 - 18 + 2 = 56$. None of the three: $120 - 56 = 64$."
+          ]
+        },
+        {
+          "label": "How many contain precisely one of AB, CD?",
+          "correct_option": "36",
+          "solution": [
+            "Contain AB as a block: $4! = 24$. Contain CD as a block: $4! = 24$.",
+            "Contain both AB and CD: two blocks plus $E$ $\\Rightarrow 3! = 6$.",
+            "Precisely one $= |AB| + |CD| - 2|AB\\cap CD| = 24 + 24 - 12 = 36$."
+          ]
+        },
+        {
+          "label": "How many contain ACE?",
+          "correct_option": "20",
+          "solution": [
+            "Contain ACE means $A,C,E$ appear in that relative order (subsequence).",
+            "Among the $5! = 120$ permutations, the three letters $A,C,E$ can appear in $3! = 6$ relative orders, all equally likely.",
+            "Only one order is $A$ before $C$ before $E$, so count $= 120 / 6 = 20$."
+          ]
+        }
+      ],
+      "solution": [
+        "Three independent counting questions over permutations of 5 distinct letters.",
+        "None of AB,BC,CD: inclusion-exclusion gives 64.",
+        "Precisely one of AB,CD: $|AB|+|CD|-2|AB\\cap CD| = 24+24-12 = 36$.",
+        "Contain ACE (subsequence): $5!/3! = 20$."
+      ],
+      "calculator": "count_permutations_with_constraints",
+      "tags": [
+        "permutations",
+        "inclusion-exclusion"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q5",
+      "number": 5,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "If $p, q$ are prime numbers such that $100 < p < q$, then the number of positive integers less than $pq$ which are relatively prime to $pq$ is",
+      "options": [
+        "$pq - q + 1$",
+        "$pq - p - q + 1$",
+        "$pq - p - q - 1$",
+        "$pq - p - q$",
+        "$pq - p - 1$",
+        "$pq - 1$",
+        "none of these"
+      ],
+      "correct_answer": "$pq - p - q + 1$",
+      "solution": [
+        "This is Euler's totient $\\phi(pq)$ for distinct primes $p,q$.",
+        "$\\phi(pq) = (p-1)(q-1) = pq - p - q + 1$.",
+        "Equivalently: of the $pq-1$ positive integers below $pq$, remove the $q-1$ positive multiples of $p$ below $pq$ and the $p-1$ positive multiples of $q$ below $pq$ (no overlap below $pq$ since $pq$ itself is excluded), giving $(pq-1)-(q-1)-(p-1) = pq-p-q+1$."
+      ],
+      "calculator": "totient_prime_product",
+      "tags": [
+        "totient",
+        "primes"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e25-q6",
+      "number": 6,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Which of the following is equivalent to the statement \"$a$ and $b$ are relatively prime\"? The domain for each statement is the set of all positive integers.",
+      "options": [
+        "$\\neg(\\exists c\\ (c|a \\wedge c|b \\wedge c > 1))$ is equivalent to the statement, and the other two are not.",
+        "None of these three are equivalent to the statement.",
+        "$\\forall c\\ (\\neg(c|a) \\vee \\neg(c|b) \\vee (c \\le 1))$ is equivalent to the statement, and the other two are not.",
+        "$\\forall c\\ ((c|a \\wedge c|b) \\rightarrow (c \\le 1))$ is equivalent to the statement, and the other two are not.",
+        "All of these three are equivalent to the statement."
+      ],
+      "correct_answer": "All of these three are equivalent to the statement.",
+      "solution": [
+        "\"$a$ and $b$ are relatively prime\" means there is no integer $c>1$ dividing both $a$ and $b$.",
+        "Statement 1: $\\neg\\exists c(c|a\\wedge c|b\\wedge c>1)$ is exactly \"no common divisor $>1$\".",
+        "Statement 2: $\\forall c(\\neg(c|a)\\vee\\neg(c|b)\\vee(c\\le 1))$ says for every $c$, either it does not divide both, or $c\\le1$ — equivalent to statement 1 by De Morgan / quantifier negation.",
+        "Statement 3: $\\forall c((c|a\\wedge c|b)\\rightarrow(c\\le1))$ says any common divisor is $\\le1$ — equivalent.",
+        "All three are logically equivalent.",
+        "Final answer: All of these three are equivalent to the statement."
+      ],
+      "calculator": "tautology_checker",
+      "tags": [
+        "quantifiers",
+        "equivalence"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q7",
+      "number": 7,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "For all $n \\in \\mathbb{N}$, define $f(n) = \\sum_{k=0}^{n} k \\cdot k!$. It is possible to prove by induction that $f(n) = (n+1)! - 1$ holds for all nonnegative integers $n$.",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "F",
+      "parts": [
+        {
+          "label": "The first text fragment of the proof is part",
+          "correct_option": "F",
+          "solution": [
+            "The statement is for all nonnegative integers $n$, so the base case is $n=0$. Fragment $F$ verifies $f(0) = 0 = (0+1)!-1$. Fragment $E$ uses $n=1$, which is not the least base case, so $F$ is first."
+          ]
+        },
+        {
+          "label": "The second fragment is",
+          "correct_option": "C",
+          "solution": [
+            "After the base case, the induction step assumes the statement for some arbitrary $n$ and proves it for $n+1$. Fragment $C$ states exactly this assumption ($f(n)=(n+1)!-1$ for some $n$) and goal ($f(n+1)=((n+1)+1)!-1$). Fragments $A$ and $B$ assume the wrong direction or \"for all\", so they are incorrect."
+          ]
+        },
+        {
+          "label": "The third fragment is",
+          "correct_option": "H",
+          "solution": [
+            "Fragment $H$ carries out the forward algebra: $f(n+1)=f(n)+(n+1)(n+1)!=(n+1)!-1+(n+1)(n+1)!=(n+2)!-1$, using the hypothesis. Fragment $G$ runs the computation backward ($f(n)=f(n+1)-\\cdots$), so it is not a valid forward induction step."
+          ]
+        },
+        {
+          "label": "The fourth fragment is",
+          "correct_option": "D",
+          "solution": [
+            "Once the base case and induction step are established, fragment $D$ concludes by the principle of mathematical induction."
+          ]
+        }
+      ],
+      "solution": [
+        "The correct ordered proof is $F$ (base case $n=0$), $C$ (induction hypothesis for some $n$), $H$ (forward algebra to $n+1$), $D$ (conclusion).",
+        "Fragment $F$ is first; $C$ is second; $H$ is third; $D$ is fourth.",
+        "Direct check: $f(n)=\\sum k\\cdot k! = (n+1)!-1$ is the standard telescoping identity since $k\\cdot k! = (k+1)!-k!$."
+      ],
+      "calculator": null,
+      "tags": [
+        "induction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q8",
+      "number": 8,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "Find a greatest common divisor of the polynomials $x^3 - 1$ and $x^3 + 2x^2 + 2x + 1$.",
+      "options": [
+        "$x^2 + x - 1$",
+        "$1$",
+        "$x^2 + x + 1$",
+        "$x - 1$",
+        "$x^2 - x - 1$",
+        "$x + 1$",
+        "None of these",
+        "$x^2 - x + 1$"
+      ],
+      "correct_answer": "$x^2 + x + 1$",
+      "solution": [
+        "$x^3 - 1 = (x-1)(x^2+x+1)$ and $x^3+2x^2+2x+1 = (x+1)(x^2+x+1)$.",
+        "The common factor is $x^2+x+1$; $x-1$ divides only the first, $x+1$ only the second.",
+        "Verified with sympy: $\\gcd(x^3-1,\\ x^3+2x^2+2x+1) = x^2+x+1$."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [
+        "polynomial-gcd"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q9",
+      "number": 9,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Which of the following are tautologies?",
+      "options": [
+        "None of these",
+        "$p \\leftrightarrow q$",
+        "$(p \\rightarrow q) \\vee (\\neg q \\rightarrow \\neg p)$",
+        "$(\\neg p \\vee \\neg q) \\rightarrow (\\neg(p \\wedge q))$",
+        "$(p \\vee q \\vee r) \\wedge (p \\vee \\neg q \\vee \\neg r)$",
+        "All of these"
+      ],
+      "correct_answer": "$(\\neg p \\vee \\neg q) \\rightarrow (\\neg(p \\wedge q))$",
+      "solution": [
+        "$p\\leftrightarrow q$ is not a tautology (false when $p\\ne q$).",
+        "$(p\\rightarrow q)\\vee(\\neg q\\rightarrow\\neg p)$: the two disjuncts are contrapositives, hence equal, so this reduces to $p\\rightarrow q$, not a tautology.",
+        "$(\\neg p\\vee\\neg q)\\rightarrow(\\neg(p\\wedge q))$: by De Morgan, $\\neg p\\vee\\neg q \\equiv \\neg(p\\wedge q)$, so this is $A\\rightarrow A$, a tautology.",
+        "$(p\\vee q\\vee r)\\wedge(p\\vee\\neg q\\vee\\neg r)$ is not a tautology (e.g. $p=q=r=\\text{false}$ gives false)."
+      ],
+      "calculator": "tautology_checker",
+      "tags": [
+        "tautology",
+        "logic"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q10",
+      "number": 10,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "Which of the following is a recursively defined function for the number of ways to tile an $n \\times 2$ board using $2 \\times 1$ tiles.",
+      "options": [
+        "All of these",
+        "$f(0) = 1, f(1) = 1, f(n) = f(n-1)f(n-2)$ for $n \\ge 2$.",
+        "$f(0) = 1, f(1) = 1, f(n) = f(n-1) + f(n-2)$ for $n \\ge 2$.",
+        "$f(0) = 0, f(1) = 1, f(n) = f(n-1) + f(n-2)$ for $n \\ge 2$.",
+        "$f(0) = 1, f(1) = 1, f(n) = 2f(n-2)$ for $n \\ge 2$.",
+        "None of these",
+        "$f(0) = 0, f(1) = 1, f(n) = 2f(n-2)$ for $n \\ge 2$."
+      ],
+      "correct_answer": "$f(0) = 1, f(1) = 1, f(n) = f(n-1) + f(n-2)$ for $n \\ge 2$.",
+      "solution": [
+        "Let $f(n)$ be tilings of an $n\\times2$ board with dominoes. Look at the left edge: either a vertical domino covers it (leaving $(n-1)\\times2$, counted by $f(n-1)$) or two horizontal dominoes cover it (leaving $(n-2)\\times2$, counted by $f(n-2)$).",
+        "So $f(n) = f(n-1) + f(n-2)$, with $f(0)=1$ (empty board) and $f(1)=1$ (one vertical domino).",
+        "This is the Fibonacci recurrence.",
+        "Final answer: $f(0) = 1, f(1) = 1, f(n) = f(n-1) + f(n-2)$ for $n \\ge 2$."
+      ],
+      "calculator": null,
+      "tags": [
+        "recurrence",
+        "tiling"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e25-q11",
+      "number": 11,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "The number $(4100 \\bmod 6)^{100} \\bmod 10$ equals",
+      "options": [
+        "1",
+        "4",
+        "none of these",
+        "6",
+        "5",
+        "3",
+        "2"
+      ],
+      "correct_answer": "6",
+      "solution": [
+        "$4100 \\bmod 6$: $4100 = 6\\cdot683 + 2$, so $4100 \\equiv 2 \\pmod 6$.",
+        "So we need $2^{100} \\bmod 10$. The powers of $2$ mod $10$ cycle $2,4,8,6$ with period 4.",
+        "$100$ is a multiple of 4, so $2^{100} \\equiv 2^4 \\equiv 16 \\equiv 6 \\pmod{10}$.",
+        "Answer: $6$."
+      ],
+      "calculator": null,
+      "tags": [
+        "modular-arithmetic"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e25-q12",
+      "number": 12,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Consider the statement \"for every positive rational number $x$ there are positive integers $a$ and $b$ such that $x = a/b$ and $\\gcd(a,b) = 1$.\" Which of the following statements in predicate logic is equivalent to this if we let $G(a,b)$ denote \"$a$ and $b$ are relatively prime\"?",
+      "options": [
+        "$\\forall x \\in \\mathbb{Q}^+ \\exists a \\in \\mathbb{Z}^+ \\exists b \\in \\mathbb{Z}^+ (x = \\frac{a}{b} \\wedge G(a, b))$",
+        "$\\forall x \\in \\mathbb{Q}^+ \\exists a \\in \\mathbb{Z}^+ \\exists b \\in \\mathbb{Z}^+ (x = \\frac{a}{b} \\rightarrow G(a, b))$",
+        "$\\forall x \\in \\mathbb{Q}^+ \\exists a \\in \\mathbb{Z}^+ \\exists b \\in \\mathbb{Z}^+ (G(a, b) \\rightarrow x = \\frac{a}{b} )$",
+        "It is not possible to translate this statement into predicate logic",
+        "$\\forall x \\in \\mathbb{Q}^+ \\forall a \\in \\mathbb{Z}^+ \\forall b \\in \\mathbb{Z}^+ (x = \\frac{a}{b} \\wedge G(a, b))$"
+      ],
+      "correct_answer": "$\\forall x \\in \\mathbb{Q}^+ \\exists a \\in \\mathbb{Z}^+ \\exists b \\in \\mathbb{Z}^+ (x = \\frac{a}{b} \\wedge G(a, b))$",
+      "solution": [
+        "The statement: for every positive rational $x$, there exist positive integers $a,b$ such that ($x=a/b$ AND $a,b$ relatively prime).",
+        "The PDF prints the fraction $a/b$ (the fraction bar was lost in the text extraction), so the correct formalisation uses $x = \\frac{a}{b}$.",
+        "This matches $\\forall x\\in\\mathbb{Q}^+\\,\\exists a\\in\\mathbb{Z}^+\\,\\exists b\\in\\mathbb{Z}^+\\ (x = \\frac{a}{b} \\wedge G(a,b))$.",
+        "The implication versions weaken the claim; the universal version is far too strong."
+      ],
+      "calculator": null,
+      "tags": [
+        "quantifiers",
+        "rationals"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e25-q13",
+      "number": 13,
+      "topic": [
+        "functions"
+      ],
+      "statement": "For each of the following, determine whether it is surjective/injective, or not a well defined function. Recall that $\\mathbb{N}$ is the set of natural numbers, in other words the set of nonnegative integers.",
+      "options": [
+        "Not a well defined function",
+        "Well defined but neither surjective nor injective",
+        "Surjective but not injective",
+        "Injective but not surjective",
+        "Both surjective and injective"
+      ],
+      "correct_answer": "Injective but not surjective",
+      "parts": [
+        {
+          "label": "$f : \\mathbb{R} \\to \\mathbb{R}$ given by $f(x) = \\begin{cases} x & x \\in \\mathbb{Q} \\\\ -x & x \\notin \\mathbb{Q} \\end{cases}$",
+          "correct_option": "Both surjective and injective",
+          "solution": [
+            "Well defined: every real $x$ is rational or irrational, not both, so exactly one rule applies.",
+            "Injective: if $f(x)=f(y)$, both rational $\\Rightarrow x=y$; both irrational $\\Rightarrow -x=-y\\Rightarrow x=y$; mixed $\\Rightarrow x=-y$ with $x$ rational, $y$ irrational $\\Rightarrow$ then $y=-x$ rational, contradiction. So injective.",
+            "Surjective: for any $y$, if $y\\in\\mathbb{Q}$ take $x=y$; if $y\\notin\\mathbb{Q}$ take $x=-y$ (then $x\\notin\\mathbb{Q}$ and $f(x)=-x=y$). So surjective.",
+            "Hence bijective."
+          ]
+        },
+        {
+          "label": "$f : \\mathbb{R} \\to \\{x \\in \\mathbb{R} : x \\ge 0\\}$ given by $f(x) = \\sqrt{x^2}$",
+          "correct_option": "Surjective but not injective",
+          "solution": [
+            "Well defined: $\\sqrt{x^2}=|x|\\ge0$ for all real $x$, in codomain.",
+            "$\\sqrt{x^2}=|x|$ is not injective ($f(1)=f(-1)=1$).",
+            "Surjective onto $[0,\\infty)$: for any $y\\ge0$, take $x=y$, then $f(x)=y$.",
+            "Hence surjective but not injective."
+          ]
+        },
+        {
+          "label": "$f : \\mathbb{R} \\to \\mathbb{Z}$ given by $f(x) = 2\\lfloor x/2 \\rfloor$",
+          "correct_option": "Well defined but neither surjective nor injective",
+          "solution": [
+            "Well defined: output is always an even integer, in $\\mathbb{Z}$. Codomain $\\mathbb{Z}$ includes all outputs.",
+            "Not injective: $f(0)=0=f(1)$. Not surjective: odd integers are never outputs."
+          ]
+        },
+        {
+          "label": "$f : \\mathbb{N} \\to \\mathbb{N}$ given by $f(x) = x - x^2$",
+          "correct_option": "Not a well defined function",
+          "solution": [
+            "For $x=2$, $f(2)=2-4=-2$, which is not in $\\mathbb{N}$ (nonnegative integers).",
+            "Since some domain element maps outside the codomain, it is not well defined as a function $\\mathbb{N}\\to\\mathbb{N}$."
+          ]
+        },
+        {
+          "label": "$f : \\mathbb{N} \\to \\mathbb{N}$ given by $f(x) = 2x + 7$",
+          "correct_option": "Injective but not surjective",
+          "solution": [
+            "Well defined: $2x+7\\in\\mathbb{N}$ for $x\\in\\mathbb{N}$.",
+            "Injective: $2x+7=2y+7\\Rightarrow x=y$.",
+            "Not surjective: outputs are $\\ge7$ and odd; e.g. $0,1,2,\\dots,6$ and even numbers are not hit."
+          ]
+        }
+      ],
+      "solution": [
+        "Five independent function-classification questions over $\\mathbb{N}=\\{0,1,2,\\dots\\}$.",
+        "Results: (1) bijective; (2) surjective not injective; (3) neither; (4) not well defined; (5) injective not surjective.",
+        "Each is verified by checking the defining conditions directly.",
+        "Final answer: Injective but not surjective"
+      ],
+      "calculator": "classify_function_finite",
+      "tags": [
+        "functions",
+        "injective",
+        "surjective"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q14",
+      "number": 14,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Consider the set of all 99 positive integers not exceeding 99.",
+      "options": [
+        "$\\binom{99}{50}$",
+        "$\\binom{99}{50}$ $\\binom{99}{49}$",
+        "$\\binom{99}{49}$ $\\binom{99}{49}$",
+        "2^{98}",
+        "2^{97}",
+        "2^{49}",
+        "None of these",
+        "2^{50}"
+      ],
+      "correct_answer": "2^{98}",
+      "parts": [
+        {
+          "label": "How many subsets have an odd number of odd numbers?",
+          "correct_option": "2^{98}",
+          "solution": [
+            "$\\{1,\\dots,99\\}$ has 50 odd and 49 even numbers.",
+            "Choose an odd-sized subcollection of the 50 odd numbers: $2^{49}$ ways; choose any subcollection of the 49 even numbers: $2^{49}$ ways.",
+            "Product: $2^{49}\\cdot2^{49} = 2^{98}$."
+          ]
+        },
+        {
+          "label": "How many subsets have 49 elements?",
+          "correct_option": "$\\binom{99}{49}$",
+          "solution": [
+            "Choose any 49 of the 99 elements: $\\binom{99}{49}$."
+          ]
+        },
+        {
+          "label": "How many subsets have an odd number of odd numbers and an even number of even numbers?",
+          "correct_option": "2^{97}",
+          "solution": [
+            "Odd-sized subcollection of 50 odds: $2^{49}$; even-sized subcollection of 49 evens: $2^{48}$.",
+            "Product: $2^{49}\\cdot2^{48} = 2^{97}$."
+          ]
+        },
+        {
+          "label": "How many subsets have an odd number of even numbers and an even number of odd numbers?",
+          "correct_option": "2^{97}",
+          "solution": [
+            "Odd-sized subcollection of 49 evens: $2^{48}$; even-sized subcollection of 50 odds: $2^{49}$.",
+            "Product: $2^{48}\\cdot2^{49} = 2^{97}$."
+          ]
+        }
+      ],
+      "solution": [
+        "The universe is $\\{1,\\dots,99\\}$: 50 odd numbers, 49 even numbers.",
+        "Odd number of odd elements: $2^{49}\\cdot2^{49}=2^{98}$. (Option $2^{98}$.)",
+        "49 elements: $\\binom{99}{49}$. (Option $\\binom{99}{49}$, which appears as the third option.)",
+        "Odd #odd AND even #even: $2^{49}\\cdot2^{48}=2^{97}$. (Option $2^{97}$.)",
+        "Odd #even AND odd #odd: $2^{48}\\cdot2^{49}=2^{97}$. (Option $2^{97}$.)"
+      ],
+      "calculator": "subset_parity_counts_1_to_n",
+      "tags": [
+        "subsets",
+        "parity"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q15",
+      "number": 15,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "For all $n \\in \\mathbb{N}$ define $a_n$ recursively as follows: $a_0 = 2, a_1 = 3$, $a_n = \\begin{cases} a_{n-1} + n & \\text{if } n \\text{ is even} \\\\ a_{n-1} + 2a_{n-2} & \\text{if } n \\text{ is odd} \\end{cases}$. What is $a_5$?",
+      "options": [
+        "38",
+        "37",
+        "36",
+        "39",
+        "35",
+        "40",
+        "None of these"
+      ],
+      "correct_answer": "37",
+      "solution": [
+        "$a_0=2,\\ a_1=3$.",
+        "$n=2$ even: $a_2 = a_1 + 2 = 3 + 2 = 5$.",
+        "$n=3$ odd: $a_3 = a_2 + 2a_1 = 5 + 6 = 11$.",
+        "$n=4$ even: $a_4 = a_3 + 4 = 11 + 4 = 15$.",
+        "$n=5$ odd: $a_5 = a_4 + 2a_3 = 15 + 22 = 37$.",
+        "Answer: $37$ (matches option 37)."
+      ],
+      "calculator": "recursive_piecewise_value",
+      "tags": [
+        "recurrence"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q16",
+      "number": 16,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "Consider the following system of congruences: $x \\equiv 1 \\pmod 2$, $x \\equiv 1 \\pmod 5$, $x \\equiv 7 \\pmod 9$. Indicate the set of all solutions.",
+      "options": [
+        "{90 + 7k | k ∈ ℤ}",
+        "None of these",
+        "{1 + 2k | k ∈ ℤ} ∪ {1 + 5k | k ∈ ℤ} ∪ {7 + 9k | k ∈ ℤ}",
+        "{61 + 90k | k ∈ ℤ}",
+        "{9 + 90k | k ∈ ℤ}",
+        "{7 + 90k | k ∈ ℤ}"
+      ],
+      "correct_answer": "{61 + 90k | k ∈ ℤ}",
+      "solution": [
+        "Moduli 2,5,9 are pairwise coprime, so by CRT there is a unique solution mod $2\\cdot5\\cdot9 = 90$.",
+        "$x\\equiv1\\pmod2$ and $x\\equiv1\\pmod5$ together give $x\\equiv1\\pmod{10}$.",
+        "Solve $x\\equiv1\\pmod{10}$ and $x\\equiv7\\pmod 9$: try $x=1+10k$; $1+10k\\equiv7\\pmod 9\\Rightarrow 1+k\\equiv7\\Rightarrow k\\equiv6\\pmod 9$, so $x\\equiv1+60=61\\pmod{90}$.",
+        "Solution set: $\\{61+90k : k\\in\\mathbb{Z}\\}$."
+      ],
+      "calculator": "congruences_system_solver",
+      "tags": [
+        "chinese-remainder",
+        "congruences"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q17",
+      "number": 17,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Consider all possible seatings of 3n people around two tables, one with n seats and one with 2n.",
+      "options": [
+        "(3n)!/2(n!)",
+        "(3n)!/4(n!)",
+        "(3n)!/4n",
+        "2(3n)!",
+        "(3n)!/2n^2",
+        "(3n)!/4n^2",
+        "(3n)!/8n^2",
+        "4(3n)!",
+        "None of these"
+      ],
+      "correct_answer": "(3n)!/2n^2",
+      "parts": [
+        {
+          "label": "two seatings are considered the same when each person has the same left and right neighbor",
+          "correct_option": "(3n)!/2n^2",
+          "solution": [
+            "Choose which $n$ people sit at the table with $n$ seats: $\\binom{3n}{n}$ ways.",
+            "Seat them around that round table: $(n-1)!$ ways (rotations identified, reflections distinct because left and right matter).",
+            "Seat the remaining $2n$ people around the other table: $(2n-1)!$ ways.",
+            "Total: $\\binom{3n}{n}(n-1)!(2n-1)! = \\frac{(3n)!}{n!(2n)!}(n-1)!(2n-1)! = \\frac{(3n)!}{2n^2}$."
+          ]
+        },
+        {
+          "label": "two seatings are considered the same when each person has the same neighbors (not caring about right or left)",
+          "correct_option": "(3n)!/8n^2",
+          "solution": [
+            "Same choice of who sits where: $\\binom{3n}{n}$ ways.",
+            "Now reflections are identified as well, so each table contributes $(n-1)!/2$ and $(2n-1)!/2$ circular orders.",
+            "Total: $\\binom{3n}{n}\\cdot\\frac{(n-1)!}{2}\\cdot\\frac{(2n-1)!}{2} = \\frac{(3n)!}{8n^2}$."
+          ]
+        }
+      ],
+      "solution": [
+        "Same left and right neighbor (oriented): $\\binom{3n}{n}(n-1)!(2n-1)! = (3n)!/2n^2$.",
+        "Same neighbors unoriented: reflections also identified, divide by 2 at each table $\\Rightarrow (3n)!/8n^2$.",
+        "The two cases differ by a factor of 4 coming from the two reflections (one per table)."
+      ],
+      "calculator": "seating_count_two_tables",
+      "tags": [
+        "counting",
+        "circular-permutations"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q18",
+      "number": 18,
+      "topic": [
+        "sets"
+      ],
+      "statement": "Let $A = \\{0, 1, 2, 4\\}$, $B = \\{0, 1, 3, 5\\}$, and $C = \\{0, 2, 3, 6\\}$. If the universal set is $U = \\{0, 1, 2, 3, 4, 5, 6, 7\\}$, then which of the following is equal to $((A \\cap B) \\setminus C) \\cup ((B \\cap C) \\setminus A) \\cup ((C \\cap A) \\setminus B)$?",
+      "options": [
+        "All of these sets",
+        "{0, 1, 2, 3}",
+        "∅",
+        "{0, 4, 5, 6}",
+        "None of these sets",
+        "{1, 2, 3}",
+        "{4, 5, 6}"
+      ],
+      "correct_answer": "{1, 2, 3}",
+      "solution": [
+        "This expression is the set of elements that belong to exactly two of A,B,C.",
+        "Compute directly:",
+        "A∩B = {0,1}; minus C → {1}.",
+        "B∩C = {0,3}; minus A → {3}.",
+        "C∩A = {0,2}; minus B → {2}.",
+        "Union = {1,2,3}."
+      ],
+      "calculator": null,
+      "tags": [
+        "set-operations"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e25-q19",
+      "number": 19,
+      "topic": [
+        "graphs"
+      ],
+      "statement": "We wish to construct a bipartite graph with bipartition (V1, V2) such that |V1| = 4, |V2| = 5. (Note that a bipartite graph has no loops, but it may contain multiple edges.)",
+      "options": [
+        "the graph exists without multiple edges",
+        "the graph exists but only if we allow multiple edges",
+        "the graph does not exist",
+        "the graph does not exist but it will exist if we are allowed to increase one of the degrees in V1",
+        "the graph does not exist but it will exist if we are allowed to increase one of the degrees in V2",
+        "None of these are correct"
+      ],
+      "correct_answer": "the graph exists without multiple edges",
+      "parts": [
+        {
+          "label": "If the degrees in V1 are 5,5,5,5 and the degrees in V2 are 4,4,4,4,4, then",
+          "correct_option": "the graph exists without multiple edges",
+          "solution": [
+            "The degree sums agree (20 = 20). Each vertex of V1 has degree 5 = |V2|, so it is joined to every vertex of V2, and each vertex of V2 has degree 4 = |V1|, so it is joined to every vertex of V1. That is exactly $K_{4,5}$, which is simple, so the graph exists without multiple edges."
+          ]
+        },
+        {
+          "label": "If the degrees in V1 are 1,2,2,2, and the degrees in V2 are 1,2,2,2,2, then",
+          "correct_option": "the graph does not exist",
+          "solution": [
+            "Sum degrees: V1 = 7, V2 = 9. Not equal, so no bipartite graph exists even allowing multiple edges."
+          ]
+        },
+        {
+          "label": "If the degrees in V1 are 4,4,4,4, and the degrees in V2 are 5,5,5,5,5, then",
+          "correct_option": "the graph does not exist",
+          "solution": [
+            "Sum degrees: V1 = 16, V2 = 25. Not equal, so no bipartite graph exists even allowing multiple edges."
+          ]
+        }
+      ],
+      "solution": [
+        "Case 1 (degrees 5,5,5,5 and 4,4,4,4,4): sums 20=20. Each V1 vertex connects to all 5 V2 vertices, each V2 to all 4 V1 vertices — exactly $K_{4,5}$, simple. Graph exists without multiple edges.",
+        "Case 2 (degrees 1,2,2,2 and 1,2,2,2,2): sums 7≠9. No bipartite graph exists (degree sums must match).",
+        "Case 3 (degrees 4,4,4,4 and 5,5,5,5,5): sums 16≠25. No bipartite graph exists.",
+        "Final answer: the graph exists without multiple edges"
+      ],
+      "calculator": "bipartite_degree_check",
+      "tags": [
+        "bipartite-graph",
+        "degree-sequence"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e25-q20",
+      "number": 20,
+      "topic": [
+        "binomial-theorem"
+      ],
+      "statement": "The formula $\\binom{m+n}{r} = \\sum_{k=a}^{r} \\binom{m}{r-k} \\binom{n}{k}$ is true for all integers m, n, r satisfying 0 < m < r < n if we let the summation start with",
+      "options": [
+        "a=n",
+        "a = n-r",
+        "a=r",
+        "none of these are true",
+        "a=m",
+        "a = r-m"
+      ],
+      "correct_answer": "a = r-m",
+      "solution": [
+        "The printed formula is $\\binom{m+n}{r} = \\sum_{k=a}^{r}\\binom{m}{r-k}\\binom{n}{k}$.",
+        "Vandermonde's identity says $\\sum_{k}\\binom{m}{k}\\binom{n}{r-k} = \\binom{m+n}{r}$; reindexing with $k' = r-k$ turns it into $\\sum_{k'}\\binom{m}{r-k'}\\binom{n}{k'}$, which is exactly the printed form.",
+        "The term $\\binom{m}{r-k}$ is nonzero only when $r-k \\le m$, i.e. $k \\ge r-m$, and $\\binom{n}{k}$ is nonzero only when $k \\le n$; since $m < r < n$ the admissible range is $r-m \\le k \\le r$. Hence the summation starts at $a = r-m$."
+      ],
+      "calculator": null,
+      "tags": [
+        "binomial",
+        "vandermonde"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "e25-q21",
+      "number": 21,
+      "topic": [
+        "relations"
+      ],
+      "statement": "For each relation on the set of four distinct elements a, b, c, d below, decide which property it has.",
+      "options": [
+        "The edges of a Hasse diagram",
+        "partial order but not total order",
+        "total order but not well-order",
+        "well-order",
+        "None of these",
+        "total order but not partial order",
+        "equivalence relation"
+      ],
+      "correct_answer": "well-order",
+      "parts": [
+        {
+          "label": "(a,a),(b,b),(c,c),(d,d),(a,b),(a,c),(a,d),(b,c),(b,d),(c,d)",
+          "correct_option": "well-order",
+          "solution": [
+            "All four self-loops are present so it is reflexive, and no two distinct elements are related in both directions so it is antisymmetric; it is transitive (it is the chain a<b<c<d with all implied pairs). It is therefore a total order, and every total order on a finite set is a well-order."
+          ]
+        },
+        {
+          "label": "(a,a),(a,b),(a,c),(a,d)",
+          "correct_option": "None of these",
+          "solution": [
+            "The relation is not reflexive on {a,b,c,d} ((b,b),(c,c),(d,d) are missing), so it is not a partial order, not a total order, not a well-order and not an equivalence relation."
+          ]
+        },
+        {
+          "label": "(a,b),(b,c),(c,d)",
+          "correct_option": "The edges of a Hasse diagram",
+          "solution": [
+            "These are exactly the cover relations of the chain a<b<c<d, i.e. the edges drawn in its Hasse diagram. The relation itself is irreflexive, so it is not (non-strictly) a partial order."
+          ]
+        },
+        {
+          "label": "(a,a),(b,b),(c,c),(d,d),(d,c)",
+          "correct_option": "partial order but not total order",
+          "solution": [
+            "All four self-loops make it reflexive; only (d,c) links two distinct elements and there is no (c,d), so it is antisymmetric; the only composable non-loop pair is (d,c) with (c,c), which yields (d,c), already present, so it is transitive. It is a partial order, but a and b are incomparable with c and d, so it is not a total order."
+          ]
+        },
+        {
+          "label": "(a,a),(b,b),(c,c),(d,d),(a,d),(d,a)",
+          "correct_option": "equivalence relation",
+          "solution": [
+            "Reflexive (all self-loops), symmetric (a,d) and (d,a), transitive (only self-loops plus a↔d) $\\Rightarrow$ equivalence relation with classes {a,d},{b},{c}."
+          ]
+        }
+      ],
+      "solution": [
+        "Part 1: chain a<b<c<d with all self-loops and implied pairs $\\Rightarrow$ total order on finite set $\\Rightarrow$ well-order.",
+        "Part 2: missing (b,b),(c,c),(d,d) $\\Rightarrow$ not reflexive $\\Rightarrow$ None of these.",
+        "Part 3: cover relations of a<b<c<d $\\Rightarrow$ edges of Hasse diagram (irreflexive, so not a non-strict partial order).",
+        "Part 4: reflexive, antisymmetric, transitive $\\Rightarrow$ partial order; a,b incomparable with c,d $\\Rightarrow$ not total order.",
+        "Part 5: reflexive, symmetric, transitive $\\Rightarrow$ equivalence relation with classes {a,d},{b},{c}."
+      ],
+      "calculator": null,
+      "tags": [
+        "relations",
+        "partial-order"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

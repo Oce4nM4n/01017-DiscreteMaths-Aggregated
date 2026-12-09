@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odd &amp; Even Subsets — parity explorer</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1b222c; --ink:#e6edf3; --mut:#9aa7b4;
+    --acc:#79c0ff; --ok:#7ee787; --warn:#e3b341; --err:#ff7b72; --line:#2a313c;
+    --even:#4ade80; --odd:#f472b6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 80px}
+  h1{font-size:1.55rem;margin:0 0 6px}
+  h2{font-size:1.08rem;margin:0 0 10px;color:var(--acc)}
+  p{margin:8px 0}
+  ul{margin:8px 0 8px 20px;padding:0}
+  li{margin:4px 0}
+  code{background:#22272f;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+  .sub{color:var(--mut);margin:0 0 16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:14px 0}
+  .row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+  label{display:block;font-size:.85rem;color:var(--mut);margin-bottom:4px}
+  input,select{background:#0d1117;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:inherit;font-family:ui-monospace,Menlo,monospace}
+  input:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  input.num{width:130px}
+  button.go{background:#1f6feb;color:#fff;border:none;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;font-family:inherit}
+  button.go:hover{background:#388bfd}
+  button.ghost{background:none;color:var(--mut);border:1px solid var(--line);border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer;font-family:inherit}
+  button.ghost:hover{color:var(--ink);border-color:var(--mut)}
+  table{border-collapse:collapse;margin:10px 0;width:100%}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:.85rem}
+  td.n{font-family:ui-monospace,Menlo,monospace;text-align:right}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:12px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--acc)}
+  .mono{font-family:ui-monospace,Menlo,monospace}
+  .ladder{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;line-height:1.85}
+  .note{border-left:3px solid var(--acc);padding:2px 0 2px 12px;color:var(--mut);margin:12px 0}
+  .ok{color:var(--ok)} .err{color:var(--err)} .warn{color:var(--warn)} .mut{color:var(--mut)}
+  .big{font-size:1.12rem}
+  .hide{display:none}
+  .stat{display:flex;gap:16px;flex-wrap:wrap}
+  .stat .tile{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-width:150px}
+  .stat .tile .value{font-size:1.5rem;font-weight:700;color:var(--ink)}
+  .stat .tile .label{color:var(--mut);font-size:.85rem}
+  .even .value{color:var(--even)}
+  .odd .value{color:var(--odd)}
+  .subset-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .subset{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.85rem;font-family:ui-monospace,Menlo,monospace;background:#0d1117}
+  .subset.even{border-color:var(--even)}
+  .subset.odd{border-color:var(--odd)}
+  .subset.empty{color:var(--mut);font-style:italic}
+  .chip{display:inline-block;border-radius:4px;padding:1px 6px;font-size:.78rem;font-family:ui-monospace,Menlo,monospace}
+  .chip.even{background:#103a26;color:var(--even);border:1px solid #2d6a4f}
+  .chip.odd{background:#4a1432;color:var(--odd);border:1px solid #9d3a71}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+  .cell{border:1px solid var(--line);border-radius:7px;padding:8px;background:var(--panel2)}
+  .cell .title{font-size:.8rem;color:var(--mut);margin-bottom:4px}
+  @media (max-width:600px){
+    .wrap{padding:16px 12px 60px}
+    h1{font-size:1.3rem}
+    .row{flex-direction:column;align-items:stretch}
+    input.num{width:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Odd &amp; even subsets — parity explorer</h1>
+<p class="sub">Pick a size <code>n</code>. The <code>2^n</code> subsets of <code>{1,…,n}</code> split exactly evenly between even-sized and odd-sized (<code>2^(n−1)</code> each) whenever <code>n ≥ 1</code>. Toggle one fixed element to pair them up — no binomial sum needed.</p>
+
+<div class="card">
+  <div class="row">
+    <div><label>n</label><input id="n" class="num" value="5"></div>
+    <button class="go" id="run">Explore</button>
+    <button class="ghost" id="reset">Reset</button>
+  </div>
+</div>
+
+<div id="out"></div>
+
+<details>
+<summary>The half-parity principle, in one picture</summary>
+<p>Fix an element, say <code>n</code>. Every subset either contains <code>n</code> or it doesn't. Pair each subset <code>S</code> with <code>S △ {n}</code> (symmetric difference: add <code>n</code> if absent, remove it if present). This flips the size by exactly one, so it pairs even-sized with odd-sized subsets one-to-one. Hence the two classes are equal and together make <code>2^n</code>, so each is <code>2^(n−1)</code>.</p>
+<p>Requires <code>n ≥ 1</code>: for <code>n = 0</code> there is just one subset (empty, even-sized), so the even/odd split does not apply.</p>
+</details>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function subsets(n){
+  const out = [];
+  for(let mask=0; mask < (1<<n); mask++){
+    const elems = [];
+    for(let i=0;i<n;i++) if(mask & (1<<i)) elems.push(i+1);
+    out.push({mask, elems, size: elems.length, even: elems.length%2===0});
+  }
+  return out;
+}
+
+function render(){
+  const n = parseInt($('#n').value,10);
+  const out = $('#out');
+  if(!Number.isInteger(n) || n < 1){ out.innerHTML = '<div class="card"><p class="err">Enter a positive integer n.</p></div>'; return; }
+  if(n > 10){ out.innerHTML = '<div class="card"><p class="warn">n is capped at 10 for the subset listing (2^10 = 1024). The counts still compute exactly.</p></div>'; }
+
+  const all = subsets(n);
+  const even = all.filter(s=>s.even);
+  const odd = all.filter(s=>!s.even);
+  const total = 1<<n;
+  const half = n>=1 ? (1<<(n-1)) : 1;
+
+  let listHtml = '';
+  if(n <= 10){
+    const label = s => s.elems.length? s.elems.join(',') : '∅';
+    listHtml = '<div class="subset-list">';
+    for(const s of all){
+      listHtml += '<span class="subset '+(s.even?'even':'odd')+'">'+ (s.even?'':'') + esc(label(s)) + '</span>';
+    }
+    listHtml += '</div>';
+  }
+
+  out.innerHTML =
+  '<div class="stat">'
+  + '<div class="tile even"><div class="label">Even-sized subsets</div><div class="value">'+even.length+'</div></div>'
+  + '<div class="tile odd"><div class="label">Odd-sized subsets</div><div class="value">'+odd.length+'</div></div>'
+  + '<div class="tile"><div class="label">Total subsets</div><div class="value">'+total+'</div></div>'
+  + '</div>'
+  + '<div class="card"><h2>Result</h2>'
+  + '<p class="mono big">Even-sized: '+even.length+' &nbsp;|&nbsp; Odd-sized: '+odd.length+' &nbsp;|&nbsp; Total: '+total+'</p>'
+  + '<p class="'+(even.length===odd.length && even.length+odd.length===total ? 'ok':'err')+'">✓ '+even.length+' + '+odd.length+' = '+total+'; each class = 2^('+n+'-1) = '+half+'.</p>'
+  + '</div>'
+  + '<div class="card"><h2>All subsets of {1,…,'+n+'} (even = green border, odd = pink border)</h2>'+listHtml+'</div>'
+  + '<div class="note">Each subset toggling n pairs an even with an odd subset. For n = '+n+', that gives '+half+' pairs.</div>';
+
+  // r-types style split: odd-elements vs even-elements parity
+  const odds = Math.ceil(n/2), evens = Math.floor(n/2);
+  let splitHtml='';
+  if(odds>0 && evens>0){
+    const oo = (1<<(odds-1))*(1<<(evens-1)); // odd #odd, odd #even ... actually independent
+    // Count subsets with odd # of odd-elements AND odd # of even-elements etc.
+    const chooseOddOdd = (1<<(odds-1)) * (1<<(evens-1)); // odd count of odds, odd count of evens
+    splitHtml =
+    '<div class="card"><h2>Independence of parts — odds vs evens (n='+n+')</h2>'
+    + '<p>Odd elements: '+odds+' ({'+Array.from({length:odds},(_,i)=>2*i+1).join(',')+'}), even elements: '+evens+' ({'+Array.from({length:evens},(_,i)=>2*i+2).join(',')+'}).</p>'
+    + '<p class="mono">Choosing the odd part and even part independently: each parity combination is 2^(odds−1)·2^(evens−1) = '+((1<<(odds-1))*(1<<(evens-1)))+'.</p>'
+    + '</div>';
+  }
+  if(splitHtml) out.innerHTML += splitHtml;
+}
+
+$('#run').addEventListener('click',render);
+$('#reset').addEventListener('click',function(){ $('#n').value='5'; render(); });
+$('#n').addEventListener('keydown',function(e){ if(e.key==='Enter') render(); });
+render();
+</script>
+</div>
+</body>
+</html>

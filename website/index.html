@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Searchable study notes, past exam questions, worked solutions, and calculator guidance for DTU course 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Study guide · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="home-page" data-root-prefix="">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="exams.html">Exams</a></li><li><a href="topics.html">Topics</a></li><li><a href="guides.html">Guides</a></li><li><a href="simulations.html">Simulations</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="solvers.html">Interactive solvers</a></li><li><a href="cheatsheets.html">Cheatsheets</a></li><li><a href="workthroughs.html">Workthroughs</a></li><li><a href="notebooks.html">Notebooks</a></li><li><a href="pages/key-points.html">Key points</a></li><li><a href="pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="pages/curriculum-map.html">Curriculum map</a></li><li><a href="pages/problem-types.html">Problem types</a></li><li><a href="pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<header class="hero">
+  <p class="eyebrow">DTU course 01017</p>
+  <h1>Discrete Mathematics, solved and searchable</h1>
+  <p class="lede">This offline-first study companion covers the course’s logic, sets,
+  functions, number theory, counting, relations, graphs, and polynomial toolkit. It brings
+  together past exam questions, reasoned solutions, topic summaries, and calculator guidance
+  so you can move from recognition to a reproducible derivation under exam pressure.</p>
+  <p class="exam-format"><strong>Exam format:</strong> 3-hour multiple-choice exam,
+  one correct answer per question, with no negative marking.</p>
+  <div class="hero-search">
+    <label for="home-search">Search the complete archive</label>
+    <input id="home-search" type="search" placeholder="Try totient, Cantor, hypercube, Bézout…"
+      autocomplete="off" aria-controls="home-search-results"
+      role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+      aria-expanded="false">
+    <ul id="home-search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+  </div>
+</header>
+<section class="start-grid" aria-labelledby="start-title">
+  <h2 id="start-title">Start here</h2>
+  <div class="cards"><a class="start-card" href="exams.html"><h2>Exams</h2><p>240 searchable questions with worked solutions.</p><span>Open →</span></a><a class="start-card" href="topics.html"><h2>Topics</h2><p>14 focused guides covering every course topic.</p><span>Open →</span></a><a class="start-card" href="guides.html"><h2>Guides</h2><p>Guided walkthroughs with worked solutions for common problems.</p><span>Open →</span></a><a class="start-card" href="simulations.html"><h2>Simulations</h2><p>Interactive models of the ideas that are hard to see on paper.</p><span>Open →</span></a><a class="start-card" href="calculators.html"><h2>Calculators</h2><p>Verified helpers from discrete_tools.py.</p><span>Open →</span></a><a class="start-card" href="solvers.html"><h2>Interactive solvers</h2><p>25 browser-based calculators that show their working.</p><span>Open →</span></a><a class="start-card" href="cheatsheets.html"><h2>Cheatsheets</h2><p>One-page reference sheets for every course topic.</p><span>Open →</span></a><a class="start-card" href="workthroughs.html"><h2>Workthroughs</h2><p>Guided workthroughs for individual exam questions.</p><span>Open →</span></a><a class="start-card" href="notebooks.html"><h2>Notebooks</h2><p>Hands-on practice for local Jupyter use.</p><span>Open →</span></a></div>
+</section>
+<section class="key-points" aria-labelledby="key-title">
+  <h2 id="key-title">Exam-priority key points</h2>
+  <p>Every controlled topic has a compact summary here and a full guide one click away.</p>
+  <div class="key-grid"><article class="key-card"><h3><a href="pages/topic-logic-and-proofs.html">Logic and proofs</a></h3><ul><li>An implication is false only when its hypothesis is true and its conclusion is false.</li><li>Prove implications by contraposition; prove existence with a witness and uniqueness separately.</li><li>Negate quantified statements by switching ∀ and ∃ and negating the predicate.</li></ul></article><article class="key-card"><h3><a href="pages/topic-sets.html">Sets</a></h3><ul><li>Write set differences and complements carefully; an element must fail membership in the subtracted set.</li><li>Use De Morgan’s laws and distributivity to simplify set expressions.</li><li>A finite set with n elements has 2^n subsets, including the empty set.</li></ul></article><article class="key-card"><h3><a href="pages/topic-functions.html">Functions</a></h3><ul><li>First check that every domain input has exactly one output in the stated codomain.</li><li>Injectivity compares inputs with equal outputs; surjectivity checks every codomain element.</li><li>In a composition f∘g, apply g first and f second.</li></ul></article><article class="key-card"><h3><a href="pages/topic-number-theory.html">Number theory</a></h3><ul><li>Euclid’s algorithm repeatedly replaces (a,b) by (b,a mod b) without changing the gcd.</li><li>Bézout’s identity expresses gcd(a,b) as an integer linear combination sa+tb.</li><li>For a product of distinct primes p and q, the totient is φ(pq)=(p−1)(q−1).</li></ul></article><article class="key-card"><h3><a href="pages/topic-congruences.html">Congruences</a></h3><ul><li>The inverse of a modulo n exists exactly when gcd(a,n)=1.</li><li>For ax≡b (mod n), a solution exists exactly when gcd(a,n) divides b; reduce the modulus after division.</li><li>The Chinese remainder theorem applies directly to pairwise-coprime moduli.</li></ul></article><article class="key-card"><h3><a href="pages/topic-induction-and-recursion.html">Induction and recursion</a></h3><ul><li>Induction needs a base case, a precise induction hypothesis, and one deduction that uses it.</li><li>For recursive definitions, check the base values and make sure each rule reduces the argument.</li><li>Distinguish a recurrence from a closed form; a closed form must reproduce every initial value.</li></ul></article><article class="key-card"><h3><a href="pages/topic-counting.html">Counting</a></h3><ul><li>Choose the counting model first: ordered or unordered, with or without repetition, and whether objects are distinct.</li><li>For circular arrangements, fix one object before arranging the others; divide by rotational symmetry.</li><li>Use inclusion–exclusion for “at least one” events and subtract the overlap counted more than once.</li></ul></article><article class="key-card"><h3><a href="pages/topic-binomial-theorem.html">Binomial theorem</a></h3><ul><li>In (x+y)^n, the general term is binom(n,k)x^(n-k)y^k; track the index carefully.</li><li>For a selected monomial, solve the exponent equations for every variable and check that the indices are valid.</li><li>Remember the binomial coefficient factor when extracting a coefficient from a non-unit factor.</li></ul></article><article class="key-card"><h3><a href="pages/topic-inclusion-exclusion.html">Inclusion–exclusion</a></h3><ul><li>Subtract pairwise intersections, add triple intersections, and continue with alternating signs.</li><li>For “none of the properties,” subtract the union from the size of the whole universe.</li><li>The number of onto functions from an m-element set to an n-element set is Σj(−1)^j C(n,j)(n−j)^m.</li></ul></article><article class="key-card"><h3><a href="pages/topic-relations.html">Relations</a></h3><ul><li>Check reflexivity on the full set, symmetry on every related pair, and transitivity on every composable pair.</li><li>An equivalence relation is exactly reflexive, symmetric, and transitive; a partial order is reflexive, antisymmetric, and transitive.</li><li>A Hasse diagram omits loops and every relation already implied by transitivity.</li></ul></article><article class="key-card"><h3><a href="pages/topic-graphs.html">Graphs</a></h3><ul><li>For a hypercube Q_n, there are 2^n vertices, n·2^(n−1) edges, and every vertex has degree n.</li><li>Check bipartite degree sequences with equal sums, degree bounds, and the Gale–Ryser conditions.</li><li>A graph is Hamiltonian when it contains a cycle through every vertex exactly once.</li></ul></article><article class="key-card"><h3><a href="pages/topic-cantor-schroeder-bernstein.html">Cantor–Schröder–Bernstein</a></h3><ul><li>If injections f:A→B and g:B→A exist, then a bijection A→B exists.</li><li>Build the bijection by layers: elements outside g(B) use f, while later layers use the inverse of g.</li><li>The theorem is constructive; verify the final map is both well defined and one-to-one.</li></ul></article><article class="key-card"><h3><a href="pages/topic-polynomials.html">Polynomials</a></h3><ul><li>The polynomial Euclidean algorithm divides by the current remainder and keeps the last nonzero remainder.</li><li>Track Bézout coefficients to obtain gcd(f,g)=s·f+t·g.</li><li>Normalize the displayed gcd to be monic, and scale s and t consistently.</li></ul></article><article class="key-card"><h3><a href="pages/topic-pigeonhole.html">Pigeonhole and extremal cases</a></h3><ul><li>Count pigeons and holes before choosing a conclusion; “at least one” needs more pigeons than holes.</li><li>For a guaranteed pair, describe the largest collection that still avoids the desired configuration.</li><li>Sharpness examples matter: show that the bound can be attained without the desired outcome.</li></ul></article></div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="exams.html">Exam archive</a>
+      <a href="topics.html">Topic guides</a>
+      <a href="calculators.html">Calculators</a>
+      <a href="notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="assets/js/search-index.js"></script>
+  <script src="assets/js/site.js"></script>
+  
+</body>
+</html>

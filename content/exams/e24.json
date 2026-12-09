@@ -1,0 +1,902 @@
+{
+  "exam_id": "e24",
+  "title": "01017 Discrete Mathematics E24 Exam",
+  "term": "Autumn 2024",
+  "source": "01019 E24 Final Exam - Scoring and Functions in Discrete Mathematics.pdf",
+  "answer_key_note": "One correct answer per question; no negative marking.",
+  "questions": [
+    {
+      "id": "e24-q1",
+      "number": 1,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "If $a, b, c, d$ are positive integers such that $ab \\mid cd$, which of the following must be true?",
+      "options": [
+        "$a \\mid \\operatorname{lcm}(c,d)$ or $b \\mid \\operatorname{lcm}(c,d)$",
+        "If $p$ is a prime that divides $a$, then $p \\mid c$ or $p \\mid d$",
+        "None of these",
+        "If $b$ is prime, then $b \\mid \\gcd(c,d)$",
+        "$\\gcd(a,b) \\mid \\gcd(c,d)$",
+        "$a \\mid c$ or $a \\mid d$ or $b \\mid c$ or $b \\mid d$"
+      ],
+      "correct_answer": "If $p$ is a prime that divides $a$, then $p \\mid c$ or $p \\mid d$",
+      "parts": [],
+      "solution": [
+        "$ab \\mid cd$ means $cd = abk$ for some integer $k$.",
+        "If a prime $p$ divides $a$, then $p \\mid ab$, hence $p \\mid cd$.",
+        "By Euclid's lemma, $p \\mid c$ or $p \\mid d$.",
+        "The other options need not hold (e.g. $a=b=2,c=d=2$ gives $ab=4\\mid4=cd$ but $\\gcd(a,b)=2\\nmid\\gcd(c,d)=2$ actually holds; take $a=2,b=3,c=2,d=3$: $ab=6\\mid6=cd$, but $a\\nmid c$, $a\\nmid d$, $b\\nmid c$, $b\\nmid d$).",
+        "Final answer: If $p$ is a prime that divides $a$, then $p \\mid c$ or $p \\mid d$"
+      ],
+      "calculator": null,
+      "tags": [
+        "divisibility",
+        "primes"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q2",
+      "number": 2,
+      "topic": [
+        "graphs"
+      ],
+      "statement": "For $n \\ge 4$, the number of edges in the $n$-cube $Q_n$ is",
+      "options": [
+        "None of these",
+        "2^n + 16",
+        "n 2^{n-1}",
+        "2^{n+1}",
+        "n! + 8"
+      ],
+      "correct_answer": "n 2^{n-1}",
+      "parts": [],
+      "solution": [
+        "The $n$-cube has $2^n$ vertices, each of degree $n$.",
+        "By the handshaking lemma, edges $= (2^n \\cdot n)/2 = n 2^{n-1}$."
+      ],
+      "calculator": "hypercube_info",
+      "tags": [
+        "hypercube",
+        "edges"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e24-q3",
+      "number": 3,
+      "topic": [
+        "functions"
+      ],
+      "statement": "For each of the following, determine whether it is surjective/injective, or not a well defined function.",
+      "options": [
+        "Not a well defined function",
+        "Well defined but neither surjective nor injective",
+        "Surjective but not injective",
+        "Injective but not surjective",
+        "Both surjective and injective"
+      ],
+      "correct_answer": "Injective but not surjective",
+      "parts": [
+        {
+          "label": "$f : \\mathbb{Z}^+ \\to \\mathbb{N}$ given by $f(x) = \\lfloor \\log_2 x \\rfloor$",
+          "correct_option": "Surjective but not injective",
+          "solution": [
+            "Well defined: for $x\\ge1$, $\\lfloor\\log_2 x\\rfloor\\ge0$ is in $\\mathbb N$.",
+            "Not injective: $f(2)=f(3)=1$. Surjective: for any $y\\ge0$, $f(2^y)=y$."
+          ]
+        },
+        {
+          "label": "$f : \\mathbb{R} \\to \\mathbb{Z}^+$ given by $f(x) = \\lfloor |x| \\rfloor$",
+          "correct_option": "Not a well defined function",
+          "solution": [
+            "$f(0)=\\lfloor0\\rfloor=0$, but $0\\notin\\mathbb{Z}^+$ (positive integers).",
+            "So a domain element maps outside the codomain: not well defined."
+          ]
+        },
+        {
+          "label": "$f : \\mathbb{N} \\to \\mathbb{Z}^+$ given by $f(x)=\\lceil x/2\\rceil$ if $x$ even, $-\\lceil x/2\\rceil$ if $x$ odd",
+          "correct_option": "Not a well defined function",
+          "solution": [
+            "For odd $x$, $f(x)=-\\lceil x/2\\rceil<0$, not in $\\mathbb{Z}^+$.",
+            "Not well defined as a function $\\mathbb N\\to\\mathbb Z^+$."
+          ]
+        },
+        {
+          "label": "$f : \\mathbb{R} \\to \\{-1,0,1\\}$ given by $f(x)=\\lfloor x\\rfloor-\\lceil x\\rceil$",
+          "correct_option": "Well defined but neither surjective nor injective",
+          "solution": [
+            "$f(x)=0$ if $x\\in\\mathbb Z$, else $-1$; always in $\\{-1,0,1\\}$. Not injective ($f(0.5)=f(1.5)=-1$).",
+            "Not surjective: value $1$ is never output."
+          ]
+        },
+        {
+          "label": "$f : \\mathbb{N} \\to \\mathbb{N}$ given by $f(x)=x^3+1$",
+          "correct_option": "Injective but not surjective",
+          "solution": [
+            "Injective: $x^3+1=y^3+1\\Rightarrow x=y$.",
+            "Not surjective: outputs are $\\ge2$, so $0$ and $1$ are not hit."
+          ]
+        }
+      ],
+      "solution": [
+        "Five independent function-classification questions over $\\mathbb N=\\{0,1,2,\\dots\\}$.",
+        "Results: (1) surjective not injective; (2) not well defined; (3) not well defined; (4) neither; (5) injective not surjective.",
+        "Final answer: Injective but not surjective"
+      ],
+      "calculator": "classify_function_finite",
+      "tags": [
+        "functions"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q4",
+      "number": 4,
+      "topic": [
+        "graphs"
+      ],
+      "statement": "Consider the complete graph $K_{2n}$. (a): $K_{2n}$ has $\\binom{2n}{2}$ edges; (b): $K_{2n}$ has $2\\binom{n}{2}+n^{2}$ edges; (c): $K_{2n}$ has $n(2n-1)$ edges.",
+      "options": [
+        "(a) and (b) are true, but (c) is false",
+        "(a) and (b) and (c) are all true",
+        "(a) and (c) are true, but (b) is false",
+        "(b) and (c) are true, but (a) is false",
+        "Precisely one of (a),(b),(c) is true"
+      ],
+      "correct_answer": "(a) and (b) and (c) are all true",
+      "parts": [],
+      "solution": [
+        "$\\binom{2n}{2} = \\frac{2n(2n-1)}{2} = n(2n-1)$, so (a) and (c) state the same number of edges.",
+        "$2\\binom{n}{2}+n^2 = n(n-1)+n^2 = 2n^2-n = n(2n-1) = \\binom{2n}{2}$, so (b) states the same number of edges too. All three of (a), (b) and (c) are true.",
+        "Final answer: (a) and (b) and (c) are all true"
+      ],
+      "calculator": null,
+      "tags": [
+        "graphs"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e24-q5",
+      "number": 5,
+      "topic": [
+        "graphs"
+      ],
+      "statement": "A simple graph has degrees 2,2,3,3,3,3,3.",
+      "options": [
+        "Such a graph exists, and any such graph has less than 19 edges",
+        "Such a graph does not exist",
+        "Such a graph exists, and any such graph has precisely 19 edges",
+        "Such a graph exists, and any such graph has more than 19 edges",
+        "There exists such a graph with more than 19 edges and another with less than 19 edges"
+      ],
+      "correct_answer": "Such a graph does not exist",
+      "parts": [],
+      "solution": [
+        "Sum of degrees $=2+2+3+3+3+3+3=19$, which is odd.",
+        "By the handshaking lemma the sum of degrees must be even, so no such simple graph exists.",
+        "Final answer: Such a graph does not exist"
+      ],
+      "calculator": null,
+      "tags": [
+        "graphs"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e24-q6",
+      "number": 6,
+      "topic": [
+        "inclusion-exclusion"
+      ],
+      "statement": "How many elements are in the union of four sets if each set has 200 elements, each pair shares 50, each three share 25, and all four share 5?",
+      "options": [
+        "395",
+        "695",
+        "495",
+        "595",
+        "None of these"
+      ],
+      "correct_answer": "595",
+      "parts": [],
+      "solution": [
+        "Inclusion-exclusion: $4\\cdot200 - \\binom42\\cdot50 + \\binom43\\cdot25 - \\binom44\\cdot5$",
+        "$= 800 - 6\\cdot50 + 4\\cdot25 - 5 = 800 - 300 + 100 - 5 = 595$."
+      ],
+      "calculator": "inclusion_exclusion_count",
+      "tags": [
+        "inclusion-exclusion"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q7",
+      "number": 7,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "Suppose $a,b,c,m$ are positive integers such that $ac \\equiv bc \\pmod m$. Which must be true?",
+      "options": [
+        "$a \\equiv b \\pmod m$",
+        "$a - b \\in \\{km : k \\in \\mathbb Z\\}$ if $\\gcd(c,m)=1$",
+        "$c \\mid m(a-b)$",
+        "$a \\equiv b \\pmod{cm}$",
+        "None of these"
+      ],
+      "correct_answer": "$a - b \\in \\{km : k \\in \\mathbb Z\\}$ if $\\gcd(c,m)=1$",
+      "parts": [],
+      "solution": [
+        "$ac\\equiv bc\\pmod m$ means $m\\mid c(a-b)$, so $c(a-b)=mk$ for some $k$.",
+        "If $\\gcd(c,m)=1$, then $m\\mid(a-b)$, i.e. $a\\equiv b\\pmod m$.",
+        "Without $\\gcd(c,m)=1$ we cannot cancel $c$.",
+        "Final answer: $a - b \\in \\{km : k \\in \\mathbb Z\\}$ if $\\gcd(c,m)=1$"
+      ],
+      "calculator": null,
+      "tags": [
+        "congruences"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q8",
+      "number": 8,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "If $2a+3 \\equiv 2b+3 \\pmod m$, which of the following does NOT necessarily have to be true?",
+      "options": [
+        "$2a \\equiv 2b \\pmod m$",
+        "$a = km + b$ for some $k \\in \\mathbb Z$",
+        "$14a \\equiv 14b + 7m \\pmod m$",
+        "All of these are true",
+        "$m \\mid 2(a-b)$"
+      ],
+      "correct_answer": "$a = km + b$ for some $k \\in \\mathbb Z$",
+      "parts": [],
+      "solution": [
+        "$2a+3\\equiv2b+3\\pmod m\\Rightarrow2a\\equiv2b\\pmod m\\Rightarrow m\\mid2(a-b)$.",
+        "Multiplying by 7: $14a\\equiv14b\\pmod m$, and $7m\\equiv0\\pmod m$, so $14a\\equiv14b+7m\\pmod m$.",
+        "But we cannot cancel the factor 2 unless $\\gcd(2,m)=1$; so $a\\equiv b\\pmod m$ need not hold.",
+        "Final answer: $a = km + b$ for some $k \\in \\mathbb Z$"
+      ],
+      "calculator": null,
+      "tags": [
+        "congruences"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q9",
+      "number": 9,
+      "topic": [
+        "relations"
+      ],
+      "statement": "Which of these are partitions of $\\mathbb Z \\times \\mathbb Z$? (a): {x or y odd} and {x,y even}; (b): {x,y odd} and {x,y even}; (c): {x or y odd} and {x or y even}.",
+      "options": [
+        "None of them are",
+        "(a) is a partition but (b),(c) are not",
+        "Precisely two of them are",
+        "(b) is a partition but (a),(c) are not",
+        "(c) is a partition but (a),(b) are not"
+      ],
+      "correct_answer": "(a) is a partition but (b),(c) are not",
+      "parts": [],
+      "solution": [
+        "(a): the two sets are complementary (both even vs. not both even), disjoint, and cover all pairs $\\Rightarrow$ partition.",
+        "(b): misses mixed-parity pairs (one odd one even) $\\Rightarrow$ not a partition.",
+        "(c): the two sets overlap on mixed-parity pairs $\\Rightarrow$ not a partition.",
+        "Final answer: (a) is a partition but (b),(c) are not"
+      ],
+      "calculator": null,
+      "tags": [
+        "relations"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q10",
+      "number": 10,
+      "topic": [
+        "pigeonhole"
+      ],
+      "statement": "There exist infinitely many simple graphs such that all degrees are distinct. This statement can be proved to be",
+      "options": [
+        "neither true nor false because some graphs have all degrees distinct and others do not",
+        "false by the pigeonhole principle",
+        "false by giving a counterexample",
+        "true by the pigeonhole principle",
+        "true by induction"
+      ],
+      "correct_answer": "false by the pigeonhole principle",
+      "parts": [],
+      "solution": [
+        "In any finite simple graph on $n$ vertices, degrees lie in $\\{0,\\dots,n-1\\}$ but $0$ and $n-1$ cannot both occur.",
+        "So at most $n-1$ distinct degree values for $n$ vertices $\\Rightarrow$ two vertices share a degree (pigeonhole).",
+        "Hence no finite simple graph has all degrees distinct.",
+        "Final answer: false by the pigeonhole principle"
+      ],
+      "calculator": null,
+      "tags": [
+        "pigeonhole"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q11",
+      "number": 11,
+      "topic": [
+        "binomial-theorem"
+      ],
+      "statement": "Consider $(2x^2 - 3y^3)^8$. The coefficient of $x^8y^{12}$ and of $x^6y^9$.",
+      "options": [
+        "90720",
+        "0",
+        "-90720",
+        "45360",
+        "None of these"
+      ],
+      "correct_answer": "90720",
+      "parts": [
+        {
+          "label": "The coefficient of $x^8 y^{12}$ is",
+          "correct_option": "90720",
+          "solution": [
+            "$k=4$, coefficient $\\binom84 2^4(-3)^4=90720$."
+          ]
+        },
+        {
+          "label": "The coefficient of $x^6 y^9$ is",
+          "correct_option": "0",
+          "solution": [
+            "Inconsistent $k$ ($k=3$ vs $k=5$), so coefficient $0$."
+          ]
+        }
+      ],
+      "solution": [
+        "For $x^8y^{12}$: need $2k=8$ and $3(8-k)=12$, both give $k=4$. Coefficient $\\binom84 2^4(-3)^4 = 70\\cdot16\\cdot81 = 90720$.",
+        "For $x^6y^9$: need $2k=6\\Rightarrow k=3$ but $3(8-k)=9\\Rightarrow k=5$, inconsistent $\\Rightarrow$ coefficient $0$."
+      ],
+      "calculator": "coefficient_of_monomial",
+      "tags": [
+        "binomial",
+        "coefficient"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q12",
+      "number": 12,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "$x^n + 1$ is divisible by $x+1$ (for positive integer $n$)",
+      "options": [
+        "for each $n \\ge 1$",
+        "for each odd $n \\ge 1$, and for no even $n$",
+        "for each even $n \\ge 4$, and for no odd $n$",
+        "for infinitely many, but not all, even $n$, and for no odd $n$",
+        "for $n = 1$ only"
+      ],
+      "correct_answer": "for each odd $n \\ge 1$, and for no even $n$",
+      "parts": [],
+      "solution": [
+        "By the remainder theorem, x + 1 divides x^n + 1 iff (-1)^n + 1 = 0.",
+        "(-1)^n + 1 = 0 iff n is odd.",
+        "So it is divisible for each odd n >= 1, and for no even n."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [
+        "polynomials"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e24-q13",
+      "number": 13,
+      "topic": [
+        "counting"
+      ],
+      "statement": "The least number of cables to connect 10 computers to 5 printers so that any 5 computers can access 5 different printers is",
+      "options": [
+        "40",
+        "None of these",
+        "30",
+        "50",
+        "100"
+      ],
+      "correct_answer": "30",
+      "parts": [],
+      "solution": [
+        "Every printer must be reachable from every 5-subset of computers, so each printer must connect to at least $10-4=6$ computers (else 5 computers avoid it).",
+        "5 printers $\\times$ 6 cables $= 30$, and this is achievable."
+      ],
+      "calculator": null,
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "e24-q14",
+      "number": 14,
+      "topic": [
+        "relations"
+      ],
+      "statement": "Relations on $\\{1,2,3,4,5,6\\}$: $R_1=\\{(1,2),(2,3),(1,3),(4,5),(5,6),(4,6)\\}$, $R_2=\\{(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(1,2),(3,4),(5,6),(1,6)\\}$, $R_3=\\{(1,2),(2,3),(3,4),(4,5),(5,6),(1,3),(2,4),(3,5),(4,6)\\}$.",
+      "options": [
+        "an equivalence relation",
+        "a partial ordering",
+        "transitive and reflexive but not antisymmetric",
+        "transitive and antisymmetric but not reflexive",
+        "none of these"
+      ],
+      "correct_answer": "transitive and antisymmetric but not reflexive",
+      "parts": [
+        {
+          "label": "$R_3$ is",
+          "correct_option": "none of these",
+          "solution": [
+            "R3 = {(1,2),(2,3),(3,4),(4,5),(5,6),(1,3),(2,4),(3,5),(4,6)} is NOT transitive, because (1,3) and (3,4) would force (1,4), which is missing. It is also not reflexive (no self-loops) and not antisymmetric-partial, so none of the listed classes applies."
+          ]
+        },
+        {
+          "label": "$R_2$ is",
+          "correct_option": "a partial ordering",
+          "solution": [
+            "R2 contains all six self-loops so it is reflexive; it never relates two distinct elements in both directions so it is antisymmetric; the only non-loop pairs are (1,2),(3,4),(5,6),(1,6) and no two of them compose to a missing pair, so it is transitive. Reflexive + antisymmetric + transitive = partial order."
+          ]
+        },
+        {
+          "label": "$R_1$ is",
+          "correct_option": "transitive and antisymmetric but not reflexive",
+          "solution": [
+            "R1 = {(1,2),(2,3),(1,3),(4,5),(5,6),(4,6)} is the two chains 1<2<3 and 4<5<6 with (1,3) and (4,6) added, so it is transitive and antisymmetric, but it has no self-loops so it is not reflexive and not a partial order."
+          ]
+        }
+      ],
+      "solution": [
+        "R1 = {(1,2),(2,3),(1,3),(4,5),(5,6),(4,6)} is transitive and antisymmetric but not reflexive (no self-loops).",
+        "R2 = {(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(1,2),(3,4),(5,6),(1,6)} is reflexive, antisymmetric, and transitive, hence a partial ordering.",
+        "R3 = {(1,2),(2,3),(3,4),(4,5),(5,6),(1,3),(2,4),(3,5),(4,6)} is not transitive ((1,3),(3,4) missing (1,4)), not reflexive, and not antisymmetric-partial, so none of the listed classes applies."
+      ],
+      "calculator": null,
+      "tags": [
+        "relations"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q15",
+      "number": 15,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "For each $n$, determine the multiplicative inverse of $n \\bmod 9$ or that it does not exist ($n=6,2,7$).",
+      "options": [
+        "Does not exist",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "Does not exist",
+      "parts": [
+        {
+          "label": "n = 6",
+          "correct_option": "Does not exist",
+          "solution": [
+            "gcd(6,9)=3, so no multiplicative inverse."
+          ]
+        },
+        {
+          "label": "n = 2",
+          "correct_option": "5",
+          "solution": [
+            "2*5=10≡1 mod 9."
+          ]
+        },
+        {
+          "label": "n = 7",
+          "correct_option": "4",
+          "solution": [
+            "7*4=28≡1 mod 9."
+          ]
+        }
+      ],
+      "solution": [
+        "$n=6$: $\\gcd(6,9)=3\\ne1\\Rightarrow$ no inverse.",
+        "$n=2$: $2\\cdot5=10\\equiv1\\Rightarrow$ inverse $5$.",
+        "$n=7$: $7\\cdot4=28\\equiv1\\Rightarrow$ inverse $4$.",
+        "Final answer: Does not exist"
+      ],
+      "calculator": null,
+      "tags": [
+        "congruences"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e24-q16",
+      "number": 16,
+      "topic": [
+        "sets"
+      ],
+      "statement": "Given a universal set $U$, which is necessarily equal to $(B \\setminus A) \\cup (C \\setminus A)$?",
+      "options": [
+        "∅",
+        "(B $\\cup$ C) $\\setminus$ A",
+        "((U $\\setminus$ B) $\\cup$ (U $\\setminus$ C)) $\\cap$ A",
+        "(B $\\cap$ C) $\\setminus$ A",
+        "None of these"
+      ],
+      "correct_answer": "(B $\\cup$ C) $\\setminus$ A",
+      "parts": [],
+      "solution": [
+        "(B $\\setminus$ A) $\\cup$ (C $\\setminus$ A) = (B $\\cap$ $\\overline{A}$) $\\cup$ (C $\\cap$ $\\overline{A}$).",
+        "By distributivity this is (B $\\cup$ C) $\\cap$ $\\overline{A}$ = (B $\\cup$ C) $\\setminus$ A.",
+        "(B $\\cup$ C) $\\setminus$ A. (B $\\cup$ C) $\\setminus$ A"
+      ],
+      "calculator": null,
+      "tags": [
+        "set-operations"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e24-q17",
+      "number": 17,
+      "topic": [
+        "counting"
+      ],
+      "statement": "20 people are seated around a round table.",
+      "options": [
+        "20^2",
+        "19^2",
+        "20!",
+        "19!",
+        "19!/2"
+      ],
+      "correct_answer": "19!/2",
+      "parts": [
+        {
+          "label": "Two seatings identical if each person has the same two neighbors (no left/right). The number is",
+          "correct_option": "19!/2",
+          "solution": [
+            "Fix one person to kill rotations: $(20-1)! = 19!$ oriented circular orders. Reversing the circle does not change who is next to whom, so each unoriented arrangement is counted twice: $19!/2$."
+          ]
+        },
+        {
+          "label": "Two seatings identical if each person has same left and right neighbor. The number is",
+          "correct_option": "19!",
+          "solution": [
+            "Knowing every person's left neighbour determines the whole directed cycle, so the only freedom left is the rotation, which is fixed by pinning one person: $(20-1)! = 19!$. Left and right are distinguished, so there is no extra factor of 2."
+          ]
+        },
+        {
+          "label": "Two seatings identical if each person has same left neighbor. The number is",
+          "correct_option": "19!",
+          "solution": [
+            "Fixing only the left neighbour still determines the whole directed cycle, so the count is the same as fixing both neighbours: $(20-1)! = 19!$."
+          ]
+        }
+      ],
+      "solution": [
+        "Same two neighbours (left/right not distinguished): fix one person, $(20-1)! = 19!$ oriented orders, divide by 2 for reversal $\\Rightarrow 19!/2$.",
+        "Same left AND right neighbour: fixing left neighbour determines the directed cycle, rotation fixed by pinning one person $\\Rightarrow (20-1)! = 19!$.",
+        "Same left neighbour only: same reasoning as fixing both neighbours, the directed cycle is determined $\\Rightarrow 19!$."
+      ],
+      "calculator": null,
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q18",
+      "number": 18,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "Let $a,b$ be positive integers. Which can NOT necessarily be written as $as+bt$?",
+      "options": [
+        "All of these can be written as $as+bt$ for some integers $s,t$",
+        "$\\gcd(a,b) - 17\\operatorname{lcm}(a,b)$",
+        "$\\operatorname{lcm}(a,b)/\\gcd(a,b)$",
+        "$\\gcd(2a,6b)$",
+        "$\\gcd(a,b)$"
+      ],
+      "correct_answer": "$\\operatorname{lcm}(a,b)/\\gcd(a,b)$",
+      "parts": [],
+      "solution": [
+        "$\\gcd(a,b)=sa+tb$ by Bezout, so it can be written.",
+        "$\\gcd(2a,6b)$ is a linear combination of $2a,6b$, hence of $a,b$.",
+        "$\\gcd(a,b)-17\\operatorname{lcm}(a,b)$ is a multiple of $\\gcd(a,b)$, hence a linear combination.",
+        "$\\operatorname{lcm}(a,b)/\\gcd(a,b)$ need not be a multiple of $\\gcd(a,b)$ (e.g. $a=6,b=10$: ratio $15$, not divisible by $\\gcd=2$)."
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q19",
+      "number": 19,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Recursive definition of $f(n)=\\binom n3$ for $n\\ge3$.",
+      "options": [
+        "$f(3)=1$ and $f(n)=\\binom n2 f(n-1)$ for $n\\ge3$",
+        "None of these",
+        "$f(4)=1$ and $f(n)=n+f(n-1)$ for $n>4$",
+        "$f(3)=1$ and $f(n)=\\binom n3 + f(n-1)$ for $n>3$",
+        "$f(n)=\\binom n3$",
+        "$f(3)=1$ and $f(n)=\\frac{(n-1)(n-2)}2+f(n-1)$ for $n>3$"
+      ],
+      "correct_answer": "$f(3)=1$ and $f(n)=\\frac{(n-1)(n-2)}2+f(n-1)$ for $n>3$",
+      "parts": [],
+      "solution": [
+        "By Pascal's rule, C(n,3) = C(n-1,3) + C(n-1,2) = f(n-1) + (n-1)(n-2)/2.",
+        "With base case f(3) = C(3,3) = 1 this is the recursive definition.",
+        "$f(3)=1$ and $f(n)=\\frac{(n-1)(n-2)}2+f(n-1)$ for $n>3. $f(3)=1$ and $f(n)=$\\frac{(n-1)(n-2)}$2+f(n-1)$ for $n>3"
+      ],
+      "calculator": null,
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q20",
+      "number": 20,
+      "topic": [
+        "binomial-theorem"
+      ],
+      "statement": "For $2\\le n\\le m$, $\\binom{n+m}{m+2}$ equals",
+      "options": [
+        "$\\sum_{k=0}^{n} \\binom{n}{k}\\binom{m}{m-k}$",
+        "$\\sum_{k=2}^{n} \\binom{n}{k}\\binom{m}{m+2-k}$",
+        "$\\sum_{k=0}^{n+2} \\binom{n}{k}\\binom{m}{n-k}$",
+        "None of these",
+        "$\\sum_{k=1}^{n} \\binom{n}{k}\\binom{m}{m+1-k}$"
+      ],
+      "correct_answer": "$\\sum_{k=2}^{n} \\binom{n}{k}\\binom{m}{m+2-k}$",
+      "parts": [],
+      "solution": [
+        "By Vandermonde, $C(n+m,m+2) = \\sum_k C(n,k) C(m,m+2-k)$.",
+        "C(n,k) = 0 for k > n and C(m,m+2-k) = 0 for k < 2, so the effective lower limit is k = 2.",
+        "$\\sum_{k=2}^{n} C(n,k) C(m,m+2-k)$. $\\sum_{k=2}^{n} \\binom{n}{k}\\binom{m}{m+2-k}$"
+      ],
+      "calculator": null,
+      "tags": [
+        "binomial"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q21",
+      "number": 21,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Derangements of 1..7 ending with 1,2,3 in some order.",
+      "options": [
+        "3!(4! - 1)",
+        "3!4!/2",
+        "3!4!",
+        "3!(4! - 3!)",
+        "None of these"
+      ],
+      "correct_answer": "3!(4! - 3!)",
+      "parts": [],
+      "solution": [
+        "Last three positions are {1,2,3} in some order: 3! ways; automatically not fixed points there.",
+        "First four positions are {4,5,6,7} with position 4 not getting value 4: $4!-3! = 24-6=18$.",
+        "Total $=3!(4!-3!)=6\\cdot18=108$."
+      ],
+      "calculator": "derangements_count",
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q22",
+      "number": 22,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "System: $x\\equiv1\\pmod2$, $x\\equiv4\\pmod5$, $x\\equiv3\\pmod7$.",
+      "options": [
+        "{12 + 70k | k ∈ Z}",
+        "{8 + 70k | k ∈ Z}",
+        "{1 + 2k | k ∈ Z} ∪ {4 + 5k | k ∈ Z} ∪ {3 + 7k | k ∈ Z}",
+        "{70 + 12k | k ∈ Z}",
+        "{8 + 14k | k ∈ Z}",
+        "{59 + 70k | k ∈ Z}",
+        "None of these"
+      ],
+      "correct_answer": "{59 + 70k | k ∈ Z}",
+      "parts": [],
+      "solution": [
+        "Moduli 2,5,7 coprime $\\Rightarrow$ unique mod 70.",
+        "$x\\equiv1\\pmod2$ and $x\\equiv4\\pmod5$: $x=4+5k\\Rightarrow4+5k\\equiv1\\pmod2\\Rightarrow k\\equiv1\\pmod2\\Rightarrow x\\equiv9\\pmod{10}$. Actually solve: numbers $\\equiv4\\pmod5$: 4,9,14,19,... odd one is 9 $\\Rightarrow x\\equiv9\\pmod{10}$.",
+        "$x\\equiv9\\pmod{10}$ and $x\\equiv3\\pmod7$: $x=9+10k\\Rightarrow9+10k\\equiv3\\pmod7\\Rightarrow2+3k\\equiv3\\Rightarrow3k\\equiv1\\Rightarrow k\\equiv5\\pmod7\\Rightarrow x\\equiv9+50=59\\pmod{70}$.  Wait 3k≡1 mod7 → k≡5 (3*5=15≡1). x=9+10*5=59. Yes.",
+        "Solution $\\{59+70k\\}$. Verified with discrete_tools.congruences_system_solver.",
+        "Final answer: {59 + 70k | k ∈ Z}"
+      ],
+      "calculator": "congruences_system_solver",
+      "tags": [
+        "chinese-remainder"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q23",
+      "number": 23,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "A simple graph on $n\\ge1$ vertices has at most $\\binom n2$ edges (proved by induction).",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "There are no the proof complete"
+      ],
+      "correct_answer": "E",
+      "parts": [
+        {
+          "label": "The first text fragment of the proof is",
+          "correct_option": "E",
+          "solution": [
+            "Base case $n=1$: a simple graph on 1 vertex has at most $\\binom12=0$ edges. Fragment $E$ states this."
+          ]
+        },
+        {
+          "label": "The second text fragment of the proof is",
+          "correct_option": "B",
+          "solution": [
+            "Induction step assumes the statement for some fixed $n\\ge1$ and proves for $n+1$: fragment $B$."
+          ]
+        },
+        {
+          "label": "The third text fragment of the proof is",
+          "correct_option": "F",
+          "solution": [
+            "Take graph $G$ on $n+1$ vertices, remove a vertex $v$ (at most $n$ incident edges), apply hypothesis to the rest: fragment $F$."
+          ]
+        },
+        {
+          "label": "The fourth text fragment of the proof is",
+          "correct_option": "D",
+          "solution": [
+            "Algebra: $n+\\binom n2 = \\binom{n+1}2$: fragment $D$."
+          ]
+        },
+        {
+          "label": "The fifth text fragment of the proof is",
+          "correct_option": "C",
+          "solution": [
+            "Conclusion by induction: fragment $C$."
+          ]
+        }
+      ],
+      "solution": [
+        "Correct order: $E$ (base $n=1$), $B$ (hypothesis for fixed $n$), $F$ (remove vertex), $D$ (algebra), $C$ (conclusion).",
+        "Fragment $G$ is a flawed variant (adds vertex to arbitrary graph) and is not used."
+      ],
+      "calculator": null,
+      "tags": [
+        "induction"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q24",
+      "number": 24,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "$\\forall x\\in\\mathbb Z\\ (x>1 \\to (\\exists y\\in\\mathbb N\\ (P(y)\\wedge x<y<2x)))$ where $P(x)$ means \"x is prime\".",
+      "options": [
+        "For every integer $x$ greater than 1, every number strictly between $x$ and $2x$ is prime.",
+        "None of these",
+        "For every integer $x$, either $x>1$ or there is a prime $y$ such that $x<y<2x$.",
+        "For any integer $x>1$ and any prime $y$, if $x>1$ then $x<y<2x$.",
+        "For every integer $x>1$, there is a prime $y$ such that $x<y<2x$.",
+        "There exist infinitely many primes."
+      ],
+      "correct_answer": "For every integer $x>1$, there is a prime $y$ such that $x<y<2x$.",
+      "parts": [],
+      "solution": [
+        "The formula states: for every integer x > 1, there exists a prime y with x < y < 2x (P(y) means \"y is prime\").",
+        "This is precisely Bertrand's postulate form.",
+        "This is Bertrand's postulate: for every integer $x>1$, there is a prime $y$ such that $x<y<2x$."
+      ],
+      "calculator": null,
+      "tags": [
+        "logic"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q25",
+      "number": 25,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "Let $a,b$ be positive integers with $ab=5292=2^2\\cdot3^3\\cdot7^2$. Which CANNOT be $\\gcd(a,b)$?",
+      "options": [
+        "1",
+        "3",
+        "36",
+        "42",
+        "All of these are possible values for gcd(a, b)"
+      ],
+      "correct_answer": "36",
+      "parts": [],
+      "solution": [
+        "$d=\\gcd(a,b)\\Rightarrow d\\mid a$ and $d\\mid b\\Rightarrow d^2\\mid ab=5292$.",
+        "$5292=2^2\\cdot3^3\\cdot7^2$, so $d^2\\mid5292$ forces exponents of 2,3,7 in $d$ to be $\\le1,\\le1,\\le1$, i.e. $d\\mid2\\cdot3\\cdot7=42$.",
+        "$36=2^2\\cdot3^2$ has $36^2=2^4\\cdot3^4\\nmid5292$ (need $2^4\\mid2^2$, false). So 36 cannot be a gcd."
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e24-q26",
+      "number": 26,
+      "topic": [
+        "counting"
+      ],
+      "statement": "n+1 distinguishable balls into n distinct boxes.",
+      "options": [
+        "none of these",
+        "2n!",
+        "C(n+1,2)·n!",
+        "n^{n+1} - 2n!",
+        "n^{n+1} - C(n+1,2)·n!"
+      ],
+      "correct_answer": "C(n+1,2)·n!",
+      "parts": [
+        {
+          "label": "If at least one box is empty, the number of ways is",
+          "correct_option": "n^{n+1} - C(n+1,2)·n!",
+          "solution": [
+            "There are $n^{n+1}$ assignments in total. The ones with no empty box are $n!\\binom{n+1}{2}$ (see below), so at least one box is empty in $n^{n+1} - n!\\binom{n+1}{2}$ ways."
+          ]
+        },
+        {
+          "label": "If no box is empty, the number of ways is",
+          "correct_option": "C(n+1,2)·n!",
+          "solution": [
+            "With $n+1$ balls in $n$ boxes and no empty box, exactly one box receives two balls and every other box receives one. Choose the double box ($n$ ways), choose the two balls in it ($\\binom{n+1}{2}$ ways) and permute the remaining $n-1$ balls over the remaining boxes ($(n-1)!$ ways): $n\\binom{n+1}{2}(n-1)! = n!\\binom{n+1}{2}$."
+          ]
+        }
+      ],
+      "solution": [
+        "No box empty: exactly one box gets 2 balls. Choose the box ($n$), choose the 2 balls ($\\binom{n+1}{2}$), permute the rest ($(n-1)!$): $n\\binom{n+1}{2}(n-1)! = n!\\binom{n+1}{2} = C(n+1,2)·n!$.",
+        "At least one box empty: total $n^{n+1}$ minus onto count $n!\\binom{n+1}{2}$, giving $n^{n+1} - C(n+1,2)·n!$."
+      ],
+      "calculator": null,
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

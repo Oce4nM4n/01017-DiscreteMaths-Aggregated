@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 42 (Q42).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 42 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 42</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 42</h1>
+    <p class="question-ref no-print">Guides Q42 — <a href="exam-e20.html#e20-q42">E20 · Q42</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e20-exam-question-42">Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 42</h1>
+<p><strong>Question id:</strong> e20-q42 <strong>Topic:</strong> congruences <strong>Exam:</strong> 01017 Discrete Mathematics E20 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$7 + 42\mathbb{Z}$">7 + 42ℤ</span></p>
+<h2 id="the-question">The question</h2>
+<p>(12%) Betragt systemet af kongruensligninger: 2x <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> a (<span class="math math-inline" role="math" aria-label="$\pmod$">pmod</span> 6), x <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> 7 (<span class="math math-inline" role="math" aria-label="$\pmod$">pmod</span> {14}). Angiv løsningsmængden for hver af følgende værdier af a. a=2</p>
+<h2 id="strategy">Strategy</h2>
+<p>This is a congruences question. Convert between congruence and divisibility with <span class="math math-inline" role="math" aria-label="\(a \equiv b \pmod m \iff m \mid (a-b)\)">a ≡ b  mod m ⟺ m ∣ (a-b)</span>, decide invertibility with <span class="math math-inline" role="math" aria-label="\(\gcd(a,m)=1\)">gcd(a,m)=1</span>, find inverses via the extended Euclidean algorithm, and solve linear congruences using the solvability condition <span class="math math-inline" role="math" aria-label="\(d \mid b\)">d ∣ b</span>. The answer is <span class="math math-inline" role="math" aria-label="$7 + 42\mathbb{Z}$">7 + 42ℤ</span>.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>From x <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> 7 (mod 14), write x = 7 + 14k, so 2x <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> 2 + 4k (mod 6).</li><li>With a = 2 we need 2 + 4k <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> 2 (mod 6), i.e. 4k <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> 0 (mod 6), so k <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> 0 (mod 3).</li><li>Thus k = 3m and x = 7 + 42m, i.e. x <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> 7 (mod 42). 7 + 42<span class="math math-inline" role="math" aria-label="$\mathbb{Z}$">ℤ</span></li><li>Final answer: <span class="math math-inline" role="math" aria-label="$7 + 42\mathbb{Z}$">7 + 42ℤ</span></li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m \iff m \mid (a - b)$">a ≡ b  mod m ⟺ m ∣ (a - b)</span></li><li><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m \iff a \bmod m = b \bmod m$">a ≡ b  mod m ⟺ a  mod  m = b  mod  m</span></li><li><span class="math math-inline" role="math" aria-label="$ac \equiv bc \pmod m,\ \gcd(c, m) = 1 \Rightarrow a \equiv b \pmod m$">ac ≡ bc  mod m, gcd(c, m) = 1 ⇒ a ≡ b  mod m</span></li><li><span class="math math-inline" role="math" aria-label="$a^{-1} \pmod m$">a<sup>-1</sup>  mod m</span> exists <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = 1$">gcd(a, m) = 1</span></li><li><span class="math math-inline" role="math" aria-label="$sa + tm = 1 \Rightarrow a^{-1} \equiv s \pmod m$">sa + tm = 1 ⇒ a<sup>-1</sup> ≡ s  mod m</span></li><li><span class="math math-inline" role="math" aria-label="$ax \equiv b \pmod m$">ax ≡ b  mod m</span> solvable ⇔ <span class="math math-inline" role="math" aria-label="$d \mid b$">d ∣ b</span>, <span class="math math-inline" role="math" aria-label="$d = \gcd(a, m)$">d = gcd(a, m)</span></li><li><span class="math math-inline" role="math" aria-label="$a^{p-1} \equiv 1 \pmod p$">a<sup>p-1</sup> ≡ 1  mod p</span> for prime <span class="math math-inline" role="math" aria-label="$p$">p</span>, <span class="math math-inline" role="math" aria-label="$p \nmid a$">p ∤ a</span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Cancelling a factor from a congruence without checking it is coprime to the modulus.</li><li>Assuming an inverse exists when <span class="math math-inline" role="math" aria-label="\(\gcd(a, m) \ne 1\)">gcd(a, m) ≠ 1</span>.</li><li>Forgetting that a linear congruence <span class="math math-inline" role="math" aria-label="\(ax \equiv b \pmod m\)">ax ≡ b  mod m</span> has solutions only when <span class="math math-inline" role="math" aria-label="\(\gcd(a,m) \mid b\)">gcd(a,m) ∣ b</span>.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-congruences.html">Congruences</a></li><li>Cheatsheet: <a href="cheatsheet-congruences.html">Congruences</a></li><li>Calculator: congruences_system_solver</li><li>Question on the site: 01017 Discrete Mathematics E20 Exam, question 42</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

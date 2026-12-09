@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 26 (Q26).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 26 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 26</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 26</h1>
+    <p class="question-ref no-print">Guides Q26 — <a href="exam-e24.html#e24-q26">E24 · Q26</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e24-exam-question-26">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 26</h1>
+<p><strong>Question id:</strong> e24-q26 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E24 Exam <strong>Worked solution in one line:</strong> C(n+1,2)·n!</p>
+<h2 id="the-question">The question</h2>
+<p>n+1 distinguishable balls into n distinct boxes.</p>
+<h3 id="options">Options</h3>
+<ul><li>none of these</li><li>2n!</li><li>C(n+1,2)·n! <strong>(correct)</strong></li><li>n^{n+1} - 2n!</li><li>n^{n+1} - C(n+1,2)·n!</li></ul>
+<h3 id="parts">Parts</h3>
+<h4 id="part-1-if-at-least-one-box-is-empty-the-number-of-ways-is">Part 1: If at least one box is empty, the number of ways is</h4>
+<p>Options:</p>
+<ul><li>none of these</li><li>2n!</li><li>C(n+1,2)·n!</li><li>n^{n+1} - 2n!</li><li>n^{n+1} - C(n+1,2)·n! <strong>(correct)</strong></li></ul>
+<h4 id="part-2-if-no-box-is-empty-the-number-of-ways-is">Part 2: If no box is empty, the number of ways is</h4>
+<p>Options:</p>
+<ul><li>none of these</li><li>2n!</li><li>C(n+1,2)·n! <strong>(correct)</strong></li><li>n^{n+1} - 2n!</li><li>n^{n+1} - C(n+1,2)·n!</li></ul>
+<h2 id="strategy">Strategy</h2>
+<p>This is a counting question. Decide whether order matters (product rule / permutation <span class="math math-inline" role="math" aria-label="\(P(n,k)\)">P(n,k)</span>) or not (combination <span class="math math-inline" role="math" aria-label="\(\binom nk\)">C(n,k)</span>), split mutually exclusive cases with the sum rule, and handle circular arrangements with <span class="math math-inline" role="math" aria-label="\((n-1)!\)">(n-1)!</span>. The answer is C(n+1,2)·n!.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Part 1: If at least one box is empty, the number of ways is</strong></li><li>There are <span class="math math-inline" role="math" aria-label="$n^{n+1}$">n<sup>n+1</sup></span> assignments in total. The ones with no empty box are <span class="math math-inline" role="math" aria-label="$n!\binom{n+1}{2}$">n!C(n+1,2)</span> (see below), so at least one box is empty in <span class="math math-inline" role="math" aria-label="$n^{n+1} - n!\binom{n+1}{2}$">n<sup>n+1</sup> - n!C(n+1,2)</span> ways.</li><li>Correct option: n^{n+1} - C(n+1,2)·n!</li><li><strong>Part 2: If no box is empty, the number of ways is</strong></li><li>With <span class="math math-inline" role="math" aria-label="$n+1$">n+1</span> balls in <span class="math math-inline" role="math" aria-label="$n$">n</span> boxes and no empty box, exactly one box receives two balls and every other box receives one. Choose the double box (<span class="math math-inline" role="math" aria-label="$n$">n</span> ways), choose the two balls in it (<span class="math math-inline" role="math" aria-label="$\binom{n+1}{2}$">C(n+1,2)</span> ways) and permute the remaining <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> balls over the remaining boxes (<span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> ways): <span class="math math-inline" role="math" aria-label="$n\binom{n+1}{2}(n-1)! = n!\binom{n+1}{2}$">nC(n+1,2)(n-1)! = n!C(n+1,2)</span>.</li><li>Correct option: C(n+1,2)·n!</li><li>Final answer: C(n+1,2)·n!</li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$n_1 n_2 \cdots n_m$">n<sub>1</sub> n<sub>2</sub> ⋯ n<sub>m</sub></span></li><li><span class="math math-inline" role="math" aria-label="$N_1 + N_2 + \cdots + N_t$">N<sub>1</sub> + N<sub>2</sub> + ⋯ + N<sub>t</sub></span></li><li><span class="math math-inline" role="math" aria-label="$P(n, k) = \dfrac{n!}{(n-k)!}$">P(n, k) = (n!)/((n-k)!)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom nk = \dfrac{n!}{k!(n-k)!}$">C(n,k) = (n!)/(k!(n-k)!)</span></li><li><span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span></li><li><span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span></li><li><span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span></li><li><span class="math math-inline" role="math" aria-label="$\dfrac{m!}{(m-n)!}$">(m!)/((m-n)!)</span> for <span class="math math-inline" role="math" aria-label="$m \ge n$">m ≥ n</span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Using <span class="math math-inline" role="math" aria-label="\(\binom nk\)">C(n,k)</span> when order matters; a permutation is needed for ordered selections.</li><li>Using <span class="math math-inline" role="math" aria-label="\(P(n,k)\)">P(n,k)</span> when order does not matter; the extra <span class="math math-inline" role="math" aria-label="\(k!\)">k!</span> overcounts unordered groups.</li><li>Dividing by the wrong symmetry factor (e.g. treating rotations as distinct in a circular arrangement).</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Question on the site: 01017 Discrete Mathematics E24 Exam, question 26</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Runtime dependencies for the 01017 exam-prep toolkit.
+#
+# The website build script (scripts/build_site.py) uses ONLY the Python standard
+# library, so `python scripts/build_site.py` works with a bare interpreter.
+#
+# The extras below are for the Jupyter notebooks and the calculator library's
+# optional sympy-backed helpers.
+
+sympy>=1.12.0
+ipykernel>=6.29.0
+polars>=1.0.0
+matplotlib>=3.8.0
+
+# Dev / verification
+pytest>=8.0.0
+nbformat>=5.10.0
+nbclient>=0.10.0

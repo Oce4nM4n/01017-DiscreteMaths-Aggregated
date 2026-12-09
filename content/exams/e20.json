@@ -1,0 +1,1191 @@
+{
+  "exam_id": "e20",
+  "title": "01017 Discrete Mathematics E20 Exam",
+  "term": "Autumn 2020",
+  "source": "01017 E20 Eksamen Noter - Efteråret 2020.pdf",
+  "answer_key_note": "Free-response paper with official solutions (\"Opgaver og Løsninger\").",
+  "questions": [
+    {
+      "id": "e20-q1",
+      "number": 1,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **A** mærkede regel: en $\\exists F$-anvendelse på linje 2.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Nej",
+      "solution": [
+        "The rule marked A claims an application of the $\\exists F$-rule to line 2.",
+        "Line 2 is $\\exists x \\exists y (P(x,y) \\leftrightarrow P(y,x)) : \\bot$, i.e. the *negation* of an existential statement.",
+        "The $\\exists F$-rule may only be applied to a formula marked $\\top$; on a formula marked $\\bot$ the applicable rule is $\\exists O$ (equivalently $\\exists T$ on the negated form).",
+        "So the rule as marked is **not** correctly executed, and the answer is **Nej**."
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q2",
+      "number": 2,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **B** mærkede regel: en $\\leftrightarrow F$-anvendelse på linje 3.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Nej",
+      "solution": [
+        "The rule marked B claims a \\(\\leftrightarrow F\\)-application on line 3.",
+        "Line 3 is \\(\\forall y(P(c_0,y) \\leftrightarrow P(y,c_0)) : \\bot\\), whose main connective is \\(\\forall\\), not \\(\\leftrightarrow\\).",
+        "So \\(\\leftrightarrow F\\) cannot be applied directly to line 3; the rule is incorrect.",
+        "Final answer: Nej"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q3",
+      "number": 3,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **C** mærkede regel: en $\\leftrightarrow F$-anvendelse på linje 4.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "The rule marked C applies \\(\\leftrightarrow F\\) to line 4.",
+        "Line 4 is \\(P(c_0,c_1) \\leftrightarrow P(c_1,c_0) : \\bot\\), whose main connective is \\(\\leftrightarrow\\).",
+        "The \\(\\leftrightarrow F\\)-rule is therefore applicable and correctly produces the two branches.",
+        "Final answer: Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q4",
+      "number": 4,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **D** mærkede regel: en $\\forall F$-anvendelse på linje 1 med $x = c_0$.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "The rule marked D applies \\(\\forall F\\) on line 1 to obtain line 9.",
+        "Line 1 is \\(\\forall x \\forall y (P(x,y) \\to Q(y,x)) : \\top\\).",
+        "Instantiating \\(x=c_0\\) gives\n\\(\\forall y (P(c_0,y) \\to Q(y,c_0)) : \\top\\), which is line 9.",
+        "Correct.",
+        "Final answer: Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q5",
+      "number": 5,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **E** mærkede regel: en $\\forall F$-anvendelse på linje 2.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Nej",
+      "solution": [
+        "The rule marked E claims \\(\\forall F\\) on line 2.",
+        "Line 2 is \\(\\exists x \\exists y (P(x,y) \\leftrightarrow P(y,x)) : \\bot\\), whose main connective is \\(\\exists\\), not \\(\\forall\\).",
+        "So \\(\\forall F\\) cannot be applied to line 2; the rule is incorrect.",
+        "Final answer: Nej"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q6",
+      "number": 6,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **F** mærkede regel: en $\\forall F$-anvendelse på linje 9 med $y = c_1$.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "The marked rule F applies $\\forall F$ to line 9, $\\forall y$ (P(c_0,y) $\\to$ Q(y,c_0)) : $\\top$, instantiating y with c_1 to obtain line 11.",
+        "Substituting y := c_1 gives P(c_0,c_1) $\\to$ Q(c_1,c_0) : $\\top$.",
+        "This is exactly line 11, so the $\\forall F$ application is correct. Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q7",
+      "number": 7,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **G** mærkede regel: en $\\to T$-anvendelse på linje 11.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "The rule marked G applies the \\(\\to T\\)-rule to line 11.",
+        "Line 11 is \\(P(c_0,c_1) \\to Q(c_1,c_0) : \\top\\).",
+        "The \\(\\to T\\)-rule splits into\n\\(P(c_0,c_1) : \\bot\\) and \\(Q(c_1,c_0) : \\top\\), which are lines 12 and 13.",
+        "Correct.",
+        "Final answer: Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q8",
+      "number": 8,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **H** mærkede markering: et kryds (lukket gren) på linje 12.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "Circle H marks a cross on line 12, P(c_0,c_1) : $\\bot$, which closes that branch.",
+        "Line 5 on the same branch is P(c_0,c_1) : $\\top$.",
+        "A branch containing both a formula and its negation is closed, so the cross is correct. Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q9",
+      "number": 9,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **I** mærkede markering: et kryds (lukket gren) på linje 13.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "Circle I marks a cross on line 13, Q(c_1,c_0) : $\\top$.",
+        "Line 6 on the same branch is Q(c_1,c_0) : $\\bot$.",
+        "The branch contains both Q(c_1,c_0) and its negation, so it is closed and the cross is correct. Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q10",
+      "number": 10,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **J** mærkede regel: en $\\forall F$-anvendelse på linje 1 med $x = c_1$.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "Rule J applies $\\forall F$ to line 1, $\\forall x$ $\\forall y$ (P(x,y) $\\to$ Q(y,x)) : $\\top$, instantiating x := c_1 to obtain line 14.",
+        "Substitution gives $\\forall y$ (P(c_1,y) $\\to$ Q(y,c_1)) : $\\top$, which is line 14.",
+        "The term c_1 already occurs on the branch, so the instantiation is correct. Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q11",
+      "number": 11,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **K** mærkede regel: en $\\to F$-anvendelse på linje 14.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Nej",
+      "solution": [
+        "The rule marked K claims a \\(\\to F\\)-application on line 14.",
+        "Line 14 is \\(\\forall y (P(c_1,y) \\to Q(y,c_1)) : \\top\\), whose main connective is \\(\\forall\\), not \\(\\to\\).",
+        "So \\(\\to F\\) cannot be applied directly to line 14; the rule is incorrect.",
+        "Final answer: Nej"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q12",
+      "number": 12,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **L** mærkede regel: en $\\forall F$-anvendelse på linje 15.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Nej",
+      "solution": [
+        "Rule L claims to apply $\\forall F$ to line 15, $\\forall y$ Q(c_1,y) : $\\bot$.",
+        "The $\\forall F$ rule decomposes a universal formula only when it is signed $\\top$.",
+        "Line 15 is signed $\\bot$, so $\\forall F$ cannot be applied there. Nej"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q13",
+      "number": 13,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **M** mærkede markering: en åben cirkel på højre gren.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "Circle M marks the right-hand branch as open.",
+        "The right branch contains no complementary pair of signed formulas.",
+        "A branch with no contradiction remains open, so the open-circle marking is correct. Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q14",
+      "number": 14,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Dette delspørgsmål omhandler den med bogstavet **N** mærkede regel: en $\\forall F$-anvendelse på linje 16 med $y = c_2$.)\n(20%) Betragt følgende tableau:\n\n1   $\\forall x$ $\\forall y$ (P(x, y) $\\to$ Q(y, x)) : $\\top$\n\n2   $\\exists x$ $\\exists y$ (P(x, y) $\\leftrightarrow$ P(y, x)) : $\\bot$\n\n3   $\\forall y$ (P(c_0, y) $\\leftrightarrow$ P(y, c_0)) : $\\bot$\n\n4   P(c_0, c_1) $\\leftrightarrow$ P(c_1, c_0) : $\\bot$\n\nAlle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ja",
+      "solution": [
+        "Rule N applies $\\forall F$ to line 16, $\\forall y$ Q(y,c_1) : $\\top$, instantiating y := c_2 to obtain line 18.",
+        "Substitution gives Q(c_2,c_1) : $\\top$, which is line 18.",
+        "The rule is correctly applied. Ja"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q15",
+      "number": 15,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(10%) Betragt fortolkningen F givet ved\n\n$\\bullet$ $\\mathrm{dom}(F) = \\text{alle mennesker}$\n\n$\\bullet$ $P^F = \\{x \\mid x \\text{ følger kursus 01017}\\}$\n\n$\\bullet$ $Q^F = \\{x \\mid x \\text{ studerer på DTU}\\}$\n\nVi ønsker at finde korrekte formaliseringer af følgende sætning:\n\n$\\text{\"Alle som følger kursus 01017 studerer på DTU\"}$.\n\nHvilke af følgende formler er korrekte formaliseringer af sætningen?\n\n$\\forall x$ (P(x) $\\to$ Q(x))",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Korrekt formalisering",
+      "solution": [
+        "The sentence means: for every person x, if x follows course 01017 then x studies at DTU.",
+        "With P(x) = \"x follows 01017\" and Q(x) = \"x studies at DTU\", this is $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "This matches the given formula exactly. Korrekt formalisering"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "formalization"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q16",
+      "number": 16,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(10%) Betragt fortolkningen F givet ved\n\n$\\bullet$ $\\mathrm{dom}(F) = \\text{alle mennesker}$\n\n$\\bullet$ $P^F = \\{x \\mid x \\text{ følger kursus 01017}\\}$\n\n$\\bullet$ $Q^F = \\{x \\mid x \\text{ studerer på DTU}\\}$\n\nVi ønsker at finde korrekte formaliseringer af følgende sætning:\n\n$\\text{\"Alle som følger kursus 01017 studerer på DTU\"}$.\n\nHvilke af følgende formler er korrekte formaliseringer af sætningen?\n\n$\\forall x$ (Q(x) $\\to$ P(x))",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ikke korrekt formalisering",
+      "solution": [
+        "The sentence is formalized as $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "The given formula $\\forall x$ (Q(x) $\\to$ P(x)) is the converse, not equivalent to the original.",
+        "So it is not a correct formalization. Ikke korrekt formalisering"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "formalization"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q17",
+      "number": 17,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(10%) Betragt fortolkningen F givet ved\n\n$\\bullet$ $\\mathrm{dom}(F) = \\text{alle mennesker}$\n\n$\\bullet$ $P^F = \\{x \\mid x \\text{ følger kursus 01017}\\}$\n\n$\\bullet$ $Q^F = \\{x \\mid x \\text{ studerer på DTU}\\}$\n\nVi ønsker at finde korrekte formaliseringer af følgende sætning:\n\n$\\text{\"Alle som følger kursus 01017 studerer på DTU\"}$.\n\nHvilke af følgende formler er korrekte formaliseringer af sætningen?\n\n$\\forall x$ (P(x) $\\leftrightarrow$ Q(x))",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ikke korrekt formalisering",
+      "solution": [
+        "The sentence is formalized as $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "The given formula $\\forall x$ (P(x) $\\leftrightarrow$ Q(x)) additionally requires $\\forall x$ (Q(x) $\\to$ P(x)), which the sentence does not state.",
+        "It is too strong, so it is not a correct formalization. Ikke korrekt formalisering"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "formalization"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q18",
+      "number": 18,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(10%) Betragt fortolkningen F givet ved\n\n$\\bullet$ $\\mathrm{dom}(F) = \\text{alle mennesker}$\n\n$\\bullet$ $P^F = \\{x \\mid x \\text{ følger kursus 01017}\\}$\n\n$\\bullet$ $Q^F = \\{x \\mid x \\text{ studerer på DTU}\\}$\n\nVi ønsker at finde korrekte formaliseringer af følgende sætning:\n\n$\\text{\"Alle som følger kursus 01017 studerer på DTU\"}$.\n\nHvilke af følgende formler er korrekte formaliseringer af sætningen?\n\n$\\forall x$ (P(x) $\\land$ Q(x))",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ikke korrekt formalisering",
+      "solution": [
+        "The sentence is formalized as $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "The given formula $\\forall x$ (P(x) $\\land$ Q(x)) claims that every person both follows 01017 and studies at DTU.",
+        "That is a much stronger claim. Ikke korrekt formalisering"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "formalization"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q19",
+      "number": 19,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(10%) Betragt fortolkningen F givet ved\n\n$\\bullet$ $\\mathrm{dom}(F) = \\text{alle mennesker}$\n\n$\\bullet$ $P^F = \\{x \\mid x \\text{ følger kursus 01017}\\}$\n\n$\\bullet$ $Q^F = \\{x \\mid x \\text{ studerer på DTU}\\}$\n\nVi ønsker at finde korrekte formaliseringer af følgende sætning:\n\n$\\text{\"Alle som følger kursus 01017 studerer på DTU\"}$.\n\nHvilke af følgende formler er korrekte formaliseringer af sætningen?\n\n$\\exists x$ (P(x) $\\to$ Q(x))",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Ikke korrekt formalisering",
+      "solution": [
+        "The sentence is formalized as $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "The given formula $\\exists x$ (P(x) $\\to$ Q(x)) only requires the implication to hold for one person.",
+        "It is far too weak. Ikke korrekt formalisering"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "formalization"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q20",
+      "number": 20,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(10%) Betragt fortolkningen F givet ved\n\n$\\bullet$ $\\mathrm{dom}(F) = \\text{alle mennesker}$\n\n$\\bullet$ $P^F = \\{x \\mid x \\text{ følger kursus 01017}\\}$\n\n$\\bullet$ $Q^F = \\{x \\mid x \\text{ studerer på DTU}\\}$\n\nVi ønsker at finde korrekte formaliseringer af følgende sætning:\n\n$\\text{\"Alle som følger kursus 01017 studerer på DTU\"}$.\n\nHvilke af følgende formler er korrekte formaliseringer af sætningen?\n\n$\\neg$ $\\exists x$ (P(x) $\\land$ $\\neg$ Q(x))",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Korrekt formalisering",
+      "solution": [
+        "The sentence is formalized as $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "By implication equivalence, P(x) $\\to$ Q(x) $\\equiv$ $\\neg$ (P(x) $\\land$ $\\neg$ Q(x)).",
+        "Hence $\\forall x$ (P(x) $\\to$ Q(x)) $\\equiv$ $\\neg$ $\\exists x$ (P(x) $\\land$ $\\neg$ Q(x)), matching the given formula. Korrekt formalisering"
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "formalization"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q21",
+      "number": 21,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Arrange the sentences of the proof of $A \\cap (B - C) \\subseteq (A \\cap B) - (A \\cap C)$ in the correct order.)\n\nLad $x \\in A \\cap (B - C)$ være valgt vilkårligt.",
+      "parts": [],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "1",
+      "solution": [
+        "This is the starting assumption: we pick an arbitrary element from the left-hand side.",
+        "Every proof of a subset inclusion begins by fixing an arbitrary element of the left side.",
+        "Hence this sentence must be number 1 in the proof order."
+      ],
+      "calculator": null,
+      "tags": [
+        "sets"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q22",
+      "number": 22,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Arrange the sentences of the proof of $A \\cap (B - C) \\subseteq (A \\cap B) - (A \\cap C)$ in the correct order.)\n\nDa gælder $x \\in A$ og $x \\in B - C$.",
+      "parts": [],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "2",
+      "solution": [
+        "From $x \\in A \\cap (B - C)$ we unfold the definitions of intersection and set difference.",
+        "This gives $x \\in A$ and $x \\in B - C$ directly.",
+        "Hence this sentence follows the assumption and is number 2."
+      ],
+      "calculator": null,
+      "tags": [
+        "sets"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q23",
+      "number": 23,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Arrange the sentences of the proof of $A \\cap (B - C) \\subseteq (A \\cap B) - (A \\cap C)$ in the correct order.)\n\nSå fås $x \\in A$, $x \\in B$ og $x \\notin C$.",
+      "parts": [],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "3",
+      "solution": [
+        "From $x \\in B - C$ we obtain $x \\in B$ and $x \\notin C$ by the definition of set difference.",
+        "Together with $x \\in A$ from the previous sentence, we have $x \\in A$, $x \\in B$, $x \\notin C$.",
+        "Hence this sentence is number 3."
+      ],
+      "calculator": null,
+      "tags": [
+        "sets"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q24",
+      "number": 24,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Arrange the sentences of the proof of $A \\cap (B - C) \\subseteq (A \\cap B) - (A \\cap C)$ in the correct order.)\n\nSå gælder $x \\in A \\cap B$ og $x \\notin A \\cap C$.",
+      "parts": [],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "4",
+      "solution": [
+        "From $x \\in A$ and $x \\in B$ we get $x \\in A \\cap B$ by the definition of intersection.",
+        "Since $x \\notin C$ and $x \\in A \\cap B$ implies $x \\in A$, we also have $x \\notin A \\cap C$ (otherwise $x \\in C$, contradicting $x \\notin C$).",
+        "Hence this sentence is number 4."
+      ],
+      "calculator": null,
+      "tags": [
+        "sets"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q25",
+      "number": 25,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Arrange the sentences of the proof of $A \\cap (B - C) \\subseteq (A \\cap B) - (A \\cap C)$ in the correct order.)\n\nDet betyder at $x \\in (A \\cap B) - (A \\cap C)$.",
+      "parts": [],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "5",
+      "solution": [
+        "Having $x \\in A \\cap B$ and $x \\notin A \\cap C$ is exactly the definition of $x \\in (A \\cap B) - (A \\cap C)$.",
+        "This is the definition of set difference applied to the two sets derived above.",
+        "Hence this sentence is number 5."
+      ],
+      "calculator": null,
+      "tags": [
+        "sets"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q26",
+      "number": 26,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Arrange the sentences of the proof of $A \\cap (B - C) \\subseteq (A \\cap B) - (A \\cap C)$ in the correct order.)\n\nDa $x \\in A \\cap (B - C)$ var valgt vilkårligt, viser dette at mængden på venstresiden er en delmængde af mængden på højre.",
+      "parts": [],
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "6",
+      "solution": [
+        "Since $x$ was chosen arbitrarily from the left-hand side, the derivation applies to every element.",
+        "This shows that every element of the left-hand side is also in the right-hand side.",
+        "This is the concluding step of the subset-inclusion proof, so it is number 6."
+      ],
+      "calculator": null,
+      "tags": [
+        "sets"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q27",
+      "number": 27,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(10%) Lad F være fortolkningen givet ved\n\n$\\bullet$  $\\mathrm{dom}$(F) = $\\text{alle mennesker}$\n\n$\\bullet$  P^F = \\{x $\\mid$ x $\\text{ følger kursus 01017}$\\}\n\n$\\bullet$  Q^F = \\{x $\\mid$ x $\\text{ er studerende på DTU}$\\}\n\n$\\bullet$  K^F = \\{(x, y) $\\mid$ x $\\text{ kender }$ y\\}\n\nBetragt følgende formel:\n\n$\\forall x$ ($\\forall y$ (Q(y) $\\to$ K(x, y)) $\\to$ $\\forall y$ (P(y) $\\to$ K(x, y)))\nnHvilken af følgende sætninger kan formlen oversættes til under fortolkningen F ?",
+      "parts": null,
+      "options": [],
+      "correct_answer": "\"Enhver som kender alle studerende på DTU, kender alle som følger kursus 01017\"",
+      "solution": [
+        "$\\forall y$ (Q(y) $\\to$ K(x, y)) means \"x knows every student at DTU\".\n$\\forall y$ (P(y) $\\to$ K(x, y)) means \"x knows everyone who follows course 01017\".",
+        "The outer implication says: if x knows all DTU students, then x knows all course-01017 students.",
+        "Final answer: \"Enhver som kender alle studerende på DTU, kender alle som følger kursus 01017\""
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q28",
+      "number": 28,
+      "topic": [
+        "counting"
+      ],
+      "statement": "(4%) Vi betragter et kvadratisk skema med 4 gange 4 felter. På hvor mange måder kan vi udfylde skemaet med tal fra mængden {1, 2, 3, 4}, når vi kræver at det samme tal ikke må stå to (eller flere) gange i samme række?",
+      "parts": null,
+      "options": [],
+      "correct_answer": "(4!)^4",
+      "solution": [
+        "Each row must contain the numbers 1, 2, 3, 4 exactly once, so one row can be filled in 4! = 24 ways.",
+        "The condition restricts each row separately, so the 4 rows are independent.",
+        "Total = (4!)^4 = 331776. (4!)^4"
+      ],
+      "calculator": null,
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q29",
+      "number": 29,
+      "topic": [
+        "counting"
+      ],
+      "statement": "(5%) Lad R_1 = {1, 2, 3, 4}, R_2 = {1, 2, 5, 6} og M = {1, 2, 3, $\\ldots$, 100}. Afgør hvor mange delmængder K $\\subseteq$ M der findes så |K| = 6, (R_1 $\\subseteq$ K) $\\lor$ (R_2 $\\subseteq$ K).",
+      "parts": null,
+      "options": [],
+      "correct_answer": "$2 \\cdot \\binom{96}{2} - 1 = 9119$",
+      "solution": [
+        "By inclusion-exclusion: |{K : R_1 $\\subseteq$ K}| = $\\binom{96}{2}$ (fix 4 elements of R_1, choose 2 more from remaining 96).",
+        "Same for R_2: $\\binom{96}{2}$.",
+        "Intersection: R_1 $\\cup$ R_2 $\\subseteq$ K; R_1 $\\cup$ R_2 has 6 elements, so K = R_1 $\\cup$ R_2, exactly 1 set.",
+        "Total = $\\binom{96}{2}$ + $\\binom{96}{2}$ - 1 = 4560 + 4560 - 1 = 9119.",
+        "Final answer: $2 \\cdot \\binom{96}{2} - 1 = 9119$"
+      ],
+      "calculator": "combinations_count",
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q30",
+      "number": 30,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(12%) Lad M = $\\mathbb{N}$  -  \\{0\\}, og definer f(n) for n $\\in$ M ved f(n) = 1 for n ulige, f(n) = 2 f(n/2) for n lige. Afgør om følgende udsagn er sande.\n\nf(4) = 4",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Sand",
+      "solution": [
+        "For an even $n$ the definition gives $f(n) = 2 f(n/2)$, and for an odd $n$ it gives $f(n) = 1$.",
+        "Since $4$ is even: $f(4) = 2 f(4/2) = 2 f(2)$.",
+        "Since $2$ is even: $f(2) = 2 f(2/2) = 2 f(1)$.",
+        "Since $1$ is odd: $f(1) = 1$.",
+        "Therefore $f(4) = 2 \\cdot 2 \\cdot 1 = 4$, so the statement $f(4) = 4$ is **true**.",
+        "In general $f(n) = 2^{v_2(n)}$, where $v_2(n)$ is the exponent of $2$ in the factorisation of $n$.",
+        "Final answer: Sand"
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q31",
+      "number": 31,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(12%) Lad M = $\\mathbb{N}$  -  \\{0\\}, og definer f(n) for n $\\in$ M ved f(n) = 1 for n ulige, f(n) = 2 f(n/2) for n lige. Afgør om følgende udsagn er sande.\n\n$\\forall n$ $\\in$ M (f(n) = n)",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Falsk",
+      "solution": [
+        "The claim is $\\forall n$, f(n) = n.",
+        "For n = 3 (odd), f(3) = 1, but 1 $\\neq$ 3.",
+        "So the universal statement does not hold. Falsk"
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q32",
+      "number": 32,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(12%) Lad M = $\\mathbb{N}$  -  \\{0\\}, og definer f(n) for n $\\in$ M ved f(n) = 1 for n ulige, f(n) = 2 f(n/2) for n lige. Afgør om følgende udsagn er sande.\n\n$\\forall a$ $\\in$ M $\\forall b$ $\\in$ M (f(ab) = f(a)f(b))",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Sand",
+      "solution": [
+        "From the recursion, f(n) = 2^{v_2(n)} where v_2(n) is the exponent of 2 in n.",
+        "Then f(ab) = 2^{v_2(ab)} = 2^{v_2(a)+v_2(b)} = 2^{v_2(a)} 2^{v_2(b)} = f(a) f(b).",
+        "So f(ab) = f(a)f(b) for all a,b. Sand"
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q33",
+      "number": 33,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(12%) Lad M = $\\mathbb{N}$  -  \\{0\\}, og definer f(n) for n $\\in$ M ved f(n) = 1 for n ulige, f(n) = 2 f(n/2) for n lige. Afgør om følgende udsagn er sande.\n\n$\\forall n$ $\\in$ M (f(n) $\\leq$ n)",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Sand",
+      "solution": [
+        "f(n) = 2^{v_2(n)} is the largest power of 2 dividing n.",
+        "This power divides n, so 2^{v_2(n)} $\\leq$ n for every n $\\geq$ 1.",
+        "Hence f(n) $\\leq$ n always. Sand"
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q34",
+      "number": 34,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(12%) Lad M = $\\mathbb{N}$  -  \\{0\\}, og definer f(n) for n $\\in$ M ved f(n) = 1 for n ulige, f(n) = 2 f(n/2) for n lige. Afgør om følgende udsagn er sande.\n\n$\\forall a$ $\\in$ M $\\forall b$ $\\in$ M (f(a+b) = f(a)+f(b))",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Falsk",
+      "solution": [
+        "The claim is f(a+b) = f(a) + f(b). Take a = 1, b = 3.",
+        "Then f(4) = 4 (since 4 = 2^2) but f(1) + f(3) = 1 + 1 = 2.",
+        "Since 4 $\\neq$ 2, the claim fails. Falsk"
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q35",
+      "number": 35,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(12%) Lad M = $\\mathbb{N}$  -  \\{0\\}, og definer f(n) for n $\\in$ M ved f(n) = 1 for n ulige, f(n) = 2 f(n/2) for n lige. Afgør om følgende udsagn er sande.\n\n$\\exists k$ $\\in$ M (f(k) = 17)",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Falsk",
+      "solution": [
+        "The claim is $\\exists k$, f(k) = 17.",
+        "But f(k) = 2^{v_2(k)} is always a power of 2, and 17 is not a power of 2.",
+        "So no such k exists. Falsk"
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q36",
+      "number": 36,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(4%) Her er en kørsel af Euklids algoritme, hvor nogle af tallene er erstattet af symboler (a, b, c):\n\n$$\\begin{array}{c|ccc}\nq & r & s & t \\\\\n\\hline\n- & 720 & 1 & 0 \\\\\n- & 300 & 0 & a \\\\\n2 & b & 1 & -2 \\\\\n2 & 60 & -2 & c \\\\\n2 & 0 & 5 & -12\n\\end{array}$$\n\nAngiv værdierne af a, b og c samt sfd(720, 300)\n\n\na",
+      "parts": null,
+      "options": [],
+      "correct_answer": "1",
+      "solution": [
+        "The extended Euclid table satisfies t_i = t_{i-2} - q_i t_{i-1}.",
+        "For row 2: t_2 = t_0 - q_2 t_1 = 0 - 2a = -2, so -2a = -2 and a = 1.",
+        "Hence a = 1. 1"
+      ],
+      "calculator": "extended_euclidean_table",
+      "tags": [
+        "number-theory",
+        "euclid",
+        "gcd"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q37",
+      "number": 37,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(4%) Her er en kørsel af Euklids algoritme, hvor nogle af tallene er erstattet af symboler (a, b, c):\n\n$$\\begin{array}{c|ccc}\nq & r & s & t \\\\\n\\hline\n- & 720 & 1 & 0 \\\\\n- & 300 & 0 & a \\\\\n2 & b & 1 & -2 \\\\\n2 & 60 & -2 & c \\\\\n2 & 0 & 5 & -12\n\\end{array}$$\n\nAngiv værdierne af a, b og c samt sfd(720, 300)\n\n\nb",
+      "parts": null,
+      "options": [],
+      "correct_answer": "120",
+      "solution": [
+        "The table is the extended Euclidean algorithm, where each row satisfies $r_{i} = r_{i-2} - q_i r_{i-1}$.",
+        "Row 2 has quotient $q_2 = 2$, because $720 = 2 \\cdot 300 + 120$.",
+        "So the remainder column of row 2 is $b = 720 - 2 \\cdot 300 = 120$.",
+        "Hence $b = 120$.",
+        "(For completeness: $a = 1$ from row 1, $c = 5$ from row 3, and $\\operatorname{sfd}(720,300) = 60$.)"
+      ],
+      "calculator": "extended_euclidean_table",
+      "tags": [
+        "number-theory",
+        "euclid",
+        "gcd"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q38",
+      "number": 38,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(4%) Her er en kørsel af Euklids algoritme, hvor nogle af tallene er erstattet af symboler (a, b, c):\n\n$$\\begin{array}{c|ccc}\nq & r & s & t \\\\\n\\hline\n- & 720 & 1 & 0 \\\\\n- & 300 & 0 & a \\\\\n2 & b & 1 & -2 \\\\\n2 & 60 & -2 & c \\\\\n2 & 0 & 5 & -12\n\\end{array}$$\n\nAngiv værdierne af a, b og c samt sfd(720, 300)\n\n\nc",
+      "parts": null,
+      "options": [],
+      "correct_answer": "5",
+      "solution": [
+        "For row 3: t_3 = t_1 - q_3 t_2 = a - 2(-2) = 1 + 4 = 5 (using a = 1).",
+        "So c = t_3 = 5.",
+        "Hence c = 5. 5"
+      ],
+      "calculator": "extended_euclidean_table",
+      "tags": [
+        "number-theory",
+        "euclid",
+        "gcd"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q39",
+      "number": 39,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(4%) Her er en kørsel af Euklids algoritme, hvor nogle af tallene er erstattet af symboler (a, b, c):\n\n$$\\begin{array}{c|ccc}\nq & r & s & t \\\\\n\\hline\n- & 720 & 1 & 0 \\\\\n- & 300 & 0 & a \\\\\n2 & b & 1 & -2 \\\\\n2 & 60 & -2 & c \\\\\n2 & 0 & 5 & -12\n\\end{array}$$\n\nAngiv værdierne af a, b og c samt sfd(720, 300)\n\n\nsfd(720, 300)",
+      "parts": null,
+      "options": [],
+      "correct_answer": "60",
+      "solution": [
+        "The Euclidean algorithm ends when the remainder becomes $0$; the last **non-zero** remainder is the gcd.",
+        "In the table the remainder column reads $720, 300, 120, 60, 0$, so the last non-zero remainder is $60$.",
+        "Therefore $\\operatorname{sfd}(720, 300) = 60$.",
+        "Check with the Bézout row: $60 = (-2) \\cdot 720 + 5 \\cdot 300 = -1440 + 1500 = 60$."
+      ],
+      "calculator": "extended_euclidean_table",
+      "tags": [
+        "number-theory",
+        "euclid",
+        "gcd"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q40",
+      "number": 40,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(12%) Betragt systemet af kongruensligninger: 2x $\\equiv$ a ($\\pmod$ 6), x $\\equiv$ 7 ($\\pmod$ {14}). Angiv løsningsmængden for hver af følgende værdier af a.\n\na=0",
+      "parts": null,
+      "options": [],
+      "correct_answer": "$21 + 42\\mathbb{Z}$",
+      "solution": [
+        "From x $\\equiv$ 7 (mod 14), write x = 7 + 14k.",
+        "Then 2x = 14 + 28k $\\equiv$ 2 + 4k (mod 6); with a = 0 we need 2 + 4k $\\equiv$ 0 (mod 6), so k $\\equiv$ 1 (mod 3).",
+        "Thus k = 1 + 3m and x = 21 + 42m, i.e. x $\\equiv$ 21 (mod 42). 21 + 42$\\mathbb{Z}$"
+      ],
+      "calculator": "congruences_system_solver",
+      "tags": [
+        "congruences",
+        "congruence"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q41",
+      "number": 41,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(12%) Betragt systemet af kongruensligninger: 2x $\\equiv$ a ($\\pmod$ 6), x $\\equiv$ 7 ($\\pmod$ {14}). Angiv løsningsmængden for hver af følgende værdier af a.\n\na=1",
+      "parts": null,
+      "options": [],
+      "correct_answer": "$\\emptyset$",
+      "solution": [
+        "From x $\\equiv$ 7 (mod 14), x = 7 + 14k so 2x = 14 + 28k is always even.",
+        "But 2x $\\equiv$ 1 (mod 6) would require an even number congruent to an odd number modulo 6, impossible since gcd(2,6) = 2 does not divide 1.",
+        "So there is no solution; the solution set is $\\emptyset$."
+      ],
+      "calculator": "congruences_system_solver",
+      "tags": [
+        "congruences",
+        "congruence"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q42",
+      "number": 42,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(12%) Betragt systemet af kongruensligninger: 2x $\\equiv$ a ($\\pmod$ 6), x $\\equiv$ 7 ($\\pmod$ {14}). Angiv løsningsmængden for hver af følgende værdier af a.\n\na=2",
+      "parts": null,
+      "options": [],
+      "correct_answer": "$7 + 42\\mathbb{Z}$",
+      "solution": [
+        "From x $\\equiv$ 7 (mod 14), write x = 7 + 14k, so 2x $\\equiv$ 2 + 4k (mod 6).",
+        "With a = 2 we need 2 + 4k $\\equiv$ 2 (mod 6), i.e. 4k $\\equiv$ 0 (mod 6), so k $\\equiv$ 0 (mod 3).",
+        "Thus k = 3m and x = 7 + 42m, i.e. x $\\equiv$ 7 (mod 42). 7 + 42$\\mathbb{Z}$"
+      ],
+      "calculator": "congruences_system_solver",
+      "tags": [
+        "congruences",
+        "congruence"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q43",
+      "number": 43,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(8%) Angiv en multiplikativ invers (mod 17) til tallene 3, 6, 7 og 8.\n\n3",
+      "parts": null,
+      "options": [],
+      "correct_answer": "6",
+      "solution": [
+        "We look for $x$ with $3x \\equiv 1 \\pmod{17}$.",
+        "Euclid on $17$ and $3$: $17 = 5 \\cdot 3 + 2$ and $3 = 1 \\cdot 2 + 1$.",
+        "Back-substitute: $1 = 3 - 1 \\cdot 2 = 3 - (17 - 5 \\cdot 3) = 6 \\cdot 3 - 1 \\cdot 17$.",
+        "Reducing modulo $17$ gives $3 \\cdot 6 \\equiv 1 \\pmod{17}$.",
+        "So the multiplicative inverse of $3$ modulo $17$ is $6$."
+      ],
+      "calculator": "mod_inverse",
+      "tags": [
+        "congruences",
+        "modular-inverse"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q44",
+      "number": 44,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(8%) Angiv en multiplikativ invers (mod 17) til tallene 3, 6, 7 og 8.\n\n6",
+      "parts": null,
+      "options": [],
+      "correct_answer": "3",
+      "solution": [
+        "We look for $x$ with $6x \\equiv 1 \\pmod{17}$.",
+        "Euclid on $17$ and $6$: $17 = 2 \\cdot 6 + 5$ and $6 = 1 \\cdot 5 + 1$.",
+        "Back-substitute: $1 = 6 - 5 = 6 - (17 - 2 \\cdot 6) = 3 \\cdot 6 - 1 \\cdot 17$.",
+        "Reducing modulo $17$ gives $6 \\cdot 3 \\equiv 1 \\pmod{17}$.",
+        "So the multiplicative inverse of $6$ modulo $17$ is $3$."
+      ],
+      "calculator": "mod_inverse",
+      "tags": [
+        "congruences",
+        "modular-inverse"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q45",
+      "number": 45,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(8%) Angiv en multiplikativ invers (mod 17) til tallene 3, 6, 7 og 8.\n\n7",
+      "parts": null,
+      "options": [],
+      "correct_answer": "5",
+      "solution": [
+        "We look for $x$ with $7x \\equiv 1 \\pmod{17}$.",
+        "Euclid on $17$ and $7$: $17 = 2 \\cdot 7 + 3$ and $7 = 2 \\cdot 3 + 1$.",
+        "Back-substitute: $1 = 7 - 2 \\cdot 3 = 7 - 2(17 - 2 \\cdot 7) = 5 \\cdot 7 - 2 \\cdot 17$.",
+        "Reducing modulo $17$ gives $7 \\cdot 5 \\equiv 1 \\pmod{17}$.",
+        "So the multiplicative inverse of $7$ modulo $17$ is $5$."
+      ],
+      "calculator": "mod_inverse",
+      "tags": [
+        "congruences",
+        "modular-inverse"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q46",
+      "number": 46,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(8%) Angiv en multiplikativ invers (mod 17) til tallene 3, 6, 7 og 8.\n\n8",
+      "parts": null,
+      "options": [],
+      "correct_answer": "-2",
+      "solution": [
+        "We need u with 8u $\\equiv$ 1 (mod 17).",
+        "8 $\\cdot$ (-2) = -16 $\\equiv$ 1 (mod 17), so u = -2 (equivalently 15).",
+        "The multiplicative inverse is -2. -2"
+      ],
+      "calculator": "mod_inverse",
+      "tags": [
+        "congruences",
+        "modular-inverse"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q47",
+      "number": 47,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R_2 = 4x^2 - 4x + 1, R_3 = 2x - 1, R_4 = 0. Afgør sandhedsværdien af følgende udsagn.\n\nN(x) og M(x) har ingen fælles rødder",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Falsk",
+      "solution": [
+        "The last nonzero remainder is R_3 = 2x - 1, so gcd(N, M) = 2x - 1 up to a nonzero scalar.",
+        "Since the gcd is non-constant, N and M share a root, namely x = 1/2.",
+        "So the statement \"no common roots\" is false. Falsk"
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [
+        "polynomials",
+        "euclid"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q48",
+      "number": 48,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R_2 = 4x^2 - 4x + 1, R_3 = 2x - 1, R_4 = 0. Afgør sandhedsværdien af følgende udsagn.\n\nx_0 = -1/2 er en fælles rod for N(x) og M(x)",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Falsk",
+      "solution": [
+        "The common root comes from R_3 = 2x - 1 = 0, i.e. x = 1/2.",
+        "The value x = -1/2 is not a root (N(-1/2) $\\neq$ 0).",
+        "So the statement is false. Falsk"
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [
+        "polynomials",
+        "euclid",
+        "polynomial-roots"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q49",
+      "number": 49,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R_2 = 4x^2 - 4x + 1, R_3 = 2x - 1, R_4 = 0. Afgør sandhedsværdien af følgende udsagn.\n\nsfd(N(x), M(x)) = 0",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Falsk",
+      "solution": [
+        "The Euclidean algorithm on $N(x)$ and $M(x)$ ends with $R_4 = 0$, so the last non-zero remainder — the gcd — is $R_3 = 2x - 1$.",
+        "The gcd of two polynomials is only defined up to multiplication by a non-zero constant, so $2x - 1$ is not equivalent to $0$.",
+        "Therefore $\\operatorname{sfd}(N(x), M(x)) = 2x - 1 \\neq 0$ and the statement is **false**.",
+        "Final answer: Falsk"
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [
+        "polynomials",
+        "euclid",
+        "gcd"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q50",
+      "number": 50,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R_2 = 4x^2 - 4x + 1, R_3 = 2x - 1, R_4 = 0. Afgør sandhedsværdien af følgende udsagn.\n\n$\\deg$(sfd(N(x), M(x))) = 1",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Sand",
+      "solution": [
+        "The Euclidean algorithm on $N(x)$ and $M(x)$ ends with $R_4 = 0$, so the gcd is $R_3 = 2x - 1$.",
+        "The degree of $2x - 1$ is $1$ (the coefficient of $x$ is $2 \\neq 0$ and the constant term does not affect the degree).",
+        "Therefore $\\deg(\\operatorname{sfd}(N(x), M(x))) = 1$ and the statement is **true**.",
+        "Final answer: Sand"
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [
+        "polynomials",
+        "euclid",
+        "gcd"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e20-q51",
+      "number": 51,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R_2 = 4x^2 - 4x + 1, R_3 = 2x - 1, R_4 = 0. Afgør sandhedsværdien af følgende udsagn.\n\nRest ved division af N(x) med M(x) er 4x^2 - 4x + 1",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Sand",
+      "solution": [
+        "Divide leading terms: 32x^3 / 8x^3 = 4, so write N = 4M + r.",
+        "N - 4M = (32x^3 - 60x^2 + 44x - 11) - (32x^3 - 64x^2 + 48x - 12) = 4x^2 - 4x + 1.",
+        "This has degree 2 < deg M = 3, so it is the remainder R_2 = 4x^2 - 4x + 1. Sand"
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [
+        "polynomials",
+        "euclid"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Worked walkthrough of Inclusion–exclusion — guided walkthrough for Inclusion–Exclusion (Inklusion–Eksklusion), Counting (Tælling).">
+  <meta name="color-scheme" content="dark light">
+  <title>Inclusion–exclusion — guided walkthrough · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="guide-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html" aria-current="page">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../guides.html">Guides</a></li><li aria-current="page">Inclusion–exclusion — guided walkthrough</li></ol></nav>
+<article class="guide-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided walkthrough</p>
+    
+    <div class="tag-list" aria-label="Related topics"><a class="tag" href="topic-inclusion-exclusion.html">inclusion exclusion</a><a class="tag" href="topic-counting.html">counting</a></div>
+  </header>
+  <h1 id="inclusion-exclusion-guided-walkthrough">Inclusion–exclusion — guided walkthrough</h1>
+<h2 id="the-question">The question</h2>
+<p>How do you count the size of a union of overlapping sets without double-counting — and the related problems of counting onto functions, derangements (no fixed points), and the prime-counting sieve? Inclusion–exclusion is the standard 01017 exam tool for all of these.</p>
+<h2 id="why-it-comes-up-on-the-exam">Why it comes up on the exam</h2>
+<p>The 01017 exam regularly asks for a union of three sets, the number of onto functions between finite sets, or a derangement count. These all live under the topic slug <code>inclusion-exclusion</code> (closely related to <code>counting</code> and <code>number-theory</code>), and they all use the same alternating sum, so one method carries you across several question types.</p>
+<h2 id="the-method">The method</h2>
+<ol><li>Write down the universe size <span class="math math-inline" role="math" aria-label="$N$">N</span> and each bad property as a set <span class="math math-inline" role="math" aria-label="$A_i$">A<sub>i</sub></span> (elements that <em>have</em> property <span class="math math-inline" role="math" aria-label="$i$">i</span>).</li><li>Add the single-set sizes <span class="math math-inline" role="math" aria-label="$\sum |A_i|$">∑ |A<sub>i</sub>|</span>.</li><li>Subtract the pairwise intersections <span class="math math-inline" role="math" aria-label="$\sum |A_i\cap A_j|$">∑ |A<sub>i</sub>∩ A<sub>j</sub>|</span>.</li><li>Add back the triple intersections <span class="math math-inline" role="math" aria-label="$\sum |A_i\cap A_j\cap A_k|$">∑ |A<sub>i</sub>∩ A<sub>j</sub>∩ A<sub>k</sub>|</span>.</li><li>Keep alternating signs until you reach the intersection of all sets.</li><li>For &quot;none of the properties,&quot; subtract the union from the universe: <span class="math math-inline" role="math" aria-label="$N_{\text{none}} = N - |A_1\cup\cdots\cup A_n|$">N<sub>none</sub> = N - |A<sub>1</sub>∪⋯∪ A<sub>n</sub>|</span>.</li></ol>
+<p>The signs alternate: <span class="math math-inline" role="math" aria-label="$+$">+</span> for odd-sized intersections, <span class="math math-inline" role="math" aria-label="$-$">-</span> for even-sized intersections. Every element lying in exactly <span class="math math-inline" role="math" aria-label="$r$">r</span> of the sets ends up counted exactly once.</p>
+<h2 id="worked-solution">Worked solution</h2>
+<h3 id="example-1-union-of-three-sets">Example 1 — union of three sets</h3>
+<p>Three sets <span class="math math-inline" role="math" aria-label="$A, B, C$">A, B, C</span> with</p>
+<span class="math math-display" role="math" aria-label="$$|A|=10,\quad |B|=12,\quad |C|=8,$$">|A|=10,  |B|=12,  |C|=8,</span>
+<span class="math math-display" role="math" aria-label="$$|A\cap B|=4,\quad |A\cap C|=3,\quad |B\cap C|=2,\quad |A\cap B\cap C|=1.$$">|A∩ B|=4,  |A∩ C|=3,  |B∩ C|=2,  |A∩ B∩ C|=1.</span>
+<p>Find <span class="math math-inline" role="math" aria-label="$|A\cup B\cup C|$">|A∪ B∪ C|</span>.</p>
+<span class="math math-display" role="math" aria-label="Aligned mathematical expression"><span class="math-aligned"><span class="math-aligned-row"><span class="math-aligned-cell">|A∪ B∪ C|</span><span class="math-aligned-cell">= |A|+|B|+|C| -|A∩ B|-|A∩ C|-|B∩ C| +|A∩ B∩ C|</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 10+12+8-4-3-2+1</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 22.</span></span></span></span>
+<p>So the union contains <strong>22</strong> elements.</p>
+<h3 id="example-2-onto-functions">Example 2 — onto functions</h3>
+<p>Count the onto (surjective) functions from a 5-element set to a 3-element set. Total functions: <span class="math math-inline" role="math" aria-label="$3^5 = 243$">3<sup>5</sup> = 243</span>. Subtract functions missing at least one element of the codomain:</p>
+<span class="math math-display" role="math" aria-label="Aligned mathematical expression"><span class="math-aligned"><span class="math-aligned-row"><span class="math-aligned-cell">onto</span><span class="math-aligned-cell">= 3<sup>5</sup> - C(3,1)2<sup>5</sup> + C(3,2)1<sup>5</sup> - C(3,3)0<sup>5</sup></span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 243 - 3· 32 + 3· 1 - 0</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 243 - 96 + 3</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 150.</span></span></span></span>
+<p>So there are <strong>150</strong> onto functions.</p>
+<h3 id="example-3-derangements-of-5-elements">Example 3 — derangements of 5 elements</h3>
+<p>A derangement is a permutation with no fixed points. The formula</p>
+<span class="math math-display" role="math" aria-label="D_n = n!\sum_{k=0}^{n}\frac{(-1)^k}{k!} = n! - \binom{n}{1}(n-1)! + \binom{n}{2}(n-2)! - \cdots">D<sub>n</sub> = n!sum<sub>k=0</sub><sup>n</sup>((-1)<sup>k</sup>)/(k!) = n! - C(n,1)(n-1)! + C(n,2)(n-2)! - ⋯</span>
+<p>gives, for <span class="math math-inline" role="math" aria-label="$n=5$">n=5</span>:</p>
+<span class="math math-display" role="math" aria-label="Aligned mathematical expression"><span class="math-aligned"><span class="math-aligned-row"><span class="math-aligned-cell">D<sub>5</sub></span><span class="math-aligned-cell">= 5! - C(51,4)! + C(52,3)! - C(53,2)! + C(54,1)! - C(55,0)!</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 120 - 5· 24 + 10· 6 - 10· 2 + 5· 1 - 1</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 120 - 120 + 60 - 20 + 5 - 1</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 44.</span></span></span></span>
+<p>So <strong>44</strong> of the 120 permutations of 5 elements are derangements.</p>
+<h3 id="example-4-prime-counting-sieve">Example 4 — prime-counting sieve</h3>
+<p>Count the integers in <span class="math math-inline" role="math" aria-label="$\{1,\dots,30\}$">{1,dots,30}</span> not divisible by 2, 3, or 5. Let <span class="math math-inline" role="math" aria-label="$A_2,A_3,A_5$">A<sub>2</sub>,A<sub>3</sub>,A<sub>5</sub></span> be the multiples of each prime within 30.</p>
+<span class="math math-display" role="math" aria-label="Aligned mathematical expression"><span class="math-aligned"><span class="math-aligned-row"><span class="math-aligned-cell">N<sub>none</sub></span><span class="math-aligned-cell">= 30 -(⌊(30)/(2)⌋+⌊(30)/(3)⌋+⌊(30)/(5)⌋) +(⌊(30)/(6)⌋+⌊(30)/(10)⌋+⌊(30)/(15)⌋) -⌊(30)/(30)⌋</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 30 -(15+10+6) + (5+3+2) - 1</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 30 - 31 + 10 - 1</span></span><span class="math-aligned-row"><span class="math-aligned-cell"></span><span class="math-aligned-cell">= 8.</span></span></span></span>
+<p>These are <span class="math math-inline" role="math" aria-label="$1,7,11,13,17,19,23,29$">1,7,11,13,17,19,23,29</span> — eight numbers (seven primes plus 1).</p>
+<h2 id="your-turn">Your turn</h2>
+<p>Attempt these, then check against the answers below.</p>
+<ol><li>Three sets <span class="math math-inline" role="math" aria-label="$A,B,C$">A,B,C</span> have <span class="math math-inline" role="math" aria-label="$|A|=15$">|A|=15</span>, <span class="math math-inline" role="math" aria-label="$|B|=12$">|B|=12</span>, <span class="math math-inline" role="math" aria-label="$|C|=10$">|C|=10</span>, pairwise intersections <span class="math math-inline" role="math" aria-label="$|A\cap B|=5$">|A∩ B|=5</span>, <span class="math math-inline" role="math" aria-label="$|A\cap C|=4$">|A∩ C|=4</span>, <span class="math math-inline" role="math" aria-label="$|B\cap C|=3$">|B∩ C|=3</span>, and triple intersection <span class="math math-inline" role="math" aria-label="$|A\cap B\cap C|=2$">|A∩ B∩ C|=2</span>. Find <span class="math math-inline" role="math" aria-label="$|A\cup B\cup C|$">|A∪ B∪ C|</span>.</li><li>Count the onto functions from a 4-element set to a 2-element set.</li><li>How many permutations of 4 elements are derangements (<span class="math math-inline" role="math" aria-label="$D_4$">D<sub>4</sub></span>)?</li><li>How many integers in <span class="math math-inline" role="math" aria-label="$\{1,\dots,30\}$">{1,dots,30}</span> are divisible by none of 2, 3, 5? (Same universe as Example 4, but answer the &quot;divisible by none&quot; count directly — compare with Example 4&#x27;s complement framing.)</li></ol>
+<p>&lt;details&gt; &lt;summary&gt;Answers&lt;/summary&gt;</p>
+<ol><li><span class="math math-inline" role="math" aria-label="$15+12+10-5-4-3+2 = \mathbf{27}$">15+12+10-5-4-3+2 = 27</span>.</li><li><span class="math math-inline" role="math" aria-label="$2^4-\binom21 1^4 = 16-2 = \mathbf{14}$">2<sup>4</sup>-C(21,1)<sup>4</sup> = 16-2 = 14</span>.</li><li><span class="math math-inline" role="math" aria-label="$D_4 = 4!-\binom41 3!+\binom42 2!-\binom43 1!+\binom44 0! = 24-24+12-4+1 = \mathbf{9}$">D<sub>4</sub> = 4!-C(41,3)!+C(42,2)!-C(43,1)!+C(44,0)! = 24-24+12-4+1 = 9</span>.</li><li>Same computation as Example 4: <span class="math math-inline" role="math" aria-label="$\mathbf{8}$">8</span> integers are divisible by none of 2, 3, 5 (the other 22 are divisible by at least one).</li></ol>
+<p>&lt;/details&gt;</p>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li>Union of <span class="math math-inline" role="math" aria-label="$n$">n</span> sets: <span class="math math-inline" role="math" aria-label="$\displaystyle |A_1\cup\cdots\cup A_n| = \sum_{\emptyset\ne S\subseteq\{1,\dots,n\}} (-1)^{|S|+1}\left|\bigcap_{i\in S} A_i\right|$"> |A<sub>1</sub>∪⋯∪ A<sub>n</sub>| = sum<sub>∅≠ S⊆{1,dots,n}</sub> (-1)<sup>|S|+1</sup>|bigcap<sub>i∈ S</sub> A<sub>i</sub>|</span>.</li><li>Elements in none of the sets: <span class="math math-inline" role="math" aria-label="$N_{\text{none}} = N - |A_1\cup\cdots\cup A_n|$">N<sub>none</sub> = N - |A<sub>1</sub>∪⋯∪ A<sub>n</sub>|</span>.</li><li>Onto functions from an <span class="math math-inline" role="math" aria-label="$m$">m</span>-element set to an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set: <span class="math math-inline" role="math" aria-label="$\displaystyle \sum_{k=0}^{n}(-1)^k\binom nk(n-k)^m$"> sum<sub>k=0</sub><sup>n</sup>(-1)<sup>k</sup>C(n,k)(n-k)<sup>m</sup></span>.</li><li>Derangements: <span class="math math-inline" role="math" aria-label="$\displaystyle D_n = \sum_{k=0}^{n}(-1)^k\binom nk(n-k)! = n!\sum_{k=0}^{n}\frac{(-1)^k}{k!} \approx \left\lfloor \frac{n!}{e}+\frac12\right\rfloor$"> D<sub>n</sub> = sum<sub>k=0</sub><sup>n</sup>(-1)<sup>k</sup>C(n,k)(n-k)! = n!sum<sub>k=0</sub><sup>n</sup>((-1)<sup>k</sup>)/(k!) ≈ ⌊ (n!)/(e)+frac12⌋</span>.</li><li>Recurrence: <span class="math math-inline" role="math" aria-label="$D_n=(n-1)(D_{n-1}+D_{n-2})$">D<sub>n</sub>=(n-1)(D<sub>n-1</sub>+D<sub>n-2</sub>)</span>, with <span class="math math-inline" role="math" aria-label="$D_0=1$">D<sub>0</sub>=1</span>, <span class="math math-inline" role="math" aria-label="$D_1=0$">D<sub>1</sub>=0</span>.</li><li>Rencontres numbers: permutations of <span class="math math-inline" role="math" aria-label="$n$">n</span> with exactly <span class="math math-inline" role="math" aria-label="$r$">r</span> fixed points <span class="math math-inline" role="math" aria-label="$= \binom nr D_{n-r}$">= C(n,r) D<sub>n-r</sub></span>.</li><li>Injective functions <span class="math math-inline" role="math" aria-label="$m\to n$">m→ n</span>: <span class="math math-inline" role="math" aria-label="$\frac{n!}{(n-m)!}$">(n!)/((n-m)!)</span>; bijective when <span class="math math-inline" role="math" aria-label="$m=n$">m=n</span>: <span class="math math-inline" role="math" aria-label="$n!$">n!</span>.</li><li>Restricted permutations (forbidden consecutive blocks): glue each block into a super-item, then IE over the glued events; overlapping blocks need care — a block can merge with a neighbor.</li></ul>
+<h2 id="additional-worked-examples">Additional worked examples</h2>
+<h3 id="example-5-derangements-of-6-elements-via-the-recurrence">Example 5 — derangements of 6 elements via the recurrence</h3>
+<p><span class="math math-inline" role="math" aria-label="$D_6 = 5(D_5+D_4) = 5(44+9) = 5\cdot53 = \mathbf{265}$">D<sub>6</sub> = 5(D<sub>5</sub>+D<sub>4</sub>) = 5(44+9) = 5cdot53 = 265</span>.</p>
+<p>Check against the closed form: <span class="math math-inline" role="math" aria-label="$6!\sum_{k=0}^6\frac{(-1)^k}{k!} = 720(1-1+\tfrac12-\tfrac16+\tfrac1{24}-\tfrac1{120}+\tfrac1{720}-\tfrac1{5040}) = 265$">6!sum<sub>k=0</sub><sup>6</sup>((-1)<sup>k</sup>)/(k!) = 720(1-1+tfrac12-tfrac16+tfrac124-tfrac1120+tfrac1720-tfrac15040) = 265</span>. ✓</p>
+<h3 id="example-6-rencontres-permutations-of-7-with-exactly-2-fixed-points">Example 6 — rencontres: permutations of 7 with exactly 2 fixed points</h3>
+<p>Choose the 2 fixed points: <span class="math math-inline" role="math" aria-label="$\binom72 = 21$">C(7,2) = 21</span>. Derange the remaining 5: <span class="math math-inline" role="math" aria-label="$D_5 = 44$">D<sub>5</sub> = 44</span>. Total: <span class="math math-inline" role="math" aria-label="$21\cdot44 = \mathbf{924}$">21cdot44 = 924</span>.</p>
+<p>(Chat self-correction: an earlier draft had 630 here; the correct value is <span class="math math-inline" role="math" aria-label="$\binom72 D_5 = 924$">C(7,2) D<sub>5</sub> = 924</span>.)</p>
+<h3 id="example-7-exam-style-mcq-onto-functions-4-2">Example 7 — exam-style MCQ: onto functions 4→2</h3>
+<p><strong>Question.</strong> How many onto functions are there from a 4-element set to a 2-element set?</p>
+<ul><li>(A) 12</li><li>(B) 14</li><li>(C) 16</li><li>(D) 2</li></ul>
+<p><strong>Solution.</strong> Total functions: <span class="math math-inline" role="math" aria-label="$2^4 = 16$">2<sup>4</sup> = 16</span>. Subtract the two constant functions (all to one element): <span class="math math-inline" role="math" aria-label="$16-2 = \mathbf{14}$">16-2 = 14</span>. Equivalently IE: <span class="math math-inline" role="math" aria-label="$2^4 - \binom21 1^4 = 16-2 = 14$">2<sup>4</sup> - C(21,1)<sup>4</sup> = 16-2 = 14</span>.</p>
+<p><strong>Answer: (B).</strong> Option (C) 16 counts <em>all</em> functions, not just onto ones.</p>
+<h3 id="example-8-union-of-four-sets-workthrough-tie-in">Example 8 — union of four sets (workthrough tie-in)</h3>
+<p>From the 01017 E24 Q6 workthrough: subsets of <span class="math math-inline" role="math" aria-label="$\{1,\dots,30\}$">{1,dots,30}</span>... actually this guide&#x27;s Example 4 already covers the prime sieve; see the Related section for the E24 Q6 workthrough (union of 4 sets, answer 595).</p>
+<h2 id="exam-traps">Exam traps</h2>
+<ul><li><strong>Forgetting the triple intersection.</strong> With three sets, subtracting all pairwise intersections over-subtracts elements in all three — add <span class="math math-inline" role="math" aria-label="$|A\cap B\cap C|$">|A∩ B∩ C|</span> back once.</li><li><strong>Mixing up &quot;onto&quot; with &quot;into&quot;.</strong> Onto means every codomain element is hit; the complement is &quot;misses at least one element,&quot; which is where IE enters.</li><li><strong>Derangement sign errors.</strong> The sum alternates starting with <span class="math math-inline" role="math" aria-label="$n!$">n!</span> positive; don&#x27;t drop the final <span class="math math-inline" role="math" aria-label="$(-1)^n\binom nn 0!$">(-1)<sup>n</sup>C(n,n) 0!</span> term.</li><li><strong>The sieve counts 1.</strong> &quot;Not divisible by 2, 3, or 5&quot; includes 1 — the count is one more than the prime count.</li><li><strong>Rencontres trap:</strong> <span class="math math-inline" role="math" aria-label="$\binom nr D_{n-r}$">C(n,r) D<sub>n-r</sub></span> — choose fixed points <em>and</em> derange the rest; forgetting either factor gives the wrong answer.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-inclusion-exclusion.html">Inclusion-exclusion</a></li><li>Cheatsheet: <a href="cheatsheet-inclusion-exclusion.html">Inclusion-exclusion</a></li><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Workthrough: <a href="workthrough-e24-q6.html">01017 E24 Q6 — union of 4 sets (answer 595)</a></li><li>Workthrough: <a href="workthrough-e23-q25.html">01017 E23 Q25 — derangements <span class="math math-inline" role="math" aria-label="$D_6=265$">D<sub>6</sub>=265</span></a></li><li>Workthrough: <a href="workthrough-e24-q21.html">01017 E24 Q21 — derangements ending 1,2,3 (<span class="math math-inline" role="math" aria-label="$3!(4!-3!)=108$">3!(4!-3!)=108</span>)</a></li><li>Workthrough: <a href="workthrough-e20-q29.html">01017 E20 Q29 — subsets containing R1 or R2 (9119)</a></li><li>Other guides: <a href="guide-restricted-permutations.html">restricted-permutations</a> (IE over forbidden blocks), <a href="guide-euclidean-algorithm.html">euclidean-algorithm</a> (linear congruence <span class="math math-inline" role="math" aria-label="$18x\equiv12\pmod{30}$">18xequiv12 mod 30</span> appears as &quot;Your turn&quot; Q3 in both places)</li></ul>
+<h2 id="calculator">Calculator</h2>
+<ul><li><strong>Forgetting the triple intersection.</strong> With three sets, subtracting all pairwise intersections over-subtracts the elements in all three — you must add <span class="math math-inline" role="math" aria-label="$|A\cap B\cap C|$">|A∩ B∩ C|</span> back once.</li><li><strong>Mixing up &quot;onto&quot; with &quot;into&quot;.</strong> Onto means every codomain element is hit; the complement is &quot;misses at least one codomain element,&quot; which is where inclusion–exclusion enters.</li><li><strong>Derangement sign errors.</strong> The derangement sum alternates starting with <span class="math math-inline" role="math" aria-label="$n!$">n!</span> positive — do not drop the final <span class="math math-inline" role="math" aria-label="$(-1)^n\binom{n}{n}0!$">(-1)<sup>n</sup>C(n,n)0!</span> term.</li><li><strong>The sieve counts 1 too.</strong> In the prime-counting example, &quot;not divisible by 2, 3, or 5&quot; includes 1, which is not prime — so the count is one more than the prime count.</li></ul>
+<h2 id="calculator-2">Calculator</h2>
+<pre class="language-python"><code>from discrete_tools import inclusion_exclusion_count, derangements_count, count_permutations_with_constraints
+
+# Union of Example 1: Venn regions A-only=4, B-only=7, C-only=4,
+# AB-only=3, AC-only=2, BC-only=1, ABC=1  -&gt; union 22.
+A = {1, 2, 3, 4, 5, 7, 8, 9, 10, 100}
+B = {1, 2, 3, 6, 11, 12, 13, 14, 15, 16, 17, 100}
+C = {4, 5, 6, 18, 19, 20, 21, 100}
+print(inclusion_exclusion_count([A, B, C]))   # -&gt; 22
+
+# Derangements of 5 elements.
+print(derangements_count(5))                  # -&gt; 44
+
+# Restricted permutations (IE over forbidden consecutive blocks).
+print(count_permutations_with_constraints(
+    &#x27;ABCDE&#x27;, must_not_contain_any=[&#x27;AB&#x27;, &#x27;BC&#x27;, &#x27;CD&#x27;]))   # -&gt; 64</code></pre>
+  
+  <section class="related-guides"><h2>Related walkthroughs</h2><ul><li><a href="guide-circular-seating.html"><strong>Circular seating — guided walkthrough</strong></a><span>In how many ways can k people be seated around a round table, where rotations of the same arrangement are identical but reflections (clockwise vs…</span></li><li><a href="guide-odd-even-subsets.html"><strong>Odd and even subsets — guided walkthrough</strong></a><span>Of all 2^n subsets of {1,dots,n}, how many have even size and how many have odd size? More generally, if you split elements into types and track the…</span></li><li><a href="guide-partitions-in-combinatorics.html"><strong>Partitions in combinatorics — guided walkthrough</strong></a><span>How many ways can you split a set into blocks (set partitions, counted by Bell and Stirling numbers), and how many ways can you write an integer as a…</span></li><li><a href="guide-restricted-permutations.html"><strong>Restricted permutations — guided walkthrough</strong></a><span>How many permutations of the letters A,B,C,D,E contain none of the consecutive blocks AB, BC, or CD? That is, count permutations of ABCDE in which A…</span></li></ul></section>
+  <section class="practice-list"><h2>Exam questions on this topic</h2><ul><li><a href="exam-e19.html#e19-q14">E19 · Q14</a><span>Hvor mange forskellige hænder med 3 kort er der, hvor der er 2 hjerter og 1 klør. Der skelnes ikke mellem rækkefølge af de tre kort på hånden. Angiv l</span></li><li><a href="exam-e19.html#e19-q15">E19 · Q15</a><span>Lad M = 1, 2, , 180 angive de positive heltal mellem 1 og 180. Beregn hvor mange af elementerne der er delelige med 6 eller 9 (eller begge dele). Retf</span></li><li><a href="exam-e20.html#e20-q28">E20 · Q28</a><span>(4%) Vi betragter et kvadratisk skema med 4 gange 4 felter. På hvor mange måder kan vi udfylde skemaet med tal fra mængden {1, 2, 3, 4}, når vi kræver</span></li><li><a href="exam-e20.html#e20-q29">E20 · Q29</a><span>(5%) Lad R 1 = {1, 2, 3, 4}, R 2 = {1, 2, 5, 6} og M = {1, 2, 3, , 100}. Afgør hvor mange delmængder K M der findes så K = 6, (R 1 K) (R 2 K).</span></li><li><a href="exam-e23.html#e23-q8">E23 · Q8</a><span>Define f(3) = 1 and f(n) = {(n-1)(n-2)}{2} + f(n-1) for n 3. Which function is equal to f?</span></li><li><a href="exam-e23.html#e23-q21">E23 · Q21</a><span>Consider all permutations of abcde (5! = 120 total). How many do not contain abc?</span></li><li><a href="exam-e23.html#e23-q22">E23 · Q22</a><span>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc?</span></li><li><a href="exam-e23.html#e23-q23">E23 · Q23</a><span>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc but not abc?</span></li><li><a href="exam-e23.html#e23-q25">E23 · Q25</a><span>The number D 6 of derangements of 6 elements is</span></li><li><a href="exam-e23.html#e23-q32">E23 · Q32</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have size precisely 20?</span></li><li><a href="exam-e23.html#e23-q33">E23 · Q33</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have no element greater than 60?</span></li><li><a href="exam-e23.html#e23-q34">E23 · Q34</a><span>Let A = {1, 2, ..., 80}. How many subsets of A have an even number of elements?</span></li><li><a href="exam-e23.html#e23-q35">E23 · Q35</a><span>6 people A,B,C,D,E,F seated around a round table (rotating counts as a different arrangement), so 6! total arrangements. In how many ways can they be </span></li><li><a href="exam-e23.html#e23-q36">E23 · Q36</a><span>6 people A,B,C,D,E,F seated around a round table (rotating counts as a different arrangement), so 6! total arrangements. In how many ways can they be </span></li><li><a href="exam-e24.html#e24-q6">E24 · Q6</a><span>How many elements are in the union of four sets if each set has 200 elements, each pair shares 50, each three share 25, and all four share 5?</span></li><li><a href="exam-e24.html#e24-q13">E24 · Q13</a><span>The least number of cables to connect 10 computers to 5 printers so that any 5 computers can access 5 different printers is</span></li><li><a href="exam-e24.html#e24-q17">E24 · Q17</a><span>20 people are seated around a round table.</span></li><li><a href="exam-e24.html#e24-q19">E24 · Q19</a><span>Recursive definition of f(n)= n3 for n 3 .</span></li><li><a href="exam-e24.html#e24-q21">E24 · Q21</a><span>Derangements of 1..7 ending with 1,2,3 in some order.</span></li><li><a href="exam-e24.html#e24-q26">E24 · Q26</a><span>n+1 distinguishable balls into n distinct boxes.</span></li><li><a href="exam-e25.html#e25-q4">E25 · Q4</a><span>Consider all permutations of ABCDE.</span></li><li><a href="exam-e25.html#e25-q14">E25 · Q14</a><span>Consider the set of all 99 positive integers not exceeding 99.</span></li><li><a href="exam-e25.html#e25-q17">E25 · Q17</a><span>Consider all possible seatings of 3n people around two tables, one with n seats and one with 2n.</span></li><li><a href="exam-sample2011.html#sample2011-q1">SAMPLE2011 · Q1</a><span>1. Skriv 1/(1 − 4x^2) på formen A/(1 − 2x) + B/(1 + 2x) for visse tal A og B.</span></li><li><a href="exam-sample2011.html#sample2011-q2">SAMPLE2011 · Q2</a><span>2. Bestem en talfølge a0, a1, a2, ... således at 1/(1-4x^2) = {i=0}^{ } a i x^i .</span></li></ul></section>
+  <p class="back-link no-print"><a href="../guides.html">← All guided walkthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

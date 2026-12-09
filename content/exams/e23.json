@@ -1,0 +1,972 @@
+{
+  "exam_id": "e23",
+  "title": "01017 Discrete Mathematics E23 Exam",
+  "term": "Autumn 2023",
+  "source": "Exams/01017 E23 Final Exam Solutions for Discrete Mathematics.pdf",
+  "answer_key_note": "One best answer; one correct answer per question; no negative marking.",
+  "questions": [
+    {
+      "id": "e23-q1",
+      "number": 1,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "Define $f(n) = \\sum_{k=0}^{n} k^2$ for $n \\ge 0$. It is possible to prove by induction that $f(n) = \\frac{n(n+1)(2n+1)}{6}$ holds for all nonnegative integers $n$.\nBy choosing 4 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nFragments: A (assume \"for all n\"), B (base case n=0), C (algebra f(n+1)), D (backwards), E (induction step \"some n\"),\nF (base case n=1), G (conclusion), H (assume f(n+1) prove f(n)).\nThe first text fragment of the proof is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "B",
+      "solution": [
+        "The statement ranges over all nonnegative integers, so the base case is n = 0.",
+        "Fragment B proves the base case: f(0) = 0 and 0(1)(1)/6 = 0.",
+        "So the first fragment is B. B"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q2",
+      "number": 2,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "Define $f(n) = \\sum_{k=0}^{n} k^2$ for $n \\ge 0$. It is possible to prove by induction that $f(n) = \\frac{n(n+1)(2n+1)}{6}$ holds for all nonnegative integers $n$.\nBy choosing 4 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nFragments: A (assume \"for all n\"), B (base case n=0), C (algebra f(n+1)), D (backwards), E (induction step \"some n\"),\nF (base case n=1), G (conclusion), H (assume f(n+1) prove f(n)).\nThe second fragment is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "E",
+      "solution": [
+        "The induction step assumes the statement holds for some n (not all n) and proves it for n+1.",
+        "Fragment E states the induction hypothesis correctly.",
+        "So the second fragment is E. E"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q3",
+      "number": 3,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "Define $f(n) = \\sum_{k=0}^{n} k^2$ for $n \\ge 0$. It is possible to prove by induction that $f(n) = \\frac{n(n+1)(2n+1)}{6}$ holds for all nonnegative integers $n$.\nBy choosing 4 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nFragments: A (assume \"for all n\"), B (base case n=0), C (algebra f(n+1)), D (backwards), E (induction step \"some n\"),\nF (base case n=1), G (conclusion), H (assume f(n+1) prove f(n)).\nThe third fragment is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "C",
+      "solution": [
+        "Fragment C carries out the algebra: f(n+1) = f(n) + (n+1)^2 = ... = (n+1)(n+2)(2n+3)/6.",
+        "This concludes the induction step.",
+        "So the third fragment is C. C"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q4",
+      "number": 4,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "Define $f(n) = \\sum_{k=0}^{n} k^2$ for $n \\ge 0$. It is possible to prove by induction that $f(n) = \\frac{n(n+1)(2n+1)}{6}$ holds for all nonnegative integers $n$.\nBy choosing 4 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nFragments: A (assume \"for all n\"), B (base case n=0), C (algebra f(n+1)), D (backwards), E (induction step \"some n\"),\nF (base case n=1), G (conclusion), H (assume f(n+1) prove f(n)).\nThe fourth and last fragment is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "G",
+      "solution": [
+        "Once the base case and the induction step are established, the statement follows for all n.",
+        "Fragment G states the conclusion by the principle of mathematical induction.",
+        "So the fourth and last fragment is G. G"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q5",
+      "number": 5,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "For each of the following values of n, determine the multiplicative inverse of n ($\\pmod{6}$) or indicate that it does not exist.\\\\\nn = 0",
+      "options": [
+        "Does not exist",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_answer": "Does not exist",
+      "solution": [
+        "An inverse of 0 modulo 6 would need 0 $\\cdot$ u $\\equiv$ 1 (mod 6), i.e. 6 divides -1, impossible.",
+        "Equivalently gcd(0, 6) = 6 $\\neq$ 1.",
+        "So no inverse exists. Does not exist"
+      ],
+      "calculator": "mod_inverse",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q6",
+      "number": 6,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "For each of the following values of n, determine the multiplicative inverse of n ($\\pmod{6}$) or indicate that it does not exist.\\\\\nn = 2",
+      "options": [
+        "Does not exist",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_answer": "Does not exist",
+      "solution": [
+        "An inverse of 2 modulo 6 would need gcd(2, 6) = 1, but gcd(2, 6) = 2 $\\neq$ 1.",
+        "Indeed 2u is always even and can never be $\\equiv$ 1 (mod 6).",
+        "So no inverse exists. Does not exist"
+      ],
+      "calculator": "mod_inverse",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q7",
+      "number": 7,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "For each of the following values of n, determine the multiplicative inverse of n ($\\pmod{6}$) or indicate that it does not exist.\\\\\nn = 5",
+      "options": [
+        "Does not exist",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correct_answer": "5",
+      "solution": [
+        "We need u with 5u $\\equiv$ 1 (mod 6).",
+        "5 $\\cdot$ 5 = 25 $\\equiv$ 1 (mod 6), so 5 is its own inverse.",
+        "The inverse is 5. 5"
+      ],
+      "calculator": "mod_inverse",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q8",
+      "number": 8,
+      "topic": [
+        "counting",
+        "binomial-theorem"
+      ],
+      "statement": "Define f(3) = 1 and f(n) =$\\frac{(n-1)(n-2)}{2}$ + f(n-1) for n > 3. Which function is equal to f?",
+      "options": [
+        "n^2",
+        "$|A|$ where $A = \\{(k_1, k_2) \\mid k_1, k_2 \\in \\mathbb{Z}^+ \\land k_1 < k_2 \\le n\\}$",
+        "None of these",
+        "$\\frac{1}{6}(n^3 - 6n^2 + 10n - 6)$",
+        "$\\frac{1}{420}(39n^7 - 1687n^6 + 30555n^5 - 300265n^4 + 1728076n^3 - 5819338n^2 + 10607180n - 8064000)$",
+        "The number of ways to choose 3 things from a set of size n where the order does not matter",
+        "$\\frac{n^3 - n}{6}$"
+      ],
+      "correct_answer": "The number of ways to choose 3 things from a set of size n where the order does not matter",
+      "solution": [
+        "Compute f(3) = 1 = C(3,3), f(4) = C(3,2) + 1 = 4 = C(4,3), f(5) = C(4,2) + 4 = 10 = C(5,3).",
+        "The recurrence matches Pascal: C(n,3) - C(n-1,3) = C(n-1,2) = (n-1)(n-2)/2.",
+        "So f(n) = C(n,3), the number of ways to choose 3 things from a set of size n where the order does not matter. The number of ways to choose 3 things from a set of size n where the order does not matter"
+      ],
+      "calculator": null,
+      "tags": [
+        "binomial-theorem",
+        "counting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q9",
+      "number": 9,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "Solve the system x $\\equiv$ 2 ($\\pmod$ 3), x $\\equiv$ 3 ($\\pmod$ 5), x $\\equiv$ 5 ($\\pmod$ 7).",
+      "options": [
+        "$\\{105 + 30k \\mid k \\in \\mathbb{Z}\\}$",
+        "$\\{30 + 105k \\mid k \\in \\mathbb{Z}\\}$",
+        "$\\{2 + 3k \\mid k \\in \\mathbb{Z}\\} \\cup \\{3 + 5k \\mid k \\in \\mathbb{Z}\\} \\cup \\{5 + 7k \\mid k \\in \\mathbb{Z}\\}$",
+        "$\\{30 + 7k \\mid k \\in \\mathbb{Z}\\}$",
+        "None of these",
+        "$\\{10 + 105k \\mid k \\in \\mathbb{Z}\\}$",
+        "$\\{68 + 105k \\mid k \\in \\mathbb{Z}\\}$"
+      ],
+      "correct_answer": "$\\{68 + 105k \\mid k \\in \\mathbb{Z}\\}$",
+      "solution": [
+        "The moduli 3, 5, 7 are coprime, so the solution is unique modulo 3 $\\cdot$ 5 $\\cdot$ 7 = 105 by the Chinese remainder theorem.",
+        "Check x = 68: 68 $\\equiv$ 2 (mod 3), 68 $\\equiv$ 3 (mod 5), 68 $\\equiv$ 5 (mod 7).",
+        "Hence x $\\equiv$ 68 (mod 105), i.e. x = 68 + 105k. {68 + 105k $\\mid$ k $\\in$ $\\mathbb{Z}$}"
+      ],
+      "calculator": "congruences_system_solver",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q10",
+      "number": 10,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Correct formalization of: \"Given any two distinct real numbers, there is a real number which sits strictly between them.\"",
+      "options": [
+        "None of these",
+        "$\\forall x \\in \\mathbb{R} \\forall z \\in \\mathbb{R} \\exists y \\in \\mathbb{R} (x < y < z \\lor z < y < z)$",
+        "$\\exists y \\in \\mathbb{R} \\forall x \\in \\mathbb{R} \\forall z \\in \\mathbb{R} (x \\neq z \\rightarrow (x < y < z \\lor z < y < x))$",
+        "$\\exists x \\in \\mathbb{R} \\exists z \\in \\mathbb{R} \\forall y \\in \\mathbb{R} (x < y < z \\lor z < y < x)$",
+        "$\\forall x \\in \\mathbb{R} \\forall z \\in \\mathbb{R} (x \\neq z \\rightarrow (\\exists y \\in \\mathbb{R} (x < y < z) \\lor \\exists y \\in \\mathbb{R} (z < y < x)))$"
+      ],
+      "correct_answer": "$\\forall x \\in \\mathbb{R} \\forall z \\in \\mathbb{R} (x \\neq z \\rightarrow (\\exists y \\in \\mathbb{R} (x < y < z) \\lor \\exists y \\in \\mathbb{R} (z < y < x)))$",
+      "solution": [
+        "For distinct x, z either x < z or z < x.",
+        "If x < z choose y with x < y < z; if z < x choose y with z < y < x.",
+        "This is exactly the displayed formula. $\\forall x \\in \\mathbb{R} \\forall z \\in \\mathbb{R} (x \\neq z \\rightarrow (\\exists y \\in \\mathbb{R} (x < y < z) \\lor \\exists y \\in \\mathbb{R} (z < y < x)))$"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q11",
+      "number": 11,
+      "topic": [
+        "functions"
+      ],
+      "statement": "Determine whether the function is surjective/injective, or not a well defined function.\\\\\nf :$\\mathbb{N}$ $\\rightarrow$ $\\mathbb{N}$, f(x) = x + 1",
+      "options": [
+        "Not a well defined function",
+        "Well defined but neither surjective nor injective",
+        "Surjective but not injective",
+        "Injective but not surjective",
+        "Both surjective and injective"
+      ],
+      "correct_answer": "Injective but not surjective",
+      "solution": [
+        "f(x) = x + 1 is injective since x + 1 = y + 1 implies x = y.",
+        "It is not surjective: 0 is not of the form x + 1 for x in N.",
+        "So f is injective but not surjective. Injective but not surjective"
+      ],
+      "calculator": "classify_function_finite",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q12",
+      "number": 12,
+      "topic": [
+        "functions"
+      ],
+      "statement": "Determine whether the function is surjective/injective, or not a well defined function.\\\\\nf :$\\mathbb{Z}$ $\\rightarrow$ $\\mathbb{N}$, f(x) = 2x if x >= 0, -2x-1 if x < 0",
+      "options": [
+        "Not a well defined function",
+        "Well defined but neither surjective nor injective",
+        "Surjective but not injective",
+        "Injective but not surjective",
+        "Both surjective and injective"
+      ],
+      "correct_answer": "Both surjective and injective",
+      "solution": [
+        "For x >= 0, f(x) = 2x gives all even naturals 0, 2, 4, ... .",
+        "For x < 0, f(x) = -2x - 1 gives all odd naturals 1, 3, 5, ... .",
+        "Together they cover N exactly once, so f is bijective. Both surjective and injective"
+      ],
+      "calculator": "classify_function_finite",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q13",
+      "number": 13,
+      "topic": [
+        "functions"
+      ],
+      "statement": "Determine whether the function is surjective/injective, or not a well defined function.\\\\\nf :$\\mathbb{Z}$ $\\rightarrow$ $\\mathbb{N}$, f(x) = 2x-1 if x >= 0, -2x if x < 0",
+      "options": [
+        "Not a well defined function",
+        "Well defined but neither surjective nor injective",
+        "Surjective but not injective",
+        "Injective but not surjective",
+        "Both surjective and injective"
+      ],
+      "correct_answer": "Not a well defined function",
+      "solution": [
+        "For x = 0 (which is >= 0), f(0) = 2 $\\cdot$ 0 - 1 = -1.",
+        "But -1 is not in N, so f is not a function Z -> N.",
+        "So f is not well defined. Not a well defined function"
+      ],
+      "calculator": "classify_function_finite",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q14",
+      "number": 14,
+      "topic": [
+        "functions"
+      ],
+      "statement": "Determine whether the function is surjective/injective, or not a well defined function.\\\\\nf :$\\mathbb{N}$ $\\rightarrow$ $\\mathbb{N}$, f(x) =$\\lfloor$ x/2$\\rfloor$",
+      "options": [
+        "Not a well defined function",
+        "Well defined but neither surjective nor injective",
+        "Surjective but not injective",
+        "Injective but not surjective",
+        "Both surjective and injective"
+      ],
+      "correct_answer": "Surjective but not injective",
+      "solution": [
+        "f(0) = f(1) = 0, so f is not injective.",
+        "For any y in N, f(2y) = y, so f is surjective.",
+        "So f is surjective but not injective. Surjective but not injective"
+      ],
+      "calculator": "classify_function_finite",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q15",
+      "number": 15,
+      "topic": [
+        "functions"
+      ],
+      "statement": "Determine whether the function is surjective/injective, or not a well defined function.\\\\\nf :$\\mathbb{N}$ $\\rightarrow$ $\\mathbb{N}$, f(x) = x!",
+      "options": [
+        "Not a well defined function",
+        "Well defined but neither surjective nor injective",
+        "Surjective but not injective",
+        "Injective but not surjective",
+        "Both surjective and injective"
+      ],
+      "correct_answer": "Well defined but neither surjective nor injective",
+      "solution": [
+        "0! = 1! = 1, so f(x) = x! is not injective.",
+        "The number 3 is not a factorial of any natural number, so f is not surjective.",
+        "So f is well defined but neither surjective nor injective. Well defined but neither surjective nor injective"
+      ],
+      "calculator": "classify_function_finite",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q16",
+      "number": 16,
+      "topic": [
+        "sets"
+      ],
+      "statement": "Which set is equal to A $\\cap$ (B $\\cup$ C)?",
+      "options": [
+        "None of these",
+        "(A $\\cap$ (B $\\cup$ C)) - U",
+        "$\\overline{A}$ $\\cap$ (B $\\cup$ C)",
+        "A $\\cup$ (B $\\cap$ C)",
+        "(U - (A $\\cap$ B))$\\cap$ (U - (A $\\cap$ C))"
+      ],
+      "correct_answer": "None of these",
+      "solution": [
+        "By distributivity, A $\\cap$ (B $\\cup$ C) = (A $\\cap$ B) $\\cup$ (A $\\cap$ C).",
+        "The listed expression is the complement of that set, not the set itself.",
+        "None of the listed expressions equals A $\\cap$ (B $\\cup$ C). None of these"
+      ],
+      "calculator": "evaluate_set_expression",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q17",
+      "number": 17,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "If a, b, c are positive integers such that a $\\mid$ bc, which must be true?",
+      "options": [
+        "$\\gcd$(b, c)$\\mid$ a",
+        "None of these",
+        "If b is prime, then a $\\mid$ b or a $\\mid$ c",
+        "a $\\mid$ lcm(b, c)",
+        "If $\\gcd$(a, b) = 1 then a $\\mid$ c.",
+        "a $\\mid$ b or a $\\mid$ c"
+      ],
+      "correct_answer": "If $\\gcd$(a, b) = 1 then a $\\mid$ c.",
+      "solution": [
+        "By Euclid's lemma, if a $\\mid$ bc and gcd(a, b) = 1, then a $\\mid$ c.",
+        "So the stated implication holds.",
+        "If gcd(a, b) = 1 then a $\\mid$ c. If gcd(a, b) = 1 then a $\\mid$ c"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q18",
+      "number": 18,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "If a $\\equiv$ b ($\\pmod$ m), which must be true?",
+      "options": [
+        "None of these",
+        "a - b = m",
+        "There exist s, t $\\in$ $\\mathbb{Z}$ such that sa + tb = m.",
+        "m $\\mid$ (a + b)",
+        "a = km + b for some k $\\in$ $\\mathbb{Z}$"
+      ],
+      "correct_answer": "a = km + b for some k $\\in$ $\\mathbb{Z}$",
+      "solution": [
+        "a $\\equiv$ b (mod m) means m $\\mid$ (a - b), i.e. a - b = km for some k in Z.",
+        "Therefore a = b + km = km + b.",
+        "a = km + b for some k $\\in$ $\\mathbb{Z}$. a = km + b for some k $\\in$ $\\mathbb{Z}$"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q19",
+      "number": 19,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "Let d =$\\gcd$(a, b) and m = lcm(a, b). Which is true?",
+      "options": [
+        "lcm(m, d) = ab",
+        "ab = md",
+        "ab $\\mid$ m",
+        "None of these",
+        "$\\gcd$(d, m) = 1",
+        "There exist s, t $\\in$ $\\mathbb{Z}$ such that sa + tb = 1."
+      ],
+      "correct_answer": "ab = md",
+      "solution": [
+        "The fundamental identity is a $\\cdot$ b = gcd(a, b) $\\cdot$ lcm(a, b) = d $\\cdot$ m.",
+        "So ab = dm.",
+        "ab = md. ab = md"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q20",
+      "number": 20,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "Which is true for natural numbers?",
+      "options": [
+        "n^2 > n for infinitely many n",
+        "None of these",
+        "n^3 > n for all n",
+        "n^2 > n for all n"
+      ],
+      "correct_answer": "n^2 > n for infinitely many n",
+      "solution": [
+        "For natural numbers, n^2 > n iff n(n - 1) > 0 iff n >= 2.",
+        "This holds for infinitely many n (all n >= 2), though not for all n (fails at n = 0, 1).",
+        "n^2 > n for infinitely many n. n^2 > n for infinitely many n"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e23-q21",
+      "number": 21,
+      "topic": [
+        "counting",
+        "inclusion-exclusion"
+      ],
+      "statement": "Consider all permutations of abcde (5! = 120 total).\\\\\nHow many do not contain abc?",
+      "options": [
+        "36",
+        "42",
+        "64",
+        "81",
+        "114",
+        "None of these"
+      ],
+      "correct_answer": "114",
+      "solution": [
+        "Total permutations of abcde: 5! = 120.",
+        "Permutations containing abc: treat abc as one block, giving 3! = 6.",
+        "Not containing abc: 120 - 6 = 114. 114"
+      ],
+      "calculator": null,
+      "tags": [
+        "counting",
+        "inclusion-exclusion"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q22",
+      "number": 22,
+      "topic": [
+        "counting",
+        "inclusion-exclusion"
+      ],
+      "statement": "Consider all permutations of abcde (5! = 120 total).\\\\\nHow many contain ab or bc?",
+      "options": [
+        "36",
+        "42",
+        "64",
+        "81",
+        "114",
+        "None of these"
+      ],
+      "correct_answer": "42",
+      "solution": [
+        "Containing ab: 4! = 24; containing bc: 4! = 24; containing both (abc): 3! = 6.",
+        "By inclusion-exclusion: 24 + 24 - 6 = 42.",
+        "So 42 permutations contain ab or bc. 42"
+      ],
+      "calculator": null,
+      "tags": [
+        "counting",
+        "inclusion-exclusion"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q23",
+      "number": 23,
+      "topic": [
+        "counting",
+        "inclusion-exclusion"
+      ],
+      "statement": "Consider all permutations of abcde (5! = 120 total).\\\\\nHow many contain ab or bc but not abc?",
+      "options": [
+        "36",
+        "42",
+        "64",
+        "81",
+        "114",
+        "None of these"
+      ],
+      "correct_answer": "36",
+      "solution": [
+        "42 permutations contain ab or bc; among them 6 contain abc.",
+        "Containing ab or bc but not abc: 42 - 6 = 36.",
+        "So 36. 36"
+      ],
+      "calculator": null,
+      "tags": [
+        "counting",
+        "inclusion-exclusion"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q24",
+      "number": 24,
+      "topic": [
+        "binomial-theorem"
+      ],
+      "statement": "The coefficient of x^7 y^2 in (2x + 3y)^9 is",
+      "options": [
+        "$2^9 \\cdot 3^4$",
+        "$2^9 \\cdot 3^9$",
+        "None of these",
+        "$2^{10} \\cdot 3^{10}$",
+        "$2^8 \\cdot 3^{10}$",
+        "$2^8 \\cdot 3^9$"
+      ],
+      "correct_answer": "$2^9 \\cdot 3^4$",
+      "solution": [
+        "The x^7 y^2 term uses k = 7: C(9,7)(2x)^7(3y)^2 = C(9,7) 2^7 3^2 x^7 y^2.",
+        "C(9,7) = 36 = 2^2 $\\cdot$ 3^2, so the coefficient is 2^2 $\\cdot$ 3^2 $\\cdot$ 2^7 $\\cdot$ 3^2 = 2^9 $\\cdot$ 3^4 = 41472.",
+        "So the coefficient is 2^9$\\cdot$ 3^4"
+      ],
+      "calculator": "coefficient_of_monomial",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q25",
+      "number": 25,
+      "topic": [
+        "counting",
+        "inclusion-exclusion"
+      ],
+      "statement": "The number D_6 of derangements of 6 elements is",
+      "options": [
+        "250",
+        "None of these",
+        "300",
+        "265",
+        "6! - 5! + 4! - 3! + 2! - 1!",
+        "280"
+      ],
+      "correct_answer": "265",
+      "solution": [
+        "The derangement number $D_6 = 6! \\sum_{k=0}^{6} (-1)^k/k!$ = 720(1 - 1 + 1/2 - 1/6 + 1/24 - 1/120 + 1/720).",
+        "= 360 - 120 + 30 - 6 + 1 = 265.",
+        "265. 265"
+      ],
+      "calculator": "derangements_count",
+      "tags": [
+        "counting",
+        "inclusion-exclusion"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q26",
+      "number": 26,
+      "topic": [
+        "graphs"
+      ],
+      "statement": "The number of edges in the 4-cube graph is",
+      "options": [
+        "32",
+        "25",
+        "None of these",
+        "16",
+        "20",
+        "30"
+      ],
+      "correct_answer": "32",
+      "solution": [
+        "The n-cube graph has n $\\cdot$ 2^{n-1} edges.",
+        "For n = 4: 4 $\\cdot$ 2^3 = 32.",
+        "32. 32"
+      ],
+      "calculator": "hypercube_info",
+      "tags": [],
+      "difficulty": "easy"
+    },
+    {
+      "id": "e23-q27",
+      "number": 27,
+      "topic": [
+        "binomial-theorem"
+      ],
+      "statement": "n 2^{n-1} equals which sum?",
+      "options": [
+        "$\\sum_{k=1}^{n} \\binom{n}{k}\\, k$",
+        "$\\sum_{k=0}^{n-1} n \\binom{n}{k+1}$",
+        "$\\sum_{k=1}^{n} 2^k$",
+        "$\\sum_{k=0}^{n-1} 2^k$",
+        "None of these"
+      ],
+      "correct_answer": "$\\sum_{k=1}^{n} \\binom{n}{k}\\, k$",
+      "solution": [
+        "$\\sum_{k=0}^{n} C(n,k) k = \\sum_{k=1}^{n} C(n,k) k$ (the k = 0 term is 0).",
+        "Using the identity $C(n,k)\\, k = n\\, C(n-1,k-1)$, the sum is $n \\sum_{k=1}^{n} C(n-1,k-1) = n\\, 2^{n-1}$.",
+        "$\\sum_{k=1}^{n} C(n,k) k$. $\\sum_{k=1}^{n} \\binom{n}{k}\\, k$"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q28",
+      "number": 28,
+      "topic": [
+        "pigeonhole"
+      ],
+      "statement": "From {1, 3, 5, 7, 9, 11, 13, 15}, how many numbers must be selected to guarantee two add to 16?",
+      "options": [
+        "None of these",
+        "6",
+        "4",
+        "5",
+        "7"
+      ],
+      "correct_answer": "5",
+      "solution": [
+        "Pairs from {1, 3, ..., 15} summing to 16: (1,15), (3,13), (5,11), (7,9) — 4 pairs.",
+        "By the pigeonhole principle, selecting 5 numbers forces two from the same pair.",
+        "5. 5"
+      ],
+      "calculator": "minimum_selections_for_sum",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q29",
+      "number": 29,
+      "topic": [
+        "relations"
+      ],
+      "statement": "For each relation on {a, b, c, d}, decide which property it has (reflexive / symmetric / antisymmetric / transitive / none of these).\\\\\n{(a,b),(b,a),(b,c),(c,b),(c,d),(d,a),(a,d)}",
+      "options": [
+        "reflexive",
+        "symmetric",
+        "antisymmetric",
+        "transitive",
+        "none of these"
+      ],
+      "correct_answer": "none of these",
+      "solution": [
+        "Not reflexive (no self-pairs); not symmetric ((c,d) present but (d,c) absent).",
+        "Not antisymmetric ((a,b) and (b,a) both present); not transitive ((a,b),(b,c) but (a,c) absent).",
+        "So the relation has none of the listed properties. none of these"
+      ],
+      "calculator": "classify_relation",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q30",
+      "number": 30,
+      "topic": [
+        "relations"
+      ],
+      "statement": "For each relation on {a, b, c, d}, decide which property it has (reflexive / symmetric / antisymmetric / transitive / none of these).\\\\\n{(a,a),(b,b),(c,c),(d,d),(c,d),(d,c),(b,c)}",
+      "options": [
+        "reflexive",
+        "symmetric",
+        "antisymmetric",
+        "transitive",
+        "none of these"
+      ],
+      "correct_answer": "reflexive",
+      "solution": [
+        "All self-pairs (a,a),(b,b),(c,c),(d,d) are present, so the relation is reflexive.",
+        "It is not symmetric ((b,c) present but (c,b) absent), not antisymmetric ((c,d),(d,c)), not transitive ((b,c),(c,d) but (b,d) absent).",
+        "The applicable property is reflexive. reflexive"
+      ],
+      "calculator": "classify_relation",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q31",
+      "number": 31,
+      "topic": [
+        "relations"
+      ],
+      "statement": "For each relation on {a, b, c, d}, decide which property it has (reflexive / symmetric / antisymmetric / transitive / none of these).\\\\\n{(a,b),(b,c),(c,d),(a,c)}",
+      "options": [
+        "reflexive",
+        "symmetric",
+        "antisymmetric",
+        "transitive",
+        "none of these"
+      ],
+      "correct_answer": "antisymmetric",
+      "solution": [
+        "No two distinct elements are related in both directions, so the relation is antisymmetric (vacuously).",
+        "It is not reflexive, not symmetric, and not transitive ((b,c),(c,d) but (b,d) absent).",
+        "The applicable property is antisymmetric. antisymmetric"
+      ],
+      "calculator": "classify_relation",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q32",
+      "number": 32,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Let A = {1, 2, ..., 80}.\\\\\nHow many subsets of A have size precisely 20?",
+      "options": [
+        "$\\binom{60}{20}$",
+        "2^{60}",
+        "$\\binom{80}{20}$",
+        "$\\binom{80}{40}$",
+        "2^{79}",
+        "None of these"
+      ],
+      "correct_answer": "$\\binom{80}{20}$",
+      "solution": [
+        "The question asks for the number of subsets of $A = \\{1, \\dots, 80\\}$ that have exactly 20 elements.",
+        "Choosing a subset of size 20 from 80 elements is a combination: order does not matter and repetition is not allowed.",
+        "The number of ways to choose 20 elements from 80 is therefore the binomial coefficient $\\binom{80}{20}$."
+      ],
+      "calculator": "subset_count_size",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q33",
+      "number": 33,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Let A = {1, 2, ..., 80}.\\\\\nHow many subsets of A have no element greater than 60?",
+      "options": [
+        "$\\binom{60}{20}$",
+        "2^{60}",
+        "$\\binom{80}{20}$",
+        "$\\binom{80}{40}$",
+        "2^{79}",
+        "None of these"
+      ],
+      "correct_answer": "2^{60}",
+      "solution": [
+        "A subset with no element greater than 60 is a subset of {1, ..., 60}.",
+        "Each of the 60 elements is either in or out, giving 2^{60}.",
+        "2^{60}. 2^{60}"
+      ],
+      "calculator": "subset_count_size",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q34",
+      "number": 34,
+      "topic": [
+        "counting"
+      ],
+      "statement": "Let A = {1, 2, ..., 80}.\\\\\nHow many subsets of A have an even number of elements?",
+      "options": [
+        "$\\binom{60}{20}$",
+        "2^{60}",
+        "$\\binom{80}{20}$",
+        "$\\binom{80}{40}$",
+        "2^{79}",
+        "None of these"
+      ],
+      "correct_answer": "2^{79}",
+      "solution": [
+        "The question asks for the number of subsets of $A = \\{1, \\dots, 80\\}$ with an even number of elements.",
+        "For every subset $S \\subseteq A$, its complement $A \\setminus S$ has size $80 - |S|$, which has the same parity as $|S|$.",
+        "This pairs up all $2^{80}$ subsets into pairs of the same parity; equivalently, $(1+1)^{80} = \\sum_k \\binom{80}{k}$ and $(1-1)^{80} = \\sum_k (-1)^k \\binom{80}{k}$ together show exactly half have even size.",
+        "So the number of even-sized subsets is $2^{80} / 2 = 2^{79}$."
+      ],
+      "calculator": "subset_count_size",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q35",
+      "number": 35,
+      "topic": [
+        "counting"
+      ],
+      "statement": "6 people A,B,C,D,E,F seated around a round table (rotating counts as a different arrangement), so 6! total arrangements.\\\\\nIn how many ways can they be seated such that A and B are not seated opposite?",
+      "options": [
+        "6! - 12$\\cdot$ 4!",
+        "6! - 5!",
+        "6! - 6$\\cdot$ 4!",
+        "6!/5",
+        "None of these"
+      ],
+      "correct_answer": "6! - 6$\\cdot$ 4!",
+      "solution": [
+        "Total arrangements: 6! = 720 (rotations count as different).",
+        "A and B opposite: 6 choices for A's seat, B fixed opposite, 4! for the rest = 144.",
+        "Not opposite: 720 - 144 = 576 = 6! - 6 $\\cdot$ 4!. 6! - 6$\\cdot$ 4!"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q36",
+      "number": 36,
+      "topic": [
+        "counting"
+      ],
+      "statement": "6 people A,B,C,D,E,F seated around a round table (rotating counts as a different arrangement), so 6! total arrangements.\\\\\nIn how many ways can they be seated such that A and B are not seated next to each other?",
+      "options": [
+        "6! - 12$\\cdot$ 4!",
+        "6! - 5!",
+        "6! - 6$\\cdot$ 4!",
+        "6!/5",
+        "None of these"
+      ],
+      "correct_answer": "6! - 12$\\cdot$ 4!",
+      "solution": [
+        "A and B adjacent: 6 seats for A, 2 adjacent for B, 4! for the rest = 288.",
+        "Not adjacent: 720 - 288 = 432 = 6! - 12 $\\cdot$ 4!. Matches $6! - 12\\cdot 4!$.",
+        "6! - 12$\\cdot$ 4!. 6! - 12$\\cdot$ 4!"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q37",
+      "number": 37,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): remainders R_2 = -2x^2 - 6x + 8, R_3 = 62x - 62, R_4 = 0.\\\\\nWhat is the greatest common divisor of N(x) and M(x)?",
+      "options": [
+        "None of these",
+        "-2x^2 - 6x + 8",
+        "62x - 62",
+        "0"
+      ],
+      "correct_answer": "62x - 62",
+      "solution": [
+        "The last nonzero remainder is R_3 = 62x - 62.",
+        "So gcd(N, M) = 62x - 62 up to a nonzero scalar.",
+        "62x - 62. 62x - 62"
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e23-q38",
+      "number": 38,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): remainders R_2 = -2x^2 - 6x + 8, R_3 = 62x - 62, R_4 = 0.\\\\\nHow many common roots do N(x) and M(x) have?",
+      "options": [
+        "2",
+        "0",
+        "1",
+        "None of these"
+      ],
+      "correct_answer": "1",
+      "solution": [
+        "The last nonzero remainder is R_3 = 62x - 62 = 62(x - 1).",
+        "Its only root is x = 1, so N and M have exactly one common root.",
+        "1. 1"
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    }
+  ]
+}

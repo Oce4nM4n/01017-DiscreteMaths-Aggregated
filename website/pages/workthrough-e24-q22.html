@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 22 (Q22).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 22 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 22</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 22</h1>
+    <p class="question-ref no-print">Guides Q22 — <a href="exam-e24.html#e24-q22">E24 · Q22</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e24-exam-question-22">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 22</h1>
+<p><strong>Question id:</strong> e24-q22 <strong>Topic:</strong> congruences <strong>Exam:</strong> 01017 Discrete Mathematics E24 Exam <strong>Worked solution in one line:</strong> {59 + 70k | k ∈ Z}</p>
+<h2 id="the-question">The question</h2>
+<p>System: <span class="math math-inline" role="math" aria-label="$x\equiv1\pmod2$">xequiv1 mod 2</span>, <span class="math math-inline" role="math" aria-label="$x\equiv4\pmod5$">xequiv4 mod 5</span>, <span class="math math-inline" role="math" aria-label="$x\equiv3\pmod7$">xequiv3 mod 7</span>.</p>
+<h3 id="options">Options</h3>
+<ul><li>{12 + 70k | k ∈ Z}</li><li>{8 + 70k | k ∈ Z}</li><li>{1 + 2k | k ∈ Z} ∪ {4 + 5k | k ∈ Z} ∪ {3 + 7k | k ∈ Z}</li><li>{70 + 12k | k ∈ Z}</li><li>{8 + 14k | k ∈ Z}</li><li>{59 + 70k | k ∈ Z} <strong>(correct)</strong></li><li>None of these</li></ul>
+<h2 id="strategy">Strategy</h2>
+<p>This is a congruences question. Convert between congruence and divisibility with <span class="math math-inline" role="math" aria-label="\(a \equiv b \pmod m \iff m \mid (a-b)\)">a ≡ b  mod m ⟺ m ∣ (a-b)</span>, decide invertibility with <span class="math math-inline" role="math" aria-label="\(\gcd(a,m)=1\)">gcd(a,m)=1</span>, find inverses via the extended Euclidean algorithm, and solve linear congruences using the solvability condition <span class="math math-inline" role="math" aria-label="\(d \mid b\)">d ∣ b</span>. The answer is {59 + 70k | k ∈ Z}.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>Moduli 2,5,7 coprime <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> unique mod 70.</li><li><span class="math math-inline" role="math" aria-label="$x\equiv1\pmod2$">xequiv1 mod 2</span> and <span class="math math-inline" role="math" aria-label="$x\equiv4\pmod5$">xequiv4 mod 5</span>: <span class="math math-inline" role="math" aria-label="$x=4+5k\Rightarrow4+5k\equiv1\pmod2\Rightarrow k\equiv1\pmod2\Rightarrow x\equiv9\pmod{10}$">x=4+5kRightarrow4+5kequiv1 mod 2⇒ kequiv1 mod 2⇒ xequiv9 mod 10</span>. Actually solve: numbers <span class="math math-inline" role="math" aria-label="$\equiv4\pmod5$">equiv4 mod 5</span>: 4,9,14,19,... odd one is 9 <span class="math math-inline" role="math" aria-label="$\Rightarrow x\equiv9\pmod{10}$">⇒ xequiv9 mod 10</span>.</li><li><span class="math math-inline" role="math" aria-label="$x\equiv9\pmod{10}$">xequiv9 mod 10</span> and <span class="math math-inline" role="math" aria-label="$x\equiv3\pmod7$">xequiv3 mod 7</span>: <span class="math math-inline" role="math" aria-label="$x=9+10k\Rightarrow9+10k\equiv3\pmod7\Rightarrow2+3k\equiv3\Rightarrow3k\equiv1\Rightarrow k\equiv5\pmod7\Rightarrow x\equiv9+50=59\pmod{70}$">x=9+10kRightarrow9+10kequiv3 mod 7Rightarrow2+3kequiv3Rightarrow3kequiv1⇒ kequiv5 mod 7⇒ xequiv9+50=59 mod 70</span>. Wait 3k≡1 mod7 → k≡5 (3<em>5=15≡1). x=9+10</em>5=59. Yes.</li><li>Solution <span class="math math-inline" role="math" aria-label="$\{59+70k\}$">{59+70k}</span>. Verified with discrete_tools.congruences_system_solver.</li><li>Final answer: {59 + 70k | k ∈ Z}</li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m \iff m \mid (a - b)$">a ≡ b  mod m ⟺ m ∣ (a - b)</span></li><li><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m \iff a \bmod m = b \bmod m$">a ≡ b  mod m ⟺ a  mod  m = b  mod  m</span></li><li><span class="math math-inline" role="math" aria-label="$ac \equiv bc \pmod m,\ \gcd(c, m) = 1 \Rightarrow a \equiv b \pmod m$">ac ≡ bc  mod m, gcd(c, m) = 1 ⇒ a ≡ b  mod m</span></li><li><span class="math math-inline" role="math" aria-label="$a^{-1} \pmod m$">a<sup>-1</sup>  mod m</span> exists <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = 1$">gcd(a, m) = 1</span></li><li><span class="math math-inline" role="math" aria-label="$sa + tm = 1 \Rightarrow a^{-1} \equiv s \pmod m$">sa + tm = 1 ⇒ a<sup>-1</sup> ≡ s  mod m</span></li><li><span class="math math-inline" role="math" aria-label="$ax \equiv b \pmod m$">ax ≡ b  mod m</span> solvable ⇔ <span class="math math-inline" role="math" aria-label="$d \mid b$">d ∣ b</span>, <span class="math math-inline" role="math" aria-label="$d = \gcd(a, m)$">d = gcd(a, m)</span></li><li><span class="math math-inline" role="math" aria-label="$a^{p-1} \equiv 1 \pmod p$">a<sup>p-1</sup> ≡ 1  mod p</span> for prime <span class="math math-inline" role="math" aria-label="$p$">p</span>, <span class="math math-inline" role="math" aria-label="$p \nmid a$">p ∤ a</span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Cancelling a factor from a congruence without checking it is coprime to the modulus.</li><li>Assuming an inverse exists when <span class="math math-inline" role="math" aria-label="\(\gcd(a, m) \ne 1\)">gcd(a, m) ≠ 1</span>.</li><li>Forgetting that a linear congruence <span class="math math-inline" role="math" aria-label="\(ax \equiv b \pmod m\)">ax ≡ b  mod m</span> has solutions only when <span class="math math-inline" role="math" aria-label="\(\gcd(a,m) \mid b\)">gcd(a,m) ∣ b</span>.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-congruences.html">Congruences</a></li><li>Cheatsheet: <a href="cheatsheet-congruences.html">Congruences</a></li><li>Calculator: congruences_system_solver</li><li>Question on the site: 01017 Discrete Mathematics E24 Exam, question 22</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

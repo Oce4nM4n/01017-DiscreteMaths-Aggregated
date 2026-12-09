@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 6 (Q6).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 6 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 6</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 6</h1>
+    <p class="question-ref no-print">Guides Q6 — <a href="exam-e20.html#e20-q6">E20 · Q6</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e20-exam-question-6">Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 6</h1>
+<p><strong>Question id:</strong> e20-q6 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics E20 Exam <strong>Worked solution in one line:</strong> Ja</p>
+<h2 id="the-question">The question</h2>
+<p>(Dette delspørgsmål omhandler den med bogstavet <strong>F</strong> mærkede regel: en <span class="math math-inline" role="math" aria-label="$\forall F$">∀ F</span>-anvendelse på linje 9 med <span class="math math-inline" role="math" aria-label="$y = c_1$">y = c<sub>1</sub></span>.) (20%) Betragt følgende tableau:</p>
+<pre><code>1   $\forall x$ $\forall y$ (P(x, y) $\to$ Q(y, x)) : $\top$
+2   $\exists x$ $\exists y$ (P(x, y) $\leftrightarrow$ P(y, x)) : $\bot$
+3   $\forall y$ (P(c_0, y) $\leftrightarrow$ P(y, c_0)) : $\bot$
+4   P(c_0, c_1) $\leftrightarrow$ P(c_1, c_0) : $\bot$
+Alle regler og markeringer af grene er angivet med et bogstav i en cirkel. For hver regel og markering, afgør om den er korrekt udført.</code></pre>
+<h2 id="strategy">Strategy</h2>
+<p>This is a propositional/predicate-logic question. Recognise it by the connectives (<span class="math math-inline" role="math" aria-label="\(\land, \lor, \to, \leftrightarrow, \neg\)">∧, ∨, →, ↔, ¬</span>) and quantifiers (<span class="math math-inline" role="math" aria-label="\(\forall, \exists\)">∀, ∃</span>). Reach for the implication rewrite <span class="math math-inline" role="math" aria-label="\(p \to q \equiv \neg p \lor q\)">p → q ≡ ¬ p ∨ q</span>, De Morgan&#x27;s laws and the quantifier-negation rules, then simplify until the answer is Ja.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>The marked rule F applies <span class="math math-inline" role="math" aria-label="$\forall F$">∀ F</span> to line 9, <span class="math math-inline" role="math" aria-label="$\forall y$">∀ y</span> (P(c_0,y) <span class="math math-inline" role="math" aria-label="$\to$">→</span> Q(y,c_0)) : <span class="math math-inline" role="math" aria-label="$\top$">⊤</span>, instantiating y with c_1 to obtain line 11.</li><li>Substituting y := c_1 gives P(c_0,c_1) <span class="math math-inline" role="math" aria-label="$\to$">→</span> Q(c_1,c_0) : <span class="math math-inline" role="math" aria-label="$\top$">⊤</span>.</li><li>This is exactly line 11, so the <span class="math math-inline" role="math" aria-label="$\forall F$">∀ F</span> application is correct. Ja</li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q$">p → q ≡ ¬ p ∨ q</span></li><li><span class="math math-inline" role="math" aria-label="$\neg(p \to q) \equiv p \land \neg q$">¬(p → q) ≡ p ∧ ¬ q</span></li><li><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg q \to \neg p$">p → q ≡ ¬ q → ¬ p</span></li><li><span class="math math-inline" role="math" aria-label="$p \leftrightarrow q \equiv (p \to q) \land (q \to p)$">p ↔ q ≡ (p → q) ∧ (q → p)</span></li><li><span class="math math-inline" role="math" aria-label="$\neg(p \land q) \equiv \neg p \lor \neg q$">¬(p ∧ q) ≡ ¬ p ∨ ¬ q</span></li><li><span class="math math-inline" role="math" aria-label="$\neg(p \lor q) \equiv \neg p \land \neg q$">¬(p ∨ q) ≡ ¬ p ∧ ¬ q</span></li><li><span class="math math-inline" role="math" aria-label="$\neg \forall x\, P(x) \equiv \exists x\, \neg P(x)$">¬ ∀ x  P(x) ≡ ∃ x  ¬ P(x)</span></li><li><span class="math math-inline" role="math" aria-label="$\neg \exists x\, P(x) \equiv \forall x\, \neg P(x)$">¬ ∃ x  P(x) ≡ ∀ x  ¬ P(x)</span></li><li><span class="math math-inline" role="math" aria-label="$p,\ p \to q\ \Rightarrow q$">p, p → q ⇒ q</span></li><li><span class="math math-inline" role="math" aria-label="$p \to q,\ \neg q\ \Rightarrow \neg p$">p → q, ¬ q ⇒ ¬ p</span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Reading <span class="math math-inline" role="math" aria-label="\(p \to q\)">p → q</span> as &quot;<span class="math math-inline" role="math" aria-label="\(p\)">p</span> and <span class="math math-inline" role="math" aria-label="\(q\)">q</span>.&quot; The conditional is false only for <span class="math math-inline" role="math" aria-label="\(T \to F\)">T → F</span>.</li><li>Treating ordinary &quot;or&quot; as exclusive-or. Unless the text says &quot;but not both,&quot; use inclusive-or.</li><li>Confusing the converse/inverse with the contrapositive. Only a statement and its contrapositive are always equivalent.</li><li>Negating &quot;for every&quot; as &quot;for every ... not.&quot; The correct negation begins with &quot;there exists.&quot;</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Question on the site: 01017 Discrete Mathematics E20 Exam, question 6</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

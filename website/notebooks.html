@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Executable Jupyter notebooks for 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Notebooks · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="notebooks-page" data-root-prefix="">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="index.html">Home</a></li><li><a href="exams.html">Exams</a></li><li><a href="topics.html">Topics</a></li><li><a href="guides.html">Guides</a></li><li><a href="simulations.html">Simulations</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="solvers.html">Interactive solvers</a></li><li><a href="cheatsheets.html">Cheatsheets</a></li><li><a href="workthroughs.html">Workthroughs</a></li><li><a href="notebooks.html" aria-current="page">Notebooks</a></li><li><a href="pages/key-points.html">Key points</a></li><li><a href="pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="pages/curriculum-map.html">Curriculum map</a></li><li><a href="pages/problem-types.html">Problem types</a></li><li><a href="pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<header class="page-header">
+  <p class="eyebrow">Hands-on practice</p>
+  <h1>Jupyter notebooks</h1>
+  <p class="lede">Use the notebooks for executable examples, self-checks, and deeper practice.
+  They are designed to run locally and complement the browser-based study pages.</p>
+</header>
+<section class="notebook-instructions">
+  <h2>Run locally</h2>
+  <ol>
+    <li>Create or activate a Python environment with <code>sympy</code>, <code>jupyter</code>,
+    and the other dependencies in <code>pyproject.toml</code>.</li>
+    <li>From the repository root, start Jupyter:
+      <pre><code>uv run jupyter lab</code></pre>
+    </li>
+    <li>Run the notebook cells from top to bottom and compare each result with the worked
+    exam solution on this site.</li>
+  </ol>
+</section>
+<section class="index-grid" aria-label="Available notebooks"><article class="index-card notebook-card"><h2>01017 binomial and combinatorics</h2><p>This notebook walks through the binomial and combinatorics calculators in src/discrete tools.py : the binomial coefficient, Pascal&#x27;s rule, the hockey-stick and Vandermonde identities, choosing versus arranging, permut…</p><p><a href="../notebooks/01017_binomial_and_combinatorics.ipynb">01017_binomial_and_combinatorics.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>01017 cheatsheet</h2><p>One table per controlled topic. Each snippet is a complete expression to paste into a Python cell after running the setup cell below.</p><p><a href="../notebooks/01017_cheatsheet.ipynb">01017_cheatsheet.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>01017 exam prep</h2><p>This notebook is a complete, executable study companion for DTU course 01017 Discrete Mathematics . It covers the fourteen course topics in the order used by the shared content schema, demonstrates every public calcul…</p><p><a href="../notebooks/01017_exam_prep.ipynb">01017_exam_prep.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>01017 exam solutions</h2><p>This notebook contains every extracted exam question in exam order. Each question is followed by executable Python that computes the relevant answer and then by the structured worked reasoning. The cells are offline a…</p><p><a href="../notebooks/01017_exam_solutions.ipynb">01017_exam_solutions.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>01071 seed notebook</h2><p>Reference formulas and calculator reminders for the course.</p><p><a href="../notebooks/01071_seed_notebook.ipynb">01071_seed_notebook.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>binomial theorem</h2><p>(x + y)^n = {k=0}^{n} {n}{k} x^{n-k} y^k , Pascal&#x27;s triangle, and extracting coefficients of specific terms.</p><p><a href="../notebooks/binomial_theorem.ipynb">binomial_theorem.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>congruences</h2><p>Modular arithmetic: linear congruences ax c m , modular inverses, the Chinese Remainder Theorem (coprime and general moduli), Fermat&#x27;s little theorem, Euler&#x27;s theorem, and fast modular exponentiation.</p><p><a href="../notebooks/congruences.ipynb">congruences.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>counting</h2><p>Permutations, combinations, derangements, the pigeonhole principle, circular permutations, multinomial coefficients, and stars &amp; bars.</p><p><a href="../notebooks/counting.ipynb">counting.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>graph theory</h2><p>Degree sequences, the handshake lemma, complete graphs K n , cycle graphs C n , complement graphs, connectivity, and Eulerian circuits/trails.</p><p><a href="../notebooks/graph_theory.ipynb">graph_theory.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>inclusion exclusion</h2><p>Counting the size of a union of sets, surjective (onto) functions, and derangements, all via the inclusion-exclusion principle:</p><p><a href="../notebooks/inclusion_exclusion.ipynb">inclusion_exclusion.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>induction recursion</h2><p>Mathematical induction, recursive definitions, recurrence relations, and numeric verification of identities (a check that supports, but does not replace, the proof).</p><p><a href="../notebooks/induction_recursion.ipynb">induction_recursion.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>logic proofs</h2><p>Propositions, logical connectives, truth tables, tautologies, logical equivalence, and the validity of arguments. Every calculator cell below has a clearly labeled INPUTS section — edit the values and re-run.</p><p><a href="../notebooks/logic_proofs.ipynb">logic_proofs.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>number theory</h2><p>Divisibility, primes, greatest common divisor, least common multiple, Bézout&#x27;s identity, the extended Euclidean algorithm, and Euler&#x27;s totient function.</p><p><a href="../notebooks/number_theory.ipynb">number_theory.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>polynomials</h2><p>Polynomial division ( f = q g + r over Q ), roots with multiplicities, the remainder and factor theorems, and Lagrange interpolation.</p><p><a href="../notebooks/polynomials.ipynb">polynomials.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>relations</h2><p>Binary relations on a set: relation matrix, properties (reflexive, symmetric, transitive, antisymmetric), equivalence relations and partial orders, closures, equivalence classes, and Hasse (covering) edges.</p><p><a href="../notebooks/relations.ipynb">relations.ipynb</a> → open locally</p></article><article class="index-card notebook-card"><h2>sets functions</h2><p>Sets, set operations, power sets, Cartesian products, functions (well-definedness, injectivity, surjectivity), images and preimages, and composition.</p><p><a href="../notebooks/sets_functions.ipynb">sets_functions.ipynb</a> → open locally</p></article></section>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="exams.html">Exam archive</a>
+      <a href="topics.html">Topic guides</a>
+      <a href="calculators.html">Calculators</a>
+      <a href="notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="assets/js/search-index.js"></script>
+  <script src="assets/js/site.js"></script>
+  
+</body>
+</html>

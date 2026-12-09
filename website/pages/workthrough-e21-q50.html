@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E21 Exam - question 50 (Q50).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E21 Exam - question 50 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E21 Exam - question 50</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E21 Exam - question 50</h1>
+    <p class="question-ref no-print">Guides Q50 — <a href="exam-e21.html#e21-q50">E21 · Q50</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e21-exam-question-50">Guided workthrough: 01017 Discrete Mathematics E21 Exam - question 50</h1>
+<p><strong>Question id:</strong> e21-q50 <strong>Topic:</strong> polynomials <strong>Exam:</strong> 01017 Discrete Mathematics E21 Exam <strong>Worked solution in one line:</strong> 1</p>
+<h2 id="the-question">The question</h2>
+<p>(Page 14-15) Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): R_2 = -2x^2 - 6x + 8, R_3 = 62x - 62, R_4 = 0. common roots of M and N</p>
+<h3 id="options">Options</h3>
+<ul><li>0</li><li>1 <strong>(correct)</strong></li><li>2</li><li>3</li><li>4</li></ul>
+<h2 id="strategy">Strategy</h2>
+<p>This is a polynomials question. Use polynomial division <span class="math math-inline" role="math" aria-label="\(N = QM + R,\ \deg R &lt; \deg M\)">N = QM + R, ° R &lt; ° M</span>, the root-factor theorem <span class="math math-inline" role="math" aria-label="\(x - x_0 \mid P(x) \iff P(x_0) = 0\)">x - x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>) = 0</span>, and degree multiplication <span class="math math-inline" role="math" aria-label="\(\deg(PQ) = \deg P + \deg Q\)">°(PQ) = ° P + ° Q</span>. The answer is 1.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>The last nonzero remainder is R_3 = 62x - 62, which is the gcd up to a nonzero scalar.</li><li>62x - 62 = 62(x - 1), so the monic gcd is x - 1 with the single root x = 1.</li><li>Hence N and M have exactly 1 common root. 1</li></ol>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$P(x) = a_n x^n + \cdots + a_0,\ \deg P = n$">P(x) = a<sub>n</sub> x<sup>n</sup> + ⋯ + a<sub>0</sub>, ° P = n</span></li><li><span class="math math-inline" role="math" aria-label="$[x^k] P(x)$">[x<sup>k</sup>] P(x)</span></li><li><span class="math math-inline" role="math" aria-label="$N = QM + R,\ \deg R &lt; \deg M$">N = QM + R, ° R &lt; ° M</span></li><li><span class="math math-inline" role="math" aria-label="$x - x_0 \mid P(x) \iff P(x_0) = 0$">x - x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>) = 0</span></li><li><span class="math math-inline" role="math" aria-label="$\deg(PQ) = \deg P + \deg Q$">°(PQ) = ° P + ° Q</span> for nonzero <span class="math math-inline" role="math" aria-label="$P, Q$">P, Q</span></li><li><span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> a reduced rational root <span class="math math-inline" role="math" aria-label="$\implies$">⇒</span> <span class="math math-inline" role="math" aria-label="$a \mid c_0$">a ∣ c<sub>0</sub></span>, <span class="math math-inline" role="math" aria-label="$b \mid c_n$">b ∣ c<sub>n</sub></span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Using <span class="math math-inline" role="math" aria-label="\(\deg 0 = -1\)">° 0 = -1</span> inconsistently; the zero polynomial has degree <span class="math math-inline" role="math" aria-label="\(-1\)">-1</span>.</li><li>Forgetting the rational-root theorem requires the fraction to be in lowest terms.</li><li>Confusing a root over the integers with a root over a finite field.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-polynomials.html">Polynomials</a></li><li>Cheatsheet: <a href="cheatsheet-polynomials.html">Polynomials</a></li><li>Calculator: polynomial_gcd</li><li>Question on the site: 01017 Discrete Mathematics E21 Exam, question 50</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

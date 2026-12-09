@@ -1,0 +1,187 @@
+{
+  "exam_id": "sample2011",
+  "title": "01017 Discrete Mathematics Sample Exam 1",
+  "term": "December 2011",
+  "source": "Sample Exam 1 for Discrete Mathematics (Course 01017) - Dec 2011.pdf",
+  "answer_key_note": "Free-response sample exam with official solutions (\"LØSNINGER\").",
+  "questions": [
+    {
+      "id": "sample2011-q1",
+      "number": 1,
+      "topic": [
+        "counting"
+      ],
+      "statement": "1. Skriv 1/(1 − 4x^2) på formen A/(1 − 2x) + B/(1 + 2x) for visse tal A og B.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "A = 1/2, B = 1/2",
+      "solution": [
+        "1 - 4x^2 = (1 - 2x)(1 + 2x). Set 1/((1-2x)(1+2x)) = A/(1-2x) + B/(1+2x).",
+        "Multiplying: 1 = A(1+2x) + B(1-2x). x = 1/2 gives A = 1/2; x = -1/2 gives B = 1/2.",
+        "A = 1/2, B = 1/2. $A = 1/2, B = 1/2$"
+      ],
+      "calculator": null,
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "sample2011-q2",
+      "number": 2,
+      "topic": [
+        "counting"
+      ],
+      "statement": "2. Bestem en talfølge a0, a1, a2, ... således at $1/(1-4x^2) = \\sum_{i=0}^{\\infty} a_i x^i$.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "$a_i = \\frac{1}{2}(2^i + (-2)^i)$",
+      "solution": [
+        "From part 1: 1/(1-4x^2) = 1/2 * 1/(1-2x) + 1/2 * 1/(1+2x).",
+        "Using $1/(1-2x) = \\sum 2^i x^i$ and $1/(1+2x) = \\sum (-2x)^i$.",
+        "So $a_i = \\frac{1}{2}(2^i + (-2)^i)$."
+      ],
+      "calculator": null,
+      "tags": [
+        "counting"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sample2011-q3",
+      "number": 3,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "1. Udfør Euklids udvidede algoritme på tallene 110 og 38. Find sfd(110, 38) og tal r og s så sfd(110, 38) = r $\\cdot$ 110 + s $\\cdot$ 38.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "sfd(110, 38) = 2, r = 9, s = -26",
+      "solution": [
+        "Euclid: 110 = 2 $\\cdot$ 38 + 34, 38 = 1 $\\cdot$ 34 + 4, 34 = 8 $\\cdot$ 4 + 2, so gcd(110, 38) = 2.",
+        "Back-substitution: 2 = 34 - 8 $\\cdot$ 4 = ... = 9 $\\cdot$ 110 - 26 $\\cdot$ 38.",
+        "sfd(110, 38) = 2, r = 9, s = -26. sfd(110, 38) = 2, r = 9, s = -26"
+      ],
+      "calculator": "extended_euclidean_table",
+      "tags": [
+        "number-theory",
+        "euclid",
+        "gcd"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sample2011-q4",
+      "number": 4,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "2. Findes der heltal r og s så 1 = r $\\cdot$ 110 + s $\\cdot$ 38?",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Nej",
+      "solution": [
+        "Any integer combination $r\\cdot110 + s\\cdot38$ is a multiple of gcd(110, 38) = 2.",
+        "Since 1 is not divisible by 2, no such integers r, s exist.",
+        "Equivalently, $r\\cdot110 + s\\cdot38 = 2(r\\cdot55 + s\\cdot19)$ is always even, while 1 is odd.",
+        "Final answer: Nej"
+      ],
+      "calculator": null,
+      "tags": [
+        "number-theory"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "sample2011-q5",
+      "number": 5,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Formalisér slutningen i udsagnslogik og afgør om den er logisk korrekt:\n\nHvis Peter studerer hårdt og er klog vil han gå på universitetet.\nHvis Peter ikke studerer hårdt vil han ikke få et godt job.\nHvis Peter er klog, så vil han gå på universitetet eller han vil ikke få et godt job.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Gyldig (konklusionen er en logisk konsekvens af præmisserne).",
+      "solution": [
+        "Symbols: s = Peter studies hard, k = Peter is clever, u = Peter goes to university, j = Peter gets a good job.",
+        "Premises: s $\\land$ k $\\to$ u, and $\\lnot$ s $\\to$ $\\lnot$ j.",
+        "Conclusion: k $\\to$ u $\\lor$ $\\lnot$ j.",
+        "Assume premises true and conclusion false: k $\\to$ u $\\lor$ $\\lnot$ j false means k=T, u=F, j=T.",
+        "Then s $\\land$ k $\\to$ u with k=T, u=F forces s=F.",
+        "So $\\lnot$ s = T.",
+        "But $\\lnot$ s $\\to$ $\\lnot$ j with $\\lnot$ s=T forces $\\lnot$ j=T, i.e. j=F — contradicting j=T.",
+        "So premises cannot be true while conclusion false; the argument is valid.",
+        "Final answer: Gyldig (konklusionen er en logisk konsekvens af præmisserne)."
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sample2011-q6",
+      "number": 6,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "1. Oversæt $\\forall x$ $\\exists y$ (x $\\cdot$ y > 0 $\\to$ x < 0) til naturligt sprog og afgør hvorvidt den er sand i fortolkningen R.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Sand / True.",
+      "solution": [
+        "Translation: \"For every real x there exists a real y such that if x$\\cdot$ y > 0 then x < 0.\"\nChoose y = 0 for any x; then x$\\cdot$ y > 0 is false, so the implication x$\\cdot$ y > 0 $\\to$ x < 0 is true (vacuously).",
+        "Hence the statement is true.",
+        "Final answer: Sand / True."
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "sample2011-q7",
+      "number": 7,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "2. Oversæt \"π er ikke et rationelt tal\" til en formel i prædikatlogik.",
+      "parts": null,
+      "options": [],
+      "correct_answer": "$\\lnot \\exists x \\exists y (I(x) \\land I(y) \\land x \\neq 0 \\land \\pi \\cdot x = y)$",
+      "solution": [
+        "A rational number is m/n for integers m, n with n $\\neq$ 0. \"$\\pi$ is not rational\" means there are no integers x, y with x $\\neq$ 0 such that $\\pi$ $\\cdot$ x = y (i.e. $\\pi$ = y/x).",
+        "I(x) means x is an integer.",
+        "So the formula is $\\lnot$ $\\exists x$ $\\exists y$ (I(x) $\\land$ I(y) $\\land$ x $\\neq$ 0 $\\land$ $\\pi$ $\\cdot$ x = y)."
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "sample2011-q8",
+      "number": 8,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "Brug tableau-metoden til at vise at $\\forall x$ $\\forall y$ P(x, y) $\\equiv$ $\\forall y$ $\\forall x$ P(x, y).",
+      "parts": null,
+      "options": [],
+      "correct_answer": "Gyldig (den logiske ækvivalens holder).",
+      "solution": [
+        "Equivalence reduces to validity of $\\forall x$ $\\forall y$ P(x, y) $\\leftrightarrow$ $\\forall y$ $\\forall x$ P(x, y).",
+        "Tableau with root ... : F closes on both branches (as shown in the official solution), so the formula is valid and the equivalence holds.",
+        "Final answer: Gyldig (den logiske ækvivalens holder)."
+      ],
+      "calculator": null,
+      "tags": [
+        "logic-and-proofs",
+        "tableau"
+      ],
+      "difficulty": "medium"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browser-based discrete mathematics solvers for DTU course 01017: combinatorics, modular arithmetic, graphs, logic, induction, and polynomials.">
+  <meta name="color-scheme" content="dark light">
+  <title>Interactive solvers · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="calculators-page" data-root-prefix="">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="index.html">Home</a></li><li><a href="exams.html">Exams</a></li><li><a href="topics.html">Topics</a></li><li><a href="guides.html">Guides</a></li><li><a href="simulations.html">Simulations</a></li><li><a href="calculators.html">Calculators</a></li><li><a href="solvers.html" aria-current="page">Interactive solvers</a></li><li><a href="cheatsheets.html">Cheatsheets</a></li><li><a href="workthroughs.html">Workthroughs</a></li><li><a href="notebooks.html">Notebooks</a></li><li><a href="pages/key-points.html">Key points</a></li><li><a href="pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="pages/curriculum-map.html">Curriculum map</a></li><li><a href="pages/problem-types.html">Problem types</a></li><li><a href="pages/notes.html">Notes</a></li><li><a href="https://github.com/SFSteffensen/Discrete-Math-DTU-tools" target="_blank" rel="noopener noreferrer">GitHub</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<header class="page-header">
+  <p class="eyebrow">Interactive calculators</p>
+  <h1>Discrete Mathematics solvers</h1>
+  <p class="lede">All solvers run offline in your browser — no network, no build step, no CDN.
+  Each one mirrors a function in <code>src/discrete_tools.py</code>, and the Python equivalent is
+  shown under every result so you can cross-check against the course library.</p>
+  <p class="notice"><strong>Tip:</strong> these are for checking your own working. If you can
+  reproduce the result by hand, you will have learnt the method rather than the answer.</p>
+</header>
+<div id="calculators-root"></div>
+<section class="calculator-category source-inventory">
+  <h2>Prefer Python?</h2>
+  <p>The same operations are available as importable helpers in <code>src/discrete_tools.py</code>.
+  The <a href="calculators.html">calculator reference</a> lists every public function with its
+  signature, docstring, and a worked example. The
+  <a href="notebooks.html">notebooks</a> show the same helpers used in longer worked solutions.</p>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="exams.html">Exam archive</a>
+      <a href="topics.html">Topic guides</a>
+      <a href="calculators.html">Calculators</a>
+      <a href="notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="assets/js/search-index.js"></script>
+  <script src="assets/js/site.js"></script>
+    <script src="assets/js/calculators.js"></script>
+</body>
+</html>

@@ -1,0 +1,1174 @@
+{
+  "exam_id": "e21",
+  "title": "01017 Discrete Mathematics E21 Exam",
+  "term": "Autumn 2021",
+  "source": "Exams/E21 Discrete Mathematics Exam 21 Solutions and Scoring Guide.pdf",
+  "answer_key_note": "One correct answer per question; no negative marking.",
+  "questions": [
+    {
+      "id": "e21-q1",
+      "number": 1,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 1) For each of the following statements, state whether it is true or false.\\\\\nLet A1, A2 and B be formulas in propositional logic. Then B is a logical consequence of A1 and A2, if and only if A1$\\land$ A2$\\rightarrow$ B is valid.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "solution": [
+        "B is a logical consequence of A1, A2 exactly when every model of A1 $\\land$ A2 is a model of B.",
+        "That means A1 $\\land$ A2 $\\to$ B is true in every model, i.e. valid.",
+        "So the stated iff holds. True"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q2",
+      "number": 2,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 1) For each of the following statements, state whether it is true or false.\\\\\nLet A and B be formulas in propositional logic. Suppose we make a tableau with A $\\leftrightarrow$ B : F as a root formula, and after correctly applying the decomposition rules we obtain an open and saturated branch. Then it is the case that A $\\equiv$ B.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "solution": [
+        "An open saturated branch with root A $\\leftrightarrow$ B : F means A $\\leftrightarrow$ B is satisfiable (false in some model).",
+        "Hence A and B differ in truth value in that model, so they are not equivalent.",
+        "Therefore the claim is false. False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q3",
+      "number": 3,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 1) For each of the following statements, state whether it is true or false.\\\\\nThe expression $\\forall x$ $\\exists y$(P(P(x, y), f(x, y))) is a syntactically correct formula in predicate logic when P is a binary predicate symbol and f a binary function symbol.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "solution": [
+        "In predicate logic, the arguments of a predicate symbol must be terms.",
+        "But P(x, y) is a formula, not a term, so P(P(x, y), f(x, y)) is ill-formed.",
+        "Therefore the expression is not syntactically correct. False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q4",
+      "number": 4,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 1) For each of the following statements, state whether it is true or false.\\\\\nThe equality A $\\cap$ B = A - (A - B) holds if and only if p $\\land$ q $\\leftrightarrow$ p $\\land$ (p $\\rightarrow$ q) is a valid formula.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "solution": [
+        "A $\\cap$ B = {x : x in A and x in B}, and A - (A - B) = {x in A : x in B} = A $\\cap$ B, so the equality always holds.",
+        "p $\\land$ (p $\\to$ q) $\\equiv$ p $\\land$ ($\\neg$ p $\\lor$ q) $\\equiv$ p $\\land$ q, so p $\\land$ q $\\leftrightarrow$ p $\\land$ (p $\\to$ q) is valid.",
+        "Both sides are always true, so the iff holds. True"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q5",
+      "number": 5,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 1) For each of the following statements, state whether it is true or false.\\\\\nConsider an interpretation in which H(x) denotes \"x is human\" and E(x, y) denotes \"x loves y\". In this interpretation we can formalize \"No human loves all humans\" as $\\forall x$(H(x)$\\rightarrow$ $\\neg$ $\\exists y$(H(y)$\\land$ E(x, y))).",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "solution": [
+        "\"No human loves all humans\" = $\\neg$ $\\exists x$ (H(x) $\\land$ $\\forall y$ (H(y) $\\to$ E(x, y))) $\\equiv$ $\\forall x$ (H(x) $\\to$ $\\exists y$ (H(y) $\\land$ $\\neg$ E(x, y))).",
+        "The given formula $\\forall x$ (H(x) $\\to$ $\\neg$ $\\exists y$ (H(y) $\\land$ E(x, y))) means \"no human loves any human at all\".",
+        "That is stronger than the sentence, so the formalization is incorrect. False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q6",
+      "number": 6,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 2) Consider the interpretation F given by dom(F) = all people, P^F = {x $\\mid$ x is enrolled in 01019}, Q^F = {x $\\mid$ x is studying at DTU}. We want to find correct formalizations of \"Everyone who is enrolled in course 01019 is studying at DTU\". Which of the following formulas are correct formalizations of the sentence?\\\\\n$\\forall x$ ($\\neg$ P(x)$\\lor$ Q(x))",
+      "options": [
+        "Correct formalization",
+        "Incorrect formalization"
+      ],
+      "correct_answer": "Correct formalization",
+      "solution": [
+        "The sentence is formalized as $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "By implication equivalence, P(x) $\\to$ Q(x) $\\equiv$ $\\neg$ P(x) $\\lor$ Q(x).",
+        "So $\\forall x$ ($\\neg$ P(x) $\\lor$ Q(x)) is a correct formalization. Correct formalization"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q7",
+      "number": 7,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 2) Consider the interpretation F given by dom(F) = all people, P^F = {x $\\mid$ x is enrolled in 01019}, Q^F = {x $\\mid$ x is studying at DTU}. We want to find correct formalizations of \"Everyone who is enrolled in course 01019 is studying at DTU\". Which of the following formulas are correct formalizations of the sentence?\\\\\n$\\forall x$ P(x)$\\rightarrow$ $\\forall x$ Q(x)",
+      "options": [
+        "Correct formalization",
+        "Incorrect formalization"
+      ],
+      "correct_answer": "Incorrect formalization",
+      "solution": [
+        "The sentence is $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "The formula $\\forall x$ P(x) $\\to$ $\\forall x$ Q(x) says \"if everyone is enrolled then everyone studies at DTU\".",
+        "That is a different, weaker statement. Incorrect formalization"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q8",
+      "number": 8,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 2) Consider the interpretation F given by dom(F) = all people, P^F = {x $\\mid$ x is enrolled in 01019}, Q^F = {x $\\mid$ x is studying at DTU}. We want to find correct formalizations of \"Everyone who is enrolled in course 01019 is studying at DTU\". Which of the following formulas are correct formalizations of the sentence?\\\\\n$\\forall x$ $\\forall y$ (P(x)$\\rightarrow$ Q(x))",
+      "options": [
+        "Correct formalization",
+        "Incorrect formalization"
+      ],
+      "correct_answer": "Correct formalization",
+      "solution": [
+        "The sentence is $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "$\\forall x$ $\\forall y$ (P(x) $\\to$ Q(x)) is equivalent to $\\forall x$ (P(x) $\\to$ Q(x)) because y is not free in the scope.",
+        "So it is a correct formalization. Correct formalization"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q9",
+      "number": 9,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 2) Consider the interpretation F given by dom(F) = all people, P^F = {x $\\mid$ x is enrolled in 01019}, Q^F = {x $\\mid$ x is studying at DTU}. We want to find correct formalizations of \"Everyone who is enrolled in course 01019 is studying at DTU\". Which of the following formulas are correct formalizations of the sentence?\\\\\n$\\forall x$ $\\forall y$ (P(x)$\\rightarrow$ Q(y))",
+      "options": [
+        "Correct formalization",
+        "Incorrect formalization"
+      ],
+      "correct_answer": "Incorrect formalization",
+      "solution": [
+        "The sentence requires P(x) $\\to$ Q(x) to hold for the same person x.",
+        "$\\forall x$ $\\forall y$ (P(x) $\\to$ Q(y)) links the enrollment of x to the studying of y, which may be a different person.",
+        "It does not formalize the sentence. Incorrect formalization"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q10",
+      "number": 10,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 2) Consider the interpretation F given by dom(F) = all people, P^F = {x $\\mid$ x is enrolled in 01019}, Q^F = {x $\\mid$ x is studying at DTU}. We want to find correct formalizations of \"Everyone who is enrolled in course 01019 is studying at DTU\". Which of the following formulas are correct formalizations of the sentence?\\\\\n$\\neg$ $\\exists x$ (P(x)$\\land$ Q(x))",
+      "options": [
+        "Correct formalization",
+        "Incorrect formalization"
+      ],
+      "correct_answer": "Incorrect formalization",
+      "solution": [
+        "The sentence is $\\forall x$ (P(x) $\\to$ Q(x)).",
+        "$\\neg$ $\\exists x$ (P(x) $\\land$ Q(x)) says nobody is both enrolled and studying at DTU.",
+        "That is not equivalent to the sentence. Incorrect formalization"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q11",
+      "number": 11,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 3) If the sentences below are put in the correct order, they will constitute a linguistic proof of (B - A)$\\cap$ C $\\subseteq$ B $\\cap$ (C - A). For each sentence, indicate which number it should be in the order of the proof.\\\\\nLet x $\\in$ (B - A)$\\cap$ C be chosen arbitrarily.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "1",
+      "solution": [
+        "A proof of the inclusion starts by taking an arbitrary element of the left-hand side.",
+        "The sentence \"Let x in (B - A) $\\cap$ C be chosen arbitrarily\" does exactly that.",
+        "So it is the first sentence. 1"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q12",
+      "number": 12,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 3) If the sentences below are put in the correct order, they will constitute a linguistic proof of (B - A)$\\cap$ C $\\subseteq$ B $\\cap$ (C - A). For each sentence, indicate which number it should be in the order of the proof.\\\\\nThus x $\\in$ B - A and x $\\in$ C hold.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "2",
+      "solution": [
+        "After letting x in (B - A) $\\cap$ C, the definition must be unfolded: x in B - A and x in C.",
+        "The sentence \"Thus x in B - A and x in C hold\" performs this unfolding.",
+        "So it is the second sentence. 2"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q13",
+      "number": 13,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 3) If the sentences below are put in the correct order, they will constitute a linguistic proof of (B - A)$\\cap$ C $\\subseteq$ B $\\cap$ (C - A). For each sentence, indicate which number it should be in the order of the proof.\\\\\nThis implies that x $\\in$ B og x $\\notin$ A.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "3",
+      "solution": [
+        "From x in B - A we get x in B and x notin A by definition of set difference.",
+        "The sentence \"This implies that x in B og x notin A\" states precisely this.",
+        "So it is the third sentence. 3"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q14",
+      "number": 14,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 3) If the sentences below are put in the correct order, they will constitute a linguistic proof of (B - A)$\\cap$ C $\\subseteq$ B $\\cap$ (C - A). For each sentence, indicate which number it should be in the order of the proof.\\\\\nSo we obtain x $\\in$ C - A.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "4",
+      "solution": [
+        "Having x in C and x notin A gives x in C - A by definition of set difference.",
+        "The sentence \"So we obtain x in C - A\" draws this conclusion.",
+        "So it is the fourth sentence. 4"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q15",
+      "number": 15,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 3) If the sentences below are put in the correct order, they will constitute a linguistic proof of (B - A)$\\cap$ C $\\subseteq$ B $\\cap$ (C - A). For each sentence, indicate which number it should be in the order of the proof.\\\\\nThus x $\\in$ B $\\cap$ (C - A).",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "5",
+      "solution": [
+        "From x in B and x in C - A we conclude x in B $\\cap$ (C - A).",
+        "Since x was arbitrary this proves the inclusion (B - A) $\\cap$ C $\\subseteq$ B $\\cap$ (C - A).",
+        "So it is the fifth sentence. 5"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q16",
+      "number": 16,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 3) If the sentences below are put in the correct order, they will constitute a linguistic proof of (B - A)$\\cap$ C $\\subseteq$ B $\\cap$ (C - A). For each sentence, indicate which number it should be in the order of the proof.\\\\\nSince x $\\in$ (B - A)$\\cap$ C was chosen arbitrarily, this shows that the quantity on the left side of the inclusion sign is a subset of the quantity on the right side.",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "correct_answer": "6",
+      "solution": [
+        "Since the element x in (B - A) $\\cap$ C was chosen arbitrarily, the inclusion holds for all such elements.",
+        "The sentence \"Since x in (B - A) $\\cap$ C was chosen arbitrarily ...\" states this final generalization.",
+        "So it is the sixth and last sentence. 6"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q17",
+      "number": 17,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nA er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "No",
+      "solution": [
+        "Line 2 is $\\exists x\\exists y(P(x,y)\\land Q(y)) : F$.",
+        "Falsifying the existential quantifier gives $\\neg\\exists x\\exists y(P(x,y)\\land Q(y)) \\equiv \\forall x\\forall y\\,\\neg(P(x,y)\\land Q(y))$, so a correct $\\exists F$ step on line 2 must still mention $x$ (for example $\\forall x\\exists y(P(x,y)\\land Q(y)) : F$).",
+        "The printed line 3 is $\\forall y(P(y,y)\\land Q(y)) : F$: the free variable $x$ of $P(x,y)$ has been replaced by the bound variable $y$, and the $\\forall x$ has disappeared. Replacing a bound variable by itself is a variable-capture error, not a legal rule application.",
+        "So the application of $\\exists F$ on line 2 claimed at A is **not correct**."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q18",
+      "number": 18,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nB er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "Yes",
+      "solution": [
+        "Line 3 is $\\forall y(P(y,y)\\land Q(y)) : F$.",
+        "The $\\forall F$ rule falsifies a universal by instantiating it with a **fresh** constant (a counterexample witness). The constant $c_0$ does not occur anywhere above line 4, so it is fresh here.",
+        "Instantiating $y := c_0$ in $P(y,y)\\land Q(y)$ gives $P(c_0,c_0)\\land Q(c_0) : F$, which is exactly line 4.",
+        "Judged on its own (as the exam instructs), the rule $\\forall F$ on line 3 is **correct**.",
+        "Final answer: Yes"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q19",
+      "number": 19,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nC er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "Yes",
+      "solution": [
+        "Line 4 is $P(c_0,c_0) \\land Q(c_0) : F$, an $F$-signed conjunction.",
+        "The $\\land F$ rule splits an $F$-signed conjunction into its two conjuncts, each $F$-signed, on separate branches.",
+        "This is exactly what lines 5 and 6 show, so $\\land F$ on line 4 is **correct**.",
+        "Final answer: Yes"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q20",
+      "number": 20,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nD er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "No",
+      "solution": [
+        "Line 1 is $\\forall x\\forall y(P(x,y)\\lor Q(y)) : T$, a $T$-signed universal formula.",
+        "Going from line 1 to line 9 instantiates $x := c_0$, which is a $\\forall T$ step, not a $\\lor T$ decomposition.",
+        "So the label $\\lor T$ on line 1 is **not correct**."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q21",
+      "number": 21,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nE er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "No",
+      "solution": [
+        "Line 9 is $\\forall y(P(c_0,y)\\lor Q(y)) : T$, a $T$-signed universal formula.",
+        "Going from line 9 to line 10 instantiates $y := c_0$, which is a $\\forall T$ step, not a $\\lor T$ decomposition.",
+        "So the label $\\lor T$ on line 9 is **not correct**."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q22",
+      "number": 22,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nF er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "No",
+      "solution": [
+        "Line 10 is $P(c_0,c_0) \\lor Q(c_0) : T$, a $T$-signed disjunction.",
+        "A $\\lor T$ step must split into two separate branches: $P(c_0,c_0) : T$ on one and $Q(c_0) : T$ on the other.",
+        "In the picture lines 11 and 12 are stacked on one branch instead of being split, so $\\lor T$ on line 10 is **not correct**."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q23",
+      "number": 23,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nG er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "Yes",
+      "solution": [
+        "The circle sits at the end of the vertical chain that runs $5 \\to 9 \\to 10 \\to 11 \\to 12$; lines 11 and 12 are stacked on one branch (there is a single bar under line 10 and no fork lines, in contrast to the $\\land F$ fork at line 4).",
+        "That branch therefore carries line 5, $P(c_0,c_0) : F$, and line 11, $P(c_0,c_0) : T$.",
+        "$P(c_0,c_0) : F$ and $P(c_0,c_0) : T$ are contradictory, so the branch is closed.",
+        "It is therefore correct to put a closing circle on that branch: the marking G is **correct**.",
+        "Final answer: Yes"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q24",
+      "number": 24,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nH er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "No",
+      "solution": [
+        "Line 2 is $\\exists x\\exists y(P(x,y)\\land Q(y)) : F$.",
+        "Applying $\\exists F$ on line 2 a second time to reach line 7 would require a **new** fresh constant, not $c_0$ again.",
+        "Reusing $c_0$ violates the freshness condition, so $\\exists F$ on line 2 to line 7 is **not correct**."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q25",
+      "number": 25,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 4-5) Consider the following tableau:\\\\\n1 \\;$\\forall x$ $\\forall y$ (P(x, y) $\\lor$ Q(y)) : T\\\\\n2 \\;$\\exists x$ $\\exists y$ (P(x, y) $\\land$ Q(y)) : F\\\\\n\\;$\\exists F$ on 2 (A)\\\\\n3 \\;$\\forall y$ (P(y, y) $\\land$ Q(y)) : F\\\\\n\\;$\\forall F$ on 3 (B)\\\\\n4 \\; P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n\\;$\\land$ F on 4 (C)\\\\\n branches: 5 P(c_0, c_0) : F $\\mid$ 6 Q(c_0) : F\\\\\n left:$\\lor$ T on 1 (D) $\\rightarrow$ 9 $\\forall y$ (P(c_0, y) $\\lor$ Q(y)) : T\\\\\n     $\\rightarrow$ 10 P(c_0, c_0) $\\lor$ Q(c_0) : T\\\\\n     $\\rightarrow$ 11 P(c_0, c_0) : T\\\\\n     $\\rightarrow$ 12 Q(c_0) : T\\\\\n     $\\rightarrow$ $\\odot$ G\\\\\n right:$\\exists F$ on 2 (H) $\\rightarrow$ 7 $\\forall y$ (P(c_0, y) $\\land$ Q(y)) : F\\\\\n      $\\rightarrow$ 8 P(c_0, c_0) $\\land$ Q(c_0) : F\\\\\n      $\\rightarrow$ $\\forall F$ on 7 (I)\\\\\nAll rules and markings of branches are indicated by a letter in a circle. For each rule and selection, determine if it is performed correctly.\\\\\nI er korrekt",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "correct_answer": "No",
+      "solution": [
+        "Line 7 is $\\forall y(P(c_0,y)\\land Q(y)) : F$ and line 8 instantiates $y$ with $c_0$.",
+        "A $\\forall F$ step must use a fresh constant; $c_0$ is already in use on the branch.",
+        "This is the same freshness problem as in B, so $\\forall F$ on line 7 is **not correct**."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q26",
+      "number": 26,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 6) Let A = {k $\\in$ $\\mathbb{N}$ $\\mid$ 1$\\le$ k $\\le$ 150}, B = {k $\\in$ $\\mathbb{N}$ $\\mid$ 1$\\le$ k $\\le$ 200} and D = {C $\\mid$ A $\\subseteq$ C $\\subseteq$ B}. Indicate whether the following statements are true or false.\\\\\n$\\mid$ A $\\cup$ B $\\mid$ = 200",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "solution": [
+        "Since 150 <= 200, we have A $\\subseteq$ B, hence A $\\cup$ B = B.",
+        "Therefore |A $\\cup$ B| = |B| = 200.",
+        "The statement is true. True"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q27",
+      "number": 27,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 6) Let A = {k $\\in$ $\\mathbb{N}$ $\\mid$ 1$\\le$ k $\\le$ 150}, B = {k $\\in$ $\\mathbb{N}$ $\\mid$ 1$\\le$ k $\\le$ 200} and D = {C $\\mid$ A $\\subseteq$ C $\\subseteq$ B}. Indicate whether the following statements are true or false.\\\\\n$\\mid$ A $\\times$ B $\\mid$ = 350",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "solution": [
+        "|A $\\times$ B| = |A| $\\cdot$ |B| = 150 $\\cdot$ 200 = 30000.",
+        "But 30000 $\\neq$ 350.",
+        "The statement is false. False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q28",
+      "number": 28,
+      "topic": [
+        "sets"
+      ],
+      "statement": "(Page 6) Let A = {k $\\in$ $\\mathbb{N}$ $\\mid$ 1$\\le$ k $\\le$ 150}, B = {k $\\in$ $\\mathbb{N}$ $\\mid$ 1$\\le$ k $\\le$ 200} and D = {C $\\mid$ A $\\subseteq$ C $\\subseteq$ B}. Indicate whether the following statements are true or false.\\\\\n$\\mid$ D $\\mid$ < 1015",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "solution": [
+        "C in D means A $\\subseteq$ C $\\subseteq$ B, i.e. C = A $\\cup$ S with S $\\subseteq$ (B - A).",
+        "B - A has 50 elements, so there are 2^{50} such sets C.",
+        "Since 2^{50} >> 1015, the claim |D| < 1015 is false. False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q29",
+      "number": 29,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 7) Consider the set of propositional formulas (x_1$\\lor$ x_2)$\\land$ (x_3$\\lor$ x_4) where x_k is one of P,$\\neg$ P, Q,$\\neg$ Q, for k = 1, 2, 3, 4.\\\\\nHow many of such formulas are there in total?",
+      "options": [
+        "2",
+        "4^2",
+        "4!",
+        "$\\binom{4}{2}^2$",
+        "4^4",
+        "$\\binom{16}{4}$"
+      ],
+      "correct_answer": "4^4",
+      "solution": [
+        "Each of x1, x2, x3, x4 has 4 independent choices (P, not P, Q, not Q).",
+        "The choices are independent, so the total is 4 $\\cdot$ 4 $\\cdot$ 4 $\\cdot$ 4 = 4^4 = 256.",
+        "There are 4^4 such formulas. 4^4"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q30",
+      "number": 30,
+      "topic": [
+        "logic-and-proofs"
+      ],
+      "statement": "(Page 7) Consider the set of propositional formulas (x_1$\\lor$ x_2)$\\land$ (x_3$\\lor$ x_4) where x_k is one of P,$\\neg$ P, Q,$\\neg$ Q, for k = 1, 2, 3, 4.\\\\\nHow many of those formulas are always true?",
+      "options": [
+        "2",
+        "4^2",
+        "4!",
+        "$\\binom{4}{2}^2$",
+        "4^4",
+        "$\\binom{16}{4}$"
+      ],
+      "correct_answer": "4^2",
+      "solution": [
+        "The conjunction is a tautology iff both disjunctions are tautologies.",
+        "x_i $\\lor$ x_j is a tautology for 4 ordered pairs: (P, not P), (not P, P), (Q, not Q), (not Q, Q).",
+        "So the number is 4 $\\cdot$ 4 = 16 = 4^2. 4^2"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q31",
+      "number": 31,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(Page 8) Define f(1)=0, f(n)=1 if n is prime, f(n)=f(d_1)+f(d_2) if n=d_1 d_2 with d_1,d_2>1. This is $\\Omega$(n), the total number of prime factors with multiplicity.\\\\\nf(8) = 3",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "solution": [
+        "The recurrence counts the prime factors of $n$ **with multiplicity**, which is exactly $\\Omega(n)$; $\\omega(n)$ would count them without multiplicity.",
+        "For $n=8$ we have $8 = 2\\cdot 2\\cdot 2$, so $8 = 2^3$ and $\\Omega(8) = 3$.",
+        "Check with the recurrence: $f(8) = f(4) + f(2) = (f(2)+f(2)) + f(2) = 3f(2) = 3\\cdot 1 = 3$, because $f(2) = 1$ since $2$ is prime.",
+        "So the statement $f(8) = 3$ is **True**."
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q32",
+      "number": 32,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(Page 8) Define f(1)=0, f(n)=1 if n is prime, f(n)=f(d_1)+f(d_2) if n=d_1 d_2 with d_1,d_2>1. This is $\\Omega$(n), the total number of prime factors with multiplicity.\\\\\n$\\forall a$ $\\in$ $\\mathbb{N}$ $\\forall b$ $\\in$ $\\mathbb{N}$(f(ab) = f(a) + f(b))",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "solution": [
+        "f is $\\Omega$(n), the total number of prime factors of n counted with multiplicity.",
+        "$\\Omega$ is completely additive: $\\Omega$(ab) = $\\Omega$(a) + $\\Omega$(b).",
+        "So f(ab) = f(a) + f(b) holds. True"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q33",
+      "number": 33,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(Page 8) Define f(1)=0, f(n)=1 if n is prime, f(n)=f(d_1)+f(d_2) if n=d_1 d_2 with d_1,d_2>1. This is $\\Omega$(n), the total number of prime factors with multiplicity.\\\\\n$\\forall a$ $\\in$ $\\mathbb{N}$ $\\forall b$ $\\in$ $\\mathbb{N}$(f(a + b)$\\ge$ f(a) + f(b))",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "solution": [
+        "Take a = 2, b = 3: f(5) = 1 (5 is prime) but f(2) + f(3) = 1 + 1 = 2.",
+        "Then f(a+b) $\\geq$ f(a) + f(b) would require 1 $\\geq$ 2, which is false.",
+        "The statement is false. False"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q34",
+      "number": 34,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "(Page 9) $f(n) = \\sum_{k=0}^{n} (2k + 1) = (n+1)^2$. By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nThe first text fragment of the proof is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "D",
+      "solution": [
+        "A proof by induction starts with the base case.",
+        "Among the fragments, D states the base case n = 0.",
+        "So the first fragment is D. D"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q35",
+      "number": 35,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "(Page 9) $f(n) = \\sum_{k=0}^{n} (2k + 1) = (n+1)^2$. By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nThe second fragment is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "C",
+      "solution": [
+        "After the base case comes its verification.",
+        "Fragment C verifies the base case n = 0 (f(0) = 1 = (0+1)^2).",
+        "So the second fragment is C. C"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q36",
+      "number": 36,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "(Page 9) $f(n) = \\sum_{k=0}^{n} (2k + 1) = (n+1)^2$. By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nThe third fragment is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "F",
+      "solution": [
+        "Then comes the induction hypothesis, assuming the statement for some n.",
+        "Fragment F states the induction hypothesis.",
+        "So the third fragment is F. F"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q37",
+      "number": 37,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "(Page 9) $f(n) = \\sum_{k=0}^{n} (2k + 1) = (n+1)^2$. By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nThe fourth fragment is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "E",
+      "solution": [
+        "Then the algebra carries the step from n to n+1.",
+        "Fragment E performs the induction step.",
+        "So the fourth fragment is E. E"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q38",
+      "number": 38,
+      "topic": [
+        "induction-and-recursion"
+      ],
+      "statement": "(Page 9) $f(n) = \\sum_{k=0}^{n} (2k + 1) = (n+1)^2$. By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induction is created.\nThe fifth and last fragment is",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "correct_answer": "G",
+      "solution": [
+        "Finally, the base case and induction step give the conclusion by the induction principle.",
+        "Fragment G states the conclusion.",
+        "So the fifth and last fragment is G. G"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q39",
+      "number": 39,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(Page 10) Indicate a multiplicative inverse ($\\pmod{8}$) if it exists.\\\\\ninverse of 3 ($\\pmod{8}$)",
+      "options": [
+        "Does not exist",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct_answer": "3",
+      "solution": [
+        "A multiplicative inverse of $3$ modulo $8$ exists exactly when $\\gcd(3,8) = 1$, and $3$ and $8$ are coprime.",
+        "Search for $x$ with $3x \\equiv 1 \\pmod 8$: $3\\cdot 1 = 3$, $3\\cdot 2 = 6$, $3\\cdot 3 = 9 \\equiv 1 \\pmod 8$.",
+        "Hence $3^{-1} \\equiv 3 \\pmod 8$: the inverse of $3$ is **3** (it is its own inverse, because $3^2 = 9 \\equiv 1$)."
+      ],
+      "calculator": "mod_inverse",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q40",
+      "number": 40,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(Page 10) Indicate a multiplicative inverse ($\\pmod{8}$) if it exists.\\\\\ninverse of 4 ($\\pmod{8}$)",
+      "options": [
+        "Does not exist",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct_answer": "Does not exist",
+      "solution": [
+        "An inverse of 4 modulo 8 exists iff gcd(4, 8) = 1.",
+        "But gcd(4, 8) = 4 $\\neq$ 1.",
+        "So no inverse exists. Does not exist"
+      ],
+      "calculator": "mod_inverse",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q41",
+      "number": 41,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(Page 10) Indicate a multiplicative inverse ($\\pmod{8}$) if it exists.\\\\\ninverse of 5 ($\\pmod{8}$)",
+      "options": [
+        "Does not exist",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct_answer": "5",
+      "solution": [
+        "A multiplicative inverse of $5$ modulo $8$ exists exactly when $\\gcd(5,8) = 1$, and $5$ and $8$ are coprime.",
+        "Search for $x$ with $5x \\equiv 1 \\pmod 8$: $5\\cdot 1 = 5$, $5\\cdot 2 = 10 \\equiv 2$, $5\\cdot 3 = 15 \\equiv 7$, $5\\cdot 4 = 20 \\equiv 4$, $5\\cdot 5 = 25 \\equiv 1 \\pmod 8$.",
+        "Hence $5^{-1} \\equiv 5 \\pmod 8$: the inverse of $5$ is **5**."
+      ],
+      "calculator": "mod_inverse",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q42",
+      "number": 42,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(Page 11) Does it hold for all a, b, c $\\in$ $\\mathbb{N}$ where a divides both b and c that ...\\\\\n(b $\\mid$ c)$\\lor$ (c $\\mid$ b)",
+      "options": [
+        "ja",
+        "nej"
+      ],
+      "correct_answer": "nej",
+      "solution": [
+        "Take a = 1, b = 2, c = 3: a divides both b and c.",
+        "But 2 does not divide 3 and 3 does not divide 2, so neither disjunct holds.",
+        "The statement is false. nej"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q43",
+      "number": 43,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(Page 11) Does it hold for all a, b, c $\\in$ $\\mathbb{N}$ where a divides both b and c that ...\\\\\na $\\mid$ $\\gcd$(b, c)",
+      "options": [
+        "ja",
+        "nej"
+      ],
+      "correct_answer": "ja",
+      "solution": [
+        "If a $\\mid$ b and a $\\mid$ c, then a divides every common divisor of b and c.",
+        "In particular a divides gcd(b, c).",
+        "So the statement holds. ja"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q44",
+      "number": 44,
+      "topic": [
+        "number-theory"
+      ],
+      "statement": "(Page 11) Does it hold for all a, b, c $\\in$ $\\mathbb{N}$ where a divides both b and c that ...\\\\\na^2$\\mid$ $\\mathrm{lcm}$(b, c)",
+      "options": [
+        "ja",
+        "nej"
+      ],
+      "correct_answer": "nej",
+      "solution": [
+        "Take a = b = c = 2: then a $\\mid$ b and a $\\mid$ c hold.",
+        "But a^2 = 4 while lcm(2, 2) = 2, and 4 does not divide 2.",
+        "The statement is false. nej"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q45",
+      "number": 45,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(Page 12) Consider the congruence 14x $\\equiv$ c ($\\pmod$ {91}).\\\\\nc = 2",
+      "options": [
+        "$\\emptyset$",
+        "$\\mathbb{Z}$",
+        "$7\\mathbb{Z}$",
+        "$14\\mathbb{Z}$",
+        "$9 + 13\\mathbb{Z}$",
+        "$35 + 91\\mathbb{Z}$",
+        "$9 + 91\\mathbb{Z}$"
+      ],
+      "correct_answer": "$\\emptyset$",
+      "solution": [
+        "The linear congruence $a\\cdot x \\equiv c \\pmod m$ is solvable if and only if $\\gcd(a,m)$ divides $c$.",
+        "Here $a = 14$, $m = 91$, and $c = 2$. We have $\\gcd(14,91) = 7$, but $7$ does not divide $2$.",
+        "Therefore the congruence $14x \\equiv 2 \\pmod{91}$ has **no solutions**, so the solution set is $\\emptyset$."
+      ],
+      "calculator": "solve_linear_congruence",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q46",
+      "number": 46,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(Page 12) Consider the congruence 14x $\\equiv$ c ($\\pmod$ {91}).\\\\\nc = 35",
+      "options": [
+        "$\\emptyset$",
+        "$\\mathbb{Z}$",
+        "$7\\mathbb{Z}$",
+        "$14\\mathbb{Z}$",
+        "$9 + 13\\mathbb{Z}$",
+        "$35 + 91\\mathbb{Z}$",
+        "$9 + 91\\mathbb{Z}$"
+      ],
+      "correct_answer": "$9 + 13\\mathbb{Z}$",
+      "solution": [
+        "gcd(14, 91) = 7 and 7 $\\mid$ 35, so solutions exist; divide by 7 to get 2x $\\equiv$ 5 (mod 13).",
+        "The inverse of 2 modulo 13 is 7 (since 2 $\\cdot$ 7 = 14 $\\equiv$ 1), so x $\\equiv$ 5 $\\cdot$ 7 = 35 $\\equiv$ 9 (mod 13).",
+        "Hence x = 9 + 13k. 9 + 13$\\mathbb{Z}$"
+      ],
+      "calculator": "solve_linear_congruence",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q47",
+      "number": 47,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(Page 12) Consider the congruence 14x $\\equiv$ c ($\\pmod$ {91}).\\\\\nvalues of c for which solutions exist",
+      "options": [
+        "$\\emptyset$",
+        "$\\mathbb{Z}$",
+        "$7\\mathbb{Z}$",
+        "$14\\mathbb{Z}$",
+        "$9 + 13\\mathbb{Z}$",
+        "$35 + 91\\mathbb{Z}$",
+        "$9 + 91\\mathbb{Z}$"
+      ],
+      "correct_answer": "$7\\mathbb{Z}$",
+      "solution": [
+        "Solutions exist iff gcd(14, 91) = 7 divides c.",
+        "Therefore c is a multiple of 7.",
+        "c $\\in$ 7$\\mathbb{Z}$. 7$\\mathbb{Z}$"
+      ],
+      "calculator": "solve_linear_congruence",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q48",
+      "number": 48,
+      "topic": [
+        "congruences"
+      ],
+      "statement": "(Page 13) Alice throws a party every 1000 days starting today. Today is a Monday. How many days before she throws a party on a Thursday?",
+      "options": [
+        "0",
+        "1000",
+        "2000",
+        "3000",
+        "4000",
+        "5000",
+        "6000",
+        "That will never happen"
+      ],
+      "correct_answer": "4000",
+      "solution": [
+        "Weekdays modulo 7: Monday = 0, Thursday = 3, so we need 1000k $\\equiv$ 3 (mod 7).",
+        "1000 $\\equiv$ 6 (mod 7), so 6k $\\equiv$ 3 (mod 7); multiplying by 6 gives k $\\equiv$ 18 $\\equiv$ 4 (mod 7).",
+        "Smallest k = 4, hence 4 $\\cdot$ 1000 = 4000 days. 4000"
+      ],
+      "calculator": null,
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q49",
+      "number": 49,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "(Page 14-15) Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): R_2 = -2x^2 - 6x + 8, R_3 = 62x - 62, R_4 = 0.\\\\\ndegree of R_1 (x) (= M(x))",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_answer": "3",
+      "solution": [
+        "In the Euclidean algorithm the degrees strictly decrease: $\\deg(R_0) \\ge \\deg(R_1) > \\deg(R_2) > \\deg(R_3) > \\deg(R_4)$.",
+        "Here $R_0 = N(x) = 8x^3 - 8x^2 - 4x + 4$ has degree $3$, and $R_2 = -2x^2 - 6x + 8$ has degree $2$.",
+        "Since $\\deg(R_2) = 2 < \\deg(R_1) \\le \\deg(R_0) = 3$, we must have $\\deg(R_1) = 3$.",
+        "As $R_1 = M(x)$, the degree of $R_1(x)$ is **3**."
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    },
+    {
+      "id": "e21-q50",
+      "number": 50,
+      "topic": [
+        "polynomials"
+      ],
+      "statement": "(Page 14-15) Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): R_2 = -2x^2 - 6x + 8, R_3 = 62x - 62, R_4 = 0.\\\\\ncommon roots of M and N",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correct_answer": "1",
+      "solution": [
+        "The last nonzero remainder is R_3 = 62x - 62, which is the gcd up to a nonzero scalar.",
+        "62x - 62 = 62(x - 1), so the monic gcd is x - 1 with the single root x = 1.",
+        "Hence N and M have exactly 1 common root. 1"
+      ],
+      "calculator": "polynomial_gcd",
+      "tags": [],
+      "difficulty": "medium"
+    }
+  ]
+}
