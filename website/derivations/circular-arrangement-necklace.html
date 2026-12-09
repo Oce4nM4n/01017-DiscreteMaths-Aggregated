@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Circular arrangements with reflections identified (necklace / bracelet).">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Circular arrangements with reflections identified (necklace / bracelet) · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Circular arrangements with reflections identified (necklace / bracelet)</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Circular arrangements with reflections identified (necklace / bracelet)</h1>
+  </header>
+  <h1 id="derivation-circular-arrangements-with-reflections-identified-necklace-bracelet">Derivation: Circular arrangements with reflections identified (necklace / bracelet)</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$(n-1)!/2 \qquad (n\ge3)$$">(n-1)!/2    (nge3)</span></p>
+<h2 id="statement">Statement</h2>
+<p>The number of ways to arrange <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct objects around a circle where rotations are identified <strong>and</strong> reflections (clockwise vs counterclockwise order) are also identified — as for a necklace that can be flipped over, or a bracelet — is</p>
+<span class="math math-display" role="math" aria-label="$$\frac{(n-1)!}{2} \qquad \text{for } n\ge3.$$">((n-1)!)/(2)    for  nge3.</span>
+<h2 id="derivation">Derivation</h2>
+<p>Start from the oriented count: <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct objects around a circle, rotations identified, gives <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> arrangements (fix one object, arrange the remaining <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> linearly; see derivation <a href="../derivations/circular-arrangement.html">circular-arrangement</a>).</p>
+<p>Each oriented seating has a mirror image obtained by reversing the clockwise order. Reversing twice gives the original, so the <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> oriented seatings split into mirror pairs <span class="math math-inline" role="math" aria-label="$\{S, S^{\mathsf{rev}}\}$">{S, S^mathsfrev}</span>.</p>
+<p>For <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> with all objects distinct, no seating equals its own mirror image: that would require the cyclic order to read the same forwards and backwards, forcing two distinct objects to occupy the same position — impossible. Hence every pair has exactly two distinct members, and dividing by 2 counts each unoriented seating once:</p>
+<span class="math math-display" role="math" aria-label="$$\frac{(n-1)!}{2}.$$">((n-1)!)/(2).</span>
+<p>Equivalently from linear arrangements: <span class="math math-inline" role="math" aria-label="$n!$">n!</span> linear orders, divide by <span class="math math-inline" role="math" aria-label="$n$">n</span> rotations and by 2 reflections:</p>
+<span class="math math-display" role="math" aria-label="$$\frac{n!}{n\cdot2} = \frac{(n-1)!}{2}.$$">(n!)/(ncdot2) = ((n-1)!)/(2).</span>
+<h2 id="worked-example">Worked example</h2>
+<p>6 distinct beads on a necklace (reflections identified):</p>
+<span class="math math-display" role="math" aria-label="$$(6-1)!/2 = 5!/2 = 120/2 = \mathbf{60}.$$">(6-1)!/2 = 5!/2 = 120/2 = 60.</span>
+<h2 id="edge-cases">Edge cases</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$n=1$">n=1</span>: only 1 arrangement; the formula would give <span class="math math-inline" role="math" aria-label="$0!/2 = 1/2$">0!/2 = 1/2</span>, invalid. Count is <span class="math math-inline" role="math" aria-label="$1$">1</span>.</li><li><span class="math math-inline" role="math" aria-label="$n=2$">n=2</span>: the two orders <span class="math math-inline" role="math" aria-label="$(a,b)$">(a,b)</span> and <span class="math math-inline" role="math" aria-label="$(b,a)$">(b,a)</span> are rotations of each other already, and the mirror image is the same seating; count is <span class="math math-inline" role="math" aria-label="$1$">1</span>, not <span class="math math-inline" role="math" aria-label="$1!/2 = 1/2$">1!/2 = 1/2</span>.</li><li>So the <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> formula applies for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> only.</li></ul>
+<h2 id="numbered-seats-variant">Numbered seats variant</h2>
+<p>If the seats are labelled (rotations distinct) but reflections still identified: <span class="math math-inline" role="math" aria-label="$n!/2$">n!/2</span> for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>.</p>
+<h2 id="related">Related</h2>
+<ul><li>Cheatsheet: <a href="../pages/cheatsheet-circular-permutations.html">Circular permutations</a></li><li>Derivation: <a href="../derivations/circular-arrangement.html">Circular arrangements</a></li><li>Derivation: <a href="../derivations/two-table-seating.html">Two-table seating</a></li><li>Guide: <a href="../pages/guide-circular-seating.html">Circular seating</a></li></ul>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

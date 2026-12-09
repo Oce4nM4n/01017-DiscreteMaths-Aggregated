@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Two-table seating.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Two-table seating · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Two-table seating</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Two-table seating</h1>
+  </header>
+  <h1 id="derivation-two-table-seating">Derivation: Two-table seating</h1>
+<p><strong>Formulas:</strong></p>
+<ul><li>Case A (oriented): <span class="math math-display" role="math" aria-label="$$\binom{3n}{n}(n-1)!(2n-1)!$$">C(3n,n)(n-1)!(2n-1)!</span></li><li>Case B (unoriented, reflections identified, <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>): <span class="math math-display" role="math" aria-label="$$\binom{3n}{n}\frac{(n-1)!}{2}\frac{(2n-1)!}{2} = \frac14\binom{3n}{n}(n-1)!(2n-1)!$$">C(3n,n)((n-1)!)/(2)((2n-1)!)/(2) = frac14C(3n,n)(n-1)!(2n-1)!</span></li></ul>
+<h2 id="statement">Statement</h2>
+<p><span class="math math-inline" role="math" aria-label="$3n$">3n</span> distinct people are to be seated at two round tables: table 1 with <span class="math math-inline" role="math" aria-label="$n$">n</span> seats and table 2 with <span class="math math-inline" role="math" aria-label="$2n$">2n</span> seats. Rotations within each table are identified. Count the seatings in two cases:</p>
+<ul><li><strong>Case A (oriented):</strong> who is the left and who is the right neighbour matters (mirror images are different).</li><li><strong>Case B (unoriented):</strong> reflections within each table are identified, as for a necklace or bracelet (mirror images are the same).</li></ul>
+<p>The two tables have different sizes (<span class="math math-inline" role="math" aria-label="$n$">n</span> vs <span class="math math-inline" role="math" aria-label="$2n$">2n</span>), so they are distinguishable — there is no division by <span class="math math-inline" role="math" aria-label="$2!$">2!</span> for swapping table labels.</p>
+<h2 id="derivation">Derivation</h2>
+<h3 id="step-1-choose-who-sits-at-which-table">Step 1: Choose who sits at which table</h3>
+<p>Choose the <span class="math math-inline" role="math" aria-label="$n$">n</span> people who sit at table 1; the remaining <span class="math math-inline" role="math" aria-label="$2n$">2n</span> people go to table 2:</p>
+<span class="math math-display" role="math" aria-label="$$\binom{3n}{n} \text{ ways.}$$">C(3n,n)  ways.</span>
+<h3 id="step-2-seat-table-1-circularly">Step 2: Seat table 1 circularly</h3>
+<p><span class="math math-inline" role="math" aria-label="$n$">n</span> distinct people at one round table, rotations identified: fix one person to break rotational symmetry, arrange the other <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> linearly:</p>
+<span class="math math-display" role="math" aria-label="$$(n-1)! \text{ ways (Case A)} \qquad \frac{(n-1)!}{2} \text{ ways (Case B, }n\ge3\text{)}.$$">(n-1)!  ways (Case A)    ((n-1)!)/(2)  ways (Case B, nge3).</span>
+<h3 id="step-3-seat-table-2-circularly">Step 3: Seat table 2 circularly</h3>
+<p>The remaining <span class="math math-inline" role="math" aria-label="$2n$">2n</span> people at table 2, rotations identified:</p>
+<span class="math math-display" role="math" aria-label="$$(2n-1)! \text{ ways (Case A)} \qquad \frac{(2n-1)!}{2} \text{ ways (Case B, }2n\ge3\text{)}.$$">(2n-1)!  ways (Case A)    ((2n-1)!)/(2)  ways (Case B, 2nge3).</span>
+<h3 id="step-4-multiply">Step 4: Multiply</h3>
+<p>The three steps are independent, so:</p>
+<p><strong>Case A (oriented):</strong></p>
+<span class="math math-display" role="math" aria-label="$$\binom{3n}{n}\cdot(n-1)!\cdot(2n-1)!.$$">C(3n,n)·(n-1)!·(2n-1)!.</span>
+<p><strong>Case B (unoriented):</strong></p>
+<span class="math math-display" role="math" aria-label="$$\binom{3n}{n}\cdot\frac{(n-1)!}{2}\cdot\frac{(2n-1)!}{2} = \frac14\binom{3n}{n}(n-1)!(2n-1)!,\qquad n\ge3.$$">C(3n,n)·((n-1)!)/(2)·((2n-1)!)/(2) = frac14C(3n,n)(n-1)!(2n-1)!,   nge3.</span>
+<p>(The reflection division applies to each table separately, hence the total factor <span class="math math-inline" role="math" aria-label="$1/2\cdot1/2 = 1/4$">1/2cdot1/2 = 1/4</span>.)</p>
+<h2 id="the-difference-between-the-two-cases">The difference between the two cases</h2>
+<p>Case A distinguishes clockwise order <span class="math math-inline" role="math" aria-label="$A,B,C$">A,B,C</span> from counterclockwise order <span class="math math-inline" role="math" aria-label="$A,C,B$">A,C,B</span> — left and right neighbours are different people. Case B regards them as the same arrangement, like a necklace that can be flipped over, so each table&#x27;s oriented count is halved.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<h3 id="example-n-2-6-people-tables-of-2-and-4">Example: <span class="math math-inline" role="math" aria-label="$n=2$">n=2</span> — 6 people, tables of 2 and 4</h3>
+<p>Choose table 1&#x27;s occupants: <span class="math math-inline" role="math" aria-label="$\binom62 = 15$">C(6,2) = 15</span>.</p>
+<ul><li>Case A: table of 2 seats has <span class="math math-inline" role="math" aria-label="$(2-1)! = 1$">(2-1)! = 1</span> seating; table of 4 seats has <span class="math math-inline" role="math" aria-label="$(4-1)! = 6$">(4-1)! = 6</span>. Total: <span class="math math-inline" role="math" aria-label="$15\cdot1\cdot6 = \mathbf{90}$">15cdot1cdot6 = 90</span>.</li><li>Case B: table of 2 is unchanged by flipping (factor 1, not <span class="math math-inline" role="math" aria-label="$1/2$">1/2</span>); table of 4 has <span class="math math-inline" role="math" aria-label="$3!/2 = 3$">3!/2 = 3</span>. Total: <span class="math math-inline" role="math" aria-label="$15\cdot1\cdot3 = \mathbf{45}$">15cdot1cdot3 = 45</span>.</li></ul>
+<h3 id="example-n-3-9-people-tables-of-3-and-6">Example: <span class="math math-inline" role="math" aria-label="$n=3$">n=3</span> — 9 people, tables of 3 and 6</h3>
+<p>Choose table 1&#x27;s occupants: <span class="math math-inline" role="math" aria-label="$\binom93 = 84$">C(9,3) = 84</span>.</p>
+<ul><li>Case A: <span class="math math-inline" role="math" aria-label="$84\cdot2!\cdot5! = 84\cdot2\cdot120 = \mathbf{20160}$">84cdot2!cdot5! = 84cdot2cdot120 = 20160</span>.</li><li>Case B: <span class="math math-inline" role="math" aria-label="$84\cdot(2!/2)\cdot(5!/2) = 84\cdot1\cdot60 = \mathbf{5040}$">84·(2!/2)·(5!/2) = 84cdot1cdot60 = 5040</span>.</li></ul>
+<p>Note <span class="math math-inline" role="math" aria-label="$20160 = 4\cdot5040$">20160 = 4cdot5040</span>, exactly the factor <span class="math math-inline" role="math" aria-label="$1/4$">1/4</span> from identifying reflections at both tables.</p>
+<h2 id="edge-cases">Edge cases</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$n=1$">n=1</span>: tables of 1 and 2 seats. Case A: <span class="math math-inline" role="math" aria-label="$\binom31\cdot0!\cdot1! = 3$">C(3,1)cdot0!cdot1! = 3</span>. Case B: the reflection factor <span class="math math-inline" role="math" aria-label="$1/2$">1/2</span> is invalid for the 1-person table; use factor 1, giving <span class="math math-inline" role="math" aria-label="$\binom31\cdot1\cdot1! = 3$">C(3,1)cdot1cdot1! = 3</span>.</li><li><span class="math math-inline" role="math" aria-label="$n=2$">n=2</span>: the 2-person table&#x27;s mirror image is itself, so its factor is 1 (as in the example above).</li><li>Reflection identification requires <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> at table 1 and <span class="math math-inline" role="math" aria-label="$2n\ge3$">2nge3</span> at table 2; combined condition <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> for Case B in closed form.</li></ul>
+<h2 id="condition">Condition</h2>
+<p>Rotations within each table are always identified. If seats were numbered, each table&#x27;s circular factor would become its linear count (<span class="math math-inline" role="math" aria-label="$n!$">n!</span> and <span class="math math-inline" role="math" aria-label="$(2n)!$">(2n)!</span>) instead.</p>
+<h2 id="related">Related</h2>
+<ul><li>Cheatsheet: <a href="../pages/cheatsheet-circular-permutations.html">Circular permutations</a></li><li>Derivation: <a href="../derivations/circular-arrangement.html">Circular arrangements</a></li><li>Derivation: <a href="../derivations/circular-arrangement-necklace.html">Circular arrangements with reflections identified</a></li><li>Guide: <a href="../pages/guide-circular-seating.html">Circular seating</a></li></ul>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

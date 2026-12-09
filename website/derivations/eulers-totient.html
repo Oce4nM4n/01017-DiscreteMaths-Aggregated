@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Euler&#x27;s totient theorem.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Euler&#x27;s totient theorem · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Euler&#x27;s totient theorem</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Euler&#x27;s totient theorem</h1>
+  </header>
+  <h1 id="derivation-euler-s-totient-theorem">Derivation: Euler&#x27;s totient theorem</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{\varphi(m)}\equiv1\pmod m\qquad\text{whenever }\gcd(a,m)=1$$">a<sup>varphi(m)</sup>equiv1 mod mqquadwhenever gcd(a,m)=1</span></p>
+<h2 id="statement">Statement</h2>
+<p>Let <span class="math math-inline" role="math" aria-label="$m&gt;1$">m&gt;1</span> and let <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>. Then</p>
+<span class="math math-display" role="math" aria-label="$$a^{\varphi(m)}\equiv1\pmod m,$$">a<sup>varphi(m)</sup>equiv1 mod m,</span>
+<p>where <span class="math math-inline" role="math" aria-label="$\varphi(m)$">varphi(m)</span> is Euler&#x27;s totient function: the number of integers in <span class="math math-inline" role="math" aria-label="$\{1,\dots,m\}$">{1,dots,m}</span> coprime to <span class="math math-inline" role="math" aria-label="$m$">m</span>.</p>
+<p>The totient is computed from the prime factorization <span class="math math-inline" role="math" aria-label="$m=\prod_i p_i^{e_i}$">m=prod<sub>i</sub> p<sub>i</sub><sup>e<sub>i</sub></sup></span> by</p>
+<span class="math math-display" role="math" aria-label="$$\varphi(m)=m\prod_{p\mid m}\left(1-\frac1p\right)=\prod_i p_i^{e_i-1}(p_i-1),$$">varphi(m)=mprod<sub>p∣ m</sub>(1-frac1p)=prod<sub>i</sub> p<sub>i</sub><sup>e<sub>i</sub>-1</sup>(p<sub>i</sub>-1),</span>
+<p>with the product over the distinct prime factors of <span class="math math-inline" role="math" aria-label="$m$">m</span>.</p>
+<p>Fermat&#x27;s little theorem is the special case <span class="math math-inline" role="math" aria-label="$m=p$">m=p</span> prime: <span class="math math-inline" role="math" aria-label="$\varphi(p)=p-1$">varphi(p)=p-1</span>, so <span class="math math-inline" role="math" aria-label="$a^{p-1}\equiv1\pmod p$">a<sup>p-1</sup>equiv1 mod p</span> whenever <span class="math math-inline" role="math" aria-label="$p\nmid a$">p∤ a</span>; equivalently <span class="math math-inline" role="math" aria-label="$a^p\equiv a\pmod p$">a<sup>p</sup>≡ a mod p</span> for all <span class="math math-inline" role="math" aria-label="$a$">a</span>.</p>
+<h2 id="proof-sketch">Proof sketch</h2>
+<p>Let <span class="math math-inline" role="math" aria-label="$U_m=\{u\in\{1,\dots,m\}:\gcd(u,m)=1\}$">U<sub>m</sub>={u∈{1,dots,m}:gcd(u,m)=1}</span>, so <span class="math math-inline" role="math" aria-label="$|U_m|=\varphi(m)$">|U<sub>m</sub>|=varphi(m)</span>. Fix <span class="math math-inline" role="math" aria-label="$a$">a</span> with <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>.</p>
+<ol><li><strong>Multiplication by <span class="math math-inline" role="math" aria-label="$a$">a</span> maps <span class="math math-inline" role="math" aria-label="$U_m$">U<sub>m</sub></span> to itself.</strong> If <span class="math math-inline" role="math" aria-label="$\gcd(u,m)=1$">gcd(u,m)=1</span> then <span class="math math-inline" role="math" aria-label="$\gcd(au,m)=1$">gcd(au,m)=1</span>: any prime dividing both <span class="math math-inline" role="math" aria-label="$au$">au</span> and <span class="math math-inline" role="math" aria-label="$m$">m</span> divides <span class="math math-inline" role="math" aria-label="$a$">a</span> or <span class="math math-inline" role="math" aria-label="$u$">u</span> (Euclid&#x27;s lemma), contradicting <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=\gcd(u,m)=1$">gcd(a,m)=gcd(u,m)=1</span>.</li><li><strong>The map is injective.</strong> If <span class="math math-inline" role="math" aria-label="$au_1\equiv au_2\pmod m$">au<sub>1</sub>≡ au<sub>2</sub> mod m</span>, then <span class="math math-inline" role="math" aria-label="$a$">a</span> can be cancelled because <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span> makes <span class="math math-inline" role="math" aria-label="$a$">a</span> invertible modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> (Bézout: <span class="math math-inline" role="math" aria-label="$sa+tm=1$">sa+tm=1</span> gives <span class="math math-inline" role="math" aria-label="$s$">s</span> as the inverse). Hence <span class="math math-inline" role="math" aria-label="$u_1\equiv u_2\pmod m$">u<sub>1</sub>≡ u<sub>2</sub> mod m</span>.</li><li><strong>Multiplication by <span class="math math-inline" role="math" aria-label="$a$">a</span> permutes <span class="math math-inline" role="math" aria-label="$U_m$">U<sub>m</sub></span>.</strong> An injective map from a finite set to itself is a permutation, so the <span class="math math-inline" role="math" aria-label="$\varphi(m)$">varphi(m)</span> values <span class="math math-inline" role="math" aria-label="$au\bmod m$">au mod  m</span> (<span class="math math-inline" role="math" aria-label="$u\in U_m$">u∈ U<sub>m</sub></span>) are exactly <span class="math math-inline" role="math" aria-label="$U_m$">U<sub>m</sub></span> in some order.</li><li><strong>Multiply all elements before and after the permutation:</strong></li></ol>
+<span class="math math-display" role="math" aria-label="$$\prod_{u\in U_m}u\equiv\prod_{u\in U_m}(au)=a^{\varphi(m)}\prod_{u\in U_m}u\pmod m.$$">prod<sub>u∈ U<sub>m</sub></sub>u≡prod<sub>u∈ U<sub>m</sub></sub>(au)=a<sup>varphi(m)</sup>prod<sub>u∈ U<sub>m</sub></sub>u mod m.</span>
+<ol><li><strong>Cancel the product.</strong> <span class="math math-inline" role="math" aria-label="$P=\prod_{u\in U_m}u$">P=prod<sub>u∈ U<sub>m</sub></sub>u</span> is a product of units modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>, hence itself coprime to <span class="math math-inline" role="math" aria-label="$m$">m</span> and invertible. Cancelling <span class="math math-inline" role="math" aria-label="$P$">P</span> from both sides gives</li></ol>
+<span class="math math-display" role="math" aria-label="$$a^{\varphi(m)}\equiv1\pmod m.$$">a<sup>varphi(m)</sup>equiv1 mod m.</span>
+<h2 id="example">Example</h2>
+<p><span class="math math-inline" role="math" aria-label="$m=12=2^2\cdot3$">m=12=2<sup>2</sup>cdot3</span>:</p>
+<span class="math math-display" role="math" aria-label="$$\varphi(12)=12\left(1-\frac12\right)\left(1-\frac13\right)=12\cdot\frac12\cdot\frac23=4.$$">varphi(12)=12(1-frac12)(1-frac13)=12·frac12·frac23=4.</span>
+<p>The units modulo 12 are <span class="math math-inline" role="math" aria-label="$\{1,5,7,11\}$">{1,5,7,11}</span>. Take <span class="math math-inline" role="math" aria-label="$a=5$">a=5</span> (<span class="math math-inline" role="math" aria-label="$\gcd(5,12)=1$">gcd(5,12)=1</span>):</p>
+<span class="math math-display" role="math" aria-label="$$5^4=625=52\cdot12+1\equiv1\pmod{12}.$$">5<sup>4</sup>=625=52cdot12+1equiv1 mod 12.</span>
+<p>Check: multiplication by 5 permutes the units: <span class="math math-inline" role="math" aria-label="$1\mapsto5$">1mapsto5</span>, <span class="math math-inline" role="math" aria-label="$5\mapsto25\equiv1$">5mapsto25equiv1</span>, <span class="math math-inline" role="math" aria-label="$7\mapsto35\equiv11$">7mapsto35equiv11</span>, <span class="math math-inline" role="math" aria-label="$11\mapsto55\equiv7$">11mapsto55equiv7</span>. ✓</p>
+<p>Another check of the formula: <span class="math math-inline" role="math" aria-label="$m=30=2\cdot3\cdot5$">m=30=2cdot3cdot5</span> gives</p>
+<span class="math math-display" role="math" aria-label="$$\varphi(30)=30\cdot\frac12\cdot\frac23\cdot\frac45=8,$$">varphi(30)=30·frac12·frac23·frac45=8,</span>
+<p>and the units modulo 30 are <span class="math math-inline" role="math" aria-label="$\{1,7,11,13,17,19,23,29\}$">{1,7,11,13,17,19,23,29}</span> — exactly 8. ✓</p>
+<h2 id="when-to-use">When to use</h2>
+<ul><li><strong>Reduce large exponents:</strong> if <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span> then <span class="math math-inline" role="math" aria-label="$a^x\equiv a^{\,x\bmod\varphi(m)}\pmod m$">a<sup>x</sup>≡ a<sup> x mod varphi(m)</sup> mod m</span> (with <span class="math math-inline" role="math" aria-label="$a^0=1$">a<sup>0</sup>=1</span>), so exponents shrink modulo <span class="math math-inline" role="math" aria-label="$\varphi(m)$">varphi(m)</span> rather than modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>.</li><li><strong>Composite-modulus Fermat:</strong> use Euler&#x27;s theorem when the modulus is not prime; Fermat&#x27;s little theorem is just the prime case.</li><li><strong>RSA:</strong> key generation chooses <span class="math math-inline" role="math" aria-label="$e,d$">e,d</span> with <span class="math math-inline" role="math" aria-label="$ed\equiv1\pmod{\varphi(n)}$">edequiv1 mod varphi(n)</span> so that <span class="math math-inline" role="math" aria-label="$x^{ed}\equiv x\pmod n$">x<sup>ed</sup>≡ x mod n</span>.</li><li><strong>Cancelling powers:</strong> combined with the linear-congruence rule, this decides when powers can be cancelled in modular equations.</li></ul>
+<p><strong>Related workthroughs:</strong> E16 q18, E19 q19–q20 (congruences; appears in formula lists).</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/modular-arithmetic.html">modular arithmetic</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

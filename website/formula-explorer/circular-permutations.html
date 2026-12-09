@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formula explorer for Formula explorer: Circular Permutations.">
+  <meta name="color-scheme" content="dark light">
+  <title>Formula explorer: Formula explorer: Circular Permutations · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="formula-explorer-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html" aria-current="page">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li><li aria-current="page">Formula explorer: Circular Permutations</li></ol></nav>
+<article class="formula-explorer-content">
+  <header class="page-header">
+    <p class="eyebrow">Formula explorer</p>
+    <h1>Formula explorer: Circular Permutations</h1>
+  </header>
+  <h1 id="formula-explorer-circular-permutations">Formula explorer: Circular Permutations</h1>
+<p>This page collects the circular permutation and two-table seating formulas used across the counting workthroughs.</p>
+<hr>
+<h2 id="circular-arrangements-oriented">1. Circular arrangements (oriented)</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$(n-1)!$$">(n-1)!</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of distinct objects arranged around a circle.</p>
+<p><strong>Conditions:</strong> Rotations of the same arrangement are considered identical (only relative/cyclic order matters). Left and right neighbors are distinguished.</p>
+<p><strong>When it applies:</strong> To count seatings around a round table or objects on a circle where shifting everyone one seat over gives the same arrangement.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/circular-arrangement.html">Circular arrangement</a></p>
+<hr>
+<h2 id="circular-arrangements-reflections-identified-necklace-bracelet">2. Circular arrangements — reflections identified (necklace/bracelet)</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\frac{(n-1)!}{2}\quad(n \ge 3)$$">((n-1)!)/(2) (n ≥ 3)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of distinct objects.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$n \ge 3$">n ≥ 3</span>. Rotations AND reflections are considered the same (mirror images identified).</p>
+<p><strong>When it applies:</strong> To count necklaces, bracelets, or round-table seatings where flipping the arrangement over gives the same result. For <span class="math math-inline" role="math" aria-label="$n=2$">n=2</span>, the count is 1 (not <span class="math math-inline" role="math" aria-label="$1/2$">1/2</span>).</p>
+<p><strong>Derivation:</strong> <a href="../derivations/circular-arrangement-necklace.html">Circular arrangement (necklace)</a></p>
+<hr>
+<h2 id="choose-then-arrange-circularly">3. Choose-then-arrange circularly</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom nk (k-1)!$$">C(n,k) (k-1)!</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the total pool; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the number chosen and seated circularly; <span class="math math-inline" role="math" aria-label="$1 \le k \le n$">1 ≤ k ≤ n</span>.</p>
+<p><strong>Conditions:</strong> Choose <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct items from <span class="math math-inline" role="math" aria-label="$n$">n</span>, then arrange them in a circle.</p>
+<p><strong>When it applies:</strong> To count circular arrangements of a subset chosen from a larger group.</p>
+<hr>
+<h2 id="two-table-seating-oriented">4. Two-table seating — oriented</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom{3n}{n} (n-1)! (2n-1)!$$">C(3n,n) (n-1)! (2n-1)!</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$3n$">3n</span> people total; one table seats <span class="math math-inline" role="math" aria-label="$n$">n</span>, the other seats <span class="math math-inline" role="math" aria-label="$2n$">2n</span>.</p>
+<p><strong>Conditions:</strong> Left and right neighbor matters (oriented). Tables are distinct (one is the <span class="math math-inline" role="math" aria-label="$n$">n</span>-seat table, the other is the <span class="math math-inline" role="math" aria-label="$2n$">2n</span>-seat table).</p>
+<p><strong>When it applies:</strong> To seat <span class="math math-inline" role="math" aria-label="$3n$">3n</span> people at two circular tables of sizes <span class="math math-inline" role="math" aria-label="$n$">n</span> and <span class="math math-inline" role="math" aria-label="$2n$">2n</span>, where orientation matters.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/two-table-seating.html">Two-table seating</a></p>
+<hr>
+<h2 id="two-table-seating-unoriented">5. Two-table seating — unoriented</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom{3n}{n} \frac{(n-1)!}{2} \frac{(2n-1)!}{2}$$">C(3n,n) ((n-1)!)/(2) ((2n-1)!)/(2)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$3n$">3n</span> people total; one table seats <span class="math math-inline" role="math" aria-label="$n$">n</span>, the other seats <span class="math math-inline" role="math" aria-label="$2n$">2n</span>.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$n \ge 3$">n ≥ 3</span> (so the necklace formula applies at both tables). Reflections are identified (left/right neighbor does not matter).</p>
+<p><strong>When it applies:</strong> To seat <span class="math math-inline" role="math" aria-label="$3n$">3n</span> people at two circular tables of sizes <span class="math math-inline" role="math" aria-label="$n$">n</span> and <span class="math math-inline" role="math" aria-label="$2n$">2n</span>, where mirror images at each table are considered the same.</p>
+<hr>
+<h2 id="linear-arrangements-baseline">6. Linear arrangements (baseline)</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$n!$$">n!</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of distinct objects.</p>
+<p><strong>Conditions:</strong> Objects arranged in a row; each position is distinct.</p>
+<p><strong>When it applies:</strong> Baseline for comparison — circular arrangements reduce this by a factor of <span class="math math-inline" role="math" aria-label="$n$">n</span> because <span class="math math-inline" role="math" aria-label="$n$">n</span> rotations are identified.</p>
+<hr>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="../pages/topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-circular-permutations.html">Circular permutations</a></li><li>Derivation: <a href="../derivations/circular-arrangement.html">Circular arrangement</a></li><li>Derivation: <a href="../derivations/circular-arrangement-necklace.html">Circular arrangement (necklace)</a></li><li>Derivation: <a href="../derivations/two-table-seating.html">Two-table seating</a></li></ul>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

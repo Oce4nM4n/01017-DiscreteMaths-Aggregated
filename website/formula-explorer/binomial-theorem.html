@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formula explorer for Formula explorer: Binomial theorem.">
+  <meta name="color-scheme" content="dark light">
+  <title>Formula explorer: Formula explorer: Binomial theorem · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="formula-explorer-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html" aria-current="page">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li><li aria-current="page">Formula explorer: Binomial theorem</li></ol></nav>
+<article class="formula-explorer-content">
+  <header class="page-header">
+    <p class="eyebrow">Formula explorer</p>
+    <h1>Formula explorer: Binomial theorem</h1>
+  </header>
+  <h1 id="formula-explorer-binomial-theorem">Formula explorer: Binomial theorem</h1>
+<p>This page collects the binomial theorem formulas used across the binomial theorem workthroughs and the counting topic.</p>
+<hr>
+<h2 id="binomial-theorem">1. Binomial theorem</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$(x+y)^n = \sum_{k=0}^n \binom nk x^{n-k}y^k$$">(x+y)<sup>n</sup> = sum<sub>k=0</sub><sup>n</sup> C(n,k) x<sup>n-k</sup>y<sup>k</sup></span></p>
+<p><strong>Second convention:</strong> <span class="math math-display" role="math" aria-label="$$(a+b)^n = \sum_{k=0}^n \binom nk a^k b^{n-k}$$">(a+b)<sup>n</sup> = sum<sub>k=0</sub><sup>n</sup> C(n,k) a<sup>k</sup> b<sup>n-k</sup></span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n\ge0$">nge0</span> an integer; <span class="math math-inline" role="math" aria-label="$x,y$">x,y</span> (or <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span>) arbitrary numbers; <span class="math math-inline" role="math" aria-label="$k$">k</span> indexes the term, counting how many of the second factor are chosen.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> a nonnegative integer.</p>
+<p><strong>When it applies:</strong> To expand a binomial power, to identify the coefficient of a monomial, and to prove identities by substituting convenient values.</p>
+<hr>
+<h2 id="binomial-coefficient">2. Binomial coefficient</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom nk = \frac{n!}{k!(n-k)!} = \frac{n(n-1)\cdots(n-k+1)}{k!}$$">C(n,k) = (n!)/(k!(n-k)!) = (n(n-1)⋯(n-k+1))/(k!)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> total number of items; <span class="math math-inline" role="math" aria-label="$k$">k</span> number chosen, <span class="math math-inline" role="math" aria-label="$0\le k\le n$">0≤ k≤ n</span>; reads &quot;<span class="math math-inline" role="math" aria-label="$n$">n</span> choose <span class="math math-inline" role="math" aria-label="$k$">k</span>&quot;.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$0\le k\le n$">0≤ k≤ n</span>; by convention <span class="math math-inline" role="math" aria-label="$\binom nk=0$">C(n,k)=0</span> outside this range.</p>
+<p><strong>When it applies:</strong> To count unordered selections of <span class="math math-inline" role="math" aria-label="$k$">k</span> items from <span class="math math-inline" role="math" aria-label="$n$">n</span>, and as the coefficient in the binomial theorem.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/combination.html">Combinations</a></p>
+<hr>
+<h2 id="pascal-s-identity">3. Pascal&#x27;s identity</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom{n+1}{k} = \binom n{k-1} + \binom nk \qquad\text{equivalently}\qquad \binom nk = \binom{n-1}{k-1} + \binom{n-1}{k}$$">C(n+1,k) = binom nk-1 + C(n,k) qquadequivalently   C(n,k) = C(n-1,k-1) + C(n-1,k)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n,k$">n,k</span> integers with the binomial coefficients in range.</p>
+<p><strong>Conditions:</strong> Standard boundary convention <span class="math math-inline" role="math" aria-label="$\binom n{-1}=\binom n{n+1}=0$">binom n-1=binom nn+1=0</span>.</p>
+<p><strong>When it applies:</strong> To compute binomial coefficients recursively and to build Pascal&#x27;s triangle row by row.</p>
+<hr>
+<h2 id="symmetry">4. Symmetry</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom nk = \binom n{n-k}$$">C(n,k) = binom nn-k</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$0\le k\le n$">0≤ k≤ n</span>.</p>
+<p><strong>Conditions:</strong> None beyond the coefficient being defined.</p>
+<p><strong>When it applies:</strong> To flip the orientation of a general term, e.g. switching between <span class="math math-inline" role="math" aria-label="$x^{n-k}y^k$">x<sup>n-k</sup>y<sup>k</sup></span> and <span class="math math-inline" role="math" aria-label="$x^k y^{n-k}$">x<sup>k</sup> y<sup>n-k</sup></span> conventions.</p>
+<hr>
+<h2 id="boundary-values">5. Boundary values</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom n0=\binom nn=1,\qquad \binom n1=\binom n{n-1}=n$$">binom n0=C(n,n)=1,   binom n1=binom nn-1=n</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span> for the last equalities.</p>
+<p><strong>Conditions:</strong> None.</p>
+<p><strong>When it applies:</strong> Immediate from the factorial definition or from symmetry; useful as base cases.</p>
+<hr>
+<h2 id="sum-of-binomial-coefficients">6. Sum of binomial coefficients</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=0}^n \binom nk = 2^n$$">sum<sub>k=0</sub><sup>n</sup> C(n,k) = 2<sup>n</sup></span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n\ge0$">nge0</span>.</p>
+<p><strong>Conditions:</strong> None.</p>
+<p><strong>When it applies:</strong> To count all subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set (each element independently in or out), obtained by setting <span class="math math-inline" role="math" aria-label="$x=y=1$">x=y=1</span> in the binomial theorem.</p>
+<hr>
+<h2 id="alternating-sum">7. Alternating sum</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=0}^n (-1)^k \binom nk = 0 \qquad (n\ge1)$$">sum<sub>k=0</sub><sup>n</sup> (-1)<sup>k</sup> C(n,k) = 0    (nge1)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>.</p>
+<p><strong>Conditions:</strong> Holds for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>; for <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span> the sum is <span class="math math-inline" role="math" aria-label="$1$">1</span>.</p>
+<p><strong>When it applies:</strong> To prove equal numbers of even- and odd-sized subsets, obtained by setting <span class="math math-inline" role="math" aria-label="$x=-1,y=1$">x=-1,y=1</span>.</p>
+<hr>
+<h2 id="weighted-sum-by-k">8. Weighted sum by <span class="math math-inline" role="math" aria-label="$k$">k</span></h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=0}^n k\binom nk = n\,2^{n-1}$$">sum<sub>k=0</sub><sup>n</sup> kC(n,k) = n 2<sup>n-1</sup></span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span> (for <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span> the sum is <span class="math math-inline" role="math" aria-label="$0$">0</span>).</p>
+<p><strong>Conditions:</strong> None beyond the definition of <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span>.</p>
+<p><strong>When it applies:</strong> To compute the mean of <span class="math math-inline" role="math" aria-label="$\mathrm{Bin}(n,\tfrac12)$">Bin(n,tfrac12)</span> and to simplify expressions where <span class="math math-inline" role="math" aria-label="$k$">k</span> multiplies a binomial coefficient; obtained by differentiating <span class="math math-inline" role="math" aria-label="$(1+x)^n$">(1+x)<sup>n</sup></span> and setting <span class="math math-inline" role="math" aria-label="$x=1$">x=1</span>.</p>
+<hr>
+<h2 id="weighted-sum-by-k-2">9. Weighted sum by <span class="math math-inline" role="math" aria-label="$k^2$">k<sup>2</sup></span></h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=0}^n k^2\binom nk = n(n+1)\,2^{n-2}$$">sum<sub>k=0</sub><sup>n</sup> k<sup>2</sup>C(n,k) = n(n+1) 2<sup>n-2</sup></span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n\ge2$">nge2</span> (smaller <span class="math math-inline" role="math" aria-label="$n$">n</span> give the same value interpreted directly).</p>
+<p><strong>Conditions:</strong> None.</p>
+<p><strong>When it applies:</strong> To compute the second moment of <span class="math math-inline" role="math" aria-label="$\mathrm{Bin}(n,\tfrac12)$">Bin(n,tfrac12)</span>; obtained by applying <span class="math math-inline" role="math" aria-label="$x\frac d{dx}$">xfrac ddx</span> twice to <span class="math math-inline" role="math" aria-label="$(1+x)^n$">(1+x)<sup>n</sup></span> and setting <span class="math math-inline" role="math" aria-label="$x=1$">x=1</span>.</p>
+<hr>
+<h2 id="unimodality">10. Unimodality</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom n0\le\binom n1\le\cdots\le\binom n{\lfloor n/2\rfloor}\ge\cdots\ge\binom nn$$">binom n0≤binom n1≤⋯≤binom n⌊ n/2⌋≥⋯geC(n,n)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$0\le k\le n$">0≤ k≤ n</span>.</p>
+<p><strong>Conditions:</strong> None.</p>
+<p><strong>When it applies:</strong> To locate the largest binomial coefficient(s): the central one(s), at <span class="math math-inline" role="math" aria-label="$k=\lfloor n/2\rfloor$">k=⌊ n/2⌋</span> (and <span class="math math-inline" role="math" aria-label="$k=\lceil n/2\rceil$">k=⌈ n/2⌉</span> for even <span class="math math-inline" role="math" aria-label="$n$">n</span>).</p>
+<hr>
+<h2 id="log-concavity">11. Log-concavity</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom nk^2 \ge \binom n{k-1}\binom n{k+1}$$">C(n,k)<sup>2</sup> ≥ binom nk-1binom nk+1</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$1\le k\le n-1$">1≤ k≤ n-1</span>.</p>
+<p><strong>Conditions:</strong> None.</p>
+<p><strong>When it applies:</strong> To compare neighbouring coefficients and to prove unimodality.</p>
+<hr>
+<h2 id="absorption-identity">12. Absorption identity</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$k\binom nk = n\binom{n-1}{k-1}$$">kC(n,k) = nC(n-1,k-1)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$1\le k\le n$">1≤ k≤ n</span>.</p>
+<p><strong>Conditions:</strong> None.</p>
+<p><strong>When it applies:</strong> To remove a factor <span class="math math-inline" role="math" aria-label="$k$">k</span> multiplying a binomial coefficient, e.g. in expected-value computations.</p>
+<hr>
+<h2 id="vandermonde-s-identity">13. Vandermonde&#x27;s identity</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$$">C(m+n,r) = sum<sub>k=0</sub><sup>r</sup> C(m,k) binom nr-k</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$m,n,r$">m,n,r</span> nonnegative integers.</p>
+<p><strong>Conditions:</strong> Terms outside valid ranges are taken as <span class="math math-inline" role="math" aria-label="$0$">0</span>.</p>
+<p><strong>When it applies:</strong> To count selections split between two disjoint groups of sizes <span class="math math-inline" role="math" aria-label="$m$">m</span> and <span class="math math-inline" role="math" aria-label="$n$">n</span>.</p>
+<hr>
+<h2 id="hockey-stick-identity">14. Hockey-stick identity</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=r}^n \binom kr = \binom{n+1}{r+1}$$">sum<sub>k=r</sub><sup>n</sup> C(k,r) = C(n+1,r+1)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$0\le r\le n$">0≤ r≤ n</span>.</p>
+<p><strong>Conditions:</strong> None.</p>
+<p><strong>When it applies:</strong> To sum a diagonal of Pascal&#x27;s triangle; visualised as a hockey stick.</p>
+<hr>
+<h2 id="multiset-coefficient">15. Multiset coefficient</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom{n+k-1}{k}$$">C(n+k-1,k)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> types; <span class="math math-inline" role="math" aria-label="$k$">k</span> items chosen with repetition.</p>
+<p><strong>Conditions:</strong> None.</p>
+<p><strong>When it applies:</strong> To count multisets of size <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span> types, equivalently nonnegative solutions to <span class="math math-inline" role="math" aria-label="$x_1+\cdots+x_n=k$">x<sub>1</sub>+⋯+x<sub>n</sub>=k</span> (stars and bars).</p>
+<hr>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="../pages/topic-binomial-theorem.html">Binomial theorem</a></li><li>Topic: <a href="../pages/topic-counting.html">Counting</a></li><li>Topic: <a href="../pages/topic-number-theory.html">Number theory</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-binomial-theorem.html">Binomial theorem</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-modular-arithmetic.html">Modular arithmetic</a></li><li>Exam index: [../../exams.html]</li><li>Calculator: [../../calculators.html]</li></ul>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

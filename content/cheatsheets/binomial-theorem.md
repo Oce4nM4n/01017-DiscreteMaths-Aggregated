@@ -4,8 +4,11 @@
 
 | Term (EN) | Term (DA) | Definition |
 |---|---|---|
-| Binomial theorem | binomialformlen | $(x+y)^n = \sum_{k=0}^n \binom nk x^{n-k}y^k$. |
-| Binomial coefficient | et binomialkoefficient | $\binom nk = n!/(k!(n-k)!)$; coefficient of $x^{n-k}y^k$. |
+| Binomial theorem | binomialformlen | $(x+y)^n = \sum_{k=0}^n \binom nk x^{n-k}y^k$; equivalently $(a+b)^n = \sum_{k=0}^n \binom nk a^k b^{n-k}$ with $k$ counting the $b$-factors. |
+| Binomial coefficient | et binomialkoefficient | $\binom nk = n!/(k!(n-k)!)$; coefficient of $x^{n-k}y^k$ in $(x+y)^n$. |
+| Boundary values | grænseværdier | $\binom n0=\binom nn=1$ and $\binom n1=\binom n{n-1}=n$. |
+| Unimodality | unimodalitet | $\binom nk$ increases up to $k=\lfloor n/2\rfloor$ and then decreases; the maximum is at the middle. |
+| Log-concavity | log-konkavitet | $\binom nk^2 \ge \binom n{k-1}\binom n{k+1}$; the sequence is log-concave, hence unimodal. |
 | General term | den generelle term | $\binom nk x^{n-k}y^k$ in $(x+y)^n$; or $\binom nk a^k b^{n-k}$ in $(a+b)^n$. |
 | Pascal's triangle | Pascals trekant | Array where each entry is sum of two above: $\binom{n+1}{k}=\binom n{k-1}+\binom nk$. |
 | Vandermonde's identity | Vandermondes identitet | $\binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$. |
@@ -27,6 +30,12 @@
 | Vandermonde convolution | $\binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$ | Split selection between two disjoint groups. |
 | Hockey-stick | $\sum_{k=r}^n \binom kr = \binom{n+1}{r+1}$ | Sum of diagonal in Pascal's triangle. |
 | $k\binom nk = n\binom{n-1}{k-1}$ | Absorption identity | Manipulate binomial coefficient in counting/probability. |
+| Weighted sum $\sum k\binom nk$ | $\sum_{k=0}^n k\binom nk = n2^{n-1}$ | Expected value of binomial distribution. |
+| Weighted sum $\sum k^2\binom nk$ | $\sum_{k=0}^n k^2\binom nk = n(n+1)2^{n-2}$ | Second moment of binomial distribution. |
+| Boundary values | $\binom n0=\binom nn=1$; $\binom n1=\binom n{n-1}=n$ | Immediate from the factorial definition or symmetry. |
+| Unimodality | $\binom nk$ rises to $k=\lfloor n/2\rfloor$ then falls | Maximum coefficient is the central one(s). |
+| Log-concavity | $\binom nk^2 \ge \binom n{k-1}\binom n{k+1}$ | Implies unimodality; used to compare neighbouring coefficients. |
+| Binomial sum with $x$ | $\sum_{k=0}^n \binom nk x^k = (1+x)^n$ | Generating function for binomial coefficients. |
 
 ## Formula table
 
@@ -43,6 +52,12 @@
 | $\binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$ | Vandermonde: split selection between two groups. |
 | $\sum_{k=r}^n \binom kr = \binom{n+1}{r+1}$ | Hockey-stick; sum diagonal of Pascal. |
 | $\binom{n+k-1}{k}$ | Multiset coefficient: $k$ items from $n$ types with repetition. |
+| $\sum_{k=0}^n k\binom nk = n2^{n-1}$ | Weighted sum; expected value of binomial distribution. |
+| $\sum_{k=0}^n k^2\binom nk = n(n+1)2^{n-2}$ | Weighted sum; second moment of binomial distribution. |
+| $\binom n0=\binom nn=1,\ \binom n1=\binom n{n-1}=n$ | Boundary values of binomial coefficients. |
+| $\binom nk$ increases to $\lfloor n/2\rfloor$ then decreases | Unimodality; max at the central coefficient(s). |
+| $\binom nk^2 \ge \binom n{k-1}\binom n{k+1}$ | Log-concavity; implies unimodality. |
+| $\sum_{k=0}^n \binom nk x^k = (1+x)^n$ | Generating function for binomial coefficients. |
 
 ## Identities & manipulation techniques
 
@@ -55,6 +70,10 @@
 - **Weighted sums**: $\sum \binom nk = 2^n$; $\sum (-1)^k\binom nk = 0$; $\sum 2^k\binom nk = 3^n$. Recognize the pattern: $\sum \binom nk x^k = (1+x)^n$.
 - **Hockey-stick**: $\sum_{k=r}^n \binom kr = \binom{n+1}{r+1}$. Visual: diagonal in Pascal's triangle sums to entry below.
 - **Absorption**: $k\binom nk = n\binom{n-1}{k-1}$. Useful when $k$ multiplies binomial coefficient.
+- **Weighted sums by differentiation**: Start from $\sum_{k=0}^n \binom nk x^k = (1+x)^n$. Differentiate once and set $x=1$: $\sum k\binom nk = n\,2^{n-1}$. Apply $x\frac d{dx}$ twice: $\sum k^2\binom nk = n(n+1)\,2^{n-2}$. These are the mean and second moment of $\mathrm{Bin}(n,\tfrac12)$.
+- **Counting subsets by size**: $\binom nk$ counts the $k$-element subsets of an $n$-element set, so $\sum_{k=0}^n \binom nk = 2^n$ counts all subsets and a row of Pascal's triangle gives the subset-size distribution.
+- **Binomial distribution**: If $X\sim\mathrm{Bin}(n,p)$, then $P(X=k)=\binom nk p^k(1-p)^{n-k}$, $\mathbb E[X]=np$, $\mathrm{Var}(X)=np(1-p)$.
+- **Coefficient extraction**: Write the general term of $(ax^p+by^q)^n$ in full as $\binom nk a^k b^{n-k}x^{pk}y^{q(n-k)}$, match both exponents to solve for $k$, then read off $\binom nk a^k b^{n-k}$ including signs. $\binom nk$ alone is NOT the coefficient unless $a=b=1$.
 - **Calculator**: `coefficient_of_monomial((2*x**3 - y**4)**10, {"x": 15, "y": 20})` returns -8064 (matches guide example).
 
 ## Common exam traps
@@ -69,6 +88,9 @@
 - Confusing $\binom nk$ with $n^k$. First counts selections without order; second counts arbitrary functions.
 - Using $\sum \binom nk = 2^n$ when summand has extra factor $2^k$; that sum is $3^n$, not $2^n$.
 - Applying $\binom nk = 0$ without stating convention for $k<0$ or $k>n$.
+- Reporting $\sum k\binom nk = n\,2^{n-1}$ as $n\,2^n$ or forgetting the factor $2^{n-1}$; always check by differentiating $(1+x)^n$.
+- Using the wrong weighted-sum formula: $\sum k\binom nk$ is $n\,2^{n-1}$, while $\sum k^2\binom nk$ is $n(n+1)\,2^{n-2}$ — they differ.
+- Assuming coefficients strictly increase with $k$: they rise to the middle then fall (unimodality), so $\binom nk$ is not largest at $k=n$.
 
 ## Quick self-check
 
@@ -87,10 +109,22 @@
 5. **Calculator**: Run `coefficient_of_monomial((2*x**3 - y**4)**10, {"x":15,"y":20})`.  
    Answer: Returns -8064.
 
+6. **Weighted sum**: Compute $\sum_{k=0}^4 k\binom 4k$.  
+   Answer: $n\,2^{n-1} = 4\cdot2^3 = 32$. Check: $0+4+12+12+4 = 32$.
+
+7. **Weighted sum $k^2$**: Compute $\sum_{k=0}^3 k^2\binom 3k$.  
+   Answer: $n(n+1)\,2^{n-2} = 3\cdot4\cdot2 = 24$. Check: $0+3+12+9 = 24$.
+
+8. **Binomial distribution**: $X\sim\mathrm{Bin}(4,\tfrac12)$. Find $P(X=2)$ and $\mathbb E[X]$.  
+   Answer: $P(X=2)=\binom42(\tfrac12)^4=6/16=3/8$; $\mathbb E[X]=np=2$.
+
 ## Related
 
 - Topic guide: `/topics/binomial-theorem/`
 - Topic: `/topics/counting/`
+- Topic: `/topics/number-theory/`
 - Guide: `/guides/odd-even-subsets/`
+- Cheatsheet: `/cheatsheets/modular-arithmetic/`
+- Cheatsheet: `/cheatsheets/congruences/`
 - Exam index: `/exams/`
 - Calculator: `/calculators/`

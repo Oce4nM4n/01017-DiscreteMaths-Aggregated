@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formula explorer for Formula explorer: Modular Arithmetic.">
+  <meta name="color-scheme" content="dark light">
+  <title>Formula explorer: Formula explorer: Modular Arithmetic · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="formula-explorer-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html" aria-current="page">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li><li aria-current="page">Formula explorer: Modular Arithmetic</li></ol></nav>
+<article class="formula-explorer-content">
+  <header class="page-header">
+    <p class="eyebrow">Formula explorer</p>
+    <h1>Formula explorer: Modular Arithmetic</h1>
+  </header>
+  <h1 id="formula-explorer-modular-arithmetic">Formula explorer: Modular Arithmetic</h1>
+<p>This page collects the modular arithmetic formulas used across the congruences and number-theory workthroughs.</p>
+<hr>
+<h2 id="congruence-definition">1. Congruence definition</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a \equiv b \pmod m \iff m \mid (a-b)$$">a ≡ b  mod m ⟺ m ∣ (a-b)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a,b,m$">a,b,m</span> are integers; <span class="math math-inline" role="math" aria-label="$m&gt;0$">m&gt;0</span> is the modulus. Reads &quot;<span class="math math-inline" role="math" aria-label="$a$">a</span> is congruent to <span class="math math-inline" role="math" aria-label="$b$">b</span> modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>&quot;.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$m&gt;0$">m&gt;0</span>. Equivalently, <span class="math math-inline" role="math" aria-label="$a = b + km$">a = b + km</span> for some <span class="math math-inline" role="math" aria-label="$k\in\mathbb Z$">k∈mathbb Z</span>.</p>
+<p><strong>When it applies:</strong> To express that two integers have the same remainder when divided by <span class="math math-inline" role="math" aria-label="$m$">m</span>. Foundation of all modular arithmetic.</p>
+<hr>
+<h2 id="congruence-arithmetic">2. Congruence arithmetic</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a\equiv b,\ c\equiv d\pmod m \Rightarrow a+c\equiv b+d,\quad ac\equiv bd\pmod m$$">a≡ b, c≡ d mod m ⇒ a+c≡ b+d,  ac≡ bd mod m</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a,b,c,d,m$">a,b,c,d,m</span> integers, <span class="math math-inline" role="math" aria-label="$m&gt;0$">m&gt;0</span>.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$m&gt;0$">m&gt;0</span>.</p>
+<p><strong>When it applies:</strong> To add and multiply congruences term-by-term. Subtraction works the same way.</p>
+<p><strong>Not valid for division</strong> in general: <span class="math math-inline" role="math" aria-label="$ac\equiv bc\pmod m \Rightarrow a\equiv b\pmod{m/\gcd(c,m)}$">ac≡ bc mod m ⇒ a≡ b mod m/gcd(c,m)</span>.</p>
+<hr>
+<h2 id="modular-inverse-existence">3. Modular inverse existence</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{-1}\pmod m \text{ exists } \iff \gcd(a,m) = 1$$">a<sup>-1</sup> mod m  exists  ⟺ gcd(a,m) = 1</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a,m$">a,m</span> integers, <span class="math math-inline" role="math" aria-label="$m&gt;1$">m&gt;1</span>.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span> (coprime).</p>
+<p><strong>When it applies:</strong> To determine whether <span class="math math-inline" role="math" aria-label="$a$">a</span> has a multiplicative inverse modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>. Found via Extended Euclidean Algorithm: if <span class="math math-inline" role="math" aria-label="$sa+tm=1$">sa+tm=1</span>, then <span class="math math-inline" role="math" aria-label="$s\equiv a^{-1}\pmod m$">s≡ a<sup>-1</sup> mod m</span>.</p>
+<hr>
+<h2 id="solving-linear-congruence">4. Solving linear congruence</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$ax \equiv b \pmod m$$">ax ≡ b  mod m</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a,b,m$">a,b,m</span> integers, <span class="math math-inline" role="math" aria-label="$m&gt;0$">m&gt;0</span>, <span class="math math-inline" role="math" aria-label="$x$">x</span> unknown.</p>
+<p><strong>Conditions:</strong> Solutions exist iff <span class="math math-inline" role="math" aria-label="$g=\gcd(a,m)$">g=gcd(a,m)</span> divides <span class="math math-inline" role="math" aria-label="$b$">b</span>. If so, exactly <span class="math math-inline" role="math" aria-label="$g$">g</span> distinct solutions modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>, spaced <span class="math math-inline" role="math" aria-label="$m/g$">m/g</span> apart.</p>
+<p><strong>When it applies:</strong> To solve equations of the form <span class="math math-inline" role="math" aria-label="$ax\equiv b\pmod m$">ax≡ b mod m</span>. Reduce by dividing everything by <span class="math math-inline" role="math" aria-label="$g$">g</span>: <span class="math math-inline" role="math" aria-label="$(a/g)x \equiv b/g \pmod{m/g}$">(a/g)x ≡ b/g  mod m/g</span>.</p>
+<hr>
+<h2 id="fermat-s-little-theorem">5. Fermat&#x27;s Little Theorem</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$p\text{ prime},\ p\nmid a \Rightarrow a^{p-1}\equiv 1 \pmod p$$">p prime, p∤ a ⇒ a<sup>p-1</sup>≡ 1  mod p</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> prime, <span class="math math-inline" role="math" aria-label="$a$">a</span> integer not divisible by <span class="math math-inline" role="math" aria-label="$p$">p</span>.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> must be prime and <span class="math math-inline" role="math" aria-label="$p\nmid a$">p∤ a</span>. Equivalently <span class="math math-inline" role="math" aria-label="$a^p\equiv a\pmod p$">a<sup>p</sup>≡ a mod p</span> for all <span class="math math-inline" role="math" aria-label="$a$">a</span>.</p>
+<p><strong>When it applies:</strong> To reduce large powers modulo a prime. Compute the exponent modulo <span class="math math-inline" role="math" aria-label="$p-1$">p-1</span>.</p>
+<hr>
+<h2 id="euler-s-totient-theorem">6. Euler&#x27;s Totient Theorem</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\gcd(a,m)=1 \Rightarrow a^{\varphi(m)}\equiv 1 \pmod m$$">gcd(a,m)=1 ⇒ a<sup>varphi(m)</sup>≡ 1  mod m</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a,m$">a,m</span> integers with <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>; <span class="math math-inline" role="math" aria-label="$\varphi(m)$">varphi(m)</span> is Euler&#x27;s totient.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>.</p>
+<p><strong>When it applies:</strong> Generalization of Fermat&#x27;s Little Theorem to composite moduli. Reduce exponents modulo <span class="math math-inline" role="math" aria-label="$\varphi(m)$">varphi(m)</span>.</p>
+<hr>
+<h2 id="euler-s-totient-function">7. Euler&#x27;s totient function</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\varphi(m) = m\prod_{p\mid m}\left(1-\frac1p\right)$$">varphi(m) = mprod<sub>p∣ m</sub>(1-frac1p)</span></p>
+<p><strong>Variables:</strong> Product over distinct prime factors <span class="math math-inline" role="math" aria-label="$p$">p</span> of <span class="math math-inline" role="math" aria-label="$m$">m</span>.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$m\ge1$">mge1</span>. <span class="math math-inline" role="math" aria-label="$\varphi(1)=1$">varphi(1)=1</span>.</p>
+<p><strong>When it applies:</strong> To compute the number of units modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>. Used in Euler&#x27;s theorem and RSA.</p>
+<hr>
+<h2 id="wilson-s-theorem">8. Wilson&#x27;s Theorem</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$p\text{ prime} \iff (p-1)!\equiv -1 \pmod p$$">p prime ⟺ (p-1)!≡ -1  mod p</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> integer <span class="math math-inline" role="math" aria-label="$&gt;1$">&gt;1</span>.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$p&gt;1$">p&gt;1</span>.</p>
+<p><strong>When it applies:</strong> Characterization of primes (primality testing, though not efficient for large <span class="math math-inline" role="math" aria-label="$p$">p</span>).</p>
+<hr>
+<h2 id="chinese-remainder-theorem">9. Chinese Remainder Theorem</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$m_1,\dots,m_k\text{ pairwise coprime} \Rightarrow x\equiv a_i\pmod{m_i}\text{ has unique solution mod }M=\prod m_i$$">m<sub>1</sub>,dots,m<sub>k</sub> pairwise coprime ⇒ x≡ a<sub>i</sub> mod m<sub>i</sub> has unique solution mod M=∏ m<sub>i</sub></span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$m_i$">m<sub>i</sub></span> pairwise coprime positive integers; <span class="math math-inline" role="math" aria-label="$a_i$">a<sub>i</sub></span> residues.</p>
+<p><strong>Conditions:</strong> Moduli must be pairwise coprime.</p>
+<p><strong>When it applies:</strong> To solve systems of simultaneous congruences with different moduli.</p>
+<hr>
+<h2 id="residue-systems-units-and-zero-divisors">10. Residue systems, units, and zero divisors</h2>
+<p><strong>Complete residue system:</strong> <span class="math math-inline" role="math" aria-label="$\{0,1,\dots,m-1\}$">{0,1,dots,m-1}</span> contains exactly one representative of each class mod <span class="math math-inline" role="math" aria-label="$m$">m</span>.</p>
+<p><strong>Reduced residue system:</strong> one representative from each class <span class="math math-inline" role="math" aria-label="$[a]_m$">[a]<sub>m</sub></span> with <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>; these are the units, and there are <span class="math math-inline" role="math" aria-label="$\varphi(m)$">varphi(m)</span> of them.</p>
+<p><strong>Zero divisors:</strong> nonzero <span class="math math-inline" role="math" aria-label="$a$">a</span> with <span class="math math-inline" role="math" aria-label="$ab\equiv0\pmod m$">abequiv0 mod m</span> for some nonzero <span class="math math-inline" role="math" aria-label="$b$">b</span>. They exist exactly when <span class="math math-inline" role="math" aria-label="$m$">m</span> is composite.</p>
+<p><strong>Field:</strong> if <span class="math math-inline" role="math" aria-label="$m=p$">m=p</span> is prime, every nonzero class is a unit, so <span class="math math-inline" role="math" aria-label="$\mathbb Z/p\mathbb Z$">mathbb Z/pmathbb Z</span> is a field and there are no zero divisors.</p>
+<p><strong>When it applies:</strong> To decide whether division by <span class="math math-inline" role="math" aria-label="$a$">a</span> is possible (<span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>) and to understand the multiplicative structure <span class="math math-inline" role="math" aria-label="$(\mathbb Z/m\mathbb Z)^\times$">(mathbb Z/mmathbb Z)^×</span>.</p>
+<hr>
+<h2 id="order-of-an-element-and-primitive-roots">11. Order of an element and primitive roots</h2>
+<p><strong>Order:</strong> if <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>, the smallest <span class="math math-inline" role="math" aria-label="$t\ge1$">tge1</span> with <span class="math math-inline" role="math" aria-label="$a^t\equiv1\pmod m$">a<sup>t</sup>equiv1 mod m</span> is <span class="math math-inline" role="math" aria-label="$\operatorname{ord}_m(a)$">ord<sub>m</sub>(a)</span>, and <span class="math math-inline" role="math" aria-label="$\operatorname{ord}_m(a)\mid\varphi(m)$">ord<sub>m</sub>(a)∣varphi(m)</span>.</p>
+<p><strong>Primitive root:</strong> a class <span class="math math-inline" role="math" aria-label="$g$">g</span> mod prime <span class="math math-inline" role="math" aria-label="$p$">p</span> with <span class="math math-inline" role="math" aria-label="$\operatorname{ord}_p(g)=p-1$">ord<sub>p</sub>(g)=p-1</span>; every prime has one, and its powers generate <span class="math math-inline" role="math" aria-label="$(\mathbb Z/p\mathbb Z)^\times$">(mathbb Z/pmathbb Z)^×</span>.</p>
+<p><strong>When it applies:</strong> To bound exponents and to describe generators of the unit group.</p>
+<hr>
+<h2 id="fast-modular-exponentiation-square-and-multiply">12. Fast modular exponentiation (square-and-multiply)</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^k\bmod m \text{ in } O(\log k) \text{ multiplications}$$">a<sup>k</sup> mod  m  in  O(log k)  multiplications</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a$">a</span> base; <span class="math math-inline" role="math" aria-label="$k$">k</span> exponent; <span class="math math-inline" role="math" aria-label="$m$">m</span> modulus.</p>
+<p><strong>Conditions:</strong> Reduce modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> after every squaring and multiplication.</p>
+<p><strong>When it applies:</strong> To compute large powers <span class="math math-inline" role="math" aria-label="$a^k\bmod m$">a<sup>k</sup> mod  m</span> without ever forming the unreduced giant <span class="math math-inline" role="math" aria-label="$a^k$">a<sup>k</sup></span>. Write <span class="math math-inline" role="math" aria-label="$k$">k</span> in binary, scan the bits, square each step and multiply by <span class="math math-inline" role="math" aria-label="$a$">a</span> on each 1-bit.</p>
+<hr>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="../pages/topic-congruences.html">Congruences</a></li><li>Topic: <a href="../pages/topic-number-theory.html">Number theory</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-modular-arithmetic.html">Modular arithmetic</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-congruences.html">Congruences</a></li><li>Derivation: <a href="../derivations/modular-inverse.html">Modular inverse</a></li><li>Exam index: [../../exams.html]</li><li>Calculator: [../../calculators.html]</li></ul>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

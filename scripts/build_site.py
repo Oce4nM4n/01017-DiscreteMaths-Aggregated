@@ -1028,6 +1028,42 @@ def _is_mostly_math(line: str) -> bool:
     return len(prose) <= max(2, len(line) // 4)
 
 
+# Cache of heading-anchor ID sets per source page, used to validate fragment
+# links in rewritten content. Keyed by (content_dir, subdir, slug,
+# strip_leading_digits).
+_heading_ids_cache: dict[tuple[str, str, str, bool], set[str]] = {}
+
+
+def _page_heading_ids(
+    content_dir: Path,
+    subdir: str,
+    slug: str,
+    strip_leading_digits: bool = False,
+) -> set[str]:
+    """Return the set of heading anchor IDs for a source markdown page.
+
+    Headings are slugified the same way ``MarkdownRenderer`` slugifies them, so
+    the returned IDs match the ``id`` attributes on the generated HTML page.
+    """
+    key = (str(content_dir), subdir, slug, strip_leading_digits)
+    if key in _heading_ids_cache:
+        return _heading_ids_cache[key]
+    path = content_dir / subdir / f"{slug}.md"
+    ids: set[str] = set()
+    if path.exists():
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            text = ""
+        for line in text.splitlines():
+            stripped = line.strip()
+            m = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", stripped)
+            if m:
+                ids.add(_slugify_heading(m.group(2), strip_leading_digits=strip_leading_digits) or "section")
+    _heading_ids_cache[key] = ids
+    return ids
+
+
 def _rewrite_content_links(
     content: str,
     content_dir: Path | None = None,
@@ -1056,10 +1092,10 @@ def _rewrite_content_links(
         whole, inner = match.group(0), match.group(1)
         if inner.startswith("/topics/") and inner.endswith("/"):
             slug = inner[len("/topics/"):-1]
-            return f'<a href="topic-{html.escape(slug, quote=True)}.html">{html.escape(whole)}</a>'
+            return f'<a href="../pages/topic-{html.escape(slug, quote=True)}.html">{html.escape(whole)}</a>'
         if inner.startswith("/guides/") and inner.endswith("/"):
             slug = inner[len("/guides/"):-1]
-            return f'<a href="guide-{html.escape(slug, quote=True)}.html">{html.escape(whole)}</a>'
+            return f'<a href="../pages/guide-{html.escape(slug, quote=True)}.html">{html.escape(whole)}</a>'
         if inner == "/exams/":
             return f'<a href="../exams.html">{html.escape(whole)}</a>'
         if inner == "/calculators/":
@@ -1075,10 +1111,10 @@ def _rewrite_content_links(
     # <a href="../topics/<slug>.md">…</a> tags (not [text](url) markdown).
     # (pattern, output filename prefix, content subdirectory used to verify the target)
     link_patterns = (
-        (r'<a href="\.\./topics/([^./]+)\.md">(.+?)</a>', "topic-", "topics"),
-        (r'<a href="\.\./cheatsheets/([^./]+)\.md">(.+?)</a>', "cheatsheet-", "cheatsheets"),
-        (r'<a href="\.\./workthroughs/([^./]+)\.md">(.+?)</a>', "workthrough-", "workthroughs"),
-        (r'<a href="\.\./guides/([^./]+)\.md">(.+?)</a>', "guide-", "guides"),
+        (r'<a href="\.\./topics/([^./]+)\.md">(.+?)</a>', "../pages/topic-", "topics"),
+        (r'<a href="\.\./cheatsheets/([^./]+)\.md">(.+?)</a>', "../pages/cheatsheet-", "cheatsheets"),
+        (r'<a href="\.\./workthroughs/([^./]+)\.md">(.+?)</a>', "../pages/workthrough-", "workthroughs"),
+        (r'<a href="\.\./guides/([^./]+)\.md">(.+?)</a>', "../pages/guide-", "guides"),
         # Derivations and formula explorer live in subdirectories at the site
         # root; from pages/ (depth 1) they are reached as
         # ../derivations/<slug>.html and ../formula-explorer/<slug>.html,
@@ -1114,6 +1150,24 @@ def _rewrite_content_links(
                             "link left unrewritten"
                         )
                     return match.group(0)
+                if (
+                    content_dir is not None
+                    and match.lastindex == 3
+                    and fragment
+                ):
+                    # Validate the fragment against the target page's heading
+                    # anchor IDs so dangling fragment links surface as warnings
+                    # (and are caught by validate_site once rewritten to .html).
+                    strip = subdir == "formula-explorer"
+                    page_ids = _page_heading_ids(
+                        content_dir, subdir, slug, strip_leading_digits=strip
+                    )
+                    if fragment not in page_ids and warnings is not None:
+                        warnings.append(
+                            f"{page_title}: content link fragment missing: "
+                            f"../{subdir}/{slug}.md#{fragment} "
+                            "(no heading with that anchor id)"
+                        )
                 return (
                     f'<a href="{output_prefix}{html.escape(slug, quote=True)}.html{fragment}">'
                     f"{text}</a>"
@@ -1660,9 +1714,14 @@ def render_inline(markdown_text: str) -> str:
     return rendered
 
 
-def _slugify_heading(value: str) -> str:
+def _slugify_heading(value: str, strip_leading_digits: bool = False) -> str:
     plain = re.sub(r"[`*_$]", "", value)
     plain = re.sub(r"\\[A-Za-z]+", "", plain)
+    if strip_leading_digits:
+        # Strip leading digits/punctuation so numbered headings like
+        # ``## 1. Implication rewrite`` yield a clean ``implication-rewrite``
+        # slug instead of ``1-implication-rewrite``.
+        plain = re.sub(r"^[0-9]+[ .:\)\-]*\s*", "", plain)
     slug = re.sub(r"[^a-zA-Z0-9]+", "-", plain).strip("-").lower()
     return slug or "section"
 
@@ -1744,13 +1803,13 @@ class MarkdownRenderer:
     def __init__(self) -> None:
         self.heading_counts: dict[str, int] = {}
 
-    def heading_id(self, title: str) -> str:
-        base = _slugify_heading(title)
+    def heading_id(self, title: str, strip_leading_digits: bool = False) -> str:
+        base = _slugify_heading(title, strip_leading_digits=strip_leading_digits)
         count = self.heading_counts.get(base, 0) + 1
         self.heading_counts[base] = count
         return base if count == 1 else f"{base}-{count}"
 
-    def render(self, markdown_text: str) -> str:
+    def render(self, markdown_text: str, strip_leading_digits: bool = False) -> str:
         lines = markdown_text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
         output: list[str] = []
         index = 0
@@ -1782,7 +1841,7 @@ class MarkdownRenderer:
             if heading_match:
                 level = len(heading_match.group(1))
                 title = heading_match.group(2)
-                heading_id = self.heading_id(title)
+                heading_id = self.heading_id(title, strip_leading_digits=strip_leading_digits)
                 output.append(
                     f'<h{level} id="{html.escape(heading_id, quote=True)}">'
                     f"{render_inline(title)}</h{level}>"
@@ -1926,9 +1985,9 @@ class MarkdownRenderer:
         return f"<{tag}>{''.join(items)}</{tag}>", index
 
 
-def render_markdown(markdown_text: str) -> str:
+def render_markdown(markdown_text: str, strip_leading_digits: bool = False) -> str:
     """Render the supported markdown subset to safe, semantic HTML."""
-    return MarkdownRenderer().render(markdown_text)
+    return MarkdownRenderer().render(markdown_text, strip_leading_digits=strip_leading_digits)
 
 
 def plain_text(markdown_text: str) -> str:
@@ -4717,7 +4776,7 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         )
     for explorer in formula_explorers:
         explorer.html = _rewrite_content_links(
-            render_markdown(explorer.markdown),
+            render_markdown(explorer.markdown, strip_leading_digits=True),
             content_dir,
             warnings,
             page_title="formula-explorer",

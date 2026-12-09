@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formula explorer for Formula explorer: Subset Parity.">
+  <meta name="color-scheme" content="dark light">
+  <title>Formula explorer: Formula explorer: Subset Parity · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="formula-explorer-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html" aria-current="page">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li><li aria-current="page">Formula explorer: Subset Parity</li></ol></nav>
+<article class="formula-explorer-content">
+  <header class="page-header">
+    <p class="eyebrow">Formula explorer</p>
+    <h1>Formula explorer: Subset Parity</h1>
+  </header>
+  <h1 id="formula-explorer-subset-parity">Formula explorer: Subset Parity</h1>
+<p>This page collects the subset-counting formulas with parity constraints, used across counting workthroughs including the 99-integers problem.</p>
+<hr>
+<h2 id="total-subsets">1. Total subsets</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$2^n$$">2<sup>n</sup></span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of elements in the set.</p>
+<p><strong>Conditions:</strong> Each element is independently included or excluded.</p>
+<p><strong>When it applies:</strong> To count all subsets (including empty and full) of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set.</p>
+<hr>
+<h2 id="even-odd-sized-subsets">2. Even/odd sized subsets</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k\text{ even}}\binom nk = \sum_{k\text{ odd}}\binom nk = 2^{n-1}\quad(n\ge1)$$">sum<sub>k even</sub>C(n,k) = sum<sub>k odd</sub>C(n,k) = 2<sup>n-1</sup> (nge1)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of elements; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the subset size.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>.</p>
+<p><strong>When it applies:</strong> To count subsets of a given parity of size. Exactly half are even-sized, half odd-sized.</p>
+<p><strong>Proof:</strong> <span class="math math-inline" role="math" aria-label="$(1+1)^n = \sum\binom nk = 2^n$">(1+1)<sup>n</sup> = sumC(n,k) = 2<sup>n</sup></span> and <span class="math math-inline" role="math" aria-label="$(1-1)^n = \sum(-1)^k\binom nk = 0$">(1-1)<sup>n</sup> = ∑(-1)<sup>k</sup>C(n,k) = 0</span>. Adding/subtracting gives each parity sum <span class="math math-inline" role="math" aria-label="$=2^{n-1}$">=2<sup>n-1</sup></span>.</p>
+<hr>
+<h2 id="odd-number-of-odd-elements">3. Odd number of odd elements</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$2^{O-1}\cdot 2^E = 2^{O+E-1}\quad(O\ge1)$$">2<sup>O-1</sup>· 2<sup>E</sup> = 2<sup>O+E-1</sup> (Oge1)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$O$">O</span> = count of odd numbers in the universe, <span class="math math-inline" role="math" aria-label="$E$">E</span> = count of even numbers.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$O\ge1$">Oge1</span>.</p>
+<p><strong>When it applies:</strong> To count subsets containing an odd number of odd elements (any number of even elements).</p>
+<p><strong>Reasoning:</strong> Choose odd-sized subset from <span class="math math-inline" role="math" aria-label="$O$">O</span> odds (<span class="math math-inline" role="math" aria-label="$2^{O-1}$">2<sup>O-1</sup></span> ways), choose any subset from <span class="math math-inline" role="math" aria-label="$E$">E</span> evens (<span class="math math-inline" role="math" aria-label="$2^E$">2<sup>E</sup></span> ways).</p>
+<hr>
+<h2 id="even-number-of-odd-elements">4. Even number of odd elements</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$2^{O-1}\cdot 2^E = 2^{O+E-1}\quad(O\ge1)$$">2<sup>O-1</sup>· 2<sup>E</sup> = 2<sup>O+E-1</sup> (Oge1)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$O$">O</span> = count of odd numbers, <span class="math math-inline" role="math" aria-label="$E$">E</span> = count of even numbers.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$O\ge1$">Oge1</span>.</p>
+<p><strong>When it applies:</strong> To count subsets containing an even number of odd elements.</p>
+<hr>
+<h2 id="odd-number-of-even-elements">5. Odd number of even elements</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$2^O\cdot 2^{E-1} = 2^{O+E-1}\quad(E\ge1)$$">2<sup>O</sup>· 2<sup>E-1</sup> = 2<sup>O+E-1</sup> (Ege1)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$O$">O</span> = count of odd numbers, <span class="math math-inline" role="math" aria-label="$E$">E</span> = count of even numbers.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$E\ge1$">Ege1</span>.</p>
+<p><strong>When it applies:</strong> To count subsets containing an odd number of even elements.</p>
+<hr>
+<h2 id="even-number-of-even-elements">6. Even number of even elements</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$2^O\cdot 2^{E-1} = 2^{O+E-1}\quad(E\ge1)$$">2<sup>O</sup>· 2<sup>E-1</sup> = 2<sup>O+E-1</sup> (Ege1)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$O$">O</span> = count of odd numbers, <span class="math math-inline" role="math" aria-label="$E$">E</span> = count of even numbers.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$E\ge1$">Ege1</span>.</p>
+<p><strong>When it applies:</strong> To count subsets containing an even number of even elements.</p>
+<hr>
+<h2 id="the-99-integers-example">The 99-integers example</h2>
+<p><strong>Universe</strong>: <span class="math math-inline" role="math" aria-label="$\{1,2,\dots,99\}$">{1,2,dots,99}</span> with <span class="math math-inline" role="math" aria-label="$O=50$">O=50</span> odds, <span class="math math-inline" role="math" aria-label="$E=49$">E=49</span> evens.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Question</th>
+<th>Calculation</th>
+<th>Answer</th>
+</tr></thead><tbody>
+<tr>
+<td>Odd # of odd elements</td>
+<td><span class="math math-inline" role="math" aria-label="$2^{49}\times 2^{49}$">2<sup>49</sup>× 2<sup>49</sup></span></td>
+<td><span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span></td>
+</tr>
+<tr>
+<td>49 elements</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></td>
+</tr>
+<tr>
+<td>Odd # of odd AND even # of even</td>
+<td><span class="math math-inline" role="math" aria-label="$2^{49}\times 2^{48}$">2<sup>49</sup>× 2<sup>48</sup></span></td>
+<td><span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span></td>
+</tr>
+<tr>
+<td>Odd # of even AND even # of odd</td>
+<td><span class="math math-inline" role="math" aria-label="$2^{48}\times 2^{49}$">2<sup>48</sup>× 2<sup>49</sup></span></td>
+<td><span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="../pages/topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-subset-parity.html">Subset parity</a></li><li>Guide: <a href="../pages/guide-odd-even-subsets.html">Odd-even subsets</a></li><li>Topic: <a href="../pages/topic-binomial-theorem.html">Binomial theorem</a></li></ul>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Stars and bars.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Stars and bars · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Stars and bars</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Stars and bars</h1>
+  </header>
+  <h1 id="derivation-stars-and-bars">Derivation: Stars and bars</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom{n+k-1}{k-1} = \binom{n+k-1}{n}$$">C(n+k-1,k-1) = C(n+k-1,n)</span></p>
+<h2 id="statement">Statement</h2>
+<p>The number of ways to distribute <span class="math math-inline" role="math" aria-label="$n$">n</span> identical (indistinguishable) objects into <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct (distinguishable) slots, with empty slots allowed, equals the number of nonnegative integer solutions of</p>
+<span class="math math-display" role="math" aria-label="$$x_1 + x_2 + \cdots + x_k = n, \qquad x_i \ge 0,$$">x<sub>1</sub> + x<sub>2</sub> + ⋯ + x<sub>k</sub> = n,    x<sub>i</sub> ≥ 0,</span>
+<p>where <span class="math math-inline" role="math" aria-label="$x_i$">x<sub>i</sub></span> is the number of objects in slot <span class="math math-inline" role="math" aria-label="$i$">i</span>. The count is</p>
+<span class="math math-display" role="math" aria-label="$$\binom{n+k-1}{k-1} = \binom{n+k-1}{n}.$$">C(n+k-1,k-1) = C(n+k-1,n).</span>
+<h2 id="derivation">Derivation</h2>
+<p>Line up the <span class="math math-inline" role="math" aria-label="$n$">n</span> identical objects as a row of stars:</p>
+<span class="math math-display" role="math" aria-label="$$\star\ \star\ \cdots\ \star$$">★ ★ ⋯ ★</span>
+<p>To split the row into <span class="math math-inline" role="math" aria-label="$k$">k</span> slots, insert <span class="math math-inline" role="math" aria-label="$k-1$">k-1</span> identical bars into the row. Everything before the first bar is slot 1&#x27;s share, everything between bar 1 and bar 2 is slot 2&#x27;s share, and so on, with everything after the last bar going to slot <span class="math math-inline" role="math" aria-label="$k$">k</span>. Two adjacent bars, or a bar at either end, simply mean an empty slot.</p>
+<p>Every placement corresponds to exactly one string of <span class="math math-inline" role="math" aria-label="$n$">n</span> stars and <span class="math math-inline" role="math" aria-label="$k-1$">k-1</span> bars — a string of length <span class="math math-inline" role="math" aria-label="$n+k-1$">n+k-1</span>. Choosing which <span class="math math-inline" role="math" aria-label="$k-1$">k-1</span> of the <span class="math math-inline" role="math" aria-label="$n+k-1$">n+k-1</span> positions hold the bars (equivalently, which <span class="math math-inline" role="math" aria-label="$n$">n</span> positions hold the stars) determines the whole placement, and every such choice gives a valid placement. This is a bijection, so</p>
+<span class="math math-display" role="math" aria-label="$$\#\text{placements} = \binom{n+k-1}{k-1} = \binom{n+k-1}{n}.$$">#placements = C(n+k-1,k-1) = C(n+k-1,n).</span>
+<h2 id="variant-no-empty-slots">Variant: no empty slots</h2>
+<p>If every slot must receive at least one object (<span class="math math-inline" role="math" aria-label="$x_i \ge 1$">x<sub>i</sub> ≥ 1</span>), place one object in each of the <span class="math math-inline" role="math" aria-label="$k$">k</span> slots first, then distribute the remaining <span class="math math-inline" role="math" aria-label="$n-k$">n-k</span> objects arbitrarily:</p>
+<span class="math math-display" role="math" aria-label="$$\#\text{placements} = \binom{(n-k)+k-1}{k-1} = \binom{n-1}{k-1}, \qquad n \ge k,$$">#placements = C((n-k)+k-1,k-1) = C(n-1,k-1),    n ≥ k,</span>
+<p>and 0 if <span class="math math-inline" role="math" aria-label="$n &lt; k$">n &lt; k</span>. Equivalently: choose <span class="math math-inline" role="math" aria-label="$k-1$">k-1</span> of the <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> gaps between neighboring stars for the bars, so no gap between bars is empty.</p>
+<h2 id="variant-upper-bounds-on-slot-sizes">Variant: upper bounds on slot sizes</h2>
+<p>If slot <span class="math math-inline" role="math" aria-label="$i$">i</span> holds at most <span class="math math-inline" role="math" aria-label="$c_i$">c<sub>i</sub></span> objects, start from the unrestricted count and subtract placements violating a bound using inclusion–exclusion. For each subset of slots forced to exceed their caps, pre-place <span class="math math-inline" role="math" aria-label="$c_i+1$">c<sub>i</sub>+1</span> objects in each such slot, then count the rest by stars and bars; add and subtract by the parity of the subset size.</p>
+<h2 id="example">Example</h2>
+<p>8 identical candies among 4 children, empty slots allowed:</p>
+<span class="math math-display" role="math" aria-label="$$\binom{8+4-1}{4-1} = \binom{11}{3} = \frac{11\cdot10\cdot9}{3\cdot2\cdot1} = 165.$$">C(8+4-1,4-1) = C(11,3) = (11cdot10cdot9)/(3cdot2cdot1) = 165.</span>
+<p>Each child gets at least one candy:</p>
+<span class="math math-display" role="math" aria-label="$$\binom{8-1}{4-1} = \binom73 = \frac{7\cdot6\cdot5}{6} = 35.$$">C(8-1,4-1) = C(7,3) = (7cdot6cdot5)/(6) = 35.</span>
+<h2 id="when-to-use">When to use</h2>
+<p>Exactly the &quot;indistinguishable objects, distinguishable slots&quot; cell of the objects-in-slots matrix. Do not use it when the objects are distinct (<span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> instead) or when the slots are indistinguishable (integer partitions instead).</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/objects-in-slots.html">objects-in-slots</a> <strong>Cheatsheet:</strong> <a href="../pages/cheatsheet-objects-in-slots.html">Objects in Slots cheatsheet</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>
