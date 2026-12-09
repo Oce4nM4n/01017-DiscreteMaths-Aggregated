@@ -23,6 +23,9 @@ from urllib.parse import quote, unquote, urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
+# Upstream source of the Python calculator library and notebooks.
+GITHUB_URL = "https://github.com/SFSteffensen/Discrete-Math-DTU-tools"
+
 CONTROLLED_TOPICS = (
     "logic-and-proofs",
     "sets",
@@ -2421,6 +2424,7 @@ NAV_ITEMS = (
     ("curriculum-map", "Curriculum map", "pages/curriculum-map.html"),
     ("problem-types", "Problem types", "pages/problem-types.html"),
     ("notes", "Notes", "pages/notes.html"),
+    ("search", "Search", "search.html"),
 )
 
 
@@ -3138,6 +3142,52 @@ def render_simulations_page(simulations: Sequence[Simulation]) -> str:
         active="guides",
         depth=0,
         body_class="simulations-page",
+    )
+
+
+def render_search_page() -> str:
+    """Render the dedicated search results page with content-type filtering."""
+    body = f"""
+<header class="page-header">
+  <p class="eyebrow">Search</p>
+  <h1>Search results</h1>
+  <p class="lede">Search every exam question, topic guide, walkthrough, simulation,
+  cheatsheet, and calculator in the archive. Use the filters below to show only the
+  kind of content you want to see.</p>
+</header>
+
+<section class="search-controls" aria-labelledby="search-controls-title">
+  <h2 id="search-controls-title" class="visually-hidden">Search and filters</h2>
+  <div class="search-input-wrap">
+    <label for="search-query" class="visually-hidden">Search query</label>
+    <input id="search-query" type="search" placeholder="Search everything…"
+      autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list"
+      aria-controls="search-results-list">
+    <button id="clear-search" type="button">Clear</button>
+  </div>
+  <div class="filter-chips" role="group" aria-label="Content type">
+    <span class="filter-label" style="font-weight:700; font-size:0.8rem; color:var(--muted); margin-right:0.4rem;">Content type:</span>
+    <button class="filter-chip active" data-type="all">All</button>
+    <button class="filter-chip" data-type="question">Questions</button>
+    <button class="filter-chip" data-type="topic">Topics</button>
+    <button class="filter-chip" data-type="guide">Guides</button>
+    <button class="filter-chip" data-type="simulation">Simulations</button>
+    <button class="filter-chip" data-type="cheatsheet">Cheatsheets</button>
+    <button class="filter-chip" data-type="workthrough">Workthroughs</button>
+  </div>
+  <p class="result-count" id="result-count">0 results</p>
+</section>
+
+<ul id="search-results-list" class="search-results-list" role="listbox" aria-label="Search results"></ul>
+<p id="no-results" class="search-message hidden">No matches found for your query and filters.</p>
+"""
+    return render_base_page(
+        title="Search",
+        description="Search every exam question, topic guide, walkthrough, simulation, cheatsheet, and calculator.",
+        body=body,
+        active="search",
+        depth=0,
+        body_class="search-page",
     )
 
 
@@ -4393,6 +4443,7 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         "cheatsheets.html",
         "workthroughs.html",
         "simulations.html",
+        "search.html",
     }
     for stale_page in website_dir.glob("*.html"):
         if stale_page.name not in expected_root_pages:
@@ -4568,6 +4619,7 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         "cheatsheets.html": render_cheatsheets_index(cheatsheets),
         "workthroughs.html": render_workthroughs_index(workthroughs),
         "simulations.html": render_simulations_page(simulations),
+        "search.html": render_search_page(),
     }
     for filename, content in root_pages.items():
         _write_text(website_dir / filename, content)
