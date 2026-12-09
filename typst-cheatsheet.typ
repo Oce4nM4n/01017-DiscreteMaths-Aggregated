@@ -8,7 +8,7 @@
   course-name: "Discrete Mathematics",
   title: "Discrete Mathematics - Exam Cheat Sheet",
   date: datetime.today(),
-  author: "Sebastian Faber Steffensen (s255609)",
+  author: "oce4nm4n",
   semester: "2025 Fall",
 )
 

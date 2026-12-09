@@ -40,6 +40,25 @@ CONTROLLED_TOPICS = (
     "pigeonhole",
 )
 
+# Map each controlled topic to the notebook that covers it, used by the
+# exam-practice page to link straight to the relevant calculator notebook.
+TOPIC_TO_NOTEBOOK: dict[str, str] = {
+    "logic-and-proofs": "logic_proofs.ipynb",
+    "sets": "sets_functions.ipynb",
+    "functions": "sets_functions.ipynb",
+    "number-theory": "number_theory.ipynb",
+    "congruences": "congruences.ipynb",
+    "induction-and-recursion": "induction_recursion.ipynb",
+    "counting": "counting.ipynb",
+    "binomial-theorem": "binomial_theorem.ipynb",
+    "inclusion-exclusion": "inclusion_exclusion.ipynb",
+    "relations": "relations.ipynb",
+    "graphs": "graph_theory.ipynb",
+    "polynomials": "polynomials.ipynb",
+    "cantor-schroeder-bernstein": "01017_exam_prep.ipynb",
+    "pigeonhole": "counting.ipynb",
+}
+
 TOPIC_SEARCH_ALIASES: dict[str, tuple[str, ...]] = {
     "number-theory": (
         "totient",
@@ -1249,6 +1268,19 @@ def _render_math_fragment(source: str) -> str:
     return source
 
 
+def _strip_math_delimiters(source: str) -> str:
+    """Strip math delimiters from table-cell text.
+
+    Tableau/array cell text is already pre-rendered to Unicode by the caller
+    (``_render_tableau_array`` removes the ``$`` wrappers), so any ``$`` that
+    remains is a stray delimiter wrapper that would leak into visible HTML.
+    ``_render_math_fragment`` does not strip ``$`` itself, so we remove them here
+    before rendering.  This removes every ``$`` (whole-cell wrappers, embedded
+    ones such as ``left:$∨$``, and partial ones such as `` $∃``).
+    """
+    return source.replace("$", "")
+
+
 def _math_environment_rows(body: str) -> list[list[str]]:
     """Split the small array/aligned/cases subset into rows and cells."""
     rows: list[list[str]] = []
@@ -1272,7 +1304,7 @@ def _render_latex_array_table(rows: Sequence[Sequence[str]]) -> str:
             return ""
         if re.fullmatch(r"[0-9.,\s+\-]+", cell):
             return html.escape(cell)
-        return _render_math_fragment(cell)
+        return _render_math_fragment(_strip_math_delimiters(cell))
 
     header = "".join(f"<th>{render_cell(cell)}</th>" for cell in rows[0])
     body_rows = []
@@ -1300,7 +1332,7 @@ def _render_math_environment(environment: str, body: str, spec: str = "") -> str
         rendered_rows = []
         for row in rows:
             cells = "".join(
-                f'<span class="math-array-cell">{_render_math_fragment(cell)}</span>'
+                f'<span class="math-array-cell">{_render_math_fragment(_strip_math_delimiters(cell))}</span>'
                 for cell in row
             )
             rendered_rows.append(
@@ -1812,6 +1844,7 @@ def build_search_records(
                 "solution": [plain_text(step) for step in question.solution],
                 "tags": sorted(set(question.tags)),
                 "topics": sorted(set([*question.topic, *topic_names])),
+                "difficulty": question.difficulty,
                 "aliases": aliases,
             }
             searchable_parts = [
@@ -2347,6 +2380,7 @@ NAV_ITEMS = (
     ("simulations", "Simulations", "simulations.html"),
     ("calculators", "Calculators", "calculators.html"),
     ("solvers", "Interactive solvers", "solvers.html"),
+    ("exam-practice", "Exam practice", "exam-practice.html"),
     ("cheatsheets", "Cheatsheets", "cheatsheets.html"),
     ("workthroughs", "Workthroughs", "workthroughs.html"),
     ("notebooks", "Notebooks", "notebooks.html"),
@@ -3760,6 +3794,336 @@ def render_solvers_page() -> str:
     )
 
 
+def render_exam_practice_page(
+    exams: Sequence[Exam],
+    workthroughs: Sequence[Workthrough],
+    topics: Sequence[Topic],
+) -> str:
+    """Render the exam-practice interface.
+
+    The page lists every exam question with its statement first and the answer
+    hidden. Each question offers progressive hints (one solution step at a
+    time), a complete-solution reveal, and links to the guided workthrough,
+    topic guide and calculator notebook. Filtering by topic, difficulty and
+    exam runs entirely in the browser against the embedded question data, so
+    the page works offline straight from the file system.
+    """
+    # Index workthroughs by question id so each card can link to its guide.
+    workthrough_by_question: dict[str, Workthrough] = {}
+    for workthrough in workthroughs:
+        workthrough_by_question[workthrough.question_id] = workthrough
+
+    topic_titles = {topic.slug: topic.title for topic in topics}
+
+    cards: list[str] = []
+    for exam in sorted(exams, key=lambda item: item.exam_id):
+        for question in sorted(exam.questions, key=lambda item: item.number):
+            qid = html.escape(question.id, quote=True)
+            statement_html = render_inline(question.statement)
+            options_html = _render_options(question.options, question.correct_answer)
+            steps_html = _render_solution_steps(question.solution)
+            answer_html = (
+                f'<p class="correct-answer">{render_inline(question.correct_answer or "")}</p>'
+                if question.correct_answer
+                else '<p class="correct-answer missing-content">'
+                "Correct answer not yet available.</p>"
+            )
+            difficulty_class = f"difficulty-{question.difficulty}"
+            topic_badges = "".join(
+                f'<span class="badge topic-badge">{html.escape(topic_titles.get(t, t.replace("-", " ")))}</span>'
+                for t in sorted(set(question.topic))
+            )
+            tag_badges = "".join(
+                f'<span class="badge">{html.escape(tag)}</span>'
+                for tag in sorted(set(question.tags))
+            )
+
+            workthrough = workthrough_by_question.get(question.id)
+            workthrough_url = ""
+            if workthrough is not None:
+                workthrough_url = (
+                    f'pages/workthrough-{html.escape(workthrough.slug, quote=True)}.html'
+                )
+            topic_url = ""
+            if question.topic:
+                topic_url = (
+                    f'pages/topic-{html.escape(question.topic[0], quote=True)}.html'
+                )
+            notebook_name = TOPIC_TO_NOTEBOOK.get(question.topic[0]) if question.topic else None
+            notebook_url = f"notebooks/{html.escape(notebook_name, quote=True)}" if notebook_name else ""
+
+            solution_json = html.escape(
+                json.dumps(question.solution, ensure_ascii=False), quote=True
+            )
+            answer_json = html.escape(
+                json.dumps(question.correct_answer or "", ensure_ascii=False), quote=True
+            )
+            options_json = html.escape(
+                json.dumps(question.options, ensure_ascii=False), quote=True
+            )
+
+            cards.append(
+                f'<article class="practice-question" '
+                f'data-question-id="{qid}" '
+                f'data-exam="{html.escape(exam.exam_id, quote=True)}" '
+                f'data-topics="{html.escape(" ".join(question.topic), quote=True)}" '
+                f'data-difficulty="{html.escape(question.difficulty, quote=True)}" '
+                f'data-solution="{solution_json}" '
+                f'data-answer="{answer_json}" '
+                f'data-options="{options_json}">'
+                f'<header class="practice-header">'
+                f'<span class="badge exam-badge">{html.escape(exam.exam_id.upper())}</span>'
+                f'<span class="badge {difficulty_class}">{question.difficulty.capitalize()}</span>'
+                f'<h3 class="practice-number">Question {question.number}</h3>'
+                f'</header>'
+                f'<div class="question-statement">{statement_html}</div>'
+                f'{options_html}'
+                f'<div class="practice-meta">{topic_badges}{tag_badges}</div>'
+                f'<button type="button" class="reveal-hint" data-action="reveal-hint">'
+                "Reveal hint</button>"
+                f'<button type="button" class="reveal-solution" data-action="reveal-solution">'
+                "Reveal complete solution</button>"
+                f'<div class="hint-zone" hidden>'
+                f'{steps_html}'
+                f'</div>'
+                f'<div class="solution-zone" hidden>'
+                f'{answer_html}'
+                f'{steps_html}'
+                f'</div>'
+                f'<div class="practice-links no-print">'
+                + (f'<a href="{workthrough_url}" class="button-link">📖 Guided workthrough →</a>'
+                   if workthrough_url else "")
+                + (f'<a href="{topic_url}" class="button-link">📘 Topic guide →</a>'
+                   if topic_url else "")
+                + (f'<a href="{notebook_url}" class="button-link">💻 Open notebook →</a>'
+                   if notebook_url else "")
+                + f'</div>'
+                f'</article>'
+            )
+
+    listing = (
+        f'<div class="practice-grid" aria-label="Practice questions">{"".join(cards)}</div>'
+        if cards
+        else '<div class="empty-state"><h2>No practice questions available</h2>'
+        "<p>The exam-practice interface populates automatically from the question bank.</p></div>"
+    )
+
+    # Filter chips built from the actual question data.
+    all_topics = sorted(
+        {t for exam in exams for question in exam.questions for t in question.topic}
+    )
+    all_difficulties = sorted(
+        {question.difficulty for exam in exams for question in exam.questions}
+    )
+    all_exams = sorted({exam.exam_id for exam in exams})
+    topic_filters = "".join(
+        f'<label><input type="checkbox" name="topic" value="{html.escape(t, quote=True)}">'
+        f'{html.escape(topic_titles.get(t, t.replace("-", " ")))}</label> '
+        for t in all_topics
+    )
+    difficulty_filters = "".join(
+        f'<label><input type="radio" name="difficulty" value="{html.escape(d, quote=True)}">'
+        f'{d.capitalize()}</label> '
+        for d in all_difficulties
+    )
+    exam_filters = "".join(
+        f'<label><input type="radio" name="exam" value="{html.escape(e, quote=True)}">'
+        f'{html.escape(e.upper())}</label> '
+        for e in all_exams
+    )
+
+    body = f"""
+<header class="page-header">
+  <p class="eyebrow">Exam practice</p>
+  <h1>Practise exam questions</h1>
+  <p class="lede">Attempt each question before revealing the answer. Reveal hints one
+  step at a time, then the complete worked solution. Each question links to its
+  guided walkthrough, topic guide and calculator notebook.</p>
+</header>
+<section class="practice-filters">
+  <div class="filter-group">
+    <strong>Topic</strong>
+    <div class="filter-chips">{topic_filters or '<span class="filter-none">All topics</span>'}</div>
+  </div>
+  <div class="filter-group">
+    <strong>Difficulty</strong>
+    <div class="filter-chips">
+      <label><input type="radio" name="difficulty" value="" checked> Any</label>
+      {difficulty_filters}
+    </div>
+  </div>
+  <div class="filter-group">
+    <strong>Exam</strong>
+    <div class="filter-chips">
+      <label><input type="radio" name="exam" value="" checked> Any</label>
+      {exam_filters}
+    </div>
+  </div>
+  <button type="button" class="button-link" data-action="reset-filters">Reset filters</button>
+  <p class="filter-count" id="practice-filter-count"></p>
+</section>
+{listing}
+"""
+
+    return render_base_page(
+        title="Exam practice",
+        description=(
+            "Practise 01017 Discrete Mathematics exam questions: statement first, "
+            "progressive hints, complete worked solutions, and links to walkthroughs, "
+            "topic guides and notebooks."
+        ),
+        body=body,
+        active="exam-practice",
+        depth=0,
+        body_class="exam-practice-page",
+        extra_scripts="""
+  <script>
+(function () {
+  "use strict";
+
+  var cards = Array.prototype.slice.call(
+    document.querySelectorAll(".practice-question")
+  );
+  var countEl = document.getElementById("practice-filter-count");
+
+  function resetCard(card) {
+    var hintZone = card.querySelector(".hint-zone");
+    var solutionZone = card.querySelector(".solution-zone");
+    var hintBtn = card.querySelector('[data-action="reveal-hint"]');
+    var solBtn = card.querySelector('[data-action="reveal-solution"]');
+    if (hintZone) hintZone.hidden = true;
+    if (solutionZone) solutionZone.hidden = true;
+    if (hintBtn) hintBtn.hidden = false;
+    if (solBtn) solBtn.hidden = false;
+    card.hidden = false;
+  }
+
+  function revealNextStep(card) {
+    var hintZone = card.querySelector(".hint-zone");
+    var steps = hintZone ? hintZone.querySelectorAll(".solution-steps > li") : [];
+    var solutionZone = card.querySelector(".solution-zone");
+    var revealed = Number(card.dataset.revealed || 0);
+    if (revealed >= steps.length) {
+      // All steps shown: fall through to complete solution.
+      revealCompleteSolution(card);
+      return;
+    }
+    var step = steps[revealed];
+    if (step) step.hidden = false;
+    card.dataset.revealed = String(revealed + 1);
+    if (Number(card.dataset.revealed) >= steps.length) {
+      var hintBtn = card.querySelector('[data-action="reveal-hint"]');
+      if (hintBtn) hintBtn.hidden = true;
+    }
+    if (solutionZone) solutionZone.hidden = false;
+  }
+
+  function revealCompleteSolution(card) {
+    var solutionZone = card.querySelector(".solution-zone");
+    var hintBtn = card.querySelector('[data-action="reveal-hint"]');
+    var solBtn = card.querySelector('[data-action="reveal-solution"]');
+    if (solutionZone) solutionZone.hidden = false;
+    if (hintBtn) hintBtn.hidden = true;
+    if (solBtn) solBtn.hidden = true;
+    var hintZone = card.querySelector(".hint-zone");
+    if (hintZone) {
+      var steps = hintZone.querySelectorAll(".solution-steps > li");
+      steps.forEach(function (step) { step.hidden = false; });
+    }
+    card.dataset.solved = "true";
+  }
+
+  function initCard(card) {
+    card.dataset.revealed = "0";
+    var hintBtn = card.querySelector('[data-action="reveal-hint"]');
+    var solBtn = card.querySelector('[data-action="reveal-solution"]');
+    if (hintBtn) {
+      hintBtn.addEventListener("click", function () {
+        revealNextStep(card);
+      });
+    }
+    if (solBtn) {
+      solBtn.addEventListener("click", function () {
+        revealCompleteSolution(card);
+      });
+    }
+  }
+
+  cards.forEach(initCard);
+
+  function matchesFilters(card) {
+    var topicInputs = document.querySelectorAll(
+      '.practice-filters input[name="topic"]:checked'
+    );
+    var difficultyInput = document.querySelector(
+      '.practice-filters input[name="difficulty"]:checked'
+    );
+    var examInput = document.querySelector(
+      '.practice-filters input[name="exam"]:checked'
+    );
+
+    var topics = (card.dataset.topics || "").split(/\s+/).filter(Boolean);
+    var difficulty = card.dataset.difficulty || "";
+    var exam = card.dataset.exam || "";
+
+    if (topicInputs.length) {
+      var selected = Array.prototype.map.call(topicInputs, function (i) {
+        return i.value;
+      });
+      if (!topics.some(function (t) { return selected.indexOf(t) !== -1; })) {
+        return false;
+      }
+    }
+    if (difficultyInput && difficultyInput.value && difficultyInput.value !== difficulty) {
+      return false;
+    }
+    if (examInput && examInput.value && examInput.value !== exam) {
+      return false;
+    }
+    return true;
+  }
+
+  function applyFilters() {
+    var visible = 0;
+    cards.forEach(function (card) {
+      var ok = matchesFilters(card);
+      card.hidden = !ok;
+      if (ok) {
+        resetCard(card);
+        visible += 1;
+      }
+    });
+    if (countEl) {
+      countEl.textContent = visible + " question" + (visible === 1 ? "" : "s") + " shown.";
+    }
+  }
+
+  document.querySelectorAll('.practice-filters input').forEach(function (input) {
+    input.addEventListener("change", applyFilters);
+  });
+  var resetBtn = document.querySelector('[data-action="reset-filters"]');
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function () {
+      document.querySelectorAll('.practice-filters input').forEach(function (input) {
+        if (input.name === "topic") input.checked = false;
+        else input.checked = false;
+      });
+      // Re-check the "Any" radios.
+      var anyRadios = document.querySelectorAll(
+        '.practice-filters input[value=""]'
+      );
+      anyRadios.forEach(function (r) { r.checked = true; });
+      applyFilters();
+    });
+  });
+
+  applyFilters();
+})();
+  </script>
+""",
+    )
+
+
 def _notebook_description(path: Path) -> str:
     curated = {
         "01071_seed_notebook.ipynb": (
@@ -3991,6 +4355,7 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         "topics.html",
         "calculators.html",
         "solvers.html",
+        "exam-practice.html",
         "notebooks.html",
         "guides.html",
         "cheatsheets.html",
@@ -4069,6 +4434,34 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
                 "url": "solvers.html",
             },
             {
+                "type": "exam-practice",
+                "id": "exam-practice",
+                "title": "Exam practice",
+                "snippet": (
+                    "Practise exam questions statement-first with progressive hints, complete "
+                    "worked solutions, and links to walkthroughs, topic guides and notebooks."
+                ),
+                "text": (
+                    "Exam practice: attempt every 01017 Discrete Mathematics exam question "
+                    "statement-first, reveal hints one step at a time, then the complete worked "
+                    "solution. Filter by topic, difficulty and exam. Each question links to its "
+                    "guided workthrough, topic guide and calculator notebook."
+                ),
+                "search_text": (
+                    "Exam practice: attempt every 01017 Discrete Mathematics exam question "
+                    "statement-first, reveal hints one step at a time, then the complete worked "
+                    "solution. Filter by topic, difficulty and exam. Each question links to its "
+                    "guided workthrough, topic guide and calculator notebook."
+                ),
+                "aliases": ["practise", "practice questions", "exam practice", "reveal hint"],
+                "fields": {
+                    "title": "Exam practice",
+                    "content": "Exam practice with progressive hints and worked solutions.",
+                },
+                "tags": ["exam-practice", "practice"],
+                "url": "exam-practice.html",
+            },
+            {
                 "type": "curriculum-map",
                 "id": "curriculum-map",
                 "title": "Curriculum map",
@@ -4137,6 +4530,7 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         "topics.html": render_topics_index(topics),
         "calculators.html": calculator_html,
         "solvers.html": render_solvers_page(),
+        "exam-practice.html": render_exam_practice_page(exams, workthroughs, topics),
         "notebooks.html": render_notebooks_page(root),
         "guides.html": render_guides_index(guides, topics),
         "cheatsheets.html": render_cheatsheets_index(cheatsheets),

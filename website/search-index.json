@@ -6,6 +6,7 @@
     "fields": {
       "aliases": [],
       "answer": "(s r) (s r)",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Translating \"Hvis Peter er sur og har en rød sweater på, så er han sur hvis og kun hvis han har en rød sweater på\" into propositional logic with s and r.",
@@ -35,6 +36,7 @@
     "fields": {
       "aliases": [],
       "answer": "Gyldig (formlen er en tautologi).",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Checking validity of (s r) (s r) with a truth table over the four valuations of s, r.",
@@ -65,6 +67,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ikke gyldig.",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Showing the quantifier swap x y y x is invalid, with a counterexample.",
@@ -95,6 +98,7 @@
     "fields": {
       "aliases": [],
       "answer": "Formlen er faktisk gyldig; ingen modmodel findes (den ikke-gyldige omvendte retning er e16-q3).",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Proving y x P(x,y) x y P(x,y) is valid — the premise's single y0 works for every x.",
@@ -125,6 +129,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Universal quantifiers commute: x y and y x range over the same pairs.",
@@ -155,6 +160,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Existential quantifiers commute: both assert some pair (x, y) satisfies P.",
@@ -185,6 +191,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Counterexample to x y y x : domain N, P(x, y) = x < y.",
@@ -214,6 +221,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Counterexample to x y y x : domain N, P(x, y) = x < y.",
@@ -243,6 +251,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The valid converse direction of q3: one fixed y0 serves all x.",
@@ -273,6 +282,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Counterexample to x y y x : domain N, P(x, y) = x < y fails for y = 0.",
@@ -303,6 +313,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Same as q5: universal quantifiers commute.",
@@ -333,6 +344,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Same as q7: x y and y x are not equivalent.",
@@ -363,6 +375,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Over R with x ≥ y: left side true, right side false.",
@@ -392,6 +405,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Over N with x ≥ y: both sides true, witnessed by y = 0.",
@@ -429,6 +443,7 @@
         "recursive definition"
       ],
       "answer": "54",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Evaluating f(0), f(1), f(2), f(3), f(4) from the recurrence.",
@@ -466,6 +481,7 @@
         "recursive definition"
       ],
       "answer": "f(n) = 1 + 5 4^n",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Induction proof of the closed form f(n) = 1 + 5·4^n.",
@@ -505,6 +521,7 @@
         "totient"
       ],
       "answer": "sfd(343, 105) = 7, s = 4, t = -13",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Extended Euclidean algorithm for 343 and 105, with Bézout coefficients.",
@@ -543,6 +560,7 @@
         "modular arithmetic"
       ],
       "answer": "x 32 {42} (i.e. 32 + 42k k {Z} )",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Solving x ≡ 4 (mod 14), x ≡ 2 (mod 3) by substitution.",
@@ -579,6 +597,7 @@
         "polynomial gcd"
       ],
       "answer": "sfd(N(x), M(x)) = 4 (en ikke-nul konstant; svarende til monisk gcd = 1, så N og M er indbyrdes primære)",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Euclid's algorithm on the two polynomials; the last non-zero remainder is 4.",
@@ -615,6 +634,7 @@
         "polynomial gcd"
       ],
       "answer": "Nej, de har ingen fælles rødder.",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Common roots exist iff the gcd is non-constant; here the gcd is constant.",
@@ -645,6 +665,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "P and L(x), Y(x): predicate vs. term mismatch — the expression is not a formula.",
@@ -675,6 +696,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "x, y, f(x, y) are all terms and P is ternary, so it is well formed.",
@@ -705,6 +727,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Any element of (A−B) lies in A, while any element of (D−A) lies outside A.",
@@ -735,6 +758,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "The union identity is not valid — counterexample with A = {1}, D = {1}.",
@@ -765,6 +789,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "With ¬p the antecedent reduces to r ∧ (r → q), which implies q.",
@@ -794,6 +819,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "y occurs free, so the formula is not closed.",
@@ -824,6 +850,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "y occurs free, so the formula is open.",
@@ -854,6 +881,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "The only free x is outside the scope of ∀y, so no capture occurs.",
@@ -884,6 +912,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "A[y/x] = P(y, y) while A[x/y] = P(x, x); not the same formula.",
@@ -914,6 +943,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "A closed tableau means A → B is valid, i.e. B is a consequence of A — the statement says the reverse.",
@@ -943,6 +973,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Paul's statement is P ↔ S; a truth-teller's utterance is true, forcing Susan to be truth-telling.",
@@ -972,6 +1003,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "The quantifier must be ∀x(∃y E(x,y) → E(x,x)); the given form is weaker.",
@@ -1008,6 +1040,7 @@
         "permutations and combinations"
       ],
       "answer": "{13}{2} {13}{1} = 78 13 = 1014",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Choose 2 of the 13 hearts and 1 of the 13 clubs; order irrelevant.",
@@ -1043,6 +1076,7 @@
         "permutations and combinations"
       ],
       "answer": "40",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Inclusion-exclusion for multiples of 6 and 9 in {1, ..., 180}.",
@@ -1080,6 +1114,7 @@
         "recursive definition"
       ],
       "answer": "f(1) = {1}{2}, f(2) = {2}{3}, f(3) = {3}{4}",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Direct evaluation of f(1), f(2), f(3) from the sum.",
@@ -1118,6 +1153,7 @@
         "recursive definition"
       ],
       "answer": "f(n+1) = {1}{(n+1)(n+2)} + f(n)",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Peel off the final summand: f(n+1) = f(n) + 1/((n+1)(n+2)).",
@@ -1156,6 +1192,7 @@
         "recursive definition"
       ],
       "answer": "f(n) = {n}{n+1}",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Induction proving f(n) = n/(n+1).",
@@ -1193,6 +1230,7 @@
         "modular arithmetic"
       ],
       "answer": "1 1, 2 3, 3 2, 4 4",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Modulo 5: 1·1, 2·3, 3·2, 4·4 are all ≡ 1.",
@@ -1230,6 +1268,7 @@
         "modular arithmetic"
       ],
       "answer": "4, 26 (i.e. x 4 {22} )",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "gcd(34, 44) = 2 divides 4, so two solutions mod 44 after dividing through.",
@@ -1266,6 +1305,7 @@
         "polynomial gcd"
       ],
       "answer": "False",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "N = (x−2)^2(x+2) and M = (3x+2)(x−2) share root 2, so the claim is false.",
@@ -1301,6 +1341,7 @@
         "polynomial gcd"
       ],
       "answer": "False",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "M has the factor (3x+2), which is not a factor of N — false.",
@@ -1336,6 +1377,7 @@
         "polynomial gcd"
       ],
       "answer": "True",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "R2 = −32/9(x−2) and R1 = M = (x−2)(3x+2), so R2 R1 — true.",
@@ -1371,6 +1413,7 @@
         "polynomial gcd"
       ],
       "answer": "True",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "R2 is a non-zero constant multiple of the monic gcd x−2 — true.",
@@ -1406,6 +1449,7 @@
         "polynomial gcd"
       ],
       "answer": "True",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "gcd(N, M) = x−2 exactly — true.",
@@ -1441,6 +1485,7 @@
         "polynomial gcd"
       ],
       "answer": "True",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Root x = 2 has multiplicity 2 in N — true.",
@@ -1470,6 +1515,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ikke gyldig.",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Premises all true with p = q = r = false while the conclusion q is false.",
@@ -1500,6 +1546,7 @@
     "fields": {
       "aliases": [],
       "answer": "Nej",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The rule marked A claims an application of the F -rule to line 2.",
@@ -1537,6 +1584,7 @@
     "fields": {
       "aliases": [],
       "answer": "Nej",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The rule marked B claims a F -application on line 3.",
@@ -1574,6 +1622,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The rule marked C applies F to line 4.",
@@ -1611,6 +1660,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The rule marked D applies F on line 1 to obtain line 9.",
@@ -1649,6 +1699,7 @@
     "fields": {
       "aliases": [],
       "answer": "Nej",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The rule marked E claims F on line 2.",
@@ -1686,6 +1737,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The marked rule F applies F to line 9, y (P(c 0,y) Q(y,c 0)) : , instantiating y with c 1 to obtain line 11.",
@@ -1722,6 +1774,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The rule marked G applies the T -rule to line 11.",
@@ -1760,6 +1813,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Circle H marks a cross on line 12, P(c 0,c 1) : , which closes that branch.",
@@ -1796,6 +1850,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Circle I marks a cross on line 13, Q(c 1,c 0) : .",
@@ -1832,6 +1887,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Rule J applies F to line 1, x y (P(x,y) Q(y,x)) : , instantiating x := c 1 to obtain line 14.",
@@ -1868,6 +1924,7 @@
     "fields": {
       "aliases": [],
       "answer": "Nej",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The rule marked K claims a F -application on line 14.",
@@ -1905,6 +1962,7 @@
     "fields": {
       "aliases": [],
       "answer": "Nej",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Rule L claims to apply F to line 15, y Q(c 1,y) : .",
@@ -1941,6 +1999,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Circle M marks the right-hand branch as open.",
@@ -1977,6 +2036,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ja",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Rule N applies F to line 16, y Q(y,c 1) : , instantiating y := c 2 to obtain line 18.",
@@ -2013,6 +2073,7 @@
     "fields": {
       "aliases": [],
       "answer": "Korrekt formalisering",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The sentence means: for every person x, if x follows course 01017 then x studies at DTU.",
@@ -2049,6 +2110,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ikke korrekt formalisering",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The sentence is formalized as x (P(x) Q(x)).",
@@ -2085,6 +2147,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ikke korrekt formalisering",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The sentence is formalized as x (P(x) Q(x)).",
@@ -2121,6 +2184,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ikke korrekt formalisering",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The sentence is formalized as x (P(x) Q(x)).",
@@ -2157,6 +2221,7 @@
     "fields": {
       "aliases": [],
       "answer": "Ikke korrekt formalisering",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The sentence is formalized as x (P(x) Q(x)).",
@@ -2193,6 +2258,7 @@
     "fields": {
       "aliases": [],
       "answer": "Korrekt formalisering",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The sentence is formalized as x (P(x) Q(x)).",
@@ -2229,6 +2295,7 @@
     "fields": {
       "aliases": [],
       "answer": "1",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -2270,6 +2337,7 @@
     "fields": {
       "aliases": [],
       "answer": "2",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -2311,6 +2379,7 @@
     "fields": {
       "aliases": [],
       "answer": "3",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -2352,6 +2421,7 @@
     "fields": {
       "aliases": [],
       "answer": "4",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -2393,6 +2463,7 @@
     "fields": {
       "aliases": [],
       "answer": "5",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -2434,6 +2505,7 @@
     "fields": {
       "aliases": [],
       "answer": "6",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -2475,6 +2547,7 @@
     "fields": {
       "aliases": [],
       "answer": "\"Enhver som kender alle studerende på DTU, kender alle som følger kursus 01017\"",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "y (Q(y) K(x, y)) means \"x knows every student at DTU\". y (P(y) K(x, y)) means \"x knows everyone who follows course 01017\".",
@@ -2515,6 +2588,7 @@
         "permutations and combinations"
       ],
       "answer": "(4!)^4",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Each row must contain the numbers 1, 2, 3, 4 exactly once, so one row can be filled in 4! = 24 ways.",
@@ -2555,6 +2629,7 @@
         "permutations and combinations"
       ],
       "answer": "2 {96}{2} - 1 = 9119",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "By inclusion-exclusion: {K : R 1 K} = {96}{2} (fix 4 elements of R 1, choose 2 more from remaining 96).",
@@ -2601,6 +2676,7 @@
         "totient"
       ],
       "answer": "Sand",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "For an even n the definition gives f(n) = 2 f(n/2) , and for an odd n it gives f(n) = 1 .",
@@ -2649,6 +2725,7 @@
         "totient"
       ],
       "answer": "Falsk",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The claim is n , f(n) = n.",
@@ -2693,6 +2770,7 @@
         "totient"
       ],
       "answer": "Sand",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "From the recursion, f(n) = 2^{v 2(n)} where v 2(n) is the exponent of 2 in n.",
@@ -2737,6 +2815,7 @@
         "totient"
       ],
       "answer": "Sand",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "f(n) = 2^{v 2(n)} is the largest power of 2 dividing n.",
@@ -2781,6 +2860,7 @@
         "totient"
       ],
       "answer": "Falsk",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The claim is f(a+b) = f(a) + f(b). Take a = 1, b = 3.",
@@ -2825,6 +2905,7 @@
         "totient"
       ],
       "answer": "Falsk",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The claim is k , f(k) = 17.",
@@ -2869,6 +2950,7 @@
         "totient"
       ],
       "answer": "1",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The extended Euclid table satisfies t i = t {i-2} - q i t {i-1}.",
@@ -2917,6 +2999,7 @@
         "totient"
       ],
       "answer": "120",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The table is the extended Euclidean algorithm, where each row satisfies r {i} = r {i-2} - q i r {i-1} .",
@@ -2967,6 +3050,7 @@
         "totient"
       ],
       "answer": "5",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "For row 3: t 3 = t 1 - q 3 t 2 = a - 2(-2) = 1 + 4 = 5 (using a = 1).",
@@ -3015,6 +3099,7 @@
         "totient"
       ],
       "answer": "60",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The Euclidean algorithm ends when the remainder becomes 0 ; the last non-zero remainder is the gcd.",
@@ -3062,6 +3147,7 @@
         "modular arithmetic"
       ],
       "answer": "21 + 42 {Z}",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "From x 7 (mod 14), write x = 7 + 14k.",
@@ -3106,6 +3192,7 @@
         "modular arithmetic"
       ],
       "answer": "",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "From x 7 (mod 14), x = 7 + 14k so 2x = 14 + 28k is always even.",
@@ -3150,6 +3237,7 @@
         "modular arithmetic"
       ],
       "answer": "7 + 42 {Z}",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "From x 7 (mod 14), write x = 7 + 14k, so 2x 2 + 4k (mod 6).",
@@ -3194,6 +3282,7 @@
         "modular arithmetic"
       ],
       "answer": "6",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "We look for x with 3x 1 {17} .",
@@ -3240,6 +3329,7 @@
         "modular arithmetic"
       ],
       "answer": "3",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "We look for x with 6x 1 {17} .",
@@ -3286,6 +3376,7 @@
         "modular arithmetic"
       ],
       "answer": "5",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "We look for x with 7x 1 {17} .",
@@ -3332,6 +3423,7 @@
         "modular arithmetic"
       ],
       "answer": "-2",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "We need u with 8u 1 (mod 17).",
@@ -3374,6 +3466,7 @@
         "polynomial gcd"
       ],
       "answer": "Falsk",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The last nonzero remainder is R 3 = 2x - 1, so gcd(N, M) = 2x - 1 up to a nonzero scalar.",
@@ -3416,6 +3509,7 @@
         "polynomial gcd"
       ],
       "answer": "Falsk",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The common root comes from R 3 = 2x - 1 = 0, i.e. x = 1/2.",
@@ -3460,6 +3554,7 @@
         "polynomial gcd"
       ],
       "answer": "Falsk",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The Euclidean algorithm on N(x) and M(x) ends with R 4 = 0 , so the last non-zero remainder — the gcd — is R 3 = 2x - 1 .",
@@ -3505,6 +3600,7 @@
         "polynomial gcd"
       ],
       "answer": "Sand",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "The Euclidean algorithm on N(x) and M(x) ends with R 4 = 0 , so the gcd is R 3 = 2x - 1 .",
@@ -3550,6 +3646,7 @@
         "polynomial gcd"
       ],
       "answer": "Sand",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Divide leading terms: 32x^3 / 8x^3 = 4, so write N = 4M + r.",
@@ -3586,6 +3683,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -3619,6 +3717,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -3652,6 +3751,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -3685,6 +3785,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -3718,6 +3819,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -3751,6 +3853,7 @@
     "fields": {
       "aliases": [],
       "answer": "Correct formalization",
+      "difficulty": "medium",
       "options": [
         "Correct formalization",
         "Incorrect formalization"
@@ -3784,6 +3887,7 @@
     "fields": {
       "aliases": [],
       "answer": "Incorrect formalization",
+      "difficulty": "medium",
       "options": [
         "Correct formalization",
         "Incorrect formalization"
@@ -3817,6 +3921,7 @@
     "fields": {
       "aliases": [],
       "answer": "Correct formalization",
+      "difficulty": "medium",
       "options": [
         "Correct formalization",
         "Incorrect formalization"
@@ -3850,6 +3955,7 @@
     "fields": {
       "aliases": [],
       "answer": "Incorrect formalization",
+      "difficulty": "medium",
       "options": [
         "Correct formalization",
         "Incorrect formalization"
@@ -3883,6 +3989,7 @@
     "fields": {
       "aliases": [],
       "answer": "Incorrect formalization",
+      "difficulty": "medium",
       "options": [
         "Correct formalization",
         "Incorrect formalization"
@@ -3916,6 +4023,7 @@
     "fields": {
       "aliases": [],
       "answer": "1",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -3953,6 +4061,7 @@
     "fields": {
       "aliases": [],
       "answer": "2",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -3990,6 +4099,7 @@
     "fields": {
       "aliases": [],
       "answer": "3",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -4027,6 +4137,7 @@
     "fields": {
       "aliases": [],
       "answer": "4",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -4064,6 +4175,7 @@
     "fields": {
       "aliases": [],
       "answer": "5",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -4101,6 +4213,7 @@
     "fields": {
       "aliases": [],
       "answer": "6",
+      "difficulty": "medium",
       "options": [
         "1",
         "2",
@@ -4138,6 +4251,7 @@
     "fields": {
       "aliases": [],
       "answer": "No",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4172,6 +4286,7 @@
     "fields": {
       "aliases": [],
       "answer": "Yes",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4207,6 +4322,7 @@
     "fields": {
       "aliases": [],
       "answer": "Yes",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4241,6 +4357,7 @@
     "fields": {
       "aliases": [],
       "answer": "No",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4274,6 +4391,7 @@
     "fields": {
       "aliases": [],
       "answer": "No",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4307,6 +4425,7 @@
     "fields": {
       "aliases": [],
       "answer": "No",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4340,6 +4459,7 @@
     "fields": {
       "aliases": [],
       "answer": "Yes",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4375,6 +4495,7 @@
     "fields": {
       "aliases": [],
       "answer": "No",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4408,6 +4529,7 @@
     "fields": {
       "aliases": [],
       "answer": "No",
+      "difficulty": "medium",
       "options": [
         "Yes",
         "No"
@@ -4441,6 +4563,7 @@
     "fields": {
       "aliases": [],
       "answer": "True",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -4474,6 +4597,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -4507,6 +4631,7 @@
     "fields": {
       "aliases": [],
       "answer": "False",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -4540,6 +4665,7 @@
     "fields": {
       "aliases": [],
       "answer": "4^4",
+      "difficulty": "medium",
       "options": [
         "2",
         "4^2",
@@ -4577,6 +4703,7 @@
     "fields": {
       "aliases": [],
       "answer": "4^2",
+      "difficulty": "medium",
       "options": [
         "2",
         "4^2",
@@ -4624,6 +4751,7 @@
         "totient"
       ],
       "answer": "True",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -4668,6 +4796,7 @@
         "totient"
       ],
       "answer": "True",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -4711,6 +4840,7 @@
         "totient"
       ],
       "answer": "False",
+      "difficulty": "medium",
       "options": [
         "True",
         "False"
@@ -4752,6 +4882,7 @@
         "recursive definition"
       ],
       "answer": "D",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -4799,6 +4930,7 @@
         "recursive definition"
       ],
       "answer": "C",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -4846,6 +4978,7 @@
         "recursive definition"
       ],
       "answer": "F",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -4893,6 +5026,7 @@
         "recursive definition"
       ],
       "answer": "E",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -4940,6 +5074,7 @@
         "recursive definition"
       ],
       "answer": "G",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -4987,6 +5122,7 @@
         "modular arithmetic"
       ],
       "answer": "3",
+      "difficulty": "medium",
       "options": [
         "Does not exist",
         "1",
@@ -5034,6 +5170,7 @@
         "modular arithmetic"
       ],
       "answer": "Does not exist",
+      "difficulty": "medium",
       "options": [
         "Does not exist",
         "1",
@@ -5081,6 +5218,7 @@
         "modular arithmetic"
       ],
       "answer": "5",
+      "difficulty": "medium",
       "options": [
         "Does not exist",
         "1",
@@ -5130,6 +5268,7 @@
         "totient"
       ],
       "answer": "nej",
+      "difficulty": "medium",
       "options": [
         "ja",
         "nej"
@@ -5173,6 +5312,7 @@
         "totient"
       ],
       "answer": "ja",
+      "difficulty": "medium",
       "options": [
         "ja",
         "nej"
@@ -5216,6 +5356,7 @@
         "totient"
       ],
       "answer": "nej",
+      "difficulty": "medium",
       "options": [
         "ja",
         "nej"
@@ -5257,6 +5398,7 @@
         "modular arithmetic"
       ],
       "answer": "",
+      "difficulty": "medium",
       "options": [
         "",
         "{Z}",
@@ -5303,6 +5445,7 @@
         "modular arithmetic"
       ],
       "answer": "9 + 13 {Z}",
+      "difficulty": "medium",
       "options": [
         "",
         "{Z}",
@@ -5349,6 +5492,7 @@
         "modular arithmetic"
       ],
       "answer": "7 {Z}",
+      "difficulty": "medium",
       "options": [
         "",
         "{Z}",
@@ -5395,6 +5539,7 @@
         "modular arithmetic"
       ],
       "answer": "4000",
+      "difficulty": "medium",
       "options": [
         "0",
         "1000",
@@ -5440,6 +5585,7 @@
         "polynomial gcd"
       ],
       "answer": "3",
+      "difficulty": "medium",
       "options": [
         "0",
         "1",
@@ -5483,6 +5629,7 @@
         "polynomial gcd"
       ],
       "answer": "1",
+      "difficulty": "medium",
       "options": [
         "0",
         "1",
@@ -5527,6 +5674,7 @@
         "recursive definition"
       ],
       "answer": "B",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -5574,6 +5722,7 @@
         "recursive definition"
       ],
       "answer": "E",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -5621,6 +5770,7 @@
         "recursive definition"
       ],
       "answer": "C",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -5668,6 +5818,7 @@
         "recursive definition"
       ],
       "answer": "G",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -5715,6 +5866,7 @@
         "modular arithmetic"
       ],
       "answer": "Does not exist",
+      "difficulty": "medium",
       "options": [
         "Does not exist",
         "0",
@@ -5761,6 +5913,7 @@
         "modular arithmetic"
       ],
       "answer": "Does not exist",
+      "difficulty": "medium",
       "options": [
         "Does not exist",
         "0",
@@ -5807,6 +5960,7 @@
         "modular arithmetic"
       ],
       "answer": "5",
+      "difficulty": "medium",
       "options": [
         "Does not exist",
         "0",
@@ -5855,6 +6009,7 @@
         "permutations and combinations"
       ],
       "answer": "The number of ways to choose 3 things from a set of size n where the order does not matter",
+      "difficulty": "medium",
       "options": [
         "n^2",
         "A where A = (k 1, k 2) k 1, k 2 {Z}^+ k 1 < k 2 n",
@@ -5909,6 +6064,7 @@
         "modular arithmetic"
       ],
       "answer": "68 + 105k k {Z}",
+      "difficulty": "medium",
       "options": [
         "105 + 30k k {Z}",
         "30 + 105k k {Z}",
@@ -5947,6 +6103,7 @@
     "fields": {
       "aliases": [],
       "answer": "x {R} z {R} (x z ( y {R} (x < y < z) y {R} (z < y < x)))",
+      "difficulty": "medium",
       "options": [
         "None of these",
         "x {R} z {R} y {R} (x < y < z z < y < z)",
@@ -5983,6 +6140,7 @@
     "fields": {
       "aliases": [],
       "answer": "Injective but not surjective",
+      "difficulty": "medium",
       "options": [
         "Not a well defined function",
         "Well defined but neither surjective nor injective",
@@ -6019,6 +6177,7 @@
     "fields": {
       "aliases": [],
       "answer": "Both surjective and injective",
+      "difficulty": "medium",
       "options": [
         "Not a well defined function",
         "Well defined but neither surjective nor injective",
@@ -6055,6 +6214,7 @@
     "fields": {
       "aliases": [],
       "answer": "Not a well defined function",
+      "difficulty": "medium",
       "options": [
         "Not a well defined function",
         "Well defined but neither surjective nor injective",
@@ -6091,6 +6251,7 @@
     "fields": {
       "aliases": [],
       "answer": "Surjective but not injective",
+      "difficulty": "medium",
       "options": [
         "Not a well defined function",
         "Well defined but neither surjective nor injective",
@@ -6127,6 +6288,7 @@
     "fields": {
       "aliases": [],
       "answer": "Well defined but neither surjective nor injective",
+      "difficulty": "medium",
       "options": [
         "Not a well defined function",
         "Well defined but neither surjective nor injective",
@@ -6163,6 +6325,7 @@
     "fields": {
       "aliases": [],
       "answer": "None of these",
+      "difficulty": "medium",
       "options": [
         "None of these",
         "(A (B C)) - U",
@@ -6209,6 +6372,7 @@
         "totient"
       ],
       "answer": "If (a, b) = 1 then a c.",
+      "difficulty": "medium",
       "options": [
         "(b, c) a",
         "None of these",
@@ -6254,6 +6418,7 @@
         "modular arithmetic"
       ],
       "answer": "a = km + b for some k {Z}",
+      "difficulty": "medium",
       "options": [
         "None of these",
         "a - b = m",
@@ -6300,6 +6465,7 @@
         "totient"
       ],
       "answer": "ab = md",
+      "difficulty": "medium",
       "options": [
         "lcm(m, d) = ab",
         "ab = md",
@@ -6347,6 +6513,7 @@
         "totient"
       ],
       "answer": "n^2 n for infinitely many n",
+      "difficulty": "easy",
       "options": [
         "n^2 n for infinitely many n",
         "None of these",
@@ -6392,6 +6559,7 @@
         "principle of inclusion exclusion"
       ],
       "answer": "114",
+      "difficulty": "medium",
       "options": [
         "36",
         "42",
@@ -6447,6 +6615,7 @@
         "principle of inclusion exclusion"
       ],
       "answer": "42",
+      "difficulty": "medium",
       "options": [
         "36",
         "42",
@@ -6502,6 +6671,7 @@
         "principle of inclusion exclusion"
       ],
       "answer": "36",
+      "difficulty": "medium",
       "options": [
         "36",
         "42",
@@ -6553,6 +6723,7 @@
         "binomial coefficients"
       ],
       "answer": "2^9 3^4",
+      "difficulty": "medium",
       "options": [
         "2^9 3^4",
         "2^9 3^9",
@@ -6600,6 +6771,7 @@
         "principle of inclusion exclusion"
       ],
       "answer": "265",
+      "difficulty": "medium",
       "options": [
         "250",
         "None of these",
@@ -6653,6 +6825,7 @@
         "n-cube"
       ],
       "answer": "32",
+      "difficulty": "easy",
       "options": [
         "32",
         "25",
@@ -6696,6 +6869,7 @@
         "binomial coefficients"
       ],
       "answer": "{k=1}^{n} {n}{k} k",
+      "difficulty": "medium",
       "options": [
         "{k=1}^{n} {n}{k} k",
         "{k=0}^{n-1} n {n}{k+1}",
@@ -6738,6 +6912,7 @@
         "pigeonhole principle"
       ],
       "answer": "5",
+      "difficulty": "medium",
       "options": [
         "None of these",
         "6",
@@ -6782,6 +6957,7 @@
         "poset"
       ],
       "answer": "none of these",
+      "difficulty": "medium",
       "options": [
         "reflexive",
         "symmetric",
@@ -6826,6 +7002,7 @@
         "poset"
       ],
       "answer": "reflexive",
+      "difficulty": "medium",
       "options": [
         "reflexive",
         "symmetric",
@@ -6870,6 +7047,7 @@
         "poset"
       ],
       "answer": "antisymmetric",
+      "difficulty": "medium",
       "options": [
         "reflexive",
         "symmetric",
@@ -6912,6 +7090,7 @@
         "permutations and combinations"
       ],
       "answer": "{80}{20}",
+      "difficulty": "medium",
       "options": [
         "{60}{20}",
         "2^{60}",
@@ -6955,6 +7134,7 @@
         "permutations and combinations"
       ],
       "answer": "2^{60}",
+      "difficulty": "medium",
       "options": [
         "{60}{20}",
         "2^{60}",
@@ -6998,6 +7178,7 @@
         "permutations and combinations"
       ],
       "answer": "2^{79}",
+      "difficulty": "medium",
       "options": [
         "{60}{20}",
         "2^{60}",
@@ -7042,6 +7223,7 @@
         "permutations and combinations"
       ],
       "answer": "6! - 6 4!",
+      "difficulty": "medium",
       "options": [
         "6! - 12 4!",
         "6! - 5!",
@@ -7084,6 +7266,7 @@
         "permutations and combinations"
       ],
       "answer": "6! - 12 4!",
+      "difficulty": "medium",
       "options": [
         "6! - 12 4!",
         "6! - 5!",
@@ -7126,6 +7309,7 @@
         "polynomial gcd"
       ],
       "answer": "62x - 62",
+      "difficulty": "medium",
       "options": [
         "None of these",
         "-2x^2 - 6x + 8",
@@ -7167,6 +7351,7 @@
         "polynomial gcd"
       ],
       "answer": "1",
+      "difficulty": "medium",
       "options": [
         "2",
         "0",
@@ -7212,6 +7397,7 @@
         "totient"
       ],
       "answer": "If p is a prime that divides a , then p c or p d",
+      "difficulty": "medium",
       "options": [
         "a {lcm}(c,d) or b {lcm}(c,d)",
         "If p is a prime that divides a , then p c or p d",
@@ -7265,6 +7451,7 @@
         "n-cube"
       ],
       "answer": "n 2^{n-1}",
+      "difficulty": "easy",
       "options": [
         "None of these",
         "2^n + 16",
@@ -7306,6 +7493,7 @@
     "fields": {
       "aliases": [],
       "answer": "Injective but not surjective",
+      "difficulty": "medium",
       "options": [
         "Not a well defined function",
         "Well defined but neither surjective nor injective",
@@ -7354,6 +7542,7 @@
         "n-cube"
       ],
       "answer": "(a) and (b) and (c) are all true",
+      "difficulty": "easy",
       "options": [
         "(a) and (b) are true, but (c) is false",
         "(a) and (b) and (c) are all true",
@@ -7402,6 +7591,7 @@
         "n-cube"
       ],
       "answer": "Such a graph does not exist",
+      "difficulty": "easy",
       "options": [
         "Such a graph exists, and any such graph has less than 19 edges",
         "Such a graph does not exist",
@@ -7448,6 +7638,7 @@
         "principle of inclusion exclusion"
       ],
       "answer": "595",
+      "difficulty": "medium",
       "options": [
         "395",
         "695",
@@ -7495,6 +7686,7 @@
         "modular arithmetic"
       ],
       "answer": "a - b km : k Z if (c,m)=1",
+      "difficulty": "medium",
       "options": [
         "a b m",
         "a - b km : k Z if (c,m)=1",
@@ -7544,6 +7736,7 @@
         "modular arithmetic"
       ],
       "answer": "a = km + b for some k Z",
+      "difficulty": "medium",
       "options": [
         "2a 2b m",
         "a = km + b for some k Z",
@@ -7593,6 +7786,7 @@
         "poset"
       ],
       "answer": "(a) is a partition but (b),(c) are not",
+      "difficulty": "medium",
       "options": [
         "None of them are",
         "(a) is a partition but (b),(c) are not",
@@ -7640,6 +7834,7 @@
         "pigeonhole principle"
       ],
       "answer": "false by the pigeonhole principle",
+      "difficulty": "medium",
       "options": [
         "neither true nor false because some graphs have all degrees distinct and others do not",
         "false by the pigeonhole principle",
@@ -7687,6 +7882,7 @@
         "binomial coefficients"
       ],
       "answer": "90720",
+      "difficulty": "medium",
       "options": [
         "90720",
         "0",
@@ -7734,6 +7930,7 @@
         "polynomial gcd"
       ],
       "answer": "for each odd n 1 , and for no even n",
+      "difficulty": "easy",
       "options": [
         "for each n 1",
         "for each odd n 1 , and for no even n",
@@ -7780,6 +7977,7 @@
         "permutations and combinations"
       ],
       "answer": "30",
+      "difficulty": "hard",
       "options": [
         "40",
         "None of these",
@@ -7827,6 +8025,7 @@
         "poset"
       ],
       "answer": "transitive and antisymmetric but not reflexive",
+      "difficulty": "medium",
       "options": [
         "an equivalence relation",
         "a partial ordering",
@@ -7875,6 +8074,7 @@
         "modular arithmetic"
       ],
       "answer": "Does not exist",
+      "difficulty": "easy",
       "options": [
         "Does not exist",
         "0",
@@ -7919,6 +8119,7 @@
     "fields": {
       "aliases": [],
       "answer": "(B C) A",
+      "difficulty": "easy",
       "options": [
         "∅",
         "(B C) A",
@@ -7965,6 +8166,7 @@
         "permutations and combinations"
       ],
       "answer": "19!/2",
+      "difficulty": "medium",
       "options": [
         "20^2",
         "19^2",
@@ -8015,6 +8217,7 @@
         "totient"
       ],
       "answer": "{lcm}(a,b)/ (a,b)",
+      "difficulty": "medium",
       "options": [
         "All of these can be written as as+bt for some integers s,t",
         "(a,b) - 17 {lcm}(a,b)",
@@ -8062,6 +8265,7 @@
         "permutations and combinations"
       ],
       "answer": "f(3)=1 and f(n)= {(n-1)(n-2)}2+f(n-1) for n 3",
+      "difficulty": "medium",
       "options": [
         "f(3)=1 and f(n)= n2 f(n-1) for n 3",
         "None of these",
@@ -8109,6 +8313,7 @@
         "binomial coefficients"
       ],
       "answer": "{k=2}^{n} {n}{k} {m}{m+2-k}",
+      "difficulty": "medium",
       "options": [
         "{k=0}^{n} {n}{k} {m}{m-k}",
         "{k=2}^{n} {n}{k} {m}{m+2-k}",
@@ -8155,6 +8360,7 @@
         "permutations and combinations"
       ],
       "answer": "3!(4! - 3!)",
+      "difficulty": "medium",
       "options": [
         "3!(4! - 1)",
         "3!4!/2",
@@ -8203,6 +8409,7 @@
         "modular arithmetic"
       ],
       "answer": "{59 + 70k k ∈ Z}",
+      "difficulty": "medium",
       "options": [
         "{12 + 70k k ∈ Z}",
         "{8 + 70k k ∈ Z}",
@@ -8255,6 +8462,7 @@
         "recursive definition"
       ],
       "answer": "E",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -8297,6 +8505,7 @@
     "fields": {
       "aliases": [],
       "answer": "For every integer x 1 , there is a prime y such that x<y<2x .",
+      "difficulty": "medium",
       "options": [
         "For every integer x greater than 1, every number strictly between x and 2x is prime.",
         "None of these",
@@ -8348,6 +8557,7 @@
         "totient"
       ],
       "answer": "36",
+      "difficulty": "medium",
       "options": [
         "1",
         "3",
@@ -8394,6 +8604,7 @@
         "permutations and combinations"
       ],
       "answer": "C(n+1,2)·n!",
+      "difficulty": "medium",
       "options": [
         "none of these",
         "2n!",
@@ -8439,6 +8650,7 @@
         "binomial coefficients"
       ],
       "answer": "- {10}{5}2^5",
+      "difficulty": "medium",
       "options": [
         "- {10}{5}2^5",
         "{10}{5}2^{15}",
@@ -8485,6 +8697,7 @@
     "fields": {
       "aliases": [],
       "answer": "A B {C}",
+      "difficulty": "easy",
       "options": [
         "A B C",
         "A (C B)",
@@ -8527,6 +8740,7 @@
     "fields": {
       "aliases": [],
       "answer": "",
+      "difficulty": "easy",
       "options": [
         "x {R} : x < x",
         "None of these sets",
@@ -8578,6 +8792,7 @@
         "permutations and combinations"
       ],
       "answer": "64",
+      "difficulty": "medium",
       "options": [
         "12",
         "24",
@@ -8633,6 +8848,7 @@
         "totient"
       ],
       "answer": "pq - p - q + 1",
+      "difficulty": "easy",
       "options": [
         "pq - q + 1",
         "pq - p - q + 1",
@@ -8677,6 +8893,7 @@
     "fields": {
       "aliases": [],
       "answer": "All of these three are equivalent to the statement.",
+      "difficulty": "medium",
       "options": [
         "( c (c a c b c 1)) is equivalent to the statement, and the other two are not.",
         "None of these three are equivalent to the statement.",
@@ -8730,6 +8947,7 @@
         "recursive definition"
       ],
       "answer": "F",
+      "difficulty": "medium",
       "options": [
         "A",
         "B",
@@ -8779,6 +8997,7 @@
         "polynomial gcd"
       ],
       "answer": "x^2 + x + 1",
+      "difficulty": "medium",
       "options": [
         "x^2 + x - 1",
         "1",
@@ -8822,6 +9041,7 @@
     "fields": {
       "aliases": [],
       "answer": "( p q) ( (p q))",
+      "difficulty": "medium",
       "options": [
         "None of these",
         "p q",
@@ -8874,6 +9094,7 @@
         "recursive definition"
       ],
       "answer": "f(0) = 1, f(1) = 1, f(n) = f(n-1) + f(n-2) for n 2 .",
+      "difficulty": "easy",
       "options": [
         "All of these",
         "f(0) = 1, f(1) = 1, f(n) = f(n-1)f(n-2) for n 2 .",
@@ -8927,6 +9148,7 @@
         "modular arithmetic"
       ],
       "answer": "6",
+      "difficulty": "easy",
       "options": [
         "1",
         "4",
@@ -8970,6 +9192,7 @@
     "fields": {
       "aliases": [],
       "answer": "x {Q}^+ a {Z}^+ b {Z}^+ (x = {a}{b} G(a, b))",
+      "difficulty": "easy",
       "options": [
         "x {Q}^+ a {Z}^+ b {Z}^+ (x = {a}{b} G(a, b))",
         "x {Q}^+ a {Z}^+ b {Z}^+ (x = {a}{b} G(a, b))",
@@ -9013,6 +9236,7 @@
     "fields": {
       "aliases": [],
       "answer": "Injective but not surjective",
+      "difficulty": "medium",
       "options": [
         "Not a well defined function",
         "Well defined but neither surjective nor injective",
@@ -9064,6 +9288,7 @@
         "permutations and combinations"
       ],
       "answer": "2^{98}",
+      "difficulty": "medium",
       "options": [
         "{99}{50}",
         "{99}{50} {99}{49}",
@@ -9119,6 +9344,7 @@
         "recursive definition"
       ],
       "answer": "37",
+      "difficulty": "medium",
       "options": [
         "38",
         "37",
@@ -9172,6 +9398,7 @@
         "modular arithmetic"
       ],
       "answer": "{61 + 90k k ∈ ℤ}",
+      "difficulty": "medium",
       "options": [
         "{90 + 7k k ∈ ℤ}",
         "None of these",
@@ -9222,6 +9449,7 @@
         "permutations and combinations"
       ],
       "answer": "(3n)!/2n^2",
+      "difficulty": "medium",
       "options": [
         "(3n)!/2(n!)",
         "(3n)!/4(n!)",
@@ -9268,6 +9496,7 @@
     "fields": {
       "aliases": [],
       "answer": "{1, 2, 3}",
+      "difficulty": "easy",
       "options": [
         "All of these sets",
         "{0, 1, 2, 3}",
@@ -9321,6 +9550,7 @@
         "n-cube"
       ],
       "answer": "the graph exists without multiple edges",
+      "difficulty": "medium",
       "options": [
         "the graph exists without multiple edges",
         "the graph exists but only if we allow multiple edges",
@@ -9371,6 +9601,7 @@
         "binomial coefficients"
       ],
       "answer": "a = r-m",
+      "difficulty": "hard",
       "options": [
         "a=n",
         "a = n-r",
@@ -9422,6 +9653,7 @@
         "poset"
       ],
       "answer": "well-order",
+      "difficulty": "medium",
       "options": [
         "The edges of a Hasse diagram",
         "partial order but not total order",
@@ -9474,6 +9706,7 @@
         "permutations and combinations"
       ],
       "answer": "A = 1/2, B = 1/2",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "1 - 4x^2 = (1 - 2x)(1 + 2x). Set 1/((1-2x)(1+2x)) = A/(1-2x) + B/(1+2x).",
@@ -9514,6 +9747,7 @@
         "permutations and combinations"
       ],
       "answer": "a i = {1}{2}(2^i + (-2)^i)",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "From part 1: 1/(1-4x^2) = 1/2 1/(1-2x) + 1/2 1/(1+2x).",
@@ -9558,6 +9792,7 @@
         "totient"
       ],
       "answer": "sfd(110, 38) = 2, r = 9, s = -26",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Euclid: 110 = 2 38 + 34, 38 = 1 34 + 4, 34 = 8 4 + 2, so gcd(110, 38) = 2.",
@@ -9606,6 +9841,7 @@
         "totient"
       ],
       "answer": "Nej",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Any integer combination r 110 + s 38 is a multiple of gcd(110, 38) = 2.",
@@ -9641,6 +9877,7 @@
     "fields": {
       "aliases": [],
       "answer": "Gyldig (konklusionen er en logisk konsekvens af præmisserne).",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Symbols: s = Peter studies hard, k = Peter is clever, u = Peter goes to university, j = Peter gets a good job.",
@@ -9681,6 +9918,7 @@
     "fields": {
       "aliases": [],
       "answer": "Sand / True.",
+      "difficulty": "easy",
       "options": [],
       "solution": [
         "Translation: \"For every real x there exists a real y such that if x y 0 then x < 0.\" Choose y = 0 for any x; then x y 0 is false, so the implication x y 0 x < 0 is true (vacuously).",
@@ -9715,6 +9953,7 @@
     "fields": {
       "aliases": [],
       "answer": "x y (I(x) I(y) x 0 x = y)",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "A rational number is m/n for integers m, n with n 0. \" is not rational\" means there are no integers x, y with x 0 such that x = y (i.e. = y/x).",
@@ -9749,6 +9988,7 @@
     "fields": {
       "aliases": [],
       "answer": "Gyldig (den logiske ækvivalens holder).",
+      "difficulty": "medium",
       "options": [],
       "solution": [
         "Equivalence reduces to validity of x y P(x, y) y x P(x, y).",
@@ -15057,6 +15297,29 @@
     "title": "Interactive solvers",
     "type": "solvers",
     "url": "solvers.html"
+  },
+  {
+    "aliases": [
+      "practise",
+      "practice questions",
+      "exam practice",
+      "reveal hint"
+    ],
+    "fields": {
+      "content": "Exam practice with progressive hints and worked solutions.",
+      "title": "Exam practice"
+    },
+    "id": "exam-practice",
+    "search_text": "Exam practice: attempt every 01017 Discrete Mathematics exam question statement-first, reveal hints one step at a time, then the complete worked solution. Filter by topic, difficulty and exam. Each question links to its guided workthrough, topic guide and calculator notebook.",
+    "snippet": "Practise exam questions statement-first with progressive hints, complete worked solutions, and links to walkthroughs, topic guides and notebooks.",
+    "tags": [
+      "exam-practice",
+      "practice"
+    ],
+    "text": "Exam practice: attempt every 01017 Discrete Mathematics exam question statement-first, reveal hints one step at a time, then the complete worked solution. Filter by topic, difficulty and exam. Each question links to its guided workthrough, topic guide and calculator notebook.",
+    "title": "Exam practice",
+    "type": "exam-practice",
+    "url": "exam-practice.html"
   },
   {
     "aliases": [],
