@@ -43,6 +43,13 @@ and to adapt it when conditions change.
 | F25 | `Σ C(n,k)aⁿ⁻ᵏbᵏ` | Binomial | expand (a+b)ⁿ | a,b,n | Binomial expansion | [binomial](#binomial) |
 | F26 | `2ⁿ` | Sets | subsets of n-element set | n | All subsets | [sets](#sets) |
 | F27 | `mⁿ` | Functions | n→m functions | m,n | All functions | [functions](#functions) |
+| F28 | `Σᵥ deg(v) = 2m` | Graphs | any undirected graph | v | Handshaking lemma: degree sum = 2×edges | [graphs](./theory-graphs.md) |
+| F29 | tree edges = `n−1` | Graphs | tree on n vertices | n | A tree has exactly n−1 edges | [graphs](./theory-graphs.md) |
+| F30 | `C(n,2)` | Graphs | complete graph Kₙ edges | n | Every pair of vertices joined | [graphs](./theory-graphs.md) |
+| F31 | `⌈n/m⌉` | Pigeonhole | n objects into m containers | n,m | At least one container holds ⌈n/m⌉ | [pigeonhole](./theory-pigeonhole.md) |
+| F32 | `|A|≤|B| ∧ |B|≤|A| ⇒ |A|=|B|` | Cantor–Schröder–Bernstein | injections exist both directions | A,B | A bijection exists | [cantor-schroeder-bernstein](./theory-cantor-schroeder-bernstein.md) |
+| F33 | `(x−α) | p ⇔ p(α)=0` | Polynomials | factor theorem | x,α,polynomial p | Linear factor x−α iff α is a root | [polynomials](./theory-polynomials.md) |
+| F34 | equivalence classes partition `A` | Relations | equivalence relation on A | A | Classes are disjoint and cover A | [relations](./theory-relations.md) |
 
 ## Detailed catalogue
 

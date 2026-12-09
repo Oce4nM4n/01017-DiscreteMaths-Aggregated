@@ -25,7 +25,7 @@ each method works, so you can reconstruct it in an exam.
 | [Graphs](./theory-graphs.md) | paths, cycles, trees, CSB theorem | graph definitions |
 | [Polynomials](./theory-polynomials.md) | Euclid on polynomials, gcd, roots | polynomial division, gcd |
 | [Pigeonhole](./theory-pigeonhole.md) | pigeonhole principle | if n>m then collision |
-| [Cantor–Schröder–Bernstein](./theory-csb.md) | injections both ways ⇒ bijection | CSB theorem |
+| [Cantor–Schröder–Bernstein](./theory-cantor-schroeder-bernstein.md) | injections both ways ⇒ bijection | CSB theorem |
 
 Core syllabus = examined material from the course week plan. Extension = useful
 beyond the exam but not required.
@@ -38,3 +38,11 @@ beyond the exam but not required.
 4. Follow the links to derivations (`docs/derivations/`), the formula explorer
    (`docs/formula-explorer/`), simulations (`content/simulations/`), and
    workthroughs (`content/workthroughs/`).
+
+## Reference
+
+| Document | What it is |
+|---|---|
+| [Glossary of notation](../glossary.md) | Every symbol used across theory, formulas, derivations and exams, grouped by topic. |
+| [Topic concept maps](../concept-maps.md) | Prerequisites, study order, and recurring core ideas connecting all 15 topics. |
+| [QA audit report](../QA-AUDIT.md) | Audit of formula completeness, correctness, derivations, simulations and usability. |
