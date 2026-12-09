@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Rational root theorem.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Rational root theorem · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Rational root theorem</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Rational root theorem</h1>
+  </header>
+  <h1 id="derivation-rational-root-theorem">Derivation: Rational root theorem</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a/b \text{ (in lowest terms) is a root of } P(x) = c_n x^n + \cdots + c_0 \;\Rightarrow\; a \mid c_0 \text{ and } b \mid c_n$$">a/b  (in lowest terms) is a root of  P(x) = c<sub>n</sub> x<sup>n</sup> + ⋯ + c<sub>0</sub>  ⇒  a ∣ c<sub>0</sub>  and  b ∣ c<sub>n</sub></span></p>
+<h2 id="statement">Statement</h2>
+<p>Let <span class="math math-inline" role="math" aria-label="$P(x) = c_n x^n + \cdots + c_1 x + c_0$">P(x) = c<sub>n</sub> x<sup>n</sup> + ⋯ + c<sub>1</sub> x + c<sub>0</sub></span> be a polynomial with integer coefficients (<span class="math math-inline" role="math" aria-label="$c_n \ne 0$">c<sub>n</sub> ≠ 0</span>). If <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> is a rational root of <span class="math math-inline" role="math" aria-label="$P$">P</span> written in lowest terms (<span class="math math-inline" role="math" aria-label="$\gcd(a, b) = 1$">gcd(a, b) = 1</span>, <span class="math math-inline" role="math" aria-label="$b &gt; 0$">b &gt; 0</span>), then</p>
+<span class="math math-display" role="math" aria-label="$$a \mid c_0 \qquad\text{and}\qquad b \mid c_n.$$">a ∣ c<sub>0</sub> qquadand   b ∣ c<sub>n</sub>.</span>
+<p>That is, the numerator divides the constant term and the denominator divides the leading coefficient.</p>
+<h2 id="derivation">Derivation</h2>
+<p>Since <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> is a root,</p>
+<span class="math math-display" role="math" aria-label="$$c_n (a/b)^n + c_{n-1} (a/b)^{n-1} + \cdots + c_1 (a/b) + c_0 = 0.$$">c<sub>n</sub> (a/b)<sup>n</sup> + c<sub>n-1</sub> (a/b)<sup>n-1</sup> + ⋯ + c<sub>1</sub> (a/b) + c<sub>0</sub> = 0.</span>
+<p>Multiply by <span class="math math-inline" role="math" aria-label="$b^n$">b<sup>n</sup></span>:</p>
+<span class="math math-display" role="math" aria-label="$$c_n a^n + c_{n-1} a^{n-1} b + \cdots + c_1 a b^{n-1} + c_0 b^n = 0.$$">c<sub>n</sub> a<sup>n</sup> + c<sub>n-1</sub> a<sup>n-1</sup> b + ⋯ + c<sub>1</sub> a b<sup>n-1</sup> + c<sub>0</sub> b<sup>n</sup> = 0.</span>
+<p><strong>Showing <span class="math math-inline" role="math" aria-label="$a \mid c_0$">a ∣ c<sub>0</sub></span>:</strong> move the constant term to the right:</p>
+<span class="math math-display" role="math" aria-label="$$c_0 b^n = -\bigl(c_n a^n + c_{n-1} a^{n-1} b + \cdots + c_1 a b^{n-1}\bigr).$$">c<sub>0</sub> b<sup>n</sup> = -(c<sub>n</sub> a<sup>n</sup> + c<sub>n-1</sub> a<sup>n-1</sup> b + ⋯ + c<sub>1</sub> a b<sup>n-1</sup>).</span>
+<p>Every term on the right contains a factor <span class="math math-inline" role="math" aria-label="$a$">a</span>, so <span class="math math-inline" role="math" aria-label="$a \mid c_0 b^n$">a ∣ c<sub>0</sub> b<sup>n</sup></span>. Since <span class="math math-inline" role="math" aria-label="$\gcd(a, b) = 1$">gcd(a, b) = 1</span>, we have <span class="math math-inline" role="math" aria-label="$\gcd(a, b^n) = 1$">gcd(a, b<sup>n</sup>) = 1</span>, hence <span class="math math-inline" role="math" aria-label="$a \mid c_0$">a ∣ c<sub>0</sub></span> (Euclid&#x27;s lemma: if <span class="math math-inline" role="math" aria-label="$a \mid c_0 b^n$">a ∣ c<sub>0</sub> b<sup>n</sup></span> and <span class="math math-inline" role="math" aria-label="$\gcd(a, b) = 1$">gcd(a, b) = 1</span>, then <span class="math math-inline" role="math" aria-label="$a \mid c_0$">a ∣ c<sub>0</sub></span>).</p>
+<p><strong>Showing <span class="math math-inline" role="math" aria-label="$b \mid c_n$">b ∣ c<sub>n</sub></span>:</strong> move the leading term to the right:</p>
+<span class="math math-display" role="math" aria-label="$$c_n a^n = -\bigl(c_{n-1} a^{n-1} b + \cdots + c_1 a b^{n-1} + c_0 b^n\bigr).$$">c<sub>n</sub> a<sup>n</sup> = -(c<sub>n-1</sub> a<sup>n-1</sup> b + ⋯ + c<sub>1</sub> a b<sup>n-1</sup> + c<sub>0</sub> b<sup>n</sup>).</span>
+<p>Every term on the right contains a factor <span class="math math-inline" role="math" aria-label="$b$">b</span>, so <span class="math math-inline" role="math" aria-label="$b \mid c_n a^n$">b ∣ c<sub>n</sub> a<sup>n</sup></span>. Since <span class="math math-inline" role="math" aria-label="$\gcd(a, b) = 1$">gcd(a, b) = 1</span>, <span class="math math-inline" role="math" aria-label="$\gcd(b, a^n) = 1$">gcd(b, a<sup>n</sup>) = 1</span>, hence <span class="math math-inline" role="math" aria-label="$b \mid c_n$">b ∣ c<sub>n</sub></span>.</p>
+<h2 id="example">Example</h2>
+<p><span class="math math-inline" role="math" aria-label="$P(x) = 2x^2 - 5x + 3$">P(x) = 2x<sup>2</sup> - 5x + 3</span>. Possible rational roots: numerators divide <span class="math math-inline" role="math" aria-label="$c_0 = 3$">c<sub>0</sub> = 3</span> (<span class="math math-inline" role="math" aria-label="$\pm 1, \pm 3$">± 1, ± 3</span>), denominators divide <span class="math math-inline" role="math" aria-label="$c_n = 2$">c<sub>n</sub> = 2</span> (<span class="math math-inline" role="math" aria-label="$1, 2$">1, 2</span>). Candidates:</p>
+<span class="math math-display" role="math" aria-label="$$\pm 1,\ \pm 3,\ \pm \tfrac12,\ \pm \tfrac32.$$">± 1, ± 3, ± tfrac12, ± tfrac32.</span>
+<p>Testing: <span class="math math-inline" role="math" aria-label="$P(1) = 2 - 5 + 3 = 0$">P(1) = 2 - 5 + 3 = 0</span>, so <span class="math math-inline" role="math" aria-label="$1$">1</span> is a root. Indeed <span class="math math-inline" role="math" aria-label="$2x^2 - 5x + 3 = (2x - 3)(x - 1)$">2x<sup>2</sup> - 5x + 3 = (2x - 3)(x - 1)</span>, whose roots are <span class="math math-inline" role="math" aria-label="$1$">1</span> and <span class="math math-inline" role="math" aria-label="$3/2$">3/2</span> — both in the candidate list. ✓</p>
+<h2 id="condition">Condition</h2>
+<p>The polynomial must have integer coefficients and the candidate root must be written in lowest terms (<span class="math math-inline" role="math" aria-label="$\gcd(a, b) = 1$">gcd(a, b) = 1</span>). The theorem lists possible rational roots; not every candidate is an actual root (each must be tested by substitution).</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To generate a finite list of candidate rational roots of an integer polynomial, which can then be tested by substitution or synthetic division. Used together with the root-factor theorem (<span class="math math-inline" role="math" aria-label="$x - x_0 \mid P(x) \iff P(x_0) = 0$">x - x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>) = 0</span>) to factor polynomials over <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>.</p>
+<p><strong>Related workthroughs:</strong> E16 q19–q20, E19 q21–q26.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/polynomials.html">polynomials</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

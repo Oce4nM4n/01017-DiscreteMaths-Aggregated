@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Degree of a product.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Degree of a product · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Degree of a product</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Degree of a product</h1>
+  </header>
+  <h1 id="derivation-degree-of-a-product">Derivation: Degree of a product</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\deg(PQ) = \deg P + \deg Q,\quad P, Q \ne 0$$">°(PQ) = ° P + ° Q,  P, Q ≠ 0</span></p>
+<h2 id="statement">Statement</h2>
+<p>For non-zero polynomials <span class="math math-inline" role="math" aria-label="$P$">P</span> and <span class="math math-inline" role="math" aria-label="$Q$">Q</span> over a field (an integral domain), the degree of the product is the sum of the degrees:</p>
+<span class="math math-display" role="math" aria-label="$$\deg(PQ) = \deg P + \deg Q.$$">°(PQ) = ° P + ° Q.</span>
+<h2 id="derivation">Derivation</h2>
+<p>Write</p>
+<span class="math math-display" role="math" aria-label="$$P(x) = a_n x^n + \cdots + a_0,\quad a_n \ne 0,\quad n = \deg P,$$">P(x) = a<sub>n</sub> x<sup>n</sup> + ⋯ + a<sub>0</sub>,  a<sub>n</sub> ≠ 0,  n = ° P,</span>
+<span class="math math-display" role="math" aria-label="$$Q(x) = b_m x^m + \cdots + b_0,\quad b_m \ne 0,\quad m = \deg Q.$$">Q(x) = b<sub>m</sub> x<sup>m</sup> + ⋯ + b<sub>0</sub>,  b<sub>m</sub> ≠ 0,  m = ° Q.</span>
+<p>The product&#x27;s leading term comes from multiplying the two leading terms:</p>
+<span class="math math-display" role="math" aria-label="$$(a_n x^n)(b_m x^m) = (a_n b_m) x^{n+m}.$$">(a<sub>n</sub> x<sup>n</sup>)(b<sub>m</sub> x<sup>m</sup>) = (a<sub>n</sub> b<sub>m</sub>) x<sup>n+m</sup>.</span>
+<p>Since the coefficient field has no zero divisors, <span class="math math-inline" role="math" aria-label="$a_n \ne 0$">a<sub>n</sub> ≠ 0</span> and <span class="math math-inline" role="math" aria-label="$b_m \ne 0$">b<sub>m</sub> ≠ 0</span> imply <span class="math math-inline" role="math" aria-label="$a_n b_m \ne 0$">a<sub>n</sub> b<sub>m</sub> ≠ 0</span>. All other products <span class="math math-inline" role="math" aria-label="$a_i x^i \cdot b_j x^j$">a<sub>i</sub> x<sup>i</sup> · b<sub>j</sub> x<sup>j</sup></span> have degree <span class="math math-inline" role="math" aria-label="$i + j &lt; n + m$">i + j &lt; n + m</span> (because <span class="math math-inline" role="math" aria-label="$i \le n$">i ≤ n</span>, <span class="math math-inline" role="math" aria-label="$j \le m$">j ≤ m</span>, with at least one strict), so none can cancel the leading term. Hence <span class="math math-inline" role="math" aria-label="$\deg(PQ) = n + m = \deg P + \deg Q$">°(PQ) = n + m = ° P + ° Q</span>.</p>
+<h2 id="why-the-condition-matters">Why the condition matters</h2>
+<p>The rule fails for the zero polynomial: with <span class="math math-inline" role="math" aria-label="$\deg 0 = -1$">° 0 = -1</span> by convention, <span class="math math-inline" role="math" aria-label="$\deg(P \cdot 0) = \deg 0 = -1$">°(P · 0) = ° 0 = -1</span>, while <span class="math math-inline" role="math" aria-label="$\deg P + \deg 0 = \deg P - 1 \ne -1$">° P + ° 0 = ° P - 1 ≠ -1</span> unless <span class="math math-inline" role="math" aria-label="$\deg P = 0$">° P = 0</span>. So both factors must be non-zero.</p>
+<h2 id="example">Example</h2>
+<p><span class="math math-inline" role="math" aria-label="$P(x) = 3x^2 + 1$">P(x) = 3x<sup>2</sup> + 1</span> (degree 2), <span class="math math-inline" role="math" aria-label="$Q(x) = 2x^3 - x$">Q(x) = 2x<sup>3</sup> - x</span> (degree 3). Then <span class="math math-inline" role="math" aria-label="$PQ$">PQ</span> has degree <span class="math math-inline" role="math" aria-label="$2 + 3 = 5$">2 + 3 = 5</span>. Indeed,</p>
+<span class="math math-display" role="math" aria-label="$$PQ = (3x^2+1)(2x^3-x) = 6x^5 - 3x^3 + 2x^3 - x = 6x^5 - x^3 - x,$$">PQ = (3x<sup>2</sup>+1)(2x<sup>3</sup>-x) = 6x<sup>5</sup> - 3x<sup>3</sup> + 2x<sup>3</sup> - x = 6x<sup>5</sup> - x<sup>3</sup> - x,</span>
+<p>whose leading term <span class="math math-inline" role="math" aria-label="$6x^5$">6x<sup>5</sup></span> confirms degree 5.</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To predict the degree of a product without expanding it — useful for root counting (a product of factors has degree equal to the sum of factor degrees), polynomial division, and checking factorizations in the polynomials workthroughs.</p>
+<p><strong>Related workthroughs:</strong> E16 q19–q20, E19 q21–q26.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/polynomials.html">polynomials</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

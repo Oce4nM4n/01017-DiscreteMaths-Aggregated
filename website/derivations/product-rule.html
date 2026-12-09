@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Product rule (multiplication principle).">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Product rule (multiplication principle) · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Product rule (multiplication principle)</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Product rule (multiplication principle)</h1>
+  </header>
+  <h1 id="derivation-product-rule-multiplication-principle">Derivation: Product rule (multiplication principle)</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$n_1 \cdot n_2 \cdot \cdots \cdot n_m$$">n<sub>1</sub> · n<sub>2</sub> · ⋯ · n<sub>m</sub></span></p>
+<h2 id="statement">Statement</h2>
+<p>If a procedure consists of <span class="math math-inline" role="math" aria-label="$m$">m</span> independent steps and step <span class="math math-inline" role="math" aria-label="$i$">i</span> can be carried out in <span class="math math-inline" role="math" aria-label="$n_i$">n<sub>i</sub></span> ways (regardless of the choices made in earlier steps), then the total number of ways to carry out the whole procedure is</p>
+<span class="math math-display" role="math" aria-label="$$n_1 \cdot n_2 \cdot \cdots \cdot n_m.$$">n<sub>1</sub> · n<sub>2</sub> · ⋯ · n<sub>m</sub>.</span>
+<h2 id="derivation">Derivation</h2>
+<p>Step 1 offers <span class="math math-inline" role="math" aria-label="$n_1$">n<sub>1</sub></span> options. For each option of step 1, step 2 offers <span class="math math-inline" role="math" aria-label="$n_2$">n<sub>2</sub></span> options, giving <span class="math math-inline" role="math" aria-label="$n_1 n_2$">n<sub>1</sub> n<sub>2</sub></span> combinations after two steps. Continuing, after step <span class="math math-inline" role="math" aria-label="$i$">i</span> there are <span class="math math-inline" role="math" aria-label="$n_1 n_2 \cdots n_i$">n<sub>1</sub> n<sub>2</sub> ⋯ n<sub>i</sub></span> combinations, so after all <span class="math math-inline" role="math" aria-label="$m$">m</span> steps there are <span class="math math-inline" role="math" aria-label="$n_1 n_2 \cdots n_m$">n<sub>1</sub> n<sub>2</sub> ⋯ n<sub>m</sub></span> distinct outcomes. Equivalently, each outcome is one cell of an <span class="math math-inline" role="math" aria-label="$m$">m</span>-dimensional grid of size <span class="math math-inline" role="math" aria-label="$n_1 \times n_2 \times \cdots \times n_m$">n<sub>1</sub> × n<sub>2</sub> × ⋯ × n<sub>m</sub></span>.</p>
+<h2 id="condition">Condition</h2>
+<p>The steps must be independent: the number of options at step <span class="math math-inline" role="math" aria-label="$i$">i</span> may not depend on earlier choices. If it does, the product rule does not apply directly — split into cases or combine with the sum rule instead.</p>
+<h2 id="example">Example</h2>
+<p>How many different license plates consist of 3 letters followed by 3 digits?</p>
+<ul><li>Letters: 26 choices for each of 3 positions.</li><li>Digits: 10 choices for each of 3 positions.</li></ul>
+<p>Total: <span class="math math-inline" role="math" aria-label="$26^3 \cdot 10^3 = 17\,576\,000$">26<sup>3</sup> · 10<sup>3</sup> = 17 576 000</span> plates.</p>
+<h2 id="when-to-use">When to use</h2>
+<p>Whenever counting outcomes of a multi-step procedure with independent choices — passwords, menu combinations, routes through a network, and so on. The product rule underlies permutations, combinations, and counting with repetition.</p>
+<p><strong>Related workthroughs:</strong> E19 q14–q15.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/counting.html">counting</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

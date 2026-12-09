@@ -44,6 +44,8 @@ This page collects the induction principles and summation identities used across
 
 **When it applies:** To add up $1^2 + 2^2 + \cdots + n^2$.
 
+**Derivation:** [Sum of the first n squares](../derivations/sum-of-squares.md)
+
 
 ---
 

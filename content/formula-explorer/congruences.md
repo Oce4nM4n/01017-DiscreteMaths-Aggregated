@@ -31,6 +31,8 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 **Why the condition matters:** If $\gcd(c, m) \ne 1$, cancellation can fail. Example: $2 \cdot 3 \equiv 2 \cdot 5 \pmod 4$ ($6 \equiv 10 \equiv 2$) but $3 \not\equiv 5 \pmod 4$.
 
+**Derivation:** [Cancellation in congruences](../derivations/cancellation.md)
+
 
 ---
 
@@ -60,6 +62,8 @@ This page collects the modular-arithmetic formulas used across the congruences w
 **Number of solutions:** When solvable, there are exactly $d$ distinct solutions modulo $m$ (equivalently, one solution modulo $m/d$).
 
 **Method:** Divide the entire congruence by $d$: $(a/d)x \equiv b/d \pmod{m/d}$. Now $\gcd(a/d, m/d) = 1$, so $a/d$ is invertible; multiply by its inverse.
+
+**Derivation:** [Solvability of linear congruences](../derivations/linear-congruence-solvability.md)
 
 
 ---

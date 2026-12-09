@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Inclusion-exclusion (two sets).">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Inclusion-exclusion (two sets) · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Inclusion-exclusion (two sets)</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Inclusion-exclusion (two sets)</h1>
+  </header>
+  <h1 id="derivation-inclusion-exclusion-two-sets">Derivation: Inclusion-exclusion (two sets)</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$|A \cup B| = |A| + |B| - |A \cap B|$$">|A ∪ B| = |A| + |B| - |A ∩ B|</span></p>
+<h2 id="statement">Statement</h2>
+<p>For finite sets <span class="math math-inline" role="math" aria-label="$A$">A</span> and <span class="math math-inline" role="math" aria-label="$B$">B</span>, the size of their union is the sum of their individual sizes minus the size of their intersection:</p>
+<span class="math math-display" role="math" aria-label="$$|A \cup B| = |A| + |B| - |A \cap B|.$$">|A ∪ B| = |A| + |B| - |A ∩ B|.</span>
+<h2 id="derivation">Derivation</h2>
+<p>Adding <span class="math math-inline" role="math" aria-label="$|A| + |B|$">|A| + |B|</span> counts every element of <span class="math math-inline" role="math" aria-label="$A \cup B$">A ∪ B</span>, but elements in the overlap <span class="math math-inline" role="math" aria-label="$A \cap B$">A ∩ B</span> are counted twice — once in <span class="math math-inline" role="math" aria-label="$|A|$">|A|</span> and once in <span class="math math-inline" role="math" aria-label="$|B|$">|B|</span>. Elements outside the intersection are counted once, as desired. Subtracting <span class="math math-inline" role="math" aria-label="$|A \cap B|$">|A ∩ B|</span> corrects the double count:</p>
+<span class="math math-display" role="math" aria-label="$$|A \cup B| = \underbrace{|A| + |B|}_{\text{intersection counted twice}} - \underbrace{|A \cap B|}_{\text{remove the duplicate count}}.$$">|A ∪ B| = underbrace|A| + |B|<sub>intersection counted twice</sub> - underbrace|A ∩ B|<sub>remove the duplicate count</sub>.</span>
+<h2 id="general-form">General form</h2>
+<p>For <span class="math math-inline" role="math" aria-label="$n$">n</span> finite sets <span class="math math-inline" role="math" aria-label="$A_1, \ldots, A_n$">A<sub>1</sub>, …, A<sub>n</sub></span>:</p>
+<span class="math math-display" role="math" aria-label="$$|A_1 \cup \cdots \cup A_n| = \sum_i |A_i| - \sum_{i&lt;j} |A_i \cap A_j| + \sum_{i&lt;j&lt;k} |A_i \cap A_j \cap A_k| - \cdots + (-1)^{n-1} |A_1 \cap \cdots \cap A_n|.$$">|A<sub>1</sub> ∪ ⋯ ∪ A<sub>n</sub>| = sum<sub>i</sub> |A<sub>i</sub>| - sum<sub>i&lt;j</sub> |A<sub>i</sub> ∩ A<sub>j</sub>| + sum<sub>i&lt;j&lt;k</sub> |A<sub>i</sub> ∩ A<sub>j</sub> ∩ A<sub>k</sub>| - ⋯ + (-1)<sup>n-1</sup> |A<sub>1</sub> ∩ ⋯ ∩ A<sub>n</sub>|.</span>
+<p>Single intersections are added, pairs subtracted, triples added back, and so on — each element is counted exactly once overall.</p>
+<h2 id="example-e19-q15">Example (E19 q15)</h2>
+<p>Multiples of 6 or 9 in <span class="math math-inline" role="math" aria-label="$\{1, \ldots, 180\}$">{1, …, 180}</span>:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$|A| = \lfloor 180/6 \rfloor = 30$">|A| = ⌊ 180/6 ⌋ = 30</span> (multiples of 6)</li><li><span class="math math-inline" role="math" aria-label="$|B| = \lfloor 180/9 \rfloor = 20$">|B| = ⌊ 180/9 ⌋ = 20</span> (multiples of 9)</li><li><span class="math math-inline" role="math" aria-label="$|A \cap B| = \lfloor 180/\operatorname{lcm}(6,9) \rfloor = \lfloor 180/18 \rfloor = 10$">|A ∩ B| = ⌊ 180/lcm(6,9) ⌋ = ⌊ 180/18 ⌋ = 10</span> (multiples of 18)</li></ul>
+<span class="math math-display" role="math" aria-label="$$|A \cup B| = 30 + 20 - 10 = 40.$$">|A ∪ B| = 30 + 20 - 10 = 40.</span>
+<p>So 40 of the numbers are multiples of 6 or 9.</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To count elements in a union of overlapping sets — whenever simply adding the sizes would double-count the overlap. The two-set version handles cases like &quot;multiples of 6 or 9&quot;; the general form extends to any number of overlapping categories.</p>
+<p><strong>Related workthroughs:</strong> E19 q14–q15.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/counting.html">counting</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

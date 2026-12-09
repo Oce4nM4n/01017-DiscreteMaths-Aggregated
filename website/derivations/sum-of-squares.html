@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Sum of the first n squares.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Sum of the first n squares · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Sum of the first n squares</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Sum of the first n squares</h1>
+  </header>
+  <h1 id="derivation-sum-of-the-first-n-squares">Derivation: Sum of the first n squares</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$$">sum<sub>k=1</sub><sup>n</sup> k<sup>2</sup> = (n(n+1)(2n+1))/(6)</span></p>
+<h2 id="statement">Statement</h2>
+<p>The sum of the squares of the first <span class="math math-inline" role="math" aria-label="$n$">n</span> positive integers is</p>
+<span class="math math-display" role="math" aria-label="$$1^2 + 2^2 + \cdots + n^2 = \frac{n(n+1)(2n+1)}{6}.$$">1<sup>2</sup> + 2<sup>2</sup> + ⋯ + n<sup>2</sup> = (n(n+1)(2n+1))/(6).</span>
+<h2 id="derivation-by-induction">Derivation (by induction)</h2>
+<p><strong>Base case (<span class="math math-inline" role="math" aria-label="$n = 1$">n = 1</span>):</strong> Left side <span class="math math-inline" role="math" aria-label="$= 1^2 = 1$">= 1<sup>2</sup> = 1</span>. Right side <span class="math math-inline" role="math" aria-label="$= \frac{1 \cdot 2 \cdot 3}{6} = 1$">= (1 · 2 · 3)/(6) = 1</span>. ✓</p>
+<p><strong>Inductive step:</strong> Assume the formula holds for <span class="math math-inline" role="math" aria-label="$n = k$">n = k</span>:</p>
+<span class="math math-display" role="math" aria-label="$$1^2 + \cdots + k^2 = \frac{k(k+1)(2k+1)}{6}.$$">1<sup>2</sup> + ⋯ + k<sup>2</sup> = (k(k+1)(2k+1))/(6).</span>
+<p>Add <span class="math math-inline" role="math" aria-label="$(k+1)^2$">(k+1)<sup>2</sup></span> to both sides:</p>
+<span class="math math-display" role="math" aria-label="$$1^2 + \cdots + k^2 + (k+1)^2 = \frac{k(k+1)(2k+1)}{6} + (k+1)^2.$$">1<sup>2</sup> + ⋯ + k<sup>2</sup> + (k+1)<sup>2</sup> = (k(k+1)(2k+1))/(6) + (k+1)<sup>2</sup>.</span>
+<p>Factor out <span class="math math-inline" role="math" aria-label="$(k+1)$">(k+1)</span>:</p>
+<span class="math math-display" role="math" aria-label="= \frac{(k+1)\bigl[k(2k+1) + 6(k+1)\bigr]}{6} = \frac{(k+1)(2k^2 + k + 6k + 6)}{6} = \frac{(k+1)(2k^2 + 7k + 6)}{6}.">= ((k+1)[k(2k+1) + 6(k+1)])/(6) = ((k+1)(2k<sup>2</sup> + k + 6k + 6))/(6) = ((k+1)(2k<sup>2</sup> + 7k + 6))/(6).</span>
+<p>Factor <span class="math math-inline" role="math" aria-label="$2k^2 + 7k + 6 = (k+2)(2k+3)$">2k<sup>2</sup> + 7k + 6 = (k+2)(2k+3)</span>:</p>
+<span class="math math-display" role="math" aria-label="= \frac{(k+1)(k+2)(2k+3)}{6} = \frac{(k+1)\bigl((k+1)+1\bigr)\bigl(2(k+1)+1\bigr)}{6},">= ((k+1)(k+2)(2k+3))/(6) = ((k+1)((k+1)+1)(2(k+1)+1))/(6),</span>
+<p>which is the formula with <span class="math math-inline" role="math" aria-label="$n = k+1$">n = k+1</span>. Hence the identity holds for all <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span>.</p>
+<h2 id="example">Example</h2>
+<p>For <span class="math math-inline" role="math" aria-label="$n = 5$">n = 5</span>:</p>
+<span class="math math-display" role="math" aria-label="$$1^2 + 2^2 + 3^2 + 4^2 + 5^2 = 1 + 4 + 9 + 16 + 25 = 55.$$">1<sup>2</sup> + 2<sup>2</sup> + 3<sup>2</sup> + 4<sup>2</sup> + 5<sup>2</sup> = 1 + 4 + 9 + 16 + 25 = 55.</span>
+<p>Formula: <span class="math math-inline" role="math" aria-label="$\frac{5 \cdot 6 \cdot 11}{6} = 5 \cdot 11 = 55$">(5 · 6 · 11)/(6) = 5 · 11 = 55</span>. ✓</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To add up squared terms quickly without summing term by term — e.g. variances, sums of squared errors, or figures in induction-and-recursion workthroughs. It pairs with <span class="math math-inline" role="math" aria-label="$\sum_{k=1}^n k = n(n+1)/2$">sum<sub>k=1</sub><sup>n</sup> k = n(n+1)/2</span> and the geometric series formula.</p>
+<p><strong>Related workthroughs:</strong> E16 q15–q16, E19 q16–q18.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/induction-and-recursion.html">induction-and-recursion</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

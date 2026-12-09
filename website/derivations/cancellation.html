@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Cancellation in congruences.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Cancellation in congruences · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Cancellation in congruences</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Cancellation in congruences</h1>
+  </header>
+  <h1 id="derivation-cancellation-in-congruences">Derivation: Cancellation in congruences</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$ac \equiv bc \pmod m,\quad \gcd(c, m) = 1 \;\Rightarrow\; a \equiv b \pmod m$$">ac ≡ bc  mod m,  gcd(c, m) = 1  ⇒  a ≡ b  mod m</span></p>
+<h2 id="statement">Statement</h2>
+<p>If <span class="math math-inline" role="math" aria-label="$ac$">ac</span> and <span class="math math-inline" role="math" aria-label="$bc$">bc</span> are congruent modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> and <span class="math math-inline" role="math" aria-label="$c$">c</span> is coprime to the modulus <span class="math math-inline" role="math" aria-label="$m$">m</span>, then <span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m$">a ≡ b  mod m</span>. In words: a common factor <span class="math math-inline" role="math" aria-label="$c$">c</span> may be cancelled from both sides of a congruence exactly when <span class="math math-inline" role="math" aria-label="$\gcd(c, m) = 1$">gcd(c, m) = 1</span>.</p>
+<h2 id="derivation">Derivation</h2>
+<p>Since <span class="math math-inline" role="math" aria-label="$\gcd(c, m) = 1$">gcd(c, m) = 1</span>, Bézout&#x27;s identity gives integers <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span> with <span class="math math-inline" role="math" aria-label="$sc + tm = 1$">sc + tm = 1</span>, so <span class="math math-inline" role="math" aria-label="$sc \equiv 1 \pmod m$">sc ≡ 1  mod m</span> — that is, <span class="math math-inline" role="math" aria-label="$c$">c</span> has a multiplicative inverse <span class="math math-inline" role="math" aria-label="$c^{-1} \equiv s \pmod m$">c<sup>-1</sup> ≡ s  mod m</span>.</p>
+<p>Starting from <span class="math math-inline" role="math" aria-label="$ac \equiv bc \pmod m$">ac ≡ bc  mod m</span>, multiply both sides by <span class="math math-inline" role="math" aria-label="$c^{-1}$">c<sup>-1</sup></span>:</p>
+<span class="math math-display" role="math" aria-label="$$a c c^{-1} \equiv b c c^{-1} \pmod m \;\Rightarrow\; a \equiv b \pmod m.$$">a c c<sup>-1</sup> ≡ b c c<sup>-1</sup>  mod m  ⇒  a ≡ b  mod m.</span>
+<h2 id="why-the-condition-matters">Why the condition matters</h2>
+<p>Cancellation fails when <span class="math math-inline" role="math" aria-label="$\gcd(c, m) \ne 1$">gcd(c, m) ≠ 1</span>. Example:</p>
+<span class="math math-display" role="math" aria-label="$$2 \cdot 3 \equiv 2 \cdot 5 \pmod 4 \quad (6 \equiv 10 \equiv 2),$$">2 · 3 ≡ 2 · 5  mod 4   (6 ≡ 10 ≡ 2),</span>
+<p>but <span class="math math-inline" role="math" aria-label="$3 \not\equiv 5 \pmod 4$">3 ≢ 5  mod 4</span> since <span class="math math-inline" role="math" aria-label="$3 - 5 = -2$">3 - 5 = -2</span> is not divisible by <span class="math math-inline" role="math" aria-label="$4$">4</span>. Here <span class="math math-inline" role="math" aria-label="$\gcd(2, 4) = 2 \ne 1$">gcd(2, 4) = 2 ≠ 1</span>, so <span class="math math-inline" role="math" aria-label="$2$">2</span> is not invertible modulo <span class="math math-inline" role="math" aria-label="$4$">4</span> and cannot be cancelled.</p>
+<h2 id="example">Example</h2>
+<p>Solve <span class="math math-inline" role="math" aria-label="$7x \equiv 21 \pmod{10}$">7x ≡ 21  mod 10</span>. Since <span class="math math-inline" role="math" aria-label="$\gcd(7, 10) = 1$">gcd(7, 10) = 1</span>, cancel <span class="math math-inline" role="math" aria-label="$7$">7</span>: <span class="math math-inline" role="math" aria-label="$x \equiv 3 \pmod{10}$">x ≡ 3  mod 10</span>. Check: <span class="math math-inline" role="math" aria-label="$7 \cdot 3 = 21 \equiv 1 \pmod{10}$">7 · 3 = 21 ≡ 1  mod 10</span> and <span class="math math-inline" role="math" aria-label="$21 \equiv 1 \pmod{10}$">21 ≡ 1  mod 10</span>, so both sides agree. ✓</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To simplify a congruence by removing a common factor on both sides — the modular-arithmetic analogue of dividing both sides of an ordinary equation. It is the key step in solving linear congruences <span class="math math-inline" role="math" aria-label="$ax \equiv b \pmod m$">ax ≡ b  mod m</span> (see linear-congruence-solvability).</p>
+<p><strong>Related workthroughs:</strong> E16 q18, E19 q19–q20.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/congruences.html">congruences</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

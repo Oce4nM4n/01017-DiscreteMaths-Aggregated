@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Solvability of linear congruences.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Solvability of linear congruences · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Solvability of linear congruences</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Solvability of linear congruences</h1>
+  </header>
+  <h1 id="derivation-solvability-of-linear-congruences">Derivation: Solvability of linear congruences</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$ax \equiv b \pmod m \text{ is solvable } \iff d \mid b,\quad d = \gcd(a, m)$$">ax ≡ b  mod m  is solvable  ⟺ d ∣ b,  d = gcd(a, m)</span></p>
+<h2 id="statement">Statement</h2>
+<p>The linear congruence <span class="math math-inline" role="math" aria-label="$ax \equiv b \pmod m$">ax ≡ b  mod m</span> (with <span class="math math-inline" role="math" aria-label="$m &gt; 0$">m &gt; 0</span>) has a solution for <span class="math math-inline" role="math" aria-label="$x$">x</span> if and only if <span class="math math-inline" role="math" aria-label="$d = \gcd(a, m)$">d = gcd(a, m)</span> divides <span class="math math-inline" role="math" aria-label="$b$">b</span>. When solvable, it has exactly <span class="math math-inline" role="math" aria-label="$d$">d</span> distinct solutions modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> (equivalently, exactly one solution modulo <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span>).</p>
+<h2 id="derivation">Derivation</h2>
+<p>Rewrite the congruence as a linear Diophantine equation:</p>
+<span class="math math-display" role="math" aria-label="$$ax + my = b$$">ax + my = b</span>
+<p>for some integer <span class="math math-inline" role="math" aria-label="$y$">y</span>. By Bézout&#x27;s identity, the values of <span class="math math-inline" role="math" aria-label="$ax + my$">ax + my</span> are exactly the multiples of <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = d$">gcd(a, m) = d</span>. So a solution exists iff <span class="math math-inline" role="math" aria-label="$d \mid b$">d ∣ b</span>.</p>
+<p>When <span class="math math-inline" role="math" aria-label="$d \mid b$">d ∣ b</span>, divide the entire congruence by <span class="math math-inline" role="math" aria-label="$d$">d</span>:</p>
+<span class="math math-display" role="math" aria-label="$$(a/d)x \equiv b/d \pmod{m/d}.$$">(a/d)x ≡ b/d  mod m/d.</span>
+<p>Now <span class="math math-inline" role="math" aria-label="$\gcd(a/d, m/d) = 1$">gcd(a/d, m/d) = 1</span>, so <span class="math math-inline" role="math" aria-label="$a/d$">a/d</span> is invertible modulo <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span> (see cancellation), giving the unique solution modulo <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span>:</p>
+<span class="math math-display" role="math" aria-label="$$x \equiv (b/d)(a/d)^{-1} \pmod{m/d}.$$">x ≡ (b/d)(a/d)<sup>-1</sup>  mod m/d.</span>
+<p>Lifting back to modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> gives <span class="math math-inline" role="math" aria-label="$d$">d</span> solutions:</p>
+<span class="math math-display" role="math" aria-label="$$x_0,\; x_0 + m/d,\; x_0 + 2m/d,\; \ldots,\; x_0 + (d-1)m/d.$$">x<sub>0</sub>,  x<sub>0</sub> + m/d,  x<sub>0</sub> + 2m/d,  …,  x<sub>0</sub> + (d-1)m/d.</span>
+<h2 id="example">Example</h2>
+<p>Solve <span class="math math-inline" role="math" aria-label="$6x \equiv 9 \pmod{15}$">6x ≡ 9  mod 15</span>. Here <span class="math math-inline" role="math" aria-label="$d = \gcd(6, 15) = 3$">d = gcd(6, 15) = 3</span>, and <span class="math math-inline" role="math" aria-label="$3 \mid 9$">3 ∣ 9</span>, so solutions exist. Divide by 3:</p>
+<span class="math math-display" role="math" aria-label="$$2x \equiv 3 \pmod 5.$$">2x ≡ 3  mod 5.</span>
+<p>Since <span class="math math-inline" role="math" aria-label="$2^{-1} \equiv 3 \pmod 5$">2<sup>-1</sup> ≡ 3  mod 5</span> (<span class="math math-inline" role="math" aria-label="$2 \cdot 3 = 6 \equiv 1$">2 · 3 = 6 ≡ 1</span>), <span class="math math-inline" role="math" aria-label="$x \equiv 3 \cdot 3 = 9 \equiv 4 \pmod 5$">x ≡ 3 · 3 = 9 ≡ 4  mod 5</span>. The three solutions modulo 15 are <span class="math math-inline" role="math" aria-label="$4, 9, 14$">4, 9, 14</span>. Check: <span class="math math-inline" role="math" aria-label="$6 \cdot 4 = 24 \equiv 9 \pmod{15}$">6 · 4 = 24 ≡ 9  mod 15</span>. ✓</p>
+<h2 id="when-solvability-fails">When solvability fails</h2>
+<p><span class="math math-inline" role="math" aria-label="$6x \equiv 7 \pmod{15}$">6x ≡ 7  mod 15</span>: <span class="math math-inline" role="math" aria-label="$d = 3$">d = 3</span> but <span class="math math-inline" role="math" aria-label="$3 \nmid 7$">3 ∤ 7</span>, so no solution exists — every value of <span class="math math-inline" role="math" aria-label="$6x \bmod 15$">6x  mod  15</span> is a multiple of 3, while 7 is not.</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To decide whether a linear congruence has solutions and to find them all. Used throughout modular arithmetic, including in the congruences workthroughs.</p>
+<p><strong>Related workthroughs:</strong> E19 q19–q20.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/congruences.html">congruences</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Sum rule (addition principle).">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Sum rule (addition principle) · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Sum rule (addition principle)</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Sum rule (addition principle)</h1>
+  </header>
+  <h1 id="derivation-sum-rule-addition-principle">Derivation: Sum rule (addition principle)</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$N_1 + N_2 + \cdots + N_t$$">N<sub>1</sub> + N<sub>2</sub> + ⋯ + N<sub>t</sub></span></p>
+<h2 id="statement">Statement</h2>
+<p>If a set of outcomes splits into <span class="math math-inline" role="math" aria-label="$t$">t</span> mutually exclusive (disjoint) cases, and case <span class="math math-inline" role="math" aria-label="$i$">i</span> contains <span class="math math-inline" role="math" aria-label="$N_i$">N<sub>i</sub></span> outcomes, then the total number of outcomes is</p>
+<span class="math math-display" role="math" aria-label="$$N_1 + N_2 + \cdots + N_t.$$">N<sub>1</sub> + N<sub>2</sub> + ⋯ + N<sub>t</sub>.</span>
+<h2 id="derivation">Derivation</h2>
+<p>Since the cases are disjoint, no outcome belongs to more than one case. Counting the outcomes case by case therefore counts every outcome exactly once: case 1 contributes <span class="math math-inline" role="math" aria-label="$N_1$">N<sub>1</sub></span>, case 2 contributes <span class="math math-inline" role="math" aria-label="$N_2$">N<sub>2</sub></span>, ..., case <span class="math math-inline" role="math" aria-label="$t$">t</span> contributes <span class="math math-inline" role="math" aria-label="$N_t$">N<sub>t</sub></span>, for a total of <span class="math math-inline" role="math" aria-label="$\sum_{i=1}^{t} N_i$">sum<sub>i=1</sub><sup>t</sup> N<sub>i</sub></span>. In set notation, for disjoint sets <span class="math math-inline" role="math" aria-label="$A_1, \ldots, A_t$">A<sub>1</sub>, …, A<sub>t</sub></span>,</p>
+<span class="math math-display" role="math" aria-label="$$|A_1 \cup \cdots \cup A_t| = |A_1| + \cdots + |A_t|.$$">|A<sub>1</sub> ∪ ⋯ ∪ A<sub>t</sub>| = |A<sub>1</sub>| + ⋯ + |A<sub>t</sub>|.</span>
+<h2 id="condition">Condition</h2>
+<p>The cases must be disjoint — no outcome may appear in two cases. If cases overlap, adding double-counts the shared outcomes; use inclusion-exclusion instead.</p>
+<h2 id="example">Example</h2>
+<p>A committee member must be chosen either from 8 mathematics staff or from 6 computer science staff, with no person in both groups. Total number of choices: <span class="math math-inline" role="math" aria-label="$8 + 6 = 14$">8 + 6 = 14</span>.</p>
+<p>If one person belonged to both groups, <span class="math math-inline" role="math" aria-label="$8 + 6 = 14$">8 + 6 = 14</span> would count them twice; the correct count would be <span class="math math-inline" role="math" aria-label="$8 + 6 - 1 = 13$">8 + 6 - 1 = 13</span> (inclusion-exclusion).</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To count outcomes that fall into separate, non-overlapping categories — e.g. numbers in one range or another, committees of one size or another, passwords of one length or another. It is the counting analogue of adding the sizes of disjoint sets.</p>
+<p><strong>Related workthroughs:</strong> E19 q14–q15.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/counting.html">counting</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

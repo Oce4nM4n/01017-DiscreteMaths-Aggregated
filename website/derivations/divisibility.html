@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Divisibility.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Divisibility · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Divisibility</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Divisibility</h1>
+  </header>
+  <h1 id="derivation-divisibility">Derivation: Divisibility</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a \mid b \iff \exists q \in \mathbb Z,\ b = aq$$">a ∣ b ⟺ ∃ q ∈ mathbb Z, b = aq</span></p>
+<h2 id="statement">Statement</h2>
+<p>For integers <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> with <span class="math math-inline" role="math" aria-label="$a \ne 0$">a ≠ 0</span>, &quot;<span class="math math-inline" role="math" aria-label="$a$">a</span> divides <span class="math math-inline" role="math" aria-label="$b$">b</span>&quot; (written <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span>, read &quot;a divides b&quot; or &quot;b is a multiple of a&quot;) means there exists an integer <span class="math math-inline" role="math" aria-label="$q$">q</span> such that <span class="math math-inline" role="math" aria-label="$b = aq$">b = aq</span>. Equivalently, <span class="math math-inline" role="math" aria-label="$b/a$">b/a</span> is an integer, or the remainder when <span class="math math-inline" role="math" aria-label="$b$">b</span> is divided by <span class="math math-inline" role="math" aria-label="$a$">a</span> is 0.</p>
+<h2 id="basic-properties">Basic properties</h2>
+<p>From <span class="math math-inline" role="math" aria-label="$b = aq$">b = aq</span> follow immediately:</p>
+<ol><li><strong>Reflexivity:</strong> <span class="math math-inline" role="math" aria-label="$a \mid a$">a ∣ a</span> (take <span class="math math-inline" role="math" aria-label="$q = 1$">q = 1</span>).</li><li><strong>Transitivity:</strong> if <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span> and <span class="math math-inline" role="math" aria-label="$b \mid c$">b ∣ c</span>, then <span class="math math-inline" role="math" aria-label="$a \mid c$">a ∣ c</span>. (<span class="math math-inline" role="math" aria-label="$b = aq$">b = aq</span>, <span class="math math-inline" role="math" aria-label="$c = br = aqr$">c = br = aqr</span>.)</li><li><strong>Linearity:</strong> if <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span> and <span class="math math-inline" role="math" aria-label="$a \mid c$">a ∣ c</span>, then <span class="math math-inline" role="math" aria-label="$a \mid (sb + tc)$">a ∣ (sb + tc)</span> for any integers <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span>. (<span class="math math-inline" role="math" aria-label="$sb + tc = a(sq + tr)$">sb + tc = a(sq + tr)</span>.)</li><li><strong>Comparison:</strong> if <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span> and <span class="math math-inline" role="math" aria-label="$b \ne 0$">b ≠ 0</span>, then <span class="math math-inline" role="math" aria-label="$|a| \le |b|$">|a| ≤ |b|</span>.</li></ol>
+<h2 id="connection-to-the-division-algorithm">Connection to the division algorithm</h2>
+<p>The division algorithm says that for <span class="math math-inline" role="math" aria-label="$a \ne 0$">a ≠ 0</span> there are unique integers <span class="math math-inline" role="math" aria-label="$q, r$">q, r</span> with <span class="math math-inline" role="math" aria-label="$b = aq + r$">b = aq + r</span> and <span class="math math-inline" role="math" aria-label="$0 \le r &lt; |a|$">0 ≤ r &lt; |a|</span>. Then <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span> exactly when the remainder <span class="math math-inline" role="math" aria-label="$r = 0$">r = 0</span>.</p>
+<h2 id="example">Example</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$7 \mid 21$">7 ∣ 21</span> since <span class="math math-inline" role="math" aria-label="$21 = 7 \cdot 3$">21 = 7 · 3</span> (<span class="math math-inline" role="math" aria-label="$q = 3$">q = 3</span>).</li><li><span class="math math-inline" role="math" aria-label="$7 \nmid 22$">7 ∤ 22</span> since <span class="math math-inline" role="math" aria-label="$22 = 7 \cdot 3 + 1$">22 = 7 · 3 + 1</span> (remainder 1).</li><li><span class="math math-inline" role="math" aria-label="$-4 \mid 12$">-4 ∣ 12</span> since <span class="math math-inline" role="math" aria-label="$12 = (-4) \cdot (-3)$">12 = (-4) · (-3)</span>; divisibility ignores signs.</li></ul>
+<h2 id="when-to-use">When to use</h2>
+<p>To express that one integer divides another without remainder. Divisibility is the foundation of gcd, lcm, Euclid&#x27;s lemma, prime factorization, and modular arithmetic (<span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m$">a ≡ b  mod m</span> means <span class="math math-inline" role="math" aria-label="$m \mid (a-b)$">m ∣ (a-b)</span>).</p>
+<p><strong>Related workthroughs:</strong> E16 q17.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/number-theory.html">number-theory</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

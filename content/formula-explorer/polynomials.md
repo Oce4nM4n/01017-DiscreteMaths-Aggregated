@@ -14,6 +14,8 @@ This page collects the polynomial formulas used across the polynomials workthrou
 
 **When it applies:** To describe any polynomial and read off its degree and coefficients.
 
+**Derivation:** [Polynomial notation and degree](../derivations/polynomial-notation.md)
+
 
 ---
 
@@ -55,6 +57,8 @@ This page collects the polynomial formulas used across the polynomials workthrou
 
 **When it applies:** To predict the degree of a product without multiplying out. The leading term of $PQ$ is the product of the leading terms of $P$ and $Q$.
 
+**Derivation:** [Degree of a product](../derivations/degree-of-product.md)
+
 
 ---
 
@@ -67,6 +71,8 @@ This page collects the polynomial formulas used across the polynomials workthrou
 **Conditions:** The polynomial has integer coefficients; the root is written in lowest terms.
 
 **When it applies:** To list all possible rational roots of an integer polynomial: candidates are $\pm$ (divisor of constant term) / (divisor of leading coefficient).
+
+**Derivation:** [Rational root theorem](../derivations/rational-root-theorem.md)
 
 
 ---

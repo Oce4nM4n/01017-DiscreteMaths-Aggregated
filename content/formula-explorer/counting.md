@@ -14,6 +14,8 @@ This page collects the counting formulas used across the counting workthroughs (
 
 **When it applies:** To count the total number of outcomes of a multi-step procedure: multiply the number of options at each step.
 
+**Derivation:** [Product rule](../derivations/product-rule.md)
+
 
 ---
 
@@ -26,6 +28,8 @@ This page collects the counting formulas used across the counting workthroughs (
 **Conditions:** The cases must be disjoint (no outcome belongs to more than one case).
 
 **When it applies:** To count outcomes that split into several non-overlapping cases: add the sizes of the cases.
+
+**Derivation:** [Sum rule](../derivations/sum-rule.md)
 
 
 ---
@@ -40,6 +44,8 @@ This page collects the counting formulas used across the counting workthroughs (
 
 **When it applies:** To count ordered arrangements (sequences) of $k$ distinct items chosen from $n$.
 
+**Derivation:** [Permutations](../derivations/permutation.md)
+
 
 ---
 
@@ -52,6 +58,8 @@ This page collects the counting formulas used across the counting workthroughs (
 **Conditions:** Order does NOT matter; each item can be used at most once.
 
 **When it applies:** To count unordered groups (subsets) of size $k$ chosen from $n$ items. The division by $k!$ removes the overcounting from order.
+
+**Derivation:** [Combinations](../derivations/combination.md)
 
 
 ---
@@ -66,6 +74,8 @@ This page collects the counting formulas used across the counting workthroughs (
 
 **When it applies:** To count seatings around a round table or objects on a circle, where shifting everyone one seat over gives the same arrangement.
 
+**Derivation:** [Circular arrangements](../derivations/circular-arrangement.md)
+
 
 ---
 
@@ -78,6 +88,8 @@ This page collects the counting formulas used across the counting workthroughs (
 **Conditions:** Each element is either included or not included in a subset.
 
 **When it applies:** To count all subsets (including the empty set and the full set) of an $n$-element set.
+
+**Derivation:** [Subsets of a set](../derivations/subsets.md)
 
 
 ---
@@ -92,6 +104,8 @@ This page collects the counting formulas used across the counting workthroughs (
 
 **When it applies:** To count sequences of length $n$ over an alphabet of $m$ symbols, or functions from an $n$-element set to an $m$-element set.
 
+**Derivation:** [Functions and sequences with repetition](../derivations/functions-sequences.md)
+
 
 ---
 
@@ -104,6 +118,8 @@ This page collects the counting formulas used across the counting workthroughs (
 **Conditions:** Order matters; no value may be reused.
 
 **When it applies:** To count injective functions from an $n$-element domain to an $m$-element codomain (same as $P(m, n)$).
+
+**Derivation:** [Injections (one-to-one functions)](../derivations/injection.md)
 
 
 ---
@@ -119,6 +135,8 @@ This page collects the counting formulas used across the counting workthroughs (
 **When it applies:** To count elements in the union of two sets by adding the individual sizes and subtracting the overlap (which was counted twice).
 
 **General form:** $$|A_1 \cup \cdots \cup A_n| = \sum |A_i| - \sum |A_i \cap A_j| + \sum |A_i \cap A_j \cap A_k| - \cdots$$
+
+**Derivation:** [Inclusion-exclusion (two sets)](../derivations/inclusion-exclusion.md)
 
 
 ---

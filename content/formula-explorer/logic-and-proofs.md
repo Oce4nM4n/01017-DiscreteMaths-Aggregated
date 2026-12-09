@@ -90,6 +90,8 @@ Same single failing case, so equivalent.
 
 **When it applies:** When you have established $p$ and also established $p \to q$, you may conclude $q$. This is the fundamental rule of deduction (detachment).
 
+**Derivation:** [Modus ponens](../derivations/modus-ponens.md)
+
 
 ---
 
@@ -101,6 +103,8 @@ Same single failing case, so equivalent.
 
 **When it applies:** When you have established $p \to q$ and also established that $q$ is false, you may conclude that $p$ is false. Follows from the contrapositive plus modus ponens.
 
+**Derivation:** [Modus tollens](../derivations/modus-tollens.md)
+
 
 ---
 
@@ -111,13 +115,11 @@ Same single failing case, so equivalent.
 **Notation:** $x \in A$ means "$x$ is an element of $A$"; $x \notin A$ means "$x$ is not an element of $A$". The empty set $\emptyset$ has no elements.
 
 **When it applies:** Sets are the underlying universe for predicates and quantifiers. When we write $\forall x \in A$, we are restricting the quantifier to elements of set $A$.
-
 ## Negation
 
 **Concept:** Negation flips the truth value of a proposition: $\neg P$ is true exactly when $P$ is false.
 
 **When it applies:** Used to deny a statement or to form the contrapositive. Combined with connectives via De Morgan's laws: $\neg(p \land q) \equiv \neg p \lor \neg q$ and $\neg(p \lor q) \equiv \neg p \land \neg q$.
-
 ## Implication
 
 **Concept:** The material implication $p \to q$ ("if $p$ then $q$") is false only when $p$ is true and $q$ is false; otherwise it is true.
@@ -125,13 +127,11 @@ Same single failing case, so equivalent.
 **Equivalent form:** $p \to q \equiv \neg p \lor q$ (implication rewrite). The antecedent is $p$; the consequent is $q$.
 
 **When it applies:** The most common connective in formalised English. "Hvis ..., så ..." ("If ..., then ...") translates to an implication.
-
 ## Modus ponens
 
 **Rule:** From $p$ and $p \to q$, conclude $q$. Written: $p,\; p \to q \;\Rightarrow\; q$.
 
 **When it applies:** The fundamental rule of deduction (detachment). If you know the antecedent and the conditional, you may infer the consequent.
-
 ## Free and bound variables
 
 **Concept:** A variable is **bound** if it appears in the scope of a quantifier ($\forall x$ or $\exists x$) that quantifies it. A variable is **free** if it is not bound by any quantifier.
@@ -139,7 +139,6 @@ Same single failing case, so equivalent.
 **Example:** In $\forall x\,(P(x) \to Q(y))$, $x$ is bound and $y$ is free. The truth of the formula depends on the value assigned to the free variable $y$.
 
 **When it applies:** Substitution must distinguish free from bound variables: replacing a free variable can change meaning, while replacing a bound variable (with a fresh name) does not (alpha-equivalence).
-
 ## Substitution
 
 **Concept:** Substitution $A[y/x]$ means replacing every **free** occurrence of variable $x$ in formula $A$ with term $y$, while leaving bound occurrences untouched.

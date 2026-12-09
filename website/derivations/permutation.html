@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Permutations.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Permutations · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Permutations</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Permutations</h1>
+  </header>
+  <h1 id="derivation-permutations">Derivation: Permutations</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$P(n, k) = \frac{n!}{(n-k)!},\quad 0 \le k \le n$$">P(n, k) = (n!)/((n-k)!),  0 ≤ k ≤ n</span></p>
+<h2 id="statement">Statement</h2>
+<p>The number of ways to choose and arrange <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct items from <span class="math math-inline" role="math" aria-label="$n$">n</span> available items, where order matters and repetition is not allowed, is</p>
+<span class="math math-display" role="math" aria-label="$$P(n, k) = n(n-1)(n-2)\cdots(n-k+1) = \frac{n!}{(n-k)!}.$$">P(n, k) = n(n-1)(n-2)⋯(n-k+1) = (n!)/((n-k)!).</span>
+<p>Special cases: <span class="math math-inline" role="math" aria-label="$P(n, n) = n!$">P(n, n) = n!</span> (arranging all <span class="math math-inline" role="math" aria-label="$n$">n</span> items) and <span class="math math-inline" role="math" aria-label="$P(n, 0) = 1$">P(n, 0) = 1</span>.</p>
+<h2 id="derivation">Derivation</h2>
+<p>Fill <span class="math math-inline" role="math" aria-label="$k$">k</span> ordered positions one at a time:</p>
+<ul><li>1st position: <span class="math math-inline" role="math" aria-label="$n$">n</span> choices</li><li>2nd position: <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> choices (one item already used)</li><li>...</li><li><span class="math math-inline" role="math" aria-label="$k$">k</span>-th position: <span class="math math-inline" role="math" aria-label="$n-k+1$">n-k+1</span> choices</li></ul>
+<p>By the product rule, the total is <span class="math math-inline" role="math" aria-label="$n(n-1)\cdots(n-k+1)$">n(n-1)⋯(n-k+1)</span>. Multiplying numerator and denominator by <span class="math math-inline" role="math" aria-label="$(n-k)!$">(n-k)!</span>:</p>
+<span class="math math-display" role="math" aria-label="$$n(n-1)\cdots(n-k+1) = \frac{n(n-1)\cdots(n-k+1)(n-k)!}{(n-k)!} = \frac{n!}{(n-k)!}.$$">n(n-1)⋯(n-k+1) = (n(n-1)⋯(n-k+1)(n-k)!)/((n-k)!) = (n!)/((n-k)!).</span>
+<h2 id="example">Example</h2>
+<p>In how many ways can gold, silver, and bronze medals be awarded among 12 athletes? Order matters (medal type), and no athlete receives two medals:</p>
+<span class="math math-display" role="math" aria-label="$$P(12, 3) = \frac{12!}{9!} = 12 \cdot 11 \cdot 10 = 1320.$$">P(12, 3) = (12!)/(9!) = 12 · 11 · 10 = 1320.</span>
+<h2 id="condition">Condition</h2>
+<p>Order matters and each item is used at most once (no repetition). If order does not matter, use combinations instead: dividing <span class="math math-inline" role="math" aria-label="$P(n, k)$">P(n, k)</span> by <span class="math math-inline" role="math" aria-label="$k!$">k!</span> gives <span class="math math-inline" role="math" aria-label="$\binom{n}{k}$">C(n,k)</span>, because each unordered group of <span class="math math-inline" role="math" aria-label="$k$">k</span> items was counted <span class="math math-inline" role="math" aria-label="$k!$">k!</span> times, once for each ordering.</p>
+<p><strong>Related workthroughs:</strong> E19 q14–q15.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/counting.html">counting</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

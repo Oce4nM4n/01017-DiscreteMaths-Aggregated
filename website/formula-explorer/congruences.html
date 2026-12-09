@@ -65,6 +65,7 @@
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$\gcd(c, m) = 1$">gcd(c, m) = 1</span> (i.e., <span class="math math-inline" role="math" aria-label="$c$">c</span> is invertible modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>). You may only &quot;cancel&quot; <span class="math math-inline" role="math" aria-label="$c$">c</span> when it is coprime to the modulus.</p>
 <p><strong>When it applies:</strong> To simplify a congruence by removing a common factor on both sides, provided that factor shares no prime factor with the modulus.</p>
 <p><strong>Why the condition matters:</strong> If <span class="math math-inline" role="math" aria-label="$\gcd(c, m) \ne 1$">gcd(c, m) ≠ 1</span>, cancellation can fail. Example: <span class="math math-inline" role="math" aria-label="$2 \cdot 3 \equiv 2 \cdot 5 \pmod 4$">2 · 3 ≡ 2 · 5  mod 4</span> (<span class="math math-inline" role="math" aria-label="$6 \equiv 10 \equiv 2$">6 ≡ 10 ≡ 2</span>) but <span class="math math-inline" role="math" aria-label="$3 \not\equiv 5 \pmod 4$">3 ≢ 5  mod 4</span>.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/cancellation.html">Cancellation in congruences</a></p>
 <hr>
 <h2 id="3-modular-inverse">3. Modular inverse</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{-1} \pmod m \text{ exists } \iff \gcd(a, m) = 1$$">a<sup>-1</sup>  mod m  exists  ⟺ gcd(a, m) = 1</span></p>
@@ -79,6 +80,7 @@
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$m &gt; 0$">m &gt; 0</span>.</p>
 <p><strong>Number of solutions:</strong> When solvable, there are exactly <span class="math math-inline" role="math" aria-label="$d$">d</span> distinct solutions modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> (equivalently, one solution modulo <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span>).</p>
 <p><strong>Method:</strong> Divide the entire congruence by <span class="math math-inline" role="math" aria-label="$d$">d</span>: <span class="math math-inline" role="math" aria-label="$(a/d)x \equiv b/d \pmod{m/d}$">(a/d)x ≡ b/d  mod m/d</span>. Now <span class="math math-inline" role="math" aria-label="$\gcd(a/d, m/d) = 1$">gcd(a/d, m/d) = 1</span>, so <span class="math math-inline" role="math" aria-label="$a/d$">a/d</span> is invertible; multiply by its inverse.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/linear-congruence-solvability.html">Solvability of linear congruences</a></p>
 <hr>
 <h2 id="5-fermat-s-little-theorem">5. Fermat&#x27;s little theorem</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{p-1} \equiv 1 \pmod p\quad\text{for prime } p,\ p \nmid a$$">a<sup>p-1</sup> ≡ 1  mod pquadfor prime  p, p ∤ a</span></p>

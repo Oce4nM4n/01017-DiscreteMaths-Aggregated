@@ -29,6 +29,8 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 **When it applies:** To express that one integer divides another without remainder. $a \mid b$ means $b/a$ is an integer.
 
+**Derivation:** [Divisibility](../derivations/divisibility.md)
+
 
 ---
 
@@ -56,6 +58,8 @@ This page collects the number-theoretic formulas used across the number-theory w
 **Conditions:** $a, b \ne 0$.
 
 **When it applies:** To compute the least common multiple from the gcd. Useful when adding fractions or solving systems of congruences with different moduli.
+
+**Derivation:** [Least common multiple formula](../derivations/lcm-formula.md)
 
 
 ---

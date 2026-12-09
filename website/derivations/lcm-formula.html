@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Least common multiple formula.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Least common multiple formula · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Least common multiple formula</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Least common multiple formula</h1>
+  </header>
+  <h1 id="derivation-least-common-multiple-formula">Derivation: Least common multiple formula</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\operatorname{lcm}(a, b) = \frac{|ab|}{\gcd(a, b)},\quad a, b \ne 0$$">lcm(a, b) = (|ab|)/(gcd(a, b)),  a, b ≠ 0</span></p>
+<h2 id="statement">Statement</h2>
+<p>For non-zero integers <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span>, the least common multiple — the smallest positive integer that is a multiple of both <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span> — satisfies</p>
+<span class="math math-display" role="math" aria-label="$$\gcd(a, b) \cdot \operatorname{lcm}(a, b) = |ab|.$$">gcd(a, b) · lcm(a, b) = |ab|.</span>
+<h2 id="derivation">Derivation</h2>
+<p>Write the prime factorizations</p>
+<span class="math math-display" role="math" aria-label="$$a = \pm \prod_p p^{\alpha_p}, \qquad b = \pm \prod_p p^{\beta_p}$$">a = ± prod<sub>p</sub> p<sup>alpha<sub>p</sub></sup>,    b = ± prod<sub>p</sub> p<sup>beta<sub>p</sub></sup></span>
+<p>(with finitely many non-zero exponents). Then</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$\gcd(a, b) = \prod_p p^{\min(\alpha_p, \beta_p)}$">gcd(a, b) = prod<sub>p</sub> p<sup>min(alpha<sub>p</sub>, beta<sub>p</sub>)</sup></span> — take the smaller exponent for each prime.</li><li><span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(a, b) = \prod_p p^{\max(\alpha_p, \beta_p)}$">lcm(a, b) = prod<sub>p</sub> p<sup>max(alpha<sub>p</sub>, beta<sub>p</sub>)</sup></span> — take the larger exponent for each prime.</li></ul>
+<p>For each prime <span class="math math-inline" role="math" aria-label="$p$">p</span>, <span class="math math-inline" role="math" aria-label="$\min(\alpha_p, \beta_p) + \max(\alpha_p, \beta_p) = \alpha_p + \beta_p$">min(alpha<sub>p</sub>, beta<sub>p</sub>) + max(alpha<sub>p</sub>, beta<sub>p</sub>) = alpha<sub>p</sub> + beta<sub>p</sub></span>. Multiplying over all primes:</p>
+<span class="math math-display" role="math" aria-label="$$\gcd(a, b) \cdot \operatorname{lcm}(a, b) = \prod_p p^{\alpha_p + \beta_p} = |ab|,$$">gcd(a, b) · lcm(a, b) = prod<sub>p</sub> p<sup>alpha<sub>p</sub> + beta<sub>p</sub></sup> = |ab|,</span>
+<p>hence <span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(a, b) = |ab| / \gcd(a, b)$">lcm(a, b) = |ab| / gcd(a, b)</span>.</p>
+<h2 id="example">Example</h2>
+<p><span class="math math-inline" role="math" aria-label="$\gcd(12, 18) = 6$">gcd(12, 18) = 6</span>, so</p>
+<span class="math math-display" role="math" aria-label="$$\operatorname{lcm}(12, 18) = \frac{|12 \cdot 18|}{6} = \frac{216}{6} = 36.$$">lcm(12, 18) = (|12 · 18|)/(6) = (216)/(6) = 36.</span>
+<p>Check: multiples of 12 are 12, 24, 36, ...; multiples of 18 are 18, 36, ...; the first common one is 36. ✓</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To compute an lcm from a gcd (cheaply, via Euclid&#x27;s algorithm). Needed when adding or comparing fractions, solving systems of congruences with different moduli, and in the intersection step of inclusion-exclusion (<span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(6, 9) = 18$">lcm(6, 9) = 18</span> appears in the E19 q15 example).</p>
+<p><strong>Related workthroughs:</strong> E16 q17.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/number-theory.html">number-theory</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>
