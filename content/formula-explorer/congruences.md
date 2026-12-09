@@ -16,7 +16,6 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 **When it applies:** To express that $a$ and $b$ have the same remainder when divided by $m$. This is the fundamental definition; every congruence proof starts here.
 
-**Derivation:** [congruence-definition](../derivations/congruence-definition.md)
 
 ---
 
@@ -32,7 +31,6 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 **Why the condition matters:** If $\gcd(c, m) \ne 1$, cancellation can fail. Example: $2 \cdot 3 \equiv 2 \cdot 5 \pmod 4$ ($6 \equiv 10 \equiv 2$) but $3 \not\equiv 5 \pmod 4$.
 
-**Derivation:** [cancellation](../derivations/cancellation.md)
 
 ---
 
@@ -48,7 +46,6 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 **When it applies:** To "divide by $a$" modulo $m$: multiply by $a^{-1}$ instead. Used to solve linear congruences $ax \equiv b \pmod m$ when $\gcd(a, m) = 1$.
 
-**Derivation:** [modular-inverse](../derivations/modular-inverse.md)
 
 ---
 
@@ -64,7 +61,6 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 **Method:** Divide the entire congruence by $d$: $(a/d)x \equiv b/d \pmod{m/d}$. Now $\gcd(a/d, m/d) = 1$, so $a/d$ is invertible; multiply by its inverse.
 
-**Derivation:** [linear-congruence-solvability](../derivations/linear-congruence-solvability.md)
 
 ---
 
@@ -78,14 +74,11 @@ This page collects the modular-arithmetic formulas used across the congruences w
 
 **When it applies:** To reduce large powers modulo a prime. Also used in primality testing and cryptography (RSA).
 
-**Derivation:** [fermats-little-theorem](../derivations/fermats-little-theorem.md)
 
 ---
 
 ## Related
 
-- Topic guide: [Congruences](../topics/congruences.md)
-- Cheatsheet: [Congruences](../cheatsheets/congruences.md)
 - Notebook: [congruences.ipynb](../notebooks/congruences.ipynb)
 - Calculator: congruences_system_solver, solve_linear_congruence
 - Simulation: [Euclid's algorithm simulation](../simulations/euclid.html)

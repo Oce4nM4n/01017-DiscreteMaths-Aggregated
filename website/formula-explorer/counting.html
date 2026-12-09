@@ -57,56 +57,48 @@
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n_i$">n<sub>i</sub></span> is the number of choices for the <span class="math math-inline" role="math" aria-label="$i$">i</span>-th independent step of a procedure.</p>
 <p><strong>Conditions:</strong> The steps are independent (the number of choices at each step does not depend on earlier choices).</p>
 <p><strong>When it applies:</strong> To count the total number of outcomes of a multi-step procedure: multiply the number of options at each step.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/product-rule.md">product-rule</a></p>
 <hr>
 <h2 id="2-sum-rule-addition-principle">2. Sum rule (addition principle)</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$N_1 + N_2 + \cdots + N_t$$">N<sub>1</sub> + N<sub>2</sub> + ⋯ + N<sub>t</sub></span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$N_i$">N<sub>i</sub></span> is the number of outcomes in the <span class="math math-inline" role="math" aria-label="$i$">i</span>-th mutually exclusive case.</p>
 <p><strong>Conditions:</strong> The cases must be disjoint (no outcome belongs to more than one case).</p>
 <p><strong>When it applies:</strong> To count outcomes that split into several non-overlapping cases: add the sizes of the cases.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/sum-rule.md">sum-rule</a></p>
 <hr>
 <h2 id="3-permutations-ordered-selection-without-replacement">3. Permutations (ordered selection without replacement)</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$P(n, k) = \frac{n!}{(n-k)!}$$">P(n, k) = (n!)/((n-k)!)</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of distinct items; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the number of items selected and arranged in order; <span class="math math-inline" role="math" aria-label="$0 \le k \le n$">0 ≤ k ≤ n</span>.</p>
 <p><strong>Conditions:</strong> Order matters; each item can be used at most once.</p>
 <p><strong>When it applies:</strong> To count ordered arrangements (sequences) of <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct items chosen from <span class="math math-inline" role="math" aria-label="$n$">n</span>.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/permutation.md">permutation</a></p>
 <hr>
 <h2 id="4-combinations-unordered-selection-without-replacement">4. Combinations (unordered selection without replacement)</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom{n}{k} = \frac{n!}{k!(n-k)!}$$">C(n,k) = (n!)/(k!(n-k)!)</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of distinct items; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the number of items selected; <span class="math math-inline" role="math" aria-label="$0 \le k \le n$">0 ≤ k ≤ n</span>. Reads &quot;<span class="math math-inline" role="math" aria-label="$n$">n</span> choose <span class="math math-inline" role="math" aria-label="$k$">k</span>&quot;.</p>
 <p><strong>Conditions:</strong> Order does NOT matter; each item can be used at most once.</p>
 <p><strong>When it applies:</strong> To count unordered groups (subsets) of size <span class="math math-inline" role="math" aria-label="$k$">k</span> chosen from <span class="math math-inline" role="math" aria-label="$n$">n</span> items. The division by <span class="math math-inline" role="math" aria-label="$k!$">k!</span> removes the overcounting from order.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/combination.md">combination</a></p>
 <hr>
 <h2 id="5-circular-arrangements">5. Circular arrangements</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$(n-1)!$$">(n-1)!</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of distinct objects arranged around a circle.</p>
 <p><strong>Conditions:</strong> Rotations of the same arrangement are considered identical (only relative order matters).</p>
 <p><strong>When it applies:</strong> To count seatings around a round table or objects on a circle, where shifting everyone one seat over gives the same arrangement.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/circular-arrangement.md">circular-arrangement</a></p>
 <hr>
 <h2 id="6-subsets-of-a-set">6. Subsets of a set</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$2^n$$">2<sup>n</sup></span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of elements in the set.</p>
 <p><strong>Conditions:</strong> Each element is either included or not included in a subset.</p>
 <p><strong>When it applies:</strong> To count all subsets (including the empty set and the full set) of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/subsets.md">subsets</a></p>
 <hr>
 <h2 id="7-functions-sequences-with-repetition">7. Functions / sequences with repetition</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$m^n$$">m<sup>n</sup></span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of positions (choices to make); <span class="math math-inline" role="math" aria-label="$m$">m</span> is the number of options per position.</p>
 <p><strong>Conditions:</strong> Each position is independent and options may be reused (with replacement).</p>
 <p><strong>When it applies:</strong> To count sequences of length <span class="math math-inline" role="math" aria-label="$n$">n</span> over an alphabet of <span class="math math-inline" role="math" aria-label="$m$">m</span> symbols, or functions from an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set to an <span class="math math-inline" role="math" aria-label="$m$">m</span>-element set.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/functions-sequences.md">functions-sequences</a></p>
 <hr>
 <h2 id="8-injections-ordered-selection-without-replacement-alternative-form">8. Injections (ordered selection without replacement, alternative form)</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\frac{m!}{(m-n)!}\quad\text{for } m \ge n$$">(m!)/((m-n)!)quadfor  m ≥ n</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$m$">m</span> is the number of available values; <span class="math math-inline" role="math" aria-label="$n$">n</span> is the number of positions; <span class="math math-inline" role="math" aria-label="$m \ge n$">m ≥ n</span>.</p>
 <p><strong>Conditions:</strong> Order matters; no value may be reused.</p>
 <p><strong>When it applies:</strong> To count injective functions from an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element domain to an <span class="math math-inline" role="math" aria-label="$m$">m</span>-element codomain (same as <span class="math math-inline" role="math" aria-label="$P(m, n)$">P(m, n)</span>).</p>
-<p><strong>Derivation:</strong> <a href="../derivations/injection.md">injection</a></p>
 <hr>
 <h2 id="9-inclusion-exclusion-two-sets">9. Inclusion-exclusion (two sets)</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$|A \cup B| = |A| + |B| - |A \cap B|$$">|A ∪ B| = |A| + |B| - |A ∩ B|</span></p>
@@ -114,10 +106,9 @@
 <p><strong>Conditions:</strong> None beyond finiteness.</p>
 <p><strong>When it applies:</strong> To count elements in the union of two sets by adding the individual sizes and subtracting the overlap (which was counted twice).</p>
 <p><strong>General form:</strong> <span class="math math-display" role="math" aria-label="$$|A_1 \cup \cdots \cup A_n| = \sum |A_i| - \sum |A_i \cap A_j| + \sum |A_i \cap A_j \cap A_k| - \cdots$$">|A<sub>1</sub> ∪ ⋯ ∪ A<sub>n</sub>| = ∑ |A<sub>i</sub>| - ∑ |A<sub>i</sub> ∩ A<sub>j</sub>| + ∑ |A<sub>i</sub> ∩ A<sub>j</sub> ∩ A<sub>k</sub>| - ⋯</span></p>
-<p><strong>Derivation:</strong> <a href="../derivations/inclusion-exclusion.md">inclusion-exclusion</a></p>
 <hr>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Notebook: <a href="../notebooks/counting.ipynb">counting.ipynb</a></li><li>Simulation: <a href="../simulations/sim-balls-boxes.html">balls and boxes</a>, <a href="../simulations/sim-inclusion-exclusion.html">inclusion-exclusion</a></li></ul>
+<ul><li>Notebook: <a href="../notebooks/counting.ipynb">counting.ipynb</a></li><li>Simulation: <a href="../simulations/sim-balls-boxes.html">balls and boxes</a>, <a href="../simulations/sim-inclusion-exclusion.html">inclusion-exclusion</a></li></ul>
   <p class="back-link no-print"><a href="../index.html">← Home</a></p>
 </article>
 

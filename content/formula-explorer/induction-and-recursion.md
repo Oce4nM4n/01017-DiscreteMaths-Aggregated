@@ -18,7 +18,6 @@ This page collects the induction principles and summation identities used across
 
 **Why it works:** Suppose $P(n)$ failed for some $n \ge b$. Let $n_0$ be the smallest such counterexample. Since $P(b)$ holds, $n_0 > b$. Then $P(n_0 - 1)$ holds (by minimality of $n_0$), and the inductive step with $k = n_0 - 1$ gives $P(n_0)$, contradiction. So no counterexample exists.
 
-**Derivation:** [induction-principle](../derivations/induction-principle.md)
 
 ---
 
@@ -32,7 +31,6 @@ This page collects the induction principles and summation identities used across
 
 **When it applies:** To add up $1 + 2 + \cdots + n$ quickly without adding term by term.
 
-**Derivation:** [arithmetic-sum](../derivations/arithmetic-sum.md)
 
 ---
 
@@ -46,7 +44,6 @@ This page collects the induction principles and summation identities used across
 
 **When it applies:** To add up $1^2 + 2^2 + \cdots + n^2$.
 
-**Derivation:** [sum-of-squares](../derivations/sum-of-squares.md)
 
 ---
 
@@ -60,12 +57,9 @@ This page collects the induction principles and summation identities used across
 
 **When it applies:** To sum a geometric progression $1 + r + r^2 + \cdots + r^n$.
 
-**Derivation:** [geometric-series](../derivations/geometric-series.md)
 
 ---
 
 ## Related
 
-- Topic guide: [Induction and Recursion](../topics/induction-and-recursion.md)
-- Cheatsheet: [Induction and Recursion](../cheatsheets/induction-and-recursion.md)
 - Notebook: [induction_recursion.ipynb](../notebooks/induction_recursion.ipynb)

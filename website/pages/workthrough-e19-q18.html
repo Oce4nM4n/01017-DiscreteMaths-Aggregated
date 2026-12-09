@@ -77,19 +77,19 @@
 <td><span class="math math-inline" role="math" aria-label="$[P(b)\land\forall k\ge b\,(P(k)\Rightarrow P(k+1))]\Rightarrow\forall n\ge b\,P(n)$">[P(b)∧∀ k≥ b (P(k)⇒ P(k+1))]⇒∀ n≥ b P(n)</span></td>
 <td>Induction principle</td>
 <td>proposition <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span>, base <span class="math math-inline" role="math" aria-label="$b$">b</span></td>
-<td>If base case and inductive step hold, <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> is true for all <span class="math math-inline" role="math" aria-label="$n\ge b$">n≥ b</span>. <a href="../derivations/induction-principle.html">Derivation</a> · <a href="../formula-explorer/induction-and-recursion.html#induction-principle">Explorer</a></td>
+<td>If base case and inductive step hold, <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> is true for all <span class="math math-inline" role="math" aria-label="$n\ge b$">n≥ b</span>.</td>
 </tr>
 <tr>
 <td><span class="math math-inline" role="math" aria-label="$f(k+1)=f(k)+\frac1{(k+1)(k+2)}$">f(k+1)=f(k)+frac1(k+1)(k+2)</span></td>
 <td>Recurrence (from e19-q17)</td>
 <td>integer <span class="math math-inline" role="math" aria-label="$k\ge1$">kge1</span></td>
-<td>Each partial sum adds one new term. <a href="../formula-explorer/induction-and-recursion.html#recurrence">Explorer</a></td>
+<td>Each partial sum adds one new term.</td>
 </tr>
 <tr>
 <td><span class="math math-inline" role="math" aria-label="$\dfrac{k}{k+1}+\dfrac1{(k+1)(k+2)}=\dfrac{k+1}{k+2}$">(k)/(k+1)+dfrac1(k+1)(k+2)=(k+1)/(k+2)</span></td>
 <td>Inductive-step algebra</td>
 <td>integer <span class="math math-inline" role="math" aria-label="$k\ge1$">kge1</span></td>
-<td>Combining the hypothesis with the new term to reach <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span>. <a href="../formula-explorer/induction-and-recursion.html#telescoping">Explorer</a></td>
+<td>Combining the hypothesis with the new term to reach <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span>.</td>
 </tr>
 </tbody></table></div>
 <h2 id="common-traps">Common traps</h2>
@@ -97,7 +97,7 @@
 <h2 id="if-the-condition-changed">If the condition changed</h2>
 <ul><li><strong>If the claim were for <span class="math math-inline" role="math" aria-label="$n\ge0$">nge0</span>:</strong> base <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span> with <span class="math math-inline" role="math" aria-label="$f(0)=0=\frac01$">f(0)=0=frac01</span>, and the same step works — True for <span class="math math-inline" role="math" aria-label="$n\ge0$">nge0</span> too.</li><li><strong>If the closed form were <span class="math math-inline" role="math" aria-label="$\frac{n+1}{n+2}$">(n+1)/(n+2)</span>:</strong> base <span class="math math-inline" role="math" aria-label="$f(1)=\frac12\ne\frac23$">f(1)=frac12≠frac23</span>, so the base case fails — False.</li><li><strong>If the recurrence added <span class="math math-inline" role="math" aria-label="$\frac1{(k+1)(k+3)}$">frac1(k+1)(k+3)</span> instead:</strong> the algebra would not simplify to <span class="math math-inline" role="math" aria-label="$\frac{k+1}{k+2}$">(k+1)/(k+2)</span>, so the step would fail and the claimed closed form would be False.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li>Cheatsheet: <a href="cheatsheet-induction-and-recursion.html">Induction and Recursion</a></li><li>Formula explorer: <a href="../formula-explorer/induction-and-recursion.html">Induction and Recursion</a></li><li>Derivation: <a href="../derivations/induction-principle.html">Induction principle</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 18</li></ul>
+<ul><li>Topic guide: <a href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li>Cheatsheet: <a href="cheatsheet-induction-and-recursion.html">Induction and Recursion</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 18</li></ul>
   <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
 </article>
 

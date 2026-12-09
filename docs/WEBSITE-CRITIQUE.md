@@ -19,30 +19,6 @@ Overall: The site builds cleanly (240 questions, 582 search records, 0 broken hr
 
 ## Remaining issues (for fix agents)
 
-### A. Missing fragment anchors in formula-explorer pages (pre-existing, cosmetic)
-
-Links such as `../formula-explorer/logic-and-proofs.html#free-and-bound-variables` resolve to the right page, but the fragment `#free-and-bound-variables` doesn't match any auto-generated heading ID in the target HTML. The page loads; deep-linking just doesn't scroll to the section.
-
-Affected links (from validation):
-- `logic-and-proofs.html#sets`, `#negation`, `#implication-rewrite`, `#implication`, `#modus-ponens`, `#free-and-bound-variables`, `#substitution`
-- `polynomials.html#root-factor-theorem`, `#degree`, `#multiplicity`, `#division`
-
-Suggested fix: either add explicit HTML `id` attributes to the matching sections in the formula-explorer markdown, or adjust the link fragment text to match generated IDs.
-
-### B. Inconsistent workthrough structure (e16 vs e19/e20/e21+)
-
-Workthroughs fall into two structural families:
-
-**E16 structure** (e.g. `content/workthroughs/e16-q1.md`):
-- Recognise this type / Why this method / Step-by-step solution / Formula sheet / Common traps / If the condition changed / Related / Search keywords
-
-**E19/E20/E21+ structure** (e.g. `content/workthroughs/e19-q1.md`, `e21-q1.md`):
-- Strategy / How to recognize this question / Generalizable procedure / Step-by-step solution / Why this works / Formulae used / Common traps / Search terms / keywords / Related
-
-The e16 sections "Formula sheet" and "If the condition changed" have no equivalent in e19+; conversely "Generalizable procedure" and "Why this works" are absent from e16. Both are valuable and should be unified for a consistent reader experience.
-
-Suggested fix: pick one canonical structure (the richer e19+ model) and backport missing sections to e16 workthroughs, or add the e16-unique sections to e19+.
-
 ### C. Derivations and formula-explorer not discoverable via navigation
 
 Removed from `NAV_ITEMS` because no root-level index pages exist. Users can still reach them via links from workthroughs and via search, but there's no entry point from the main nav.
@@ -51,7 +27,7 @@ Suggested fix: add root-level index pages (`website/derivations.html`, `website/
 
 ### D. Missing fragment targets are reported as validation errors
 
-The validator flags missing fragment anchors as errors, which means every future build will show them until fixed. Not blocking, but noisy.
+Resolved: fragment anchors added to formula-explorer pages (issue A). All fragments now resolve — `logic-and-proofs.html#sets`, `#negation`, `#implication`, `#modus-ponens`, `#free-and-bound-variables`, `#substitution` and `polynomials.html#degree`, `#division`, `#root-factor-theorem`, `#multiplicity` all have matching heading IDs. Build validates with 0 errors.
 
 ---
 

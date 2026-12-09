@@ -16,7 +16,6 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 **Why it works:** The remainder condition $0 \le r < |b|$ makes the quotient and remainder unique. Without it, there would be infinitely many ways to write $a = bq + r$.
 
-**Derivation:** [division-algorithm](../derivations/division-algorithm.md)
 
 ---
 
@@ -30,7 +29,6 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 **When it applies:** To express that one integer divides another without remainder. $a \mid b$ means $b/a$ is an integer.
 
-**Derivation:** [divisibility](../derivations/divisibility.md)
 
 ---
 
@@ -46,7 +44,6 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 **Why it works:** Euclid's algorithm repeatedly replaces $(a, b)$ with $(b, a \bmod b)$. Each remainder is an integer combination of the original $a$ and $b$, so the last non-zero remainder (the gcd) is also such a combination. Back-substitution recovers $s$ and $t$.
 
-**Derivation:** [bezout-identity](../derivations/bezout-identity.md)
 
 ---
 
@@ -60,7 +57,6 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 **When it applies:** To compute the least common multiple from the gcd. Useful when adding fractions or solving systems of congruences with different moduli.
 
-**Derivation:** [lcm-formula](../derivations/lcm-formula.md)
 
 ---
 
@@ -74,13 +70,10 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 **When it applies:** To reason about prime factors of products. If a prime divides a product, it must divide at least one of the factors.
 
-**Derivation:** [euclids-lemma](../derivations/euclids-lemma.md)
 
 ---
 
 ## Related
 
-- Topic guide: [Number Theory](../topics/number-theory.md)
-- Cheatsheet: [Number Theory](../cheatsheets/number-theory.md)
 - Notebook: [number_theory.ipynb](../notebooks/number_theory.ipynb)
 - Calculator: extended_euclidean_table

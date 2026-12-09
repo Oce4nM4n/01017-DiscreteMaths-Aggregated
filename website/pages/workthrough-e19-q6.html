@@ -76,19 +76,19 @@
 <td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q$">p → q ≡ ¬ p ∨ q</span></td>
 <td>Implication rewrite</td>
 <td>propositions <span class="math math-inline" role="math" aria-label="$p, q$">p, q</span></td>
-<td>Always; rewrites &quot;if <span class="math math-inline" role="math" aria-label="$p$">p</span> then <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot; as &quot;not <span class="math math-inline" role="math" aria-label="$p$">p</span> or <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot;. <a href="../derivations/implication-rewrite.html">Derivation</a> · <a href="../formula-explorer/logic-and-proofs.html#implication-rewrite">Explorer</a></td>
+<td>Always; rewrites &quot;if <span class="math math-inline" role="math" aria-label="$p$">p</span> then <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot; as &quot;not <span class="math math-inline" role="math" aria-label="$p$">p</span> or <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot;.</td>
 </tr>
 <tr>
 <td><span class="math math-inline" role="math" aria-label="$r \land (r \to q) \models q$">r ∧ (r → q) ⊨ q</span></td>
 <td>Modus ponens / elimination</td>
 <td>propositions <span class="math math-inline" role="math" aria-label="$r, q$">r, q</span></td>
-<td>From <span class="math math-inline" role="math" aria-label="$r$">r</span> and <span class="math math-inline" role="math" aria-label="$r\to q$">r→ q</span> infer <span class="math math-inline" role="math" aria-label="$q$">q</span>. <a href="../derivations/modus-ponens-tollens.html">Derivation</a> · <a href="../formula-explorer/logic-and-proofs.html#modus-ponens">Explorer</a></td>
+<td>From <span class="math math-inline" role="math" aria-label="$r$">r</span> and <span class="math math-inline" role="math" aria-label="$r\to q$">r→ q</span> infer <span class="math math-inline" role="math" aria-label="$q$">q</span>.</td>
 </tr>
 <tr>
 <td><span class="math math-inline" role="math" aria-label="$A \to B$">A → B</span> is false iff <span class="math math-inline" role="math" aria-label="$A=\top$">A=⊤</span> and <span class="math math-inline" role="math" aria-label="$B=\bot$">B=⊥</span></td>
 <td>Semantics of implication</td>
 <td>formulas <span class="math math-inline" role="math" aria-label="$A, B$">A, B</span></td>
-<td>Always; the only falsifying case for a conditional. <a href="../formula-explorer/logic-and-proofs.html#implication">Explorer</a></td>
+<td>Always; the only falsifying case for a conditional.</td>
 </tr>
 </tbody></table></div>
 <h2 id="common-traps">Common traps</h2>
@@ -96,7 +96,7 @@
 <h2 id="if-the-condition-changed">If the condition changed</h2>
 <ul><li><strong>If <span class="math math-inline" role="math" aria-label="$\lnot p$">¬ p</span> were removed:</strong> the antecedent becomes <span class="math math-inline" role="math" aria-label="$((p\lor r)\land(r\to q))$">((p∨ r)∧(r→ q))</span>. To falsify we need antecedent true and q false. q=⊥, need (p∨r)=⊤ and (r→q)=⊤ i.e. r=⊥ (since q=⊥, r→⊥ = ¬r, so r=⊥), then p∨r=p must be ⊤ → p=⊤. Antecedent = ⊤∧⊤=⊤, consequent q=⊥ → implication FALSE. So without ¬p it would NOT be valid.</li><li><strong>If the consequent were <span class="math math-inline" role="math" aria-label="$r$">r</span> instead of <span class="math math-inline" role="math" aria-label="$q$">q</span>:</strong> with antecedent true we get r=true anyway, so still valid.</li><li><strong>If <span class="math math-inline" role="math" aria-label="$\land$">∧</span> between <span class="math math-inline" role="math" aria-label="$(r\to q)$">(r→ q)</span> and <span class="math math-inline" role="math" aria-label="$\lnot p$">¬ p</span> were <span class="math math-inline" role="math" aria-label="$\lor$">∨</span>:</strong> the argument breaks; not necessarily valid.</li></ul>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Formula explorer: <a href="../formula-explorer/logic-and-proofs.html">Logic and Proofs</a></li><li>Derivation: <a href="../derivations/implication-rewrite.html">Implication rewrite</a> · <a href="../derivations/modus-ponens-tollens.html">Modus ponens/tollens</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 6</li></ul>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 6</li></ul>
   <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
 </article>
 

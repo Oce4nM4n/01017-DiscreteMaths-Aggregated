@@ -58,14 +58,12 @@
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$b \ne 0$">b ≠ 0</span>; the remainder satisfies <span class="math math-inline" role="math" aria-label="$0 \le r &lt; |b|$">0 ≤ r &lt; |b|</span> (non-negative and strictly smaller than <span class="math math-inline" role="math" aria-label="$|b|$">|b|</span>).</p>
 <p><strong>When it applies:</strong> To divide any integer <span class="math math-inline" role="math" aria-label="$a$">a</span> by any non-zero integer <span class="math math-inline" role="math" aria-label="$b$">b</span>, producing a unique quotient and remainder. This is the core step of Euclid&#x27;s algorithm.</p>
 <p><strong>Why it works:</strong> The remainder condition <span class="math math-inline" role="math" aria-label="$0 \le r &lt; |b|$">0 ≤ r &lt; |b|</span> makes the quotient and remainder unique. Without it, there would be infinitely many ways to write <span class="math math-inline" role="math" aria-label="$a = bq + r$">a = bq + r</span>.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/division-algorithm.html">division-algorithm</a></p>
 <hr>
 <h2 id="2-divisibility">2. Divisibility</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a \mid b \iff \exists q \in \mathbb{Z},\ b = aq$$">a ∣ b ⟺ ∃ q ∈ ℤ, b = aq</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> are integers; <span class="math math-inline" role="math" aria-label="$q$">q</span> is an integer witness.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$a \ne 0$">a ≠ 0</span> (division by zero is undefined). <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span> reads &quot;a divides b&quot; or &quot;b is a multiple of a&quot;.</p>
 <p><strong>When it applies:</strong> To express that one integer divides another without remainder. <span class="math math-inline" role="math" aria-label="$a \mid b$">a ∣ b</span> means <span class="math math-inline" role="math" aria-label="$b/a$">b/a</span> is an integer.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/divisibility.md">divisibility</a></p>
 <hr>
 <h2 id="3-b-zout-s-identity-extended-euclidean-algorithm">3. Bézout&#x27;s identity (extended Euclidean algorithm)</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\gcd(a, b) = sa + tb,\quad s, t \in \mathbb{Z}$$">gcd(a, b) = sa + tb,  s, t ∈ ℤ</span></p>
@@ -73,24 +71,21 @@
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> not both zero. The coefficients <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span> are not unique, but the extended Euclidean algorithm produces one valid pair.</p>
 <p><strong>When it applies:</strong> To express the gcd as an integer linear combination of <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span>. Used to solve linear Diophantine equations and to find modular inverses.</p>
 <p><strong>Why it works:</strong> Euclid&#x27;s algorithm repeatedly replaces <span class="math math-inline" role="math" aria-label="$(a, b)$">(a, b)</span> with <span class="math math-inline" role="math" aria-label="$(b, a \bmod b)$">(b, a  mod  b)</span>. Each remainder is an integer combination of the original <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span>, so the last non-zero remainder (the gcd) is also such a combination. Back-substitution recovers <span class="math math-inline" role="math" aria-label="$s$">s</span> and <span class="math math-inline" role="math" aria-label="$t$">t</span>.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/bezout-identity.html">bezout-identity</a></p>
 <hr>
 <h2 id="4-least-common-multiple">4. Least common multiple</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\operatorname{lcm}(a, b) = \frac{|ab|}{\gcd(a, b)}$$">lcm(a, b) = (|ab|)/(gcd(a, b))</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> are non-zero integers.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$a, b \ne 0$">a, b ≠ 0</span>.</p>
 <p><strong>When it applies:</strong> To compute the least common multiple from the gcd. Useful when adding fractions or solving systems of congruences with different moduli.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/lcm-formula.md">lcm-formula</a></p>
 <hr>
 <h2 id="5-euclid-s-lemma">5. Euclid&#x27;s lemma</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$p \mid ab \Rightarrow p \mid a \text{ or } p \mid b\quad\text{for prime } p$$">p ∣ ab ⇒ p ∣ a  or  p ∣ bquadfor prime  p</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> is a prime number; <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> are integers.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> must be prime. The conclusion does NOT hold for composite <span class="math math-inline" role="math" aria-label="$p$">p</span> (e.g. <span class="math math-inline" role="math" aria-label="$4 \mid 2\cdot 2$">4 ∣ 2· 2</span> but <span class="math math-inline" role="math" aria-label="$4 \nmid 2$">4 ∤ 2</span> and... actually <span class="math math-inline" role="math" aria-label="$4 \mid 2$">4 ∣ 2</span> is false; better example: <span class="math math-inline" role="math" aria-label="$4 \mid 2\cdot 6 = 12$">4 ∣ 2· 6 = 12</span> but <span class="math math-inline" role="math" aria-label="$4 \nmid 2$">4 ∤ 2</span> and <span class="math math-inline" role="math" aria-label="$4 \nmid 6$">4 ∤ 6</span>).</p>
 <p><strong>When it applies:</strong> To reason about prime factors of products. If a prime divides a product, it must divide at least one of the factors.</p>
-<p><strong>Derivation:</strong> <a href="../derivations/euclids-lemma.html">euclids-lemma</a></p>
 <hr>
 <h2 id="related">Related</h2>
-<ul><li>Topic guide: <a href="topic-number-theory.html">Number Theory</a></li><li>Cheatsheet: <a href="cheatsheet-number-theory.html">Number Theory</a></li><li>Notebook: <a href="../notebooks/number_theory.ipynb">number_theory.ipynb</a></li><li>Calculator: extended_euclidean_table</li></ul>
+<ul><li>Notebook: <a href="../notebooks/number_theory.ipynb">number_theory.ipynb</a></li><li>Calculator: extended_euclidean_table</li></ul>
   <p class="back-link no-print"><a href="../index.html">← Home</a></p>
 </article>
 

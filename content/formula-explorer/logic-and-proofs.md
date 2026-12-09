@@ -14,7 +14,6 @@ This page collects the core logical equivalences and inference rules used across
 
 **Why it works:** The only case where $p \to q$ is false is $p = \top$ and $q = \bot$. The formula $\neg p \lor q$ is false in exactly that same case ($\neg p = \bot$ and $q = \bot$), so they are logically equivalent.
 
-**Derivation:** [implication-rewrite](../derivations/implication-rewrite.md)
 
 ---
 
@@ -28,7 +27,6 @@ This page collects the core logical equivalences and inference rules used across
 
 **Why it works:** Applying the implication rewrite to $\neg(p \to q)$ gives $\neg(\neg p \lor q)$, and De Morgan turns that into $\neg\neg p \land \neg q \equiv p \land \neg q$.
 
-**Derivation:** [negation-of-implication](../derivations/negation-of-implication.md)
 
 ---
 
@@ -46,7 +44,6 @@ This page collects the core logical equivalences and inference rules used across
 
 Same single failing case, so equivalent.
 
-**Derivation:** [contrapositive](../derivations/contrapositive.md)
 
 ---
 
@@ -58,7 +55,6 @@ Same single failing case, so equivalent.
 
 **When it applies:** Always. The biconditional "p if and only if q" means both directions hold: $p$ implies $q$ and $q$ implies $p$. It is true exactly when $p$ and $q$ have the same truth value.
 
-**Derivation:** [biconditional](../derivations/biconditional.md)
 
 ---
 
@@ -72,7 +68,6 @@ Same single failing case, so equivalent.
 
 **Why it works:** Check the single falsifying case. $\neg(p \land q)$ is false exactly when $p \land q$ is true, i.e. $p = \top$ and $q = \top$. Meanwhile $\neg p \lor \neg q$ is false exactly when both $\neg p = \bot$ and $\neg q = \bot$, i.e. $p = \top$ and $q = \top$. Same case.
 
-**Derivation:** [de-morgan-laws](../derivations/de-morgan-laws.md)
 
 ---
 
@@ -84,7 +79,6 @@ Same single failing case, so equivalent.
 
 **When it applies:** When negating a quantified statement. "Not for all x, P(x)" means "there exists an x for which P(x) is false". "There does not exist an x such that P(x)" means "for all x, P(x) is false".
 
-**Derivation:** [quantifier-negation](../derivations/quantifier-negation.md)
 
 ---
 
@@ -96,7 +90,6 @@ Same single failing case, so equivalent.
 
 **When it applies:** When you have established $p$ and also established $p \to q$, you may conclude $q$. This is the fundamental rule of deduction (detachment).
 
-**Derivation:** [modus-ponens](../derivations/modus-ponens.md)
 
 ---
 
@@ -108,7 +101,6 @@ Same single failing case, so equivalent.
 
 **When it applies:** When you have established $p \to q$ and also established that $q$ is false, you may conclude that $p$ is false. Follows from the contrapositive plus modus ponens.
 
-**Derivation:** [modus-tollens](../derivations/modus-tollens.md)
 
 ---
 
@@ -140,8 +132,6 @@ Same single failing case, so equivalent.
 
 **When it applies:** The fundamental rule of deduction (detachment). If you know the antecedent and the conditional, you may infer the consequent.
 
-**Derivation:** [modus-ponens](../derivations/modus-ponens.md)
-
 ## Free and bound variables
 
 **Concept:** A variable is **bound** if it appears in the scope of a quantifier ($\forall x$ or $\exists x$) that quantifies it. A variable is **free** if it is not bound by any quantifier.
@@ -160,6 +150,4 @@ Same single failing case, so equivalent.
 
 ## Related
 
-- Topic guide: [Logic and Proofs](../topics/logic-and-proofs.md)
-- Cheatsheet: [Logic and Proofs](../cheatsheets/logic-and-proofs.md)
 - Notebook: [logic_proofs.ipynb](../notebooks/logic_proofs.ipynb)
