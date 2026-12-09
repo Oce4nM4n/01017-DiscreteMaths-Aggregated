@@ -5,65 +5,124 @@
 **Exam:** 01017 Discrete Mathematics Sample Exam 1
 **Worked solution in one line:** Gyldig (konklusionen er en logisk konsekvens af præmisserne).
 
+## Search keywords
+
+logic, propositional logic, predicate logic, validity, logical consequence, argument, implication, modus ponens, modus tollens, contrapositive, De Morgan, valid, gyldig, premises, conclusion, quantifier, counterexample
+
 ## The question
 
+**Danish (original):**
+
 Formalisér slutningen i udsagnslogik og afgør om den er logisk korrekt:
+
 Hvis Peter studerer hårdt og er klog vil han gå på universitetet.
 Hvis Peter ikke studerer hårdt vil han ikke få et godt job.
 Hvis Peter er klog, så vil han gå på universitetet eller han vil ikke få et godt job.
 
-## Strategy
+**English restatement:**
 
-This is a propositional/predicate-logic question. Recognise it by the connectives (\(\land, \lor, \to, \leftrightarrow, \neg\)) and quantifiers (\(\forall, \exists\)). Reach for the implication rewrite \(p \to q \equiv \neg p \lor q\), De Morgan's laws and the quantifier-negation rules, then simplify until the answer is Gyldig (konklusionen er en logisk konsekvens af præmisserne)..
+Formalize the argument in propositional logic and decide whether it is logically correct:
 
-## How to recognize this question
-Look for propositional and predicate-logic symbols: connectives (\(\land, \lor, \to, \leftrightarrow, \neg\)) and quantifiers (\(\forall, \exists\)). Phrases such as "logical consequence", "valid", "tautology", "counterexample", "tableau", "equivalent", or "interpretation" signal this question type. You may be asked to judge a formula as true/false, complete a tableau, or decide whether one formula entails another.
-## Generalizable procedure
-1. Translate the statement into symbolic logic.
-2. Identify the main connective and the order of quantifiers.
-3. For implication/equivalence questions, rewrite using \(p \to q \equiv \neg p \lor q\) and \(p \leftrightarrow q \equiv (p\to q)\land(q\to p)\).
-4. For truth/falsity, either prove validity (all models) or exhibit a counterexample (one model where it fails).
-5. Check quantifier order carefully: \(\forall x\exists y\) is NOT the same as \(\exists y\forall x\).
-6. Conclude True/False and justify with the governing rule.
+If Peter studies hard and is clever, he will go to university.
+If Peter does not study hard, he will not get a good job.
+If Peter is clever, then he will go to university or he will not get a good job.
+
+**Answer:** Gyldig — the conclusion is a logical consequence of the premises; the argument is valid.
+
+## Recognise this type
+
+This is a propositional-logic argument-validity question. The giveaways are:
+
+- an ordinary-language argument with premises and a conclusion,
+- connectives: "hvis … så" (if … then →), "og" (and ∧), "eller" (or ∨), "ikke" (not ¬),
+- a request to formalise and judge logical correctness ("logisk korrekt", gyldig/valid, logical consequence).
+
+The method family: translate into symbols, then prove validity by showing no truth assignment makes all premises true and the conclusion false — equivalently, assume premises true and conclusion false and hunt for a contradiction (this is also what a closed tableau shows).
+
+## Why this method
+
+Propositional logic is truth-functional: the truth of a compound formula depends only on the truth values of its atomic parts. An argument is valid exactly when there is no counterexample — no assignment of truth values making every premise true and the conclusion false.
+
+Here we test validity by assuming the conclusion false: k → (u ∨ ¬j) is false only when k = T, u = F, and j = T (an implication is false only for T → F). Propagating the premises under that assumption forces s = F (from premise 1) and then j = F (from premise 2), contradicting j = T. So no counterexample exists and the argument is valid. In tableau terms: every branch closes, so the premises plus negated conclusion are unsatisfiable, hence the conclusion follows.
+
+Topic-specific points that apply here: the implication truth table (false only T → F, true otherwise, including vacuously when the antecedent is false), and only the contrapositive (¬q → ¬p) is equivalent to p → q — the converse and inverse are not.
+
 ## Step-by-step solution
 
-1. Symbols: s = Peter studies hard, k = Peter is clever, u = Peter goes to university, j = Peter gets a good job.
-2. Premises: s $\land$ k $\to$ u, and $\lnot$ s $\to$ $\lnot$ j.
-3. Conclusion: k $\to$ u $\lor$ $\lnot$ j.
-4. Assume premises true and conclusion false: k $\to$ u $\lor$ $\lnot$ j false means k=T, u=F, j=T.
-5. Then s $\land$ k $\to$ u with k=T, u=F forces s=F.
-6. So $\lnot$ s = T.
-7. But $\lnot$ s $\to$ $\lnot$ j with $\lnot$ s=T forces $\lnot$ j=T, i.e. j=F — contradicting j=T.
-8. So premises cannot be true while conclusion false; the argument is valid.
-9. Final answer: Gyldig (konklusionen er en logisk konsekvens af præmisserne).
+1. **Define symbols:**
 
-## Why this works
-Propositional logic is truth-functional: the truth of a compound formula depends only on the truth values of its parts. Quantifier order matters because \(\forall x\exists y\) lets y depend on x, while \(\exists y\forall x\) requires one y to work for every x. A tableau closes when a branch contains a contradiction, proving the original set unsatisfiable.
-## Formulae used
+   s = "Peter studies hard",   k = "Peter is clever",
+   u = "Peter goes to university",   j = "Peter gets a good job"
 
-- $p \to q \equiv \neg p \lor q$
-- $\neg(p \to q) \equiv p \land \neg q$
-- $p \to q \equiv \neg q \to \neg p$
-- $p \leftrightarrow q \equiv (p \to q) \land (q \to p)$
-- $\neg(p \land q) \equiv \neg p \lor \neg q$
-- $\neg(p \lor q) \equiv \neg p \land \neg q$
-- $\neg \forall x\, P(x) \equiv \exists x\, \neg P(x)$
-- $\neg \exists x\, P(x) \equiv \forall x\, \neg P(x)$
-- $p,\ p \to q\ \Rightarrow q$
-- $p \to q,\ \neg q\ \Rightarrow \neg p$
+2. **Translate the premises and conclusion:**
+
+   Premise 1: s ∧ k → u
+   Premise 2: ¬s → ¬j
+   Conclusion: k → (u ∨ ¬j)
+
+3. **Test validity:** assume all premises are true and the conclusion is false, and look for a contradiction.
+
+4. The conclusion k → (u ∨ ¬j) is false only when k = T and (u ∨ ¬j) = F, i.e. u = F and ¬j = F, so j = T.
+
+5. With k = T and u = F, premise 1 becomes (s ∧ T) → F, i.e. s → F. For this to be true we must have s = F (since T → F is false).
+
+6. With s = F, we have ¬s = T, so premise 2 (¬s → ¬j) requires ¬j = T, i.e. j = F.
+
+7. **Contradiction:** step 4 gave j = T, but step 6 gives j = F.
+
+8. Hence the premises cannot all be true while the conclusion is false — no counterexample exists — so the argument is **valid (Gyldig)**: the conclusion is a logical consequence of the premises.
+
+## Formula sheet
+
+Every formula used, with meaning, conditions, and when to use it.
+
+- **Implication rewrite:** p → q ≡ ¬p ∨ q
+  - When to use: eliminating implications when simplifying or negating.
+  - Link: [Logic and Proofs topic guide](../topics/logic-and-proofs.md), [Logic and Proofs cheatsheet](../cheatsheets/logic-and-proofs.md)
+
+- **Negation of implication:** ¬(p → q) ≡ p ∧ ¬q
+  - When to use: assuming an implication is false (as in step 4).
+  - Link: same as above
+
+- **Contrapositive:** p → q ≡ ¬q → ¬p
+  - Condition: only the contrapositive is equivalent; the converse (q → p) and inverse (¬p → ¬q) are not.
+  - Link: same as above
+
+- **Biconditional:** p ↔ q ≡ (p → q) ∧ (q → p)
+  - Link: same as above
+
+- **De Morgan's laws:** ¬(p ∧ q) ≡ ¬p ∨ ¬q;   ¬(p ∨ q) ≡ ¬p ∧ ¬q
+  - When to use: pushing negations through connectives.
+  - Link: same as above
+
+- **Quantifier negation:** ¬∀x P(x) ≡ ∃x ¬P(x);   ¬∃x P(x) ≡ ∀x ¬P(x)
+  - Condition: predicate logic (not needed in this question, which has no quantifiers, but standard in this topic).
+  - Link: same as above
+
+- **Inference rules:** p, p → q ⇒ q (modus ponens);   p → q, ¬q ⇒ ¬p (modus tollens)
+  - Link: same as above
+
+### Formulae used
+
+Implication rewrite p → q ≡ ¬p ∨ q; negation of implication ¬(p → q) ≡ p ∧ ¬q; contrapositive; De Morgan's laws; validity = no truth assignment with true premises and false conclusion.
 
 ## Common traps
 
-- Reading \(p \to q\) as "\(p\) and \(q\)." The conditional is false only for \(T \to F\).
-- Treating ordinary "or" as exclusive-or. Unless the text says "but not both," use inclusive-or.
-- Confusing the converse/inverse with the contrapositive. Only a statement and its contrapositive are always equivalent.
-- Negating "for every" as "for every ... not." The correct negation begins with "there exists."
+- **Reading p → q as "p and q":** a conditional is false only for T → F; it is true whenever the antecedent is false (vacuous truth).
+- **Treating "or" as exclusive-or:** unless the text says "but not both," "eller" / "or" is inclusive-or (u ∨ ¬j is true if either or both hold).
+- **Confusing converse/inverse with contrapositive:** only ¬q → ¬p is equivalent to p → q; q → p and ¬p → ¬q are not.
+- **Judging plausibility instead of structure:** an argument can sound plausible yet be invalid — validity is about all truth assignments, checked via truth table, contradiction proof, or tableau.
+- **Negating quantifiers wrongly** (in this topic generally): ¬∀x P means "there exists an x with ¬P", not "for all x, ¬P".
 
-## Search terms / keywords
-logic, propositional logic, predicate logic, quantifier, tautology, valid, counterexample, tableau, logical consequence, implication, equivalence, De Morgan
+## If the condition changed
+
+- **Weakened premise 2:** if premise 2 were "If Peter studies hard, he gets a good job" (s → j), the argument becomes invalid: counterexample s = F, k = T, u = F, j = T makes both premises true (s → j is F → T = true) and the conclusion false (k → (u ∨ ¬j) = T → F = false).
+- **Stronger conclusion:** if the conclusion were just k → u (dropping "or not j"), the argument becomes invalid: counterexample k = T, u = F, j = F, s = F — premise 2: ¬s → ¬j is T → T = true; conclusion T → F = false.
+- **No quantifiers here**, but the topic's key lesson carries over: quantifier order matters (∀x∃y ≠ ∃y∀x) — relevant in questions 6–8.
+
 ## Related
 
 - Topic guide: [Logic and Proofs](../topics/logic-and-proofs.md)
 - Cheatsheet: [Logic and Proofs](../cheatsheets/logic-and-proofs.md)
-- Notebook: [logic_proofs.ipynb](../notebooks/logic_proofs.ipynb)
+- Next: [Sample Exam 1, question 6](sample2011-q6.md) — quantifier order and vacuous truth
 - Question on the site: 01017 Discrete Mathematics Sample Exam 1, question 5

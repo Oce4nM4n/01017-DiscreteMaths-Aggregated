@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Congruence definition and modular arithmetic.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Congruence definition and modular arithmetic · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Congruence definition and modular arithmetic</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Congruence definition and modular arithmetic</h1>
+  </header>
+  <h1 id="derivation-congruence-definition-and-modular-arithmetic">Derivation: Congruence definition and modular arithmetic</h1>
+<h2 id="1-definition-of-congruence">1. Definition of congruence</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a \equiv b \pmod m \iff m \mid (a - b)$$">a ≡ b  mod m ⟺ m ∣ (a - b)</span></p>
+<h3 id="meaning">Meaning</h3>
+<p><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m$">a ≡ b  mod m</span> (&quot;<span class="math math-inline" role="math" aria-label="$a$">a</span> is congruent to <span class="math math-inline" role="math" aria-label="$b$">b</span> modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>&quot;) means <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span> differ by a multiple of <span class="math math-inline" role="math" aria-label="$m$">m</span>. Equivalently, <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span> have the same remainder when divided by <span class="math math-inline" role="math" aria-label="$m$">m</span>:</p>
+<span class="math math-display" role="math" aria-label="$$a \equiv b \pmod m \iff a \bmod m = b \bmod m$$">a ≡ b  mod m ⟺ a  mod  m = b  mod  m</span>
+<h2 id="2-congruence-is-an-equivalence-relation">2. Congruence is an equivalence relation</h2>
+<p>Congruence modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> is reflexive, symmetric, and transitive:</p>
+<ul><li><strong>Reflexive:</strong> <span class="math math-inline" role="math" aria-label="$a \equiv a \pmod m$">a ≡ a  mod m</span> since <span class="math math-inline" role="math" aria-label="$m \mid 0$">m ∣ 0</span>.</li><li><strong>Symmetric:</strong> if <span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m$">a ≡ b  mod m</span> then <span class="math math-inline" role="math" aria-label="$b \equiv a \pmod m$">b ≡ a  mod m</span> since <span class="math math-inline" role="math" aria-label="$m \mid (a-b) \implies m \mid (b-a)$">m ∣ (a-b) ⇒ m ∣ (b-a)</span>.</li><li><strong>Transitive:</strong> if <span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m$">a ≡ b  mod m</span> and <span class="math math-inline" role="math" aria-label="$b \equiv c \pmod m$">b ≡ c  mod m</span> then <span class="math math-inline" role="math" aria-label="$a \equiv c \pmod m$">a ≡ c  mod m</span> since <span class="math math-inline" role="math" aria-label="$m \mid (a-b)$">m ∣ (a-b)</span> and <span class="math math-inline" role="math" aria-label="$m \mid (b-c) \implies m \mid (a-c)$">m ∣ (b-c) ⇒ m ∣ (a-c)</span>.</li></ul>
+<h2 id="3-arithmetic-modulo-m">3. Arithmetic modulo m</h2>
+<p>Congruences respect addition, subtraction, and multiplication:</p>
+<ul><li>If <span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m$">a ≡ b  mod m</span> and <span class="math math-inline" role="math" aria-label="$c \equiv d \pmod m$">c ≡ d  mod m</span>, then <span class="math math-inline" role="math" aria-label="$a + c \equiv b + d \pmod m$">a + c ≡ b + d  mod m</span>.</li><li>Similarly <span class="math math-inline" role="math" aria-label="$a - c \equiv b - d \pmod m$">a - c ≡ b - d  mod m</span> and <span class="math math-inline" role="math" aria-label="$ac \equiv bd \pmod m$">ac ≡ bd  mod m</span>.</li></ul>
+<p>This lets you reduce numbers modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> at any point in a computation.</p>
+<h2 id="4-cancellation-when-valid">4. Cancellation (when valid)</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$ac \equiv bc \pmod m,\ \gcd(c, m) = 1 \;\Rightarrow\; a \equiv b \pmod m$$">ac ≡ bc  mod m, gcd(c, m) = 1  ⇒  a ≡ b  mod m</span></p>
+<p>You may cancel <span class="math math-inline" role="math" aria-label="$c$">c</span> only when <span class="math math-inline" role="math" aria-label="$\gcd(c, m) = 1$">gcd(c, m) = 1</span> (i.e., <span class="math math-inline" role="math" aria-label="$c$">c</span> is invertible mod <span class="math math-inline" role="math" aria-label="$m$">m</span>). If <span class="math math-inline" role="math" aria-label="$\gcd(c, m) \ne 1$">gcd(c, m) ≠ 1</span>, cancellation can fail:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$2 \cdot 3 \equiv 2 \cdot 5 \pmod 4$">2 · 3 ≡ 2 · 5  mod 4</span> (<span class="math math-inline" role="math" aria-label="$6 \equiv 10 \equiv 2$">6 ≡ 10 ≡ 2</span>), but <span class="math math-inline" role="math" aria-label="$3 \not\equiv 5 \pmod 4$">3 ≢ 5  mod 4</span>.</li></ul>
+<h2 id="5-modular-inverse">5. Modular inverse</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{-1} \pmod m \text{ exists } \iff \gcd(a, m) = 1$$">a<sup>-1</sup>  mod m  exists  ⟺ gcd(a, m) = 1</span></p>
+<p>If <span class="math math-inline" role="math" aria-label="$sa + tm = 1$">sa + tm = 1</span> (Bézout), then reducing mod <span class="math math-inline" role="math" aria-label="$m$">m</span> gives <span class="math math-inline" role="math" aria-label="$sa \equiv 1 \pmod m$">sa ≡ 1  mod m</span>, so <span class="math math-inline" role="math" aria-label="$a^{-1} \equiv s \pmod m$">a<sup>-1</sup> ≡ s  mod m</span>.</p>
+<p><strong>Related workthroughs:</strong> E16 q18, E19 q19–q20.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/congruences.html">congruences</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Modular inverse and linear congruence solvability.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Modular inverse and linear congruence solvability · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Modular inverse and linear congruence solvability</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Modular inverse and linear congruence solvability</h1>
+  </header>
+  <h1 id="derivation-modular-inverse-and-linear-congruence-solvability">Derivation: Modular inverse and linear congruence solvability</h1>
+<h2 id="1-when-a-modular-inverse-exists">1. When a modular inverse exists</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{-1} \pmod m \text{ exists } \iff \gcd(a, m) = 1$$">a<sup>-1</sup>  mod m  exists  ⟺ gcd(a, m) = 1</span></p>
+<h3 id="proof">Proof</h3>
+<p>(<span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span>) If <span class="math math-inline" role="math" aria-label="$a^{-1} \equiv s \pmod m$">a<sup>-1</sup> ≡ s  mod m</span>, then <span class="math math-inline" role="math" aria-label="$as \equiv 1 \pmod m$">as ≡ 1  mod m</span>, so <span class="math math-inline" role="math" aria-label="$m \mid (as - 1)$">m ∣ (as - 1)</span>, i.e. <span class="math math-inline" role="math" aria-label="$as - 1 = tm$">as - 1 = tm</span> for some integer <span class="math math-inline" role="math" aria-label="$t$">t</span>, so <span class="math math-inline" role="math" aria-label="$as - tm = 1$">as - tm = 1</span>. Any common divisor of <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$m$">m</span> divides <span class="math math-inline" role="math" aria-label="$1$">1</span>, so <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = 1$">gcd(a, m) = 1</span>.</p>
+<p>(<span class="math math-inline" role="math" aria-label="$\Leftarrow$">Leftarrow</span>) If <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = 1$">gcd(a, m) = 1</span>, Bézout gives integers <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span> with <span class="math math-inline" role="math" aria-label="$sa + tm = 1$">sa + tm = 1</span>. Reducing mod <span class="math math-inline" role="math" aria-label="$m$">m</span>: <span class="math math-inline" role="math" aria-label="$sa \equiv 1 \pmod m$">sa ≡ 1  mod m</span>, so <span class="math math-inline" role="math" aria-label="$s$">s</span> is the inverse of <span class="math math-inline" role="math" aria-label="$a$">a</span> modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>.</p>
+<h3 id="computing-the-inverse">Computing the inverse</h3>
+<p>Use the extended Euclidean algorithm to find <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span> with <span class="math math-inline" role="math" aria-label="$sa + tm = 1$">sa + tm = 1</span>; then <span class="math math-inline" role="math" aria-label="$a^{-1} \equiv s \pmod m$">a<sup>-1</sup> ≡ s  mod m</span>.</p>
+<h3 id="example-e19-q20">Example (E19 q20)</h3>
+<p>Solve <span class="math math-inline" role="math" aria-label="$17x \equiv 2 \pmod{22}$">17x ≡ 2  mod 22</span>. First <span class="math math-inline" role="math" aria-label="$\gcd(17, 22) = 1$">gcd(17, 22) = 1</span>, so 17 is invertible mod 22. Extended Euclid: <span class="math math-inline" role="math" aria-label="$22 = 1 \cdot 17 + 5$">22 = 1 · 17 + 5</span>, <span class="math math-inline" role="math" aria-label="$17 = 3 \cdot 5 + 2$">17 = 3 · 5 + 2</span>, <span class="math math-inline" role="math" aria-label="$5 = 2 \cdot 2 + 1$">5 = 2 · 2 + 1</span>. Back-substitute: <span class="math math-inline" role="math" aria-label="$1 = 5 - 2 \cdot 2 = 5 - 2(17 - 3 \cdot 5) = 7 \cdot 5 - 2 \cdot 17 = 7(22 - 17) - 2 \cdot 17 = 7 \cdot 22 - 9 \cdot 17$">1 = 5 - 2 · 2 = 5 - 2(17 - 3 · 5) = 7 · 5 - 2 · 17 = 7(22 - 17) - 2 · 17 = 7 · 22 - 9 · 17</span>. So <span class="math math-inline" role="math" aria-label="$-9 \cdot 17 \equiv 1 \pmod{22}$">-9 · 17 ≡ 1  mod 22</span>, meaning <span class="math math-inline" role="math" aria-label="$17^{-1} \equiv -9 \equiv 13 \pmod{22}$">17<sup>-1</sup> ≡ -9 ≡ 13  mod 22</span>. Then <span class="math math-inline" role="math" aria-label="$x \equiv 2 \cdot 13 = 26 \equiv 4 \pmod{22}$">x ≡ 2 · 13 = 26 ≡ 4  mod 22</span>.</p>
+<h2 id="2-solvability-of-linear-congruences">2. Solvability of linear congruences</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$ax \equiv b \pmod m \text{ is solvable } \iff d \mid b,\quad d = \gcd(a, m)$$">ax ≡ b  mod m  is solvable  ⟺ d ∣ b,  d = gcd(a, m)</span></p>
+<h3 id="proof-2">Proof</h3>
+<p><span class="math math-inline" role="math" aria-label="$ax \equiv b \pmod m$">ax ≡ b  mod m</span> means <span class="math math-inline" role="math" aria-label="$ax - b = tm$">ax - b = tm</span> for some <span class="math math-inline" role="math" aria-label="$t$">t</span>, i.e. <span class="math math-inline" role="math" aria-label="$ax - tm = b$">ax - tm = b</span>. This is a linear Diophantine equation in <span class="math math-inline" role="math" aria-label="$x, t$">x, t</span>, solvable iff <span class="math math-inline" role="math" aria-label="$\gcd(a, m) \mid b$">gcd(a, m) ∣ b</span> (i.e. <span class="math math-inline" role="math" aria-label="$d \mid b$">d ∣ b</span>).</p>
+<h3 id="number-of-solutions">Number of solutions</h3>
+<p>When solvable, there are exactly <span class="math math-inline" role="math" aria-label="$d = \gcd(a, m)$">d = gcd(a, m)</span> distinct solutions modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> (equivalently, a unique solution modulo <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span>).</p>
+<h3 id="method">Method</h3>
+<ol><li>Compute <span class="math math-inline" role="math" aria-label="$d = \gcd(a, m)$">d = gcd(a, m)</span>. If <span class="math math-inline" role="math" aria-label="$d \nmid b$">d ∤ b</span>, no solution.</li><li>If <span class="math math-inline" role="math" aria-label="$d \mid b$">d ∣ b</span>, divide through by <span class="math math-inline" role="math" aria-label="$d$">d</span>: <span class="math math-inline" role="math" aria-label="$(a/d)x \equiv b/d \pmod{m/d}$">(a/d)x ≡ b/d  mod m/d</span>. Now <span class="math math-inline" role="math" aria-label="$\gcd(a/d, m/d) = 1$">gcd(a/d, m/d) = 1</span>, so <span class="math math-inline" role="math" aria-label="$a/d$">a/d</span> is invertible mod <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span>.</li><li>Multiply by <span class="math math-inline" role="math" aria-label="$(a/d)^{-1}$">(a/d)<sup>-1</sup></span> to get <span class="math math-inline" role="math" aria-label="$x \equiv x_0 \pmod{m/d}$">x ≡ x<sub>0</sub>  mod m/d</span>.</li><li>Lift back to mod <span class="math math-inline" role="math" aria-label="$m$">m</span>: solutions are <span class="math math-inline" role="math" aria-label="$x_0, x_0 + m/d, \ldots, x_0 + (d-1)m/d$">x<sub>0</sub>, x<sub>0</sub> + m/d, …, x<sub>0</sub> + (d-1)m/d</span>.</li></ol>
+<h3 id="example-e19-q20-34x-4-mod-44">Example (E19 q20): 34x ≡ 4 (mod 44)</h3>
+<p><span class="math math-inline" role="math" aria-label="$d = \gcd(34, 44) = 2$">d = gcd(34, 44) = 2</span>, and <span class="math math-inline" role="math" aria-label="$2 \mid 4$">2 ∣ 4</span>, so solvable with 2 solutions mod 44. Divide by 2: <span class="math math-inline" role="math" aria-label="$17x \equiv 2 \pmod{22}$">17x ≡ 2  mod 22</span>. From above, <span class="math math-inline" role="math" aria-label="$x \equiv 4 \pmod{22}$">x ≡ 4  mod 22</span>. Solutions mod 44: <span class="math math-inline" role="math" aria-label="$x = 4$">x = 4</span> and <span class="math math-inline" role="math" aria-label="$x = 4 + 22 = 26$">x = 4 + 22 = 26</span>. Check: <span class="math math-inline" role="math" aria-label="$34 \cdot 4 = 136 = 3 \cdot 44 + 4 \equiv 4$">34 · 4 = 136 = 3 · 44 + 4 ≡ 4</span>; <span class="math math-inline" role="math" aria-label="$34 \cdot 26 = 884 = 20 \cdot 44 + 4 \equiv 4$">34 · 26 = 884 = 20 · 44 + 4 ≡ 4</span>. ✓</p>
+<p><strong>Related workthroughs:</strong> E19 q20.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/congruences.html">congruences</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

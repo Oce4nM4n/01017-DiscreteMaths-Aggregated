@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Euclid&#x27;s lemma and LCM formula.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Euclid&#x27;s lemma and LCM formula · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Euclid&#x27;s lemma and LCM formula</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Euclid&#x27;s lemma and LCM formula</h1>
+  </header>
+  <h1 id="derivation-euclid-s-lemma-and-lcm-formula">Derivation: Euclid&#x27;s lemma and LCM formula</h1>
+<h2 id="euclid-s-lemma">Euclid&#x27;s lemma</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$p \mid ab \Rightarrow p \mid a \text{ or } p \mid b\quad\text{for prime } p$$">p ∣ ab ⇒ p ∣ a  or  p ∣ bquadfor prime  p</span></p>
+<h3 id="proof-sketch">Proof sketch</h3>
+<p>Suppose <span class="math math-inline" role="math" aria-label="$p \mid ab$">p ∣ ab</span> but <span class="math math-inline" role="math" aria-label="$p \nmid a$">p ∤ a</span>. Since <span class="math math-inline" role="math" aria-label="$p$">p</span> is prime and <span class="math math-inline" role="math" aria-label="$p \nmid a$">p ∤ a</span>, we have <span class="math math-inline" role="math" aria-label="$\gcd(p, a) = 1$">gcd(p, a) = 1</span>. By Bézout, there exist <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span> with <span class="math math-inline" role="math" aria-label="$sp + ta = 1$">sp + ta = 1</span>. Multiply by <span class="math math-inline" role="math" aria-label="$b$">b</span>: <span class="math math-inline" role="math" aria-label="$spb + tab = b$">spb + tab = b</span>. Since <span class="math math-inline" role="math" aria-label="$p \mid ab$">p ∣ ab</span>, we have <span class="math math-inline" role="math" aria-label="$p \mid tab$">p ∣ tab</span>, and clearly <span class="math math-inline" role="math" aria-label="$p \mid spb$">p ∣ spb</span>, so <span class="math math-inline" role="math" aria-label="$p \mid (spb + tab) = b$">p ∣ (spb + tab) = b</span>. Hence <span class="math math-inline" role="math" aria-label="$p \mid b$">p ∣ b</span>.</p>
+<h3 id="why-primality-is-essential">Why primality is essential</h3>
+<p>For composite <span class="math math-inline" role="math" aria-label="$p$">p</span>, the conclusion can fail. Example: <span class="math math-inline" role="math" aria-label="$4 \mid 2 \cdot 6 = 12$">4 ∣ 2 · 6 = 12</span>, but <span class="math math-inline" role="math" aria-label="$4 \nmid 2$">4 ∤ 2</span> and <span class="math math-inline" role="math" aria-label="$4 \nmid 6$">4 ∤ 6</span>.</p>
+<h2 id="lcm-formula">LCM formula</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\operatorname{lcm}(a, b) = \frac{|ab|}{\gcd(a, b)}$$">lcm(a, b) = (|ab|)/(gcd(a, b))</span></p>
+<h3 id="intuition">Intuition</h3>
+<p>The product <span class="math math-inline" role="math" aria-label="$ab$">ab</span> contains all prime factors of <span class="math math-inline" role="math" aria-label="$a$">a</span> and all of <span class="math math-inline" role="math" aria-label="$b$">b</span>, but the shared factors (the gcd) are counted twice. Dividing by <span class="math math-inline" role="math" aria-label="$\gcd(a, b)$">gcd(a, b)</span> removes the duplication, leaving the least common multiple.</p>
+<h3 id="example">Example</h3>
+<p><span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(6, 9) = \frac{|6 \cdot 9|}{\gcd(6, 9)} = \frac{54}{3} = 18$">lcm(6, 9) = (|6 · 9|)/(gcd(6, 9)) = (54)/(3) = 18</span>.</p>
+<p><strong>Related workthroughs:</strong> E16 q17 (number theory), E19 q15 (counting — lcm used for intersection of multiples).</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/number-theory.html">number-theory</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

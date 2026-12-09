@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Principle of mathematical induction.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Principle of mathematical induction · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Principle of mathematical induction</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Principle of mathematical induction</h1>
+  </header>
+  <h1 id="derivation-principle-of-mathematical-induction">Derivation: Principle of mathematical induction</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$[P(b) \land \forall k \ge b\, (P(k) \Rightarrow P(k+1))] \Rightarrow \forall n \ge b\, P(n)$$">[P(b) ∧ ∀ k ≥ b  (P(k) ⇒ P(k+1))] ⇒ ∀ n ≥ b  P(n)</span></p>
+<h2 id="the-two-steps">The two steps</h2>
+<ol><li><strong>Base case:</strong> Prove <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> for the smallest value <span class="math math-inline" role="math" aria-label="$b$">b</span> (usually <span class="math math-inline" role="math" aria-label="$b = 0$">b = 0</span> or <span class="math math-inline" role="math" aria-label="$b = 1$">b = 1</span>).</li><li><strong>Inductive step:</strong> Fix an arbitrary <span class="math math-inline" role="math" aria-label="$k \ge b$">k ≥ b</span>. Assume <span class="math math-inline" role="math" aria-label="$P(k)$">P(k)</span> (this is the <em>inductive hypothesis</em>). Using only that assumption, prove <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span>.</li></ol>
+<h2 id="why-it-works-the-domino-argument">Why it works (the domino argument)</h2>
+<p>Think of <span class="math math-inline" role="math" aria-label="$P(0), P(1), P(2), \ldots$">P(0), P(1), P(2), …</span> as an infinite row of dominoes.</p>
+<ul><li>The base case knocks over the first domino (<span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> is true).</li><li>The inductive step says: whenever domino <span class="math math-inline" role="math" aria-label="$k$">k</span> is knocked over, domino <span class="math math-inline" role="math" aria-label="$k+1$">k+1</span> is also knocked over (<span class="math math-inline" role="math" aria-label="$P(k) \Rightarrow P(k+1)$">P(k) ⇒ P(k+1)</span>).</li><li>By induction, every domino falls: <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> is true for all <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span>.</li></ul>
+<h2 id="formal-justification-well-ordering">Formal justification (well-ordering)</h2>
+<p>Suppose, for contradiction, that some <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span> has <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> false. Let <span class="math math-inline" role="math" aria-label="$n_0$">n<sub>0</sub></span> be the <em>smallest</em> such counterexample (well-ordering of <span class="math math-inline" role="math" aria-label="$\mathbb{N}$">ℕ</span> ensures a smallest one exists).</p>
+<ul><li>Since <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> is true, <span class="math math-inline" role="math" aria-label="$n_0 &gt; b$">n<sub>0</sub> &gt; b</span>, so <span class="math math-inline" role="math" aria-label="$n_0 - 1 \ge b$">n<sub>0</sub> - 1 ≥ b</span>.</li><li>By minimality of <span class="math math-inline" role="math" aria-label="$n_0$">n<sub>0</sub></span>, <span class="math math-inline" role="math" aria-label="$P(n_0 - 1)$">P(n<sub>0</sub> - 1)</span> is true.</li><li>The inductive step with <span class="math math-inline" role="math" aria-label="$k = n_0 - 1$">k = n<sub>0</sub> - 1</span> gives <span class="math math-inline" role="math" aria-label="$P((n_0 - 1) + 1) = P(n_0)$">P((n<sub>0</sub> - 1) + 1) = P(n<sub>0</sub>)</span>, contradicting that <span class="math math-inline" role="math" aria-label="$P(n_0)$">P(n<sub>0</sub>)</span> is false.</li><li>Hence no counterexample exists; <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> holds for all <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span>.</li></ul>
+<h2 id="common-errors">Common errors</h2>
+<ul><li><strong>Wrong base case:</strong> Proving <span class="math math-inline" role="math" aria-label="$P(1)$">P(1)</span> when the claim starts at <span class="math math-inline" role="math" aria-label="$n = 0$">n = 0</span>, or vice versa. The base must match the smallest claimed <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li><li><strong>Assuming the conclusion:</strong> In the inductive step, assume <span class="math math-inline" role="math" aria-label="$P(k)$">P(k)</span>, not <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span>. You must derive <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span> from <span class="math math-inline" role="math" aria-label="$P(k)$">P(k)</span>, not assume it.</li><li><strong>Skipping the algebra:</strong> The inductive step must explicitly connect the hypothesis to the conclusion (e.g. substitute <span class="math math-inline" role="math" aria-label="$P(k)$">P(k)</span> into the definition of <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span> and simplify).</li></ul>
+<p><strong>Related workthroughs:</strong> E16 q15–q16, E19 q16–q18.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/induction-and-recursion.html">induction-and-recursion</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -790,78 +790,6 @@ def load_cheatsheets(content_dir: Path) -> tuple[list[Cheatsheet], list[str]]:
     return cheatsheets, warnings
 
 
-def load_derivations(content_dir: Path) -> tuple[list[Derivation], list[str]]:
-    """Load the worked derivations from ``content/derivations``."""
-    warnings: list[str] = []
-    derivations: list[Derivation] = []
-    derivation_dir = content_dir / "derivations"
-    if not derivation_dir.exists():
-        warnings.append("content/derivations does not exist; no derivations were built")
-        return derivations, warnings
-
-    for path in sorted(derivation_dir.glob("*.md"), key=lambda item: item.name):
-        slug = _safe_slug(path.stem, path.stem)
-        try:
-            markdown = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as exc:
-            warnings.append(f"Skipping unreadable derivation {path.name}: {exc}")
-            continue
-        if not markdown.strip():
-            warnings.append(f"Derivation {path.name} is empty; skipping it")
-            continue
-        heading_match = re.search(r"^#\s+(.+?)\s*$", markdown, re.MULTILINE)
-        if heading_match:
-            title = _clean_text(heading_match.group(1))
-        else:
-            title = slug.replace("-", " ").title()
-        derivations.append(
-            Derivation(
-                slug=slug,
-                title=title,
-                markdown=markdown,
-                source_path=str(path.relative_to(content_dir.parent)),
-            )
-        )
-    return derivations, warnings
-
-
-def load_formula_explorer(content_dir: Path) -> tuple[list[FormulaExplorer], list[str]]:
-    """Load the formula-explorer reference pages from ``content/formula-explorer``."""
-    warnings: list[str] = []
-    explorers: list[FormulaExplorer] = []
-    explorer_dir = content_dir / "formula-explorer"
-    if not explorer_dir.exists():
-        warnings.append(
-            "content/formula-explorer does not exist; no formula-explorer pages were built"
-        )
-        return explorers, warnings
-
-    for path in sorted(explorer_dir.glob("*.md"), key=lambda item: item.name):
-        slug = _safe_slug(path.stem, path.stem)
-        try:
-            markdown = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeError) as exc:
-            warnings.append(f"Skipping unreadable formula-explorer page {path.name}: {exc}")
-            continue
-        if not markdown.strip():
-            warnings.append(f"Formula-explorer page {path.name} is empty; skipping it")
-            continue
-        heading_match = re.search(r"^#\s+(.+?)\s*$", markdown, re.MULTILINE)
-        if heading_match:
-            title = _clean_text(heading_match.group(1))
-        else:
-            title = slug.replace("-", " ").title()
-        explorers.append(
-            FormulaExplorer(
-                slug=slug,
-                title=title,
-                markdown=markdown,
-                source_path=str(path.relative_to(content_dir.parent)),
-            )
-        )
-    return explorers, warnings
-
-
 def load_workthroughs(content_dir: Path) -> tuple[list[Workthrough], list[str]]:
     """Load the guided workthroughs from ``content/workthroughs``.
 
@@ -1159,6 +1087,9 @@ def _rewrite_content_links(
         (r'<a href="\.\./derivations/([^./#]+)\.md(#.+)?">(.+?)</a>', "../derivations/", "derivations"),
         (r'<a href="\.\./formula-explorer/([^./#]+)\.md(#.+)?">(.+?)</a>', "../formula-explorer/", "formula-explorer"),
         (r'<a href="\./([^./]+)\.md">(.+?)</a>', "guide-", "guides"),
+        # Relative workthrough links without a ./ or ../ prefix (e.g.
+        # "sample2011-q2.md") point to sibling workthroughs in the same exam.
+        (r'<a href="([^./][^"]*?)\.md">(.+?)</a>', "workthrough-", "workthroughs"),
     )
     for pattern, output_prefix, subdir in link_patterns:
 
@@ -2638,6 +2569,8 @@ NAV_ITEMS = (
     ("problem-types", "Problem types", "pages/problem-types.html"),
     ("notes", "Notes", "pages/notes.html"),
     ("search", "Search", "search.html"),
+    ("derivations", "Derivations", "derivations.html"),
+    ("formula-explorer", "Formula explorer", "formula-explorer.html"),
 )
 
 
@@ -3387,6 +3320,8 @@ def render_search_page() -> str:
     <button class="filter-chip" data-type="simulation">Simulations</button>
     <button class="filter-chip" data-type="cheatsheet">Cheatsheets</button>
     <button class="filter-chip" data-type="workthrough">Workthroughs</button>
+    <button class="filter-chip" data-type="derivation">Derivations</button>
+    <button class="filter-chip" data-type="formula-explorer">Formula explorer</button>
   </div>
   <p class="result-count" id="result-count">0 results</p>
 </section>
@@ -3586,7 +3521,7 @@ def render_derivation_page(title: str, body_html: str, depth: int = 1) -> str:
         "← Home</a></p>"
     )
     breadcrumbs = _render_breadcrumbs(
-        (("Home", "index.html"), ("Derivations", ""), (title, "")), depth
+        (("Home", "index.html"), ("Derivations", "derivations.html"), (title, "")), depth
     )
     body = f"""
 {breadcrumbs}
@@ -3617,7 +3552,7 @@ def render_formula_explorer_page(title: str, body_html: str, depth: int = 1) -> 
         "← Home</a></p>"
     )
     breadcrumbs = _render_breadcrumbs(
-        (("Home", "index.html"), ("Formula explorer", ""), (title, "")), depth
+        (("Home", "index.html"), ("Formula explorer", "formula-explorer.html"), (title, "")), depth
     )
     body = f"""
 {breadcrumbs}
@@ -3636,6 +3571,83 @@ def render_formula_explorer_page(title: str, body_html: str, depth: int = 1) -> 
         body=body,
         active="formula-explorer",
         depth=depth,
+        body_class="formula-explorer-page",
+    )
+
+
+def render_derivations_index(derivations: Sequence[Derivation]) -> str:
+    """Render the root-level derivations index page."""
+    cards = []
+    for derivation in sorted(derivations, key=lambda item: item.slug):
+        snippet = plain_text(derivation.markdown)[:180]
+        cards.append(
+            f'<article class="index-card derivation-card"><p class="eyebrow">Derivation</p>'
+            f'<h2><a href="derivations/{html.escape(derivation.slug, quote=True)}.html">'
+            f"{html.escape(derivation.title)}</a></h2>"
+            f"<p>{html.escape(snippet)}…</p>"
+            f'<a class="button-link" href="derivations/{html.escape(derivation.slug, quote=True)}.html">'
+            "Open derivation</a></article>"
+        )
+    listing = (
+        f'<section class="index-grid" aria-label="Derivation list">{"".join(cards)}</section>'
+        if cards
+        else '<div class="empty-state"><h2>No derivations yet</h2>'
+        "<p>Worked derivations will appear here as they are added.</p></div>"
+    )
+    body = f"""
+<header class="page-header">
+  <p class="eyebrow">Derivations</p>
+  <h1>Derivations</h1>
+  <p class="lede">Worked derivations of the core identities and theorems used across the
+  01017 Discrete Mathematics course: De Morgan’s laws, quantifier negation, contrapositive,
+  Euclid’s lemma, Bézout’s identity, the division algorithm, and more.</p>
+</header>
+{listing}
+"""
+    return render_base_page(
+        title="Derivations",
+        description="Worked derivations of core 01017 Discrete Mathematics identities and theorems.",
+        body=body,
+        active="derivations",
+        depth=0,
+        body_class="derivations-page",
+    )
+
+
+def render_formula_explorer_index(formula_explorers: Sequence[FormulaExplorer]) -> str:
+    """Render the root-level formula-explorer index page."""
+    cards = []
+    for explorer in sorted(formula_explorers, key=lambda item: item.slug):
+        snippet = plain_text(explorer.markdown)[:180]
+        cards.append(
+            f'<article class="index-card formula-explorer-card"><p class="eyebrow">Formula explorer</p>'
+            f'<h2><a href="formula-explorer/{html.escape(explorer.slug, quote=True)}.html">'
+            f"{html.escape(explorer.title)}</a></h2>"
+            f"<p>{html.escape(snippet)}…</p>"
+            f'<a class="button-link" href="formula-explorer/{html.escape(explorer.slug, quote=True)}.html">'
+            "Open formula explorer</a></article>"
+        )
+    listing = (
+        f'<section class="index-grid" aria-label="Formula explorer list">{"".join(cards)}</section>'
+        if cards
+        else '<div class="empty-state"><h2>No formula-explorer pages yet</h2>'
+        "<p>Formula-explorer reference pages will appear here as they are added.</p></div>"
+    )
+    body = f"""
+<header class="page-header">
+  <p class="eyebrow">Formula explorer</p>
+  <h1>Formula explorer</h1>
+  <p class="lede">Reference pages collecting the core formulas and inference rules for each
+  course topic, with the variables, conditions, and derivations behind each one.</p>
+</header>
+{listing}
+"""
+    return render_base_page(
+        title="Formula explorer",
+        description="Formula-explorer reference pages for 01017 Discrete Mathematics topics.",
+        body=body,
+        active="formula-explorer",
+        depth=0,
         body_class="formula-explorer-page",
     )
 
@@ -4335,7 +4347,7 @@ def render_exam_practice_page(
         active="exam-practice",
         depth=0,
         body_class="exam-practice-page",
-        extra_scripts="""
+        extra_scripts=r"""
   <script>
 (function () {
   "use strict";
@@ -4739,6 +4751,8 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         "workthroughs.html",
         "simulations.html",
         "search.html",
+        "derivations.html",
+        "formula-explorer.html",
     }
     for stale_page in website_dir.glob("*.html"):
         if stale_page.name not in expected_root_pages:
@@ -4900,6 +4914,36 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
                 "url": "pages/exam-cross-reference.html",
             },
         ]
+        + [
+            {
+                "type": "derivation",
+                "id": f"derivation-{derivation.slug}",
+                "title": f"Derivation: {derivation.title}",
+                "snippet": plain_text(derivation.markdown)[:260],
+                "text": plain_text(derivation.markdown),
+                "search_text": plain_text(derivation.markdown),
+                "aliases": [],
+                "fields": {"title": derivation.title, "content": plain_text(derivation.markdown)},
+                "tags": ["derivation"],
+                "url": f"derivations/{derivation.slug}.html",
+            }
+            for derivation in derivations
+        ]
+        + [
+            {
+                "type": "formula-explorer",
+                "id": f"formula-explorer-{explorer.slug}",
+                "title": f"Formula explorer: {explorer.title}",
+                "snippet": plain_text(explorer.markdown)[:260],
+                "text": plain_text(explorer.markdown),
+                "search_text": plain_text(explorer.markdown),
+                "aliases": [],
+                "fields": {"title": explorer.title, "content": plain_text(explorer.markdown)},
+                "tags": ["formula-explorer"],
+                "url": f"formula-explorer/{explorer.slug}.html",
+            }
+            for explorer in formula_explorers
+        ]
     )
 
     root_pages = {
@@ -4915,6 +4959,8 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         "workthroughs.html": render_workthroughs_index(workthroughs),
         "simulations.html": render_simulations_page(simulations),
         "search.html": render_search_page(),
+        "derivations.html": render_derivations_index(derivations),
+        "formula-explorer.html": render_formula_explorer_index(formula_explorers),
     }
     for filename, content in root_pages.items():
         _write_text(website_dir / filename, content)

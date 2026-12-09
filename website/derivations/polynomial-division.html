@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Polynomial division and root-factor theorem.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Polynomial division and root-factor theorem · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Polynomial division and root-factor theorem</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Polynomial division and root-factor theorem</h1>
+  </header>
+  <h1 id="derivation-polynomial-division-and-root-factor-theorem">Derivation: Polynomial division and root-factor theorem</h1>
+<h2 id="1-polynomial-division">1. Polynomial division</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$N = QM + R,\quad \deg R &lt; \deg M$$">N = QM + R,  ° R &lt; ° M</span></p>
+<h3 id="statement">Statement</h3>
+<p>For any polynomials <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M \ne 0$">M ≠ 0</span> over a field, there exist unique polynomials <span class="math math-inline" role="math" aria-label="$Q$">Q</span> (quotient) and <span class="math math-inline" role="math" aria-label="$R$">R</span> (remainder) such that <span class="math math-inline" role="math" aria-label="$N = QM + R$">N = QM + R</span> and either <span class="math math-inline" role="math" aria-label="$R = 0$">R = 0</span> or <span class="math math-inline" role="math" aria-label="$\deg R &lt; \deg M$">° R &lt; ° M</span>.</p>
+<h3 id="why-it-works">Why it works</h3>
+<p>It is the polynomial analogue of integer division. You repeatedly subtract multiples of <span class="math math-inline" role="math" aria-label="$M$">M</span> from <span class="math math-inline" role="math" aria-label="$N$">N</span> to cancel the leading term, until what remains has smaller degree than <span class="math math-inline" role="math" aria-label="$M$">M</span>.</p>
+<h2 id="2-euclid-s-algorithm-for-polynomials">2. Euclid&#x27;s algorithm for polynomials</h2>
+<p>Repeatedly apply division: replace <span class="math math-inline" role="math" aria-label="$(N, M)$">(N, M)</span> with <span class="math math-inline" role="math" aria-label="$(M, R)$">(M, R)</span>. Since degrees strictly decrease, the process terminates when the remainder is <span class="math math-inline" role="math" aria-label="$0$">0</span>. The last non-zero remainder is a greatest common divisor of <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span> (unique up to multiplication by a non-zero constant).</p>
+<p><strong>Example (E16 q19):</strong> <span class="math math-inline" role="math" aria-label="$N(x) = 8x^3 + 20x + 8$">N(x) = 8x<sup>3</sup> + 20x + 8</span>, <span class="math math-inline" role="math" aria-label="$M(x) = 4x^3 + 8x + 4$">M(x) = 4x<sup>3</sup> + 8x + 4</span>.</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$8x^3 + 20x + 8 = 2(4x^3 + 8x + 4) + 4x$">8x<sup>3</sup> + 20x + 8 = 2(4x<sup>3</sup> + 8x + 4) + 4x</span>, so <span class="math math-inline" role="math" aria-label="$R_1 = 4x$">R<sub>1</sub> = 4x</span>.</li><li><span class="math math-inline" role="math" aria-label="$4x^3 + 8x + 4 = (x^2 + 2)(4x) + 4$">4x<sup>3</sup> + 8x + 4 = (x<sup>2</sup> + 2)(4x) + 4</span>, so <span class="math math-inline" role="math" aria-label="$R_2 = 4$">R<sub>2</sub> = 4</span>.</li><li><span class="math math-inline" role="math" aria-label="$4x = x \cdot 4 + 0$">4x = x · 4 + 0</span>.</li></ul>
+<p>Last non-zero remainder: <span class="math math-inline" role="math" aria-label="$4$">4</span>, a non-zero constant. So the monic gcd is <span class="math math-inline" role="math" aria-label="$1$">1</span>; <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span> are coprime.</p>
+<h2 id="3-root-factor-theorem">3. Root-factor theorem</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$x - x_0 \mid P(x) \iff P(x_0) = 0$$">x - x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>) = 0</span></p>
+<h3 id="proof">Proof</h3>
+<p>Divide <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> by <span class="math math-inline" role="math" aria-label="$(x - x_0)$">(x - x<sub>0</sub>)</span>: <span class="math math-inline" role="math" aria-label="$P(x) = (x - x_0)Q(x) + r$">P(x) = (x - x<sub>0</sub>)Q(x) + r</span> where <span class="math math-inline" role="math" aria-label="$r$">r</span> is a constant (remainder, since divisor has degree 1). Evaluate at <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span>: <span class="math math-inline" role="math" aria-label="$P(x_0) = (x_0 - x_0)Q(x_0) + r = r$">P(x<sub>0</sub>) = (x<sub>0</sub> - x<sub>0</sub>)Q(x<sub>0</sub>) + r = r</span>. So the remainder <span class="math math-inline" role="math" aria-label="$r = P(x_0)$">r = P(x<sub>0</sub>)</span>. Hence <span class="math math-inline" role="math" aria-label="$(x - x_0) \mid P(x)$">(x - x<sub>0</sub>) ∣ P(x)</span> iff remainder is <span class="math math-inline" role="math" aria-label="$0$">0</span> iff <span class="math math-inline" role="math" aria-label="$P(x_0) = 0$">P(x<sub>0</sub>) = 0</span>.</p>
+<h3 id="multiplicity">Multiplicity</h3>
+<p>If <span class="math math-inline" role="math" aria-label="$P(x_0) = P&#x27;(x_0) = 0$">P(x<sub>0</sub>) = P'(x<sub>0</sub>) = 0</span> but <span class="math math-inline" role="math" aria-label="$P&#x27;&#x27;(x_0) \ne 0$">P''(x<sub>0</sub>) ≠ 0</span>, then <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> is a double root (multiplicity 2): <span class="math math-inline" role="math" aria-label="$(x - x_0)^2 \mid P(x)$">(x - x<sub>0</sub>)<sup>2</sup> ∣ P(x)</span>.</p>
+<h2 id="4-degree-of-a-product">4. Degree of a product</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\deg(PQ) = \deg P + \deg Q$$">°(PQ) = ° P + ° Q</span></p>
+<p>The leading term of <span class="math math-inline" role="math" aria-label="$PQ$">PQ</span> is the product of the leading terms of <span class="math math-inline" role="math" aria-label="$P$">P</span> and <span class="math math-inline" role="math" aria-label="$Q$">Q</span>, so degrees add. Fails for the zero polynomial (<span class="math math-inline" role="math" aria-label="$\deg 0 = -1$">° 0 = -1</span> by convention).</p>
+<h2 id="5-rational-root-theorem">5. Rational root theorem</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a/b \text{ (in lowest terms) is a root of } P(x) = c_n x^n + \cdots + c_0 \;\Rightarrow\; a \mid c_0 \text{ and } b \mid c_n$$">a/b  (in lowest terms) is a root of  P(x) = c<sub>n</sub> x<sup>n</sup> + ⋯ + c<sub>0</sub>  ⇒  a ∣ c<sub>0</sub>  and  b ∣ c<sub>n</sub></span></p>
+<p>For an integer polynomial, any rational root (in lowest terms) has numerator dividing the constant term and denominator dividing the leading coefficient.</p>
+<p><strong>Related workthroughs:</strong> E16 q19–q20, E19 q21–q26.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/polynomials.html">polynomials</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

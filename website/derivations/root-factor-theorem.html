@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Root-factor theorem and rational root theorem.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Root-factor theorem and rational root theorem · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Root-factor theorem and rational root theorem</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Root-factor theorem and rational root theorem</h1>
+  </header>
+  <h1 id="derivation-root-factor-theorem-and-rational-root-theorem">Derivation: Root-factor theorem and rational root theorem</h1>
+<p><strong>Formulas:</strong> <span class="math math-display" role="math" aria-label="$$x - x_0 \mid P(x) \iff P(x_0) = 0$$">x - x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>) = 0</span> and <span class="math math-display" role="math" aria-label="$$a/b \text{ root (lowest terms)} \;\Rightarrow\; a \mid c_0,\ b \mid c_n$$">a/b  root (lowest terms)  ⇒  a ∣ c<sub>0</sub>, b ∣ c<sub>n</sub></span></p>
+<h2 id="root-factor-theorem-detailed">Root-factor theorem (detailed)</h2>
+<p>Divide <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> by <span class="math math-inline" role="math" aria-label="$(x - x_0)$">(x - x<sub>0</sub>)</span>. Since the divisor has degree 1, the remainder <span class="math math-inline" role="math" aria-label="$r$">r</span> is a constant:</p>
+<span class="math math-display" role="math" aria-label="$$P(x) = (x - x_0)Q(x) + r$$">P(x) = (x - x<sub>0</sub>)Q(x) + r</span>
+<p>Substitute <span class="math math-inline" role="math" aria-label="$x = x_0$">x = x<sub>0</sub></span>:</p>
+<span class="math math-display" role="math" aria-label="$$P(x_0) = (x_0 - x_0)Q(x_0) + r = 0 + r = r$$">P(x<sub>0</sub>) = (x<sub>0</sub> - x<sub>0</sub>)Q(x<sub>0</sub>) + r = 0 + r = r</span>
+<p>So the remainder equals <span class="math math-inline" role="math" aria-label="$P(x_0)$">P(x<sub>0</sub>)</span>. Therefore <span class="math math-inline" role="math" aria-label="$(x - x_0)$">(x - x<sub>0</sub>)</span> divides <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> (remainder 0) exactly when <span class="math math-inline" role="math" aria-label="$P(x_0) = 0$">P(x<sub>0</sub>) = 0</span>.</p>
+<h2 id="rational-root-theorem">Rational root theorem</h2>
+<p>Let <span class="math math-inline" role="math" aria-label="$P(x) = c_n x^n + \cdots + c_1 x + c_0$">P(x) = c<sub>n</sub> x<sup>n</sup> + ⋯ + c<sub>1</sub> x + c<sub>0</sub></span> with integer coefficients, and let <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> be a rational root in lowest terms (<span class="math math-inline" role="math" aria-label="$\gcd(a, b) = 1$">gcd(a, b) = 1</span>, <span class="math math-inline" role="math" aria-label="$b &gt; 0$">b &gt; 0</span>).</p>
+<p>Then <span class="math math-inline" role="math" aria-label="$P(a/b) = 0$">P(a/b) = 0</span>, so:</p>
+<span class="math math-display" role="math" aria-label="$$c_n \frac{a^n}{b^n} + c_{n-1} \frac{a^{n-1}}{b^{n-1}} + \cdots + c_0 = 0$$">c<sub>n</sub> (a<sup>n</sup>)/(b<sup>n</sup>) + c<sub>n-1</sub> (a<sup>n-1</sup>)/(b<sup>n-1</sup>) + ⋯ + c<sub>0</sub> = 0</span>
+<p>Multiply by <span class="math math-inline" role="math" aria-label="$b^n$">b<sup>n</sup></span>:</p>
+<span class="math math-display" role="math" aria-label="$$c_n a^n + c_{n-1} a^{n-1} b + \cdots + c_1 a b^{n-1} + c_0 b^n = 0$$">c<sub>n</sub> a<sup>n</sup> + c<sub>n-1</sub> a<sup>n-1</sup> b + ⋯ + c<sub>1</sub> a b<sup>n-1</sup> + c<sub>0</sub> b<sup>n</sup> = 0</span>
+<p>Move all terms except the last to one side... Actually, consider the equation mod <span class="math math-inline" role="math" aria-label="$a$">a</span>: every term except <span class="math math-inline" role="math" aria-label="$c_0 b^n$">c<sub>0</sub> b<sup>n</sup></span> contains a factor of <span class="math math-inline" role="math" aria-label="$a$">a</span>, so <span class="math math-inline" role="math" aria-label="$a \mid c_0 b^n$">a ∣ c<sub>0</sub> b<sup>n</sup></span>. Since <span class="math math-inline" role="math" aria-label="$\gcd(a, b) = 1$">gcd(a, b) = 1</span>, we have <span class="math math-inline" role="math" aria-label="$\gcd(a, b^n) = 1$">gcd(a, b<sup>n</sup>) = 1</span>, so <span class="math math-inline" role="math" aria-label="$a \mid c_0$">a ∣ c<sub>0</sub></span>.</p>
+<p>Similarly mod <span class="math math-inline" role="math" aria-label="$b$">b</span>: every term except <span class="math math-inline" role="math" aria-label="$c_n a^n$">c<sub>n</sub> a<sup>n</sup></span> contains a factor of <span class="math math-inline" role="math" aria-label="$b$">b</span>, so <span class="math math-inline" role="math" aria-label="$b \mid c_n a^n$">b ∣ c<sub>n</sub> a<sup>n</sup></span>. Since <span class="math math-inline" role="math" aria-label="$\gcd(b, a) = 1$">gcd(b, a) = 1</span>, we have <span class="math math-inline" role="math" aria-label="$b \mid c_n$">b ∣ c<sub>n</sub></span>.</p>
+<h2 id="condition-lowest-terms">Condition: lowest terms</h2>
+<p>The theorem requires <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> in lowest terms. Example: <span class="math math-inline" role="math" aria-label="$2/4 = 1/2$">2/4 = 1/2</span>; if you don&#x27;t reduce, <span class="math math-inline" role="math" aria-label="$a = 2$">a = 2</span> need not divide <span class="math math-inline" role="math" aria-label="$c_0$">c<sub>0</sub></span> even though <span class="math math-inline" role="math" aria-label="$1 \mid c_0$">1 ∣ c<sub>0</sub></span> always.</p>
+<p><strong>Related workthroughs:</strong> E16 q19–q20, E19 q21–q26.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/polynomials.html">polynomials</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

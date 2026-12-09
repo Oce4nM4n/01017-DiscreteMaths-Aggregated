@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Bézout&#x27;s identity.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Bézout&#x27;s identity · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Bézout&#x27;s identity</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Bézout&#x27;s identity</h1>
+  </header>
+  <h1 id="derivation-b-zout-s-identity">Derivation: Bézout&#x27;s identity</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\gcd(a, b) = sa + tb,\quad s, t \in \mathbb{Z}$$">gcd(a, b) = sa + tb,  s, t ∈ ℤ</span></p>
+<h2 id="statement">Statement</h2>
+<p>For any integers <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> (not both zero), there exist integers <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span> such that <span class="math math-inline" role="math" aria-label="$sa + tb = \gcd(a, b)$">sa + tb = gcd(a, b)</span>. The pair <span class="math math-inline" role="math" aria-label="$(s, t)$">(s, t)</span> is called Bézout coefficients.</p>
+<h2 id="how-the-extended-euclidean-algorithm-finds-s-and-t">How the extended Euclidean algorithm finds s and t</h2>
+<p>Run Euclid&#x27;s algorithm, recording each division:</p>
+<span class="math math-display" role="math" aria-label="$$a = b q_1 + r_1$$">a = b q<sub>1</sub> + r<sub>1</sub></span>
+<span class="math math-display" role="math" aria-label="$$b = r_1 q_2 + r_2$$">b = r<sub>1</sub> q<sub>2</sub> + r<sub>2</sub></span>
+<span class="math math-display" role="math" aria-label="$$r_1 = r_2 q_3 + r_3$$">r<sub>1</sub> = r<sub>2</sub> q<sub>3</sub> + r<sub>3</sub></span>
+<span class="math math-display" role="math" aria-label="$$\vdots$$">⋮</span>
+<span class="math math-display" role="math" aria-label="$$r_{m-2} = r_{m-1} q_m + r_m$$">r<sub>m-2</sub> = r<sub>m-1</sub> q<sub>m</sub> + r<sub>m</sub></span>
+<span class="math math-display" role="math" aria-label="$$r_{m-1} = r_m q_{m+1} + 0$$">r<sub>m-1</sub> = r<sub>m</sub> q<sub>m+1</sub> + 0</span>
+<p>The last non-zero remainder <span class="math math-inline" role="math" aria-label="$r_m = \gcd(a, b)$">r<sub>m</sub> = gcd(a, b)</span>.</p>
+<p>Now back-substitute to express <span class="math math-inline" role="math" aria-label="$r_m$">r<sub>m</sub></span> as a combination of <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span>:</p>
+<ol><li>From the second-to-last equation: <span class="math math-inline" role="math" aria-label="$r_m = r_{m-2} - r_{m-1} q_m$">r<sub>m</sub> = r<sub>m-2</sub> - r<sub>m-1</sub> q<sub>m</sub></span>.</li><li>Substitute <span class="math math-inline" role="math" aria-label="$r_{m-1}$">r<sub>m-1</sub></span> from the previous equation, etc.</li><li>Eventually <span class="math math-inline" role="math" aria-label="$r_m$">r<sub>m</sub></span> is expressed as <span class="math math-inline" role="math" aria-label="$sa + tb$">sa + tb</span>.</li></ol>
+<h2 id="example-e16-q17-gcd-343-105">Example (E16 q17): gcd(343, 105)</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$343 = 3 \cdot 105 + 28$">343 = 3 · 105 + 28</span></li><li><span class="math math-inline" role="math" aria-label="$105 = 3 \cdot 28 + 21$">105 = 3 · 28 + 21</span></li><li><span class="math math-inline" role="math" aria-label="$28 = 1 \cdot 21 + 7$">28 = 1 · 21 + 7</span></li><li><span class="math math-inline" role="math" aria-label="$21 = 3 \cdot 7 + 0$">21 = 3 · 7 + 0</span></li></ul>
+<p>So <span class="math math-inline" role="math" aria-label="$\gcd = 7$">gcd = 7</span>. Back-substitute:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$7 = 28 - 1 \cdot 21$">7 = 28 - 1 · 21</span></li><li><span class="math math-inline" role="math" aria-label="$21 = 105 - 3 \cdot 28$">21 = 105 - 3 · 28</span>, so <span class="math math-inline" role="math" aria-label="$7 = 28 - (105 - 3 \cdot 28) = 4 \cdot 28 - 105$">7 = 28 - (105 - 3 · 28) = 4 · 28 - 105</span></li><li><span class="math math-inline" role="math" aria-label="$28 = 343 - 3 \cdot 105$">28 = 343 - 3 · 105</span>, so <span class="math math-inline" role="math" aria-label="$7 = 4(343 - 3 \cdot 105) - 105 = 4 \cdot 343 - 13 \cdot 105$">7 = 4(343 - 3 · 105) - 105 = 4 · 343 - 13 · 105</span></li></ul>
+<p>Thus <span class="math math-inline" role="math" aria-label="$s = 4$">s = 4</span>, <span class="math math-inline" role="math" aria-label="$t = -13$">t = -13</span>. Check: <span class="math math-inline" role="math" aria-label="$4 \cdot 343 + (-13) \cdot 105 = 1372 - 1365 = 7$">4 · 343 + (-13) · 105 = 1372 - 1365 = 7</span>. ✓</p>
+<h2 id="when-to-use">When to use</h2>
+<p>To express a gcd as a linear combination, solve linear Diophantine equations <span class="math math-inline" role="math" aria-label="$ax + by = c$">ax + by = c</span>, and compute modular inverses (when <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = 1$">gcd(a, m) = 1</span>, Bézout gives <span class="math math-inline" role="math" aria-label="$sa + tm = 1$">sa + tm = 1</span>, so <span class="math math-inline" role="math" aria-label="$a^{-1} \equiv s \pmod m$">a<sup>-1</sup> ≡ s  mod m</span>).</p>
+<p><strong>Related workthroughs:</strong> E16 q17.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/number-theory.html">number-theory</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

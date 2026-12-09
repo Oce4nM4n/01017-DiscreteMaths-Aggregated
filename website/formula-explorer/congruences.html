@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formula explorer for Formula explorer: Congruences.">
+  <meta name="color-scheme" content="dark light">
+  <title>Formula explorer: Formula explorer: Congruences · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="formula-explorer-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html" aria-current="page">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li><li aria-current="page">Formula explorer: Congruences</li></ol></nav>
+<article class="formula-explorer-content">
+  <header class="page-header">
+    <p class="eyebrow">Formula explorer</p>
+    <h1>Formula explorer: Congruences</h1>
+  </header>
+  <h1 id="formula-explorer-congruences">Formula explorer: Congruences</h1>
+<p>This page collects the modular-arithmetic formulas used across the congruences workthroughs (E16 q18, E19 q19–q20).</p>
+<hr>
+<h2 id="1-definition-of-congruence">1. Definition of congruence</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a \equiv b \pmod m \iff m \mid (a - b)$$">a ≡ b  mod m ⟺ m ∣ (a - b)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span> are integers; <span class="math math-inline" role="math" aria-label="$m$">m</span> is the modulus (positive integer).</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$m &gt; 0$">m &gt; 0</span>. Reads &quot;<span class="math math-inline" role="math" aria-label="$a$">a</span> is congruent to <span class="math math-inline" role="math" aria-label="$b$">b</span> modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>&quot;.</p>
+<p><strong>Equivalent form:</strong> <span class="math math-display" role="math" aria-label="$$a \equiv b \pmod m \iff a \bmod m = b \bmod m$$">a ≡ b  mod m ⟺ a  mod  m = b  mod  m</span></p>
+<p><strong>When it applies:</strong> To express that <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span> have the same remainder when divided by <span class="math math-inline" role="math" aria-label="$m$">m</span>. This is the fundamental definition; every congruence proof starts here.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/congruence-definition.html">congruence-definition</a></p>
+<hr>
+<h2 id="2-cancellation-in-congruences">2. Cancellation in congruences</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$ac \equiv bc \pmod m,\ \gcd(c, m) = 1 \;\Rightarrow\; a \equiv b \pmod m$$">ac ≡ bc  mod m, gcd(c, m) = 1  ⇒  a ≡ b  mod m</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a, b, c$">a, b, c</span> are integers; <span class="math math-inline" role="math" aria-label="$m$">m</span> is the modulus.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$\gcd(c, m) = 1$">gcd(c, m) = 1</span> (i.e., <span class="math math-inline" role="math" aria-label="$c$">c</span> is invertible modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>). You may only &quot;cancel&quot; <span class="math math-inline" role="math" aria-label="$c$">c</span> when it is coprime to the modulus.</p>
+<p><strong>When it applies:</strong> To simplify a congruence by removing a common factor on both sides, provided that factor shares no prime factor with the modulus.</p>
+<p><strong>Why the condition matters:</strong> If <span class="math math-inline" role="math" aria-label="$\gcd(c, m) \ne 1$">gcd(c, m) ≠ 1</span>, cancellation can fail. Example: <span class="math math-inline" role="math" aria-label="$2 \cdot 3 \equiv 2 \cdot 5 \pmod 4$">2 · 3 ≡ 2 · 5  mod 4</span> (<span class="math math-inline" role="math" aria-label="$6 \equiv 10 \equiv 2$">6 ≡ 10 ≡ 2</span>) but <span class="math math-inline" role="math" aria-label="$3 \not\equiv 5 \pmod 4$">3 ≢ 5  mod 4</span>.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/cancellation.md">cancellation</a></p>
+<hr>
+<h2 id="3-modular-inverse">3. Modular inverse</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{-1} \pmod m \text{ exists } \iff \gcd(a, m) = 1$$">a<sup>-1</sup>  mod m  exists  ⟺ gcd(a, m) = 1</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a$">a</span> is an integer; <span class="math math-inline" role="math" aria-label="$m$">m</span> is the modulus.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$m &gt; 1$">m &gt; 1</span> typically; <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = 1$">gcd(a, m) = 1</span> is necessary and sufficient.</p>
+<p><strong>Computation:</strong> If <span class="math math-inline" role="math" aria-label="$sa + tm = 1$">sa + tm = 1</span> (from Bézout), then <span class="math math-inline" role="math" aria-label="$a^{-1} \equiv s \pmod m$">a<sup>-1</sup> ≡ s  mod m</span>.</p>
+<p><strong>When it applies:</strong> To &quot;divide by <span class="math math-inline" role="math" aria-label="$a$">a</span>&quot; modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>: multiply by <span class="math math-inline" role="math" aria-label="$a^{-1}$">a<sup>-1</sup></span> instead. Used to solve linear congruences <span class="math math-inline" role="math" aria-label="$ax \equiv b \pmod m$">ax ≡ b  mod m</span> when <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = 1$">gcd(a, m) = 1</span>.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/modular-inverse.html">modular-inverse</a></p>
+<hr>
+<h2 id="4-solvability-of-linear-congruences">4. Solvability of linear congruences</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$ax \equiv b \pmod m \text{ is solvable } \iff d \mid b,\quad d = \gcd(a, m)$$">ax ≡ b  mod m  is solvable  ⟺ d ∣ b,  d = gcd(a, m)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$a, b, m$">a, b, m</span> are integers; <span class="math math-inline" role="math" aria-label="$x$">x</span> is the unknown; <span class="math math-inline" role="math" aria-label="$d = \gcd(a, m)$">d = gcd(a, m)</span>.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$m &gt; 0$">m &gt; 0</span>.</p>
+<p><strong>Number of solutions:</strong> When solvable, there are exactly <span class="math math-inline" role="math" aria-label="$d$">d</span> distinct solutions modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> (equivalently, one solution modulo <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span>).</p>
+<p><strong>Method:</strong> Divide the entire congruence by <span class="math math-inline" role="math" aria-label="$d$">d</span>: <span class="math math-inline" role="math" aria-label="$(a/d)x \equiv b/d \pmod{m/d}$">(a/d)x ≡ b/d  mod m/d</span>. Now <span class="math math-inline" role="math" aria-label="$\gcd(a/d, m/d) = 1$">gcd(a/d, m/d) = 1</span>, so <span class="math math-inline" role="math" aria-label="$a/d$">a/d</span> is invertible; multiply by its inverse.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/linear-congruence-solvability.md">linear-congruence-solvability</a></p>
+<hr>
+<h2 id="5-fermat-s-little-theorem">5. Fermat&#x27;s little theorem</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{p-1} \equiv 1 \pmod p\quad\text{for prime } p,\ p \nmid a$$">a<sup>p-1</sup> ≡ 1  mod pquadfor prime  p, p ∤ a</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> is prime; <span class="math math-inline" role="math" aria-label="$a$">a</span> is an integer not divisible by <span class="math math-inline" role="math" aria-label="$p$">p</span>.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$p$">p</span> prime and <span class="math math-inline" role="math" aria-label="$p \nmid a$">p ∤ a</span>. Equivalently, <span class="math math-inline" role="math" aria-label="$a^p \equiv a \pmod p$">a<sup>p</sup> ≡ a  mod p</span> holds for all integers <span class="math math-inline" role="math" aria-label="$a$">a</span> (including when <span class="math math-inline" role="math" aria-label="$p \mid a$">p ∣ a</span>).</p>
+<p><strong>When it applies:</strong> To reduce large powers modulo a prime. Also used in primality testing and cryptography (RSA).</p>
+<p><strong>Derivation:</strong> <a href="../derivations/fermats-little-theorem.html">fermats-little-theorem</a></p>
+<hr>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-congruences.html">Congruences</a></li><li>Cheatsheet: <a href="cheatsheet-congruences.html">Congruences</a></li><li>Notebook: <a href="../notebooks/congruences.ipynb">congruences.ipynb</a></li><li>Calculator: congruences_system_solver, solve_linear_congruence</li><li>Simulation: <a href="../simulations/euclid.html">Euclid&#x27;s algorithm simulation</a></li></ul>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

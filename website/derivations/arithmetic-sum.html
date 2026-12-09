@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Sum of the first n positive integers.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Sum of the first n positive integers · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Sum of the first n positive integers</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Sum of the first n positive integers</h1>
+  </header>
+  <h1 id="derivation-sum-of-the-first-n-positive-integers">Derivation: Sum of the first n positive integers</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$">sum<sub>k=1</sub><sup>n</sup> k = (n(n+1))/(2)</span></p>
+<h2 id="derivation-by-pairing-gauss-s-trick">Derivation by pairing (Gauss&#x27;s trick)</h2>
+<p>Write the sum forwards and backwards:</p>
+<span class="math math-display" role="math" aria-label="$$S = 1 + 2 + 3 + \cdots + (n-1) + n$$">S = 1 + 2 + 3 + ⋯ + (n-1) + n</span>
+<span class="math math-display" role="math" aria-label="$$S = n + (n-1) + (n-2) + \cdots + 2 + 1$$">S = n + (n-1) + (n-2) + ⋯ + 2 + 1</span>
+<p>Add the two equations term by term:</p>
+<span class="math math-display" role="math" aria-label="$$2S = (1+n) + (2+n-1) + (3+n-2) + \cdots + ((n-1)+2) + (n+1)$$">2S = (1+n) + (2+n-1) + (3+n-2) + ⋯ + ((n-1)+2) + (n+1)</span>
+<p>Each pair sums to <span class="math math-inline" role="math" aria-label="$n+1$">n+1</span>, and there are <span class="math math-inline" role="math" aria-label="$n$">n</span> pairs:</p>
+<span class="math math-display" role="math" aria-label="$$2S = n(n+1)$$">2S = n(n+1)</span>
+<p>Divide by 2:</p>
+<span class="math math-display" role="math" aria-label="$$S = \frac{n(n+1)}{2}$$">S = (n(n+1))/(2)</span>
+<h2 id="derivation-by-induction-optional-check">Derivation by induction (optional check)</h2>
+<ul><li>Base <span class="math math-inline" role="math" aria-label="$n = 1$">n = 1</span>: <span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{1} k = 1 = \frac{1 \cdot 2}{2}$">sum<sub>k=1</sub><sup>1</sup> k = 1 = (1 · 2)/(2)</span>. ✓</li><li>Step: assume <span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$">sum<sub>k=1</sub><sup>n</sup> k = (n(n+1))/(2)</span>. Then <span class="math math-display" role="math" aria-label="$$\sum_{k=1}^{n+1} k = \frac{n(n+1)}{2} + (n+1) = (n+1)\left(\frac{n}{2} + 1\right) = (n+1)\frac{n+2}{2} = \frac{(n+1)((n+1)+1)}{2}.$$">sum<sub>k=1</sub><sup>n+1</sup> k = (n(n+1))/(2) + (n+1) = (n+1)((n)/(2) + 1) = (n+1)(n+2)/(2) = ((n+1)((n+1)+1))/(2).</span></li></ul>
+<h2 id="when-to-use">When to use</h2>
+<p>Whenever you need to add consecutive integers <span class="math math-inline" role="math" aria-label="$1 + 2 + \cdots + n$">1 + 2 + ⋯ + n</span> without adding term by term.</p>
+<p><strong>Related workthroughs:</strong> E16 q15–q16, E19 q16–q18 (appears in formula lists; not always directly used).</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/induction-and-recursion.html">induction-and-recursion</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

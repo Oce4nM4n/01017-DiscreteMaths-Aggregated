@@ -44,6 +44,8 @@
       simulation: "Simulation",
       cheatsheet: "Cheatsheet",
       workthrough: "Workthrough",
+      derivation: "Derivation",
+      "formula-explorer": "Formula explorer",
     };
     return map[record.type] || record.type;
   }
@@ -56,6 +58,8 @@
       simulation: record.title || record.id,
       cheatsheet: record.title || record.id,
       workthrough: record.title || record.id,
+      derivation: record.title || record.id,
+      "formula-explorer": record.title || record.id,
     };
     return map[record.type] || record.title || record.id;
   }

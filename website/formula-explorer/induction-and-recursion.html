@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formula explorer for Formula explorer: Induction and Recursion.">
+  <meta name="color-scheme" content="dark light">
+  <title>Formula explorer: Formula explorer: Induction and Recursion · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="formula-explorer-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html" aria-current="page">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li><li aria-current="page">Formula explorer: Induction and Recursion</li></ol></nav>
+<article class="formula-explorer-content">
+  <header class="page-header">
+    <p class="eyebrow">Formula explorer</p>
+    <h1>Formula explorer: Induction and Recursion</h1>
+  </header>
+  <h1 id="formula-explorer-induction-and-recursion">Formula explorer: Induction and Recursion</h1>
+<p>This page collects the induction principles and summation identities used across the induction-and-recursion workthroughs (E16 q15–q16, E19 q16–q18).</p>
+<hr>
+<h2 id="1-principle-of-mathematical-induction">1. Principle of mathematical induction</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$[P(b) \land \forall k \ge b\, (P(k) \Rightarrow P(k+1))] \Rightarrow \forall n \ge b\, P(n)$$">[P(b) ∧ ∀ k ≥ b  (P(k) ⇒ P(k+1))] ⇒ ∀ n ≥ b  P(n)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$b$">b</span> is the base value (usually <span class="math math-inline" role="math" aria-label="$0$">0</span> or <span class="math math-inline" role="math" aria-label="$1$">1</span>); <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> is a property (predicate) of the natural number <span class="math math-inline" role="math" aria-label="$n$">n</span>; <span class="math math-inline" role="math" aria-label="$k$">k</span> is an arbitrary fixed integer with <span class="math math-inline" role="math" aria-label="$k \ge b$">k ≥ b</span>.</p>
+<p><strong>Conditions:</strong> The domain is <span class="math math-inline" role="math" aria-label="$\mathbb{N}$">ℕ</span> (or <span class="math math-inline" role="math" aria-label="$\{b, b+1, b+2, \ldots\}$">{b, b+1, b+2, …}</span>). You must prove two things:</p>
+<ol><li><strong>Base case:</strong> <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> is true.</li><li><strong>Inductive step:</strong> For an arbitrary fixed <span class="math math-inline" role="math" aria-label="$k \ge b$">k ≥ b</span>, assuming <span class="math math-inline" role="math" aria-label="$P(k)$">P(k)</span> (the inductive hypothesis), you derive <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span>.</li></ol>
+<p><strong>When it applies:</strong> To prove a statement holds for all natural numbers <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span>. It works because the natural numbers are well-ordered: if the base holds and each step pushes truth to the next number, truth &quot;dominoes&quot; through all <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span>.</p>
+<p><strong>Why it works:</strong> Suppose <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> failed for some <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span>. Let <span class="math math-inline" role="math" aria-label="$n_0$">n<sub>0</sub></span> be the smallest such counterexample. Since <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> holds, <span class="math math-inline" role="math" aria-label="$n_0 &gt; b$">n<sub>0</sub> &gt; b</span>. Then <span class="math math-inline" role="math" aria-label="$P(n_0 - 1)$">P(n<sub>0</sub> - 1)</span> holds (by minimality of <span class="math math-inline" role="math" aria-label="$n_0$">n<sub>0</sub></span>), and the inductive step with <span class="math math-inline" role="math" aria-label="$k = n_0 - 1$">k = n<sub>0</sub> - 1</span> gives <span class="math math-inline" role="math" aria-label="$P(n_0)$">P(n<sub>0</sub>)</span>, contradiction. So no counterexample exists.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/induction-principle.html">induction-principle</a></p>
+<hr>
+<h2 id="2-sum-of-the-first-n-positive-integers">2. Sum of the first n positive integers</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$">sum<sub>k=1</sub><sup>n</sup> k = (n(n+1))/(2)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is a positive integer; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the summation index.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span> (also valid for <span class="math math-inline" role="math" aria-label="$n = 0$">n = 0</span>, giving <span class="math math-inline" role="math" aria-label="$0$">0</span>).</p>
+<p><strong>When it applies:</strong> To add up <span class="math math-inline" role="math" aria-label="$1 + 2 + \cdots + n$">1 + 2 + ⋯ + n</span> quickly without adding term by term.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/arithmetic-sum.html">arithmetic-sum</a></p>
+<hr>
+<h2 id="3-sum-of-the-first-n-squares">3. Sum of the first n squares</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$$">sum<sub>k=1</sub><sup>n</sup> k<sup>2</sup> = (n(n+1)(2n+1))/(6)</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is a positive integer; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the summation index.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span>.</p>
+<p><strong>When it applies:</strong> To add up <span class="math math-inline" role="math" aria-label="$1^2 + 2^2 + \cdots + n^2$">1<sup>2</sup> + 2<sup>2</sup> + ⋯ + n<sup>2</sup></span>.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/sum-of-squares.md">sum-of-squares</a></p>
+<hr>
+<h2 id="4-geometric-series">4. Geometric series</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=0}^{n} r^k = \frac{r^{n+1} - 1}{r - 1}\quad\text{for } r \ne 1$$">sum<sub>k=0</sub><sup>n</sup> r<sup>k</sup> = (r<sup>n+1</sup> - 1)/(r - 1)quadfor  r ≠ 1</span></p>
+<p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$r$">r</span> is the common ratio (any real number except <span class="math math-inline" role="math" aria-label="$1$">1</span>); <span class="math math-inline" role="math" aria-label="$n$">n</span> is a non-negative integer; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the summation index.</p>
+<p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$r \ne 1$">r ≠ 1</span>. If <span class="math math-inline" role="math" aria-label="$r = 1$">r = 1</span>, the sum is simply <span class="math math-inline" role="math" aria-label="$n + 1$">n + 1</span> (since each term is <span class="math math-inline" role="math" aria-label="$1$">1</span>).</p>
+<p><strong>When it applies:</strong> To sum a geometric progression <span class="math math-inline" role="math" aria-label="$1 + r + r^2 + \cdots + r^n$">1 + r + r<sup>2</sup> + ⋯ + r<sup>n</sup></span>.</p>
+<p><strong>Derivation:</strong> <a href="../derivations/geometric-series.html">geometric-series</a></p>
+<hr>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li>Cheatsheet: <a href="cheatsheet-induction-and-recursion.html">Induction and Recursion</a></li><li>Notebook: <a href="../notebooks/induction_recursion.ipynb">induction_recursion.ipynb</a></li></ul>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

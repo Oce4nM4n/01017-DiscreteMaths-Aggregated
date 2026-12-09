@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Biconditional expansion.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Biconditional expansion · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Biconditional expansion</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Biconditional expansion</h1>
+  </header>
+  <h1 id="derivation-biconditional-expansion">Derivation: Biconditional expansion</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$p \leftrightarrow q \equiv (p \to q) \land (q \to p)$$">p ↔ q ≡ (p → q) ∧ (q → p)</span></p>
+<h2 id="meaning">Meaning</h2>
+<p>The biconditional &quot;<span class="math math-inline" role="math" aria-label="$p$">p</span> if and only if <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot; asserts that <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span> have the same truth value: either both true or both false.</p>
+<h2 id="derivation-by-cases">Derivation by cases</h2>
+<ul><li>If <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span> are both true: <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span> is true, <span class="math math-inline" role="math" aria-label="$q \to p$">q → p</span> is true, so <span class="math math-inline" role="math" aria-label="$(p \to q) \land (q \to p)$">(p → q) ∧ (q → p)</span> is true, and <span class="math math-inline" role="math" aria-label="$p \leftrightarrow q$">p ↔ q</span> is true.</li><li>If <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span> are both false: <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span> is true (<span class="math math-inline" role="math" aria-label="$F \to T$">F → T</span>), <span class="math math-inline" role="math" aria-label="$q \to p$">q → p</span> is true, so the conjunction is true, and <span class="math math-inline" role="math" aria-label="$p \leftrightarrow q$">p ↔ q</span> is true.</li><li>If <span class="math math-inline" role="math" aria-label="$p$">p</span> is true and <span class="math math-inline" role="math" aria-label="$q$">q</span> is false: <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span> is false, so the conjunction is false, and <span class="math math-inline" role="math" aria-label="$p \leftrightarrow q$">p ↔ q</span> is false.</li><li>If <span class="math math-inline" role="math" aria-label="$p$">p</span> is false and <span class="math math-inline" role="math" aria-label="$q$">q</span> is true: <span class="math math-inline" role="math" aria-label="$q \to p$">q → p</span> is false, so the conjunction is false, and <span class="math math-inline" role="math" aria-label="$p \leftrightarrow q$">p ↔ q</span> is false.</li></ul>
+<h2 id="truth-table-check">Truth-table check</h2>
+<div class="table-wrap"><table><thead><tr>
+<th><span class="math math-inline" role="math" aria-label="$p$">p</span></th>
+<th><span class="math math-inline" role="math" aria-label="$q$">q</span></th>
+<th><span class="math math-inline" role="math" aria-label="$p \leftrightarrow q$">p ↔ q</span></th>
+<th><span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span></th>
+<th><span class="math math-inline" role="math" aria-label="$q \to p$">q → p</span></th>
+<th><span class="math math-inline" role="math" aria-label="$(p \to q) \land (q \to p)$">(p → q) ∧ (q → p)</span></th>
+</tr></thead><tbody>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+</tbody></table></div>
+<h2 id="when-to-use">When to use</h2>
+<p>Expand a biconditional into two implications whenever you need to prove an &quot;if and only if&quot; statement: prove both directions separately (<span class="math math-inline" role="math" aria-label="$p \Rightarrow q$">p ⇒ q</span> and <span class="math math-inline" role="math" aria-label="$q \Rightarrow p$">q ⇒ p</span>).</p>
+<p><strong>Related workthroughs:</strong> All logic-and-proofs workthroughs.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/logic-and-proofs.html">logic-and-proofs</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

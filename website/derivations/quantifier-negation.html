@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Quantifier negation.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Quantifier negation · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Quantifier negation</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Quantifier negation</h1>
+  </header>
+  <h1 id="derivation-quantifier-negation">Derivation: Quantifier negation</h1>
+<p><strong>Formulas:</strong> <span class="math math-display" role="math" aria-label="$$\neg \forall x\, P(x) \equiv \exists x\, \neg P(x)$$">¬ ∀ x  P(x) ≡ ∃ x  ¬ P(x)</span> and <span class="math math-display" role="math" aria-label="$$\neg \exists x\, P(x) \equiv \forall x\, \neg P(x)$$">¬ ∃ x  P(x) ≡ ∀ x  ¬ P(x)</span></p>
+<h2 id="first-law-negation-of-a-universal">First law: negation of a universal</h2>
+<p><span class="math math-inline" role="math" aria-label="$\neg \forall x\, P(x)$">¬ ∀ x  P(x)</span> reads &quot;it is not the case that <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> holds for every <span class="math math-inline" role="math" aria-label="$x$">x</span>&quot;. For this to be true, there must be at least one <span class="math math-inline" role="math" aria-label="$x$">x</span> for which <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> fails. That is exactly <span class="math math-inline" role="math" aria-label="$\exists x\, \neg P(x)$">∃ x  ¬ P(x)</span>: &quot;there exists an <span class="math math-inline" role="math" aria-label="$x$">x</span> such that <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> is false.&quot;</p>
+<p><strong>Counterexample to the common mistake:</strong> The negation is NOT <span class="math math-inline" role="math" aria-label="$\forall x\, \neg P(x)$">∀ x  ¬ P(x)</span> (&quot;for every <span class="math math-inline" role="math" aria-label="$x$">x</span>, <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> is false&quot;). That is much stronger: it says nothing satisfies <span class="math math-inline" role="math" aria-label="$P$">P</span>, whereas the correct negation only says at least one thing fails <span class="math math-inline" role="math" aria-label="$P$">P</span>.</p>
+<h2 id="second-law-negation-of-an-existential">Second law: negation of an existential</h2>
+<p><span class="math math-inline" role="math" aria-label="$\neg \exists x\, P(x)$">¬ ∃ x  P(x)</span> reads &quot;there does not exist an <span class="math math-inline" role="math" aria-label="$x$">x</span> such that <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span>&quot;. That means <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> is false for every <span class="math math-inline" role="math" aria-label="$x$">x</span>, i.e. <span class="math math-inline" role="math" aria-label="$\forall x\, \neg P(x)$">∀ x  ¬ P(x)</span>.</p>
+<h2 id="conditions">Conditions</h2>
+<p>The domain of discourse must be fixed and non-empty. If the domain is empty, <span class="math math-inline" role="math" aria-label="$\forall x\, P(x)$">∀ x  P(x)</span> is vacuously true and <span class="math math-inline" role="math" aria-label="$\exists x\, P(x)$">∃ x  P(x)</span> is false, but the equivalences still hold in standard (non-empty) first-order logic.</p>
+<h2 id="examples">Examples</h2>
+<ul><li>Negation of &quot;All humans are mortal&quot; (<span class="math math-inline" role="math" aria-label="$\forall x\, H(x) \to M(x)$">∀ x  H(x) → M(x)</span>): &quot;There exists a human who is not mortal&quot; (<span class="math math-inline" role="math" aria-label="$\exists x\, H(x) \land \neg M(x)$">∃ x  H(x) ∧ ¬ M(x)</span>).</li><li>Negation of &quot;Some students passed&quot; (<span class="math math-inline" role="math" aria-label="$\exists x\, S(x) \land P(x)$">∃ x  S(x) ∧ P(x)</span>): &quot;No students passed&quot; (<span class="math math-inline" role="math" aria-label="$\forall x\, S(x) \to \neg P(x)$">∀ x  S(x) → ¬ P(x)</span>).</li></ul>
+<p><strong>Related workthroughs:</strong> All logic-and-proofs workthroughs (quantifier questions).</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/logic-and-proofs.html">logic-and-proofs</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

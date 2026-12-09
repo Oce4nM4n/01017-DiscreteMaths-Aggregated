@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Fermat&#x27;s little theorem.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Fermat&#x27;s little theorem · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Fermat&#x27;s little theorem</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Fermat&#x27;s little theorem</h1>
+  </header>
+  <h1 id="derivation-fermat-s-little-theorem">Derivation: Fermat&#x27;s little theorem</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$a^{p-1} \equiv 1 \pmod p\quad\text{for prime } p,\ p \nmid a$$">a<sup>p-1</sup> ≡ 1  mod pquadfor prime  p, p ∤ a</span></p>
+<h2 id="statement">Statement</h2>
+<p>If <span class="math math-inline" role="math" aria-label="$p$">p</span> is prime and <span class="math math-inline" role="math" aria-label="$a$">a</span> is not divisible by <span class="math math-inline" role="math" aria-label="$p$">p</span>, then <span class="math math-inline" role="math" aria-label="$a^{p-1} \equiv 1 \pmod p$">a<sup>p-1</sup> ≡ 1  mod p</span>.</p>
+<p>Equivalently, <span class="math math-inline" role="math" aria-label="$a^p \equiv a \pmod p$">a<sup>p</sup> ≡ a  mod p</span> for all integers <span class="math math-inline" role="math" aria-label="$a$">a</span> (including when <span class="math math-inline" role="math" aria-label="$p \mid a$">p ∣ a</span>).</p>
+<h2 id="proof-sketch">Proof sketch</h2>
+<p>Consider the <span class="math math-inline" role="math" aria-label="$p-1$">p-1</span> numbers <span class="math math-inline" role="math" aria-label="$a, 2a, 3a, \ldots, (p-1)a$">a, 2a, 3a, …, (p-1)a</span> modulo <span class="math math-inline" role="math" aria-label="$p$">p</span>.</p>
+<ul><li>Since <span class="math math-inline" role="math" aria-label="$p \nmid a$">p ∤ a</span>, multiplication by <span class="math math-inline" role="math" aria-label="$a$">a</span> permutes the non-zero residues mod <span class="math math-inline" role="math" aria-label="$p$">p</span>: the values <span class="math math-inline" role="math" aria-label="$a, 2a, \ldots, (p-1)a$">a, 2a, …, (p-1)a</span> are all distinct mod <span class="math math-inline" role="math" aria-label="$p$">p</span> and none is <span class="math math-inline" role="math" aria-label="$0$">0</span>.</li><li>So they are exactly <span class="math math-inline" role="math" aria-label="$1, 2, \ldots, p-1$">1, 2, …, p-1</span> in some order.</li><li>Multiply them all: <span class="math math-inline" role="math" aria-label="$a \cdot 2a \cdot \cdots \cdot (p-1)a \equiv 1 \cdot 2 \cdot \cdots \cdot (p-1) \pmod p$">a · 2a · ⋯ · (p-1)a ≡ 1 · 2 · ⋯ · (p-1)  mod p</span>.</li><li>Left side: <span class="math math-inline" role="math" aria-label="$a^{p-1} (p-1)!$">a<sup>p-1</sup> (p-1)!</span>. Right side: <span class="math math-inline" role="math" aria-label="$(p-1)!$">(p-1)!</span>.</li><li>Since <span class="math math-inline" role="math" aria-label="$p \nmid (p-1)!$">p ∤ (p-1)!</span>, we can cancel <span class="math math-inline" role="math" aria-label="$(p-1)!$">(p-1)!</span> (it&#x27;s invertible mod <span class="math math-inline" role="math" aria-label="$p$">p</span>), giving <span class="math math-inline" role="math" aria-label="$a^{p-1} \equiv 1 \pmod p$">a<sup>p-1</sup> ≡ 1  mod p</span>.</li></ul>
+<h2 id="when-to-use">When to use</h2>
+<p>To reduce large powers modulo a prime: compute the exponent mod <span class="math math-inline" role="math" aria-label="$p-1$">p-1</span> (since <span class="math math-inline" role="math" aria-label="$a^{p-1} \equiv 1$">a<sup>p-1</sup> ≡ 1</span>, powers repeat with period dividing <span class="math math-inline" role="math" aria-label="$p-1$">p-1</span>). Used in primality testing and RSA cryptography.</p>
+<p><strong>Related workthroughs:</strong> E16 q18, E19 q19–q20 (appears in formula lists).</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/congruences.html">congruences</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

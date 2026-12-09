@@ -376,6 +376,9 @@
         event.preventDefault();
         var query = input.value.trim();
         if (query) {
+          // rootPrefix contract: pages under website/pages/ (depth 1) reach
+          // site-root assets with "../", while root-level pages (depth 0)
+          // use no prefix. If page depth changes, keep searchUrl consistent.
           var isInPages = window.location.pathname.indexOf("/pages/") !== -1;
           var searchUrl = isInPages ? "../search.html" : "search.html";
           window.location.href = searchUrl + "?q=" + encodeURIComponent(query);

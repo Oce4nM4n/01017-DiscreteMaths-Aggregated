@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Counting principles.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Counting principles · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Counting principles</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Counting principles</h1>
+  </header>
+  <h1 id="derivation-counting-principles">Derivation: Counting principles</h1>
+<h2 id="1-product-rule">1. Product rule</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$n_1 \cdot n_2 \cdot \cdots \cdot n_m$$">n<sub>1</sub> · n<sub>2</sub> · ⋯ · n<sub>m</sub></span></p>
+<p>If a procedure has <span class="math math-inline" role="math" aria-label="$m$">m</span> independent steps and step <span class="math math-inline" role="math" aria-label="$i$">i</span> has <span class="math math-inline" role="math" aria-label="$n_i$">n<sub>i</sub></span> options, the total number of outcomes is the product. This is because each choice at step 1 can be paired with each choice at step 2, etc., giving an <span class="math math-inline" role="math" aria-label="$m$">m</span>-dimensional grid of size <span class="math math-inline" role="math" aria-label="$n_1 \times n_2 \times \cdots \times n_m$">n<sub>1</sub> × n<sub>2</sub> × ⋯ × n<sub>m</sub></span>.</p>
+<p><strong>Condition:</strong> Steps must be independent (number of options at each step does not depend on prior choices).</p>
+<h2 id="2-sum-rule">2. Sum rule</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$N_1 + N_2 + \cdots + N_t$$">N<sub>1</sub> + N<sub>2</sub> + ⋯ + N<sub>t</sub></span></p>
+<p>If outcomes split into <span class="math math-inline" role="math" aria-label="$t$">t</span> mutually exclusive (disjoint) cases with sizes <span class="math math-inline" role="math" aria-label="$N_1, \ldots, N_t$">N<sub>1</sub>, …, N<sub>t</sub></span>, the total is the sum.</p>
+<p><strong>Condition:</strong> Cases must be disjoint (no overlap); otherwise you&#x27;d double-count.</p>
+<h2 id="3-permutations">3. Permutations</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$P(n, k) = \frac{n!}{(n-k)!}$$">P(n, k) = (n!)/((n-k)!)</span></p>
+<p>Choose and arrange <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct items from <span class="math math-inline" role="math" aria-label="$n$">n</span>, where order matters:</p>
+<ul><li>First position: <span class="math math-inline" role="math" aria-label="$n$">n</span> options</li><li>Second position: <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> options</li><li>...</li><li><span class="math math-inline" role="math" aria-label="$k$">k</span>-th position: <span class="math math-inline" role="math" aria-label="$n-k+1$">n-k+1</span> options</li></ul>
+<p>Product: <span class="math math-inline" role="math" aria-label="$n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}$">n(n-1)⋯(n-k+1) = (n!)/((n-k)!)</span>.</p>
+<p><strong>Condition:</strong> Order matters, no repetition.</p>
+<h2 id="4-combinations">4. Combinations</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\binom{n}{k} = \frac{n!}{k!(n-k)!}$$">C(n,k) = (n!)/(k!(n-k)!)</span></p>
+<p>Choose <span class="math math-inline" role="math" aria-label="$k$">k</span> items from <span class="math math-inline" role="math" aria-label="$n$">n</span> where order does NOT matter. Start from <span class="math math-inline" role="math" aria-label="$P(n, k)$">P(n, k)</span> ordered selections, then divide by <span class="math math-inline" role="math" aria-label="$k!$">k!</span> because each unordered group of <span class="math math-inline" role="math" aria-label="$k$">k</span> items was counted <span class="math math-inline" role="math" aria-label="$k!$">k!</span> times (once for each ordering).</p>
+<p><strong>Condition:</strong> Order does not matter, no repetition.</p>
+<p><strong>Key distinction:</strong> Use <span class="math math-inline" role="math" aria-label="$\binom{n}{k}$">C(n,k)</span> when the hand/group is unordered (e.g. a card hand, a committee). Use <span class="math math-inline" role="math" aria-label="$P(n, k)$">P(n, k)</span> when order matters (e.g. a race ranking, a code).</p>
+<h2 id="5-circular-arrangements">5. Circular arrangements</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$(n-1)!$$">(n-1)!</span></p>
+<p>Arrange <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct objects around a circle. Fix one object&#x27;s position (to remove rotational symmetry), then arrange the remaining <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> linearly: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span>.</p>
+<p><strong>Condition:</strong> Rotations are considered the same arrangement.</p>
+<h2 id="6-subsets">6. Subsets</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$2^n$$">2<sup>n</sup></span></p>
+<p>Each of <span class="math math-inline" role="math" aria-label="$n$">n</span> elements is either in or out of a subset: 2 choices per element, independent, giving <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> total subsets.</p>
+<h2 id="7-inclusion-exclusion-two-sets">7. Inclusion-exclusion (two sets)</h2>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$|A \cup B| = |A| + |B| - |A \cap B|$$">|A ∪ B| = |A| + |B| - |A ∩ B|</span></p>
+<p>Add the sizes of <span class="math math-inline" role="math" aria-label="$A$">A</span> and <span class="math math-inline" role="math" aria-label="$B$">B</span>, but elements in <span class="math math-inline" role="math" aria-label="$A \cap B$">A ∩ B</span> were counted twice, so subtract <span class="math math-inline" role="math" aria-label="$|A \cap B|$">|A ∩ B|</span> once.</p>
+<p><strong>Example (E19 q15):</strong> Multiples of 6 or 9 in <span class="math math-inline" role="math" aria-label="$\{1, \ldots, 180\}$">{1, …, 180}</span>:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$|A| = \lfloor 180/6 \rfloor = 30$">|A| = ⌊ 180/6 ⌋ = 30</span></li><li><span class="math math-inline" role="math" aria-label="$|B| = \lfloor 180/9 \rfloor = 20$">|B| = ⌊ 180/9 ⌋ = 20</span></li><li><span class="math math-inline" role="math" aria-label="$|A \cap B| = \lfloor 180/\text{lcm}(6,9) \rfloor = \lfloor 180/18 \rfloor = 10$">|A ∩ B| = ⌊ 180/lcm(6,9) ⌋ = ⌊ 180/18 ⌋ = 10</span></li><li><span class="math math-inline" role="math" aria-label="$|A \cup B| = 30 + 20 - 10 = 40$">|A ∪ B| = 30 + 20 - 10 = 40</span></li></ul>
+<p><strong>Related workthroughs:</strong> E19 q14–q15.</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/counting.html">counting</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Derivation of Derivation: Implication rewrite.">
+  <meta name="color-scheme" content="dark light">
+  <title>Derivation: Derivation: Implication rewrite · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="derivation-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html" aria-current="page">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../derivations.html">Derivations</a></li><li aria-current="page">Derivation: Implication rewrite</li></ol></nav>
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>Derivation: Implication rewrite</h1>
+  </header>
+  <h1 id="derivation-implication-rewrite">Derivation: Implication rewrite</h1>
+<p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$p \to q \equiv \neg p \lor q$$">p → q ≡ ¬ p ∨ q</span></p>
+<h2 id="derivation-by-truth-table">Derivation by truth table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th><span class="math math-inline" role="math" aria-label="$p$">p</span></th>
+<th><span class="math math-inline" role="math" aria-label="$q$">q</span></th>
+<th><span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span></th>
+<th><span class="math math-inline" role="math" aria-label="$\neg p$">¬ p</span></th>
+<th><span class="math math-inline" role="math" aria-label="$\neg p \lor q$">¬ p ∨ q</span></th>
+</tr></thead><tbody>
+<tr>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>F</td>
+<td>T</td>
+</tr>
+<tr>
+<td>T</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+<td>F</td>
+</tr>
+<tr>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+<tr>
+<td>F</td>
+<td>F</td>
+<td>T</td>
+<td>T</td>
+<td>T</td>
+</tr>
+</tbody></table></div>
+<p>The columns for <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span> and <span class="math math-inline" role="math" aria-label="$\neg p \lor q$">¬ p ∨ q</span> are identical, so the formulas are logically equivalent.</p>
+<h2 id="why-this-is-the-definition-of-material-implication">Why this is the definition of material implication</h2>
+<p>The conditional <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span> is false in exactly one situation: the antecedent <span class="math math-inline" role="math" aria-label="$p$">p</span> is true and the consequent <span class="math math-inline" role="math" aria-label="$q$">q</span> is false (<span class="math math-inline" role="math" aria-label="$T \to F$">T → F</span>). The disjunction <span class="math math-inline" role="math" aria-label="$\neg p \lor q$">¬ p ∨ q</span> is false in exactly the same situation: both disjuncts false means <span class="math math-inline" role="math" aria-label="$\neg p = \bot$">¬ p = ⊥</span> (so <span class="math math-inline" role="math" aria-label="$p = \top$">p = ⊤</span>) and <span class="math math-inline" role="math" aria-label="$q = \bot$">q = ⊥</span>. Since both formulas fail in precisely the same case and are true otherwise, they are equivalent.</p>
+<h2 id="when-to-use-it">When to use it</h2>
+<p>Use the implication rewrite whenever you need to manipulate a conditional using the tools of propositional logic (De Morgan&#x27;s laws, distribution, etc.), because implications do not distribute over <span class="math math-inline" role="math" aria-label="$\land$">∧</span>/<span class="math math-inline" role="math" aria-label="$\lor$">∨</span> directly, but <span class="math math-inline" role="math" aria-label="$\neg p \lor q$">¬ p ∨ q</span> does.</p>
+<p><strong>Related workthroughs:</strong> All logic-and-proofs workthroughs (E16 q1–q14, E19 q1–q13/q27, E20 q1–q20).</p>
+<p><strong>Formula explorer:</strong> <a href="../formula-explorer/logic-and-proofs.html">logic-and-proofs</a></p>
+  <p class="back-link no-print"><a href="../index.html">← Home</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>
