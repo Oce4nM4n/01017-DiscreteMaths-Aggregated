@@ -52,7 +52,7 @@
   <h1 id="formula-explorer-induction-and-recursion">Formula explorer: Induction and Recursion</h1>
 <p>This page collects the induction principles and summation identities used across the induction-and-recursion workthroughs (E16 q15–q16, E19 q16–q18).</p>
 <hr>
-<h2 id="principle-of-mathematical-induction">1. Principle of mathematical induction</h2>
+<h2 id="principle-of-mathematical-induction">Principle of mathematical induction</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$[P(b) \land \forall k \ge b\, (P(k) \Rightarrow P(k+1))] \Rightarrow \forall n \ge b\, P(n)$$">[P(b) ∧ ∀ k ≥ b  (P(k) ⇒ P(k+1))] ⇒ ∀ n ≥ b  P(n)</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$b$">b</span> is the base value (usually <span class="math math-inline" role="math" aria-label="$0$">0</span> or <span class="math math-inline" role="math" aria-label="$1$">1</span>); <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> is a property (predicate) of the natural number <span class="math math-inline" role="math" aria-label="$n$">n</span>; <span class="math math-inline" role="math" aria-label="$k$">k</span> is an arbitrary fixed integer with <span class="math math-inline" role="math" aria-label="$k \ge b$">k ≥ b</span>.</p>
 <p><strong>Conditions:</strong> The domain is <span class="math math-inline" role="math" aria-label="$\mathbb{N}$">ℕ</span> (or <span class="math math-inline" role="math" aria-label="$\{b, b+1, b+2, \ldots\}$">{b, b+1, b+2, …}</span>). You must prove two things:</p>
@@ -60,20 +60,20 @@
 <p><strong>When it applies:</strong> To prove a statement holds for all natural numbers <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span>. It works because the natural numbers are well-ordered: if the base holds and each step pushes truth to the next number, truth &quot;dominoes&quot; through all <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span>.</p>
 <p><strong>Why it works:</strong> Suppose <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span> failed for some <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span>. Let <span class="math math-inline" role="math" aria-label="$n_0$">n<sub>0</sub></span> be the smallest such counterexample. Since <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> holds, <span class="math math-inline" role="math" aria-label="$n_0 &gt; b$">n<sub>0</sub> &gt; b</span>. Then <span class="math math-inline" role="math" aria-label="$P(n_0 - 1)$">P(n<sub>0</sub> - 1)</span> holds (by minimality of <span class="math math-inline" role="math" aria-label="$n_0$">n<sub>0</sub></span>), and the inductive step with <span class="math math-inline" role="math" aria-label="$k = n_0 - 1$">k = n<sub>0</sub> - 1</span> gives <span class="math math-inline" role="math" aria-label="$P(n_0)$">P(n<sub>0</sub>)</span>, contradiction. So no counterexample exists.</p>
 <hr>
-<h2 id="sum-of-the-first-n-positive-integers">2. Sum of the first n positive integers</h2>
+<h2 id="sum-of-the-first-n-positive-integers">Sum of the first n positive integers</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=1}^{n} k = \frac{n(n+1)}{2}$$">sum<sub>k=1</sub><sup>n</sup> k = (n(n+1))/(2)</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is a positive integer; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the summation index.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span> (also valid for <span class="math math-inline" role="math" aria-label="$n = 0$">n = 0</span>, giving <span class="math math-inline" role="math" aria-label="$0$">0</span>).</p>
 <p><strong>When it applies:</strong> To add up <span class="math math-inline" role="math" aria-label="$1 + 2 + \cdots + n$">1 + 2 + ⋯ + n</span> quickly without adding term by term.</p>
 <hr>
-<h2 id="sum-of-the-first-n-squares">3. Sum of the first n squares</h2>
+<h2 id="sum-of-the-first-n-squares">Sum of the first n squares</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=1}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}$$">sum<sub>k=1</sub><sup>n</sup> k<sup>2</sup> = (n(n+1)(2n+1))/(6)</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$n$">n</span> is a positive integer; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the summation index.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span>.</p>
 <p><strong>When it applies:</strong> To add up <span class="math math-inline" role="math" aria-label="$1^2 + 2^2 + \cdots + n^2$">1<sup>2</sup> + 2<sup>2</sup> + ⋯ + n<sup>2</sup></span>.</p>
 <p><strong>Derivation:</strong> <a href="../derivations/sum-of-squares.html">Sum of the first n squares</a></p>
 <hr>
-<h2 id="geometric-series">4. Geometric series</h2>
+<h2 id="geometric-series">Geometric series</h2>
 <p><strong>Formula:</strong> <span class="math math-display" role="math" aria-label="$$\sum_{k=0}^{n} r^k = \frac{r^{n+1} - 1}{r - 1}\quad\text{for } r \ne 1$$">sum<sub>k=0</sub><sup>n</sup> r<sup>k</sup> = (r<sup>n+1</sup> - 1)/(r - 1)quadfor  r ≠ 1</span></p>
 <p><strong>Variables:</strong> <span class="math math-inline" role="math" aria-label="$r$">r</span> is the common ratio (any real number except <span class="math math-inline" role="math" aria-label="$1$">1</span>); <span class="math math-inline" role="math" aria-label="$n$">n</span> is a non-negative integer; <span class="math math-inline" role="math" aria-label="$k$">k</span> is the summation index.</p>
 <p><strong>Conditions:</strong> <span class="math math-inline" role="math" aria-label="$r \ne 1$">r ≠ 1</span>. If <span class="math math-inline" role="math" aria-label="$r = 1$">r = 1</span>, the sum is simply <span class="math math-inline" role="math" aria-label="$n + 1$">n + 1</span> (since each term is <span class="math math-inline" role="math" aria-label="$1$">1</span>).</p>
