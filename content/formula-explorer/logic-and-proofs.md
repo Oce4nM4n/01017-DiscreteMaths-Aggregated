@@ -112,6 +112,52 @@ Same single failing case, so equivalent.
 
 ---
 
+## Sets
+
+**Concept:** A set is a collection of distinct objects, written with curly braces, e.g. $A = \{1, 2, 3\}$. The objects inside are called elements or members.
+
+**Notation:** $x \in A$ means "$x$ is an element of $A$"; $x \notin A$ means "$x$ is not an element of $A$". The empty set $\emptyset$ has no elements.
+
+**When it applies:** Sets are the underlying universe for predicates and quantifiers. When we write $\forall x \in A$, we are restricting the quantifier to elements of set $A$.
+
+## Negation
+
+**Concept:** Negation flips the truth value of a proposition: $\neg P$ is true exactly when $P$ is false.
+
+**When it applies:** Used to deny a statement or to form the contrapositive. Combined with connectives via De Morgan's laws: $\neg(p \land q) \equiv \neg p \lor \neg q$ and $\neg(p \lor q) \equiv \neg p \land \neg q$.
+
+## Implication
+
+**Concept:** The material implication $p \to q$ ("if $p$ then $q$") is false only when $p$ is true and $q$ is false; otherwise it is true.
+
+**Equivalent form:** $p \to q \equiv \neg p \lor q$ (implication rewrite). The antecedent is $p$; the consequent is $q$.
+
+**When it applies:** The most common connective in formalised English. "Hvis ..., så ..." ("If ..., then ...") translates to an implication.
+
+## Modus ponens
+
+**Rule:** From $p$ and $p \to q$, conclude $q$. Written: $p,\; p \to q \;\Rightarrow\; q$.
+
+**When it applies:** The fundamental rule of deduction (detachment). If you know the antecedent and the conditional, you may infer the consequent.
+
+**Derivation:** [modus-ponens](../derivations/modus-ponens.md)
+
+## Free and bound variables
+
+**Concept:** A variable is **bound** if it appears in the scope of a quantifier ($\forall x$ or $\exists x$) that quantifies it. A variable is **free** if it is not bound by any quantifier.
+
+**Example:** In $\forall x\,(P(x) \to Q(y))$, $x$ is bound and $y$ is free. The truth of the formula depends on the value assigned to the free variable $y$.
+
+**When it applies:** Substitution must distinguish free from bound variables: replacing a free variable can change meaning, while replacing a bound variable (with a fresh name) does not (alpha-equivalence).
+
+## Substitution
+
+**Concept:** Substitution $A[y/x]$ means replacing every **free** occurrence of variable $x$ in formula $A$ with term $y$, while leaving bound occurrences untouched.
+
+**Condition:** $y$ must be **free for** $x$ in $A$: no free occurrence of $x$ in $A$ may lie in the scope of a quantifier $\forall y$ or $\exists y$ that would capture $y$.
+
+**When it applies:** Used in quantifier rules (universal instantiation, existential generalization) and in reasoning about variable capture.
+
 ## Related
 
 - Topic guide: [Logic and Proofs](../topics/logic-and-proofs.md)
