@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Key facts, formulas, worked examples, and exam traps for Polynomials (Polynomier).">
+  <meta name="color-scheme" content="dark light">
+  <title>Polynomials (Polynomier) · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="topic-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html" aria-current="page">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../topics.html">Topics</a></li><li aria-current="page">Polynomials (Polynomier)</li></ol></nav>
+<div class="topic-layout">
+  <article class="topic-content">
+    <header class="page-header">
+      <p class="eyebrow">Topic guide</p>
+      
+    </header>
+    
+    <h1 id="polynomials-polynomier">Polynomials (Polynomier)</h1>
+<h2 id="key-facts">Key facts</h2>
+<ul><li>A polynomial over a field is <span class="math math-inline" role="math" aria-label="$P(x)=a_nx^n+\cdots+a_1x+a_0$">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>1</sub>x+a<sub>0</sub></span>, where <span class="math math-inline" role="math" aria-label="$a_n\ne0$">a<sub>n</sub>ne0</span> and the coefficients (koefficienter) lie in the field.</li><li>The degree (grad) is <span class="math math-inline" role="math" aria-label="$\deg P=n$">° P=n</span>. The course convention is <span class="math math-inline" role="math" aria-label="$\deg 0=-1$">° 0=-1</span> for the zero polynomial (nulpolynomiet).</li><li>The coefficient of <span class="math math-inline" role="math" aria-label="$x^k$">x<sup>k</sup></span> is written <span class="math math-inline" role="math" aria-label="$[x^k]P(x)$">[x<sup>k</sup>]P(x)</span>; it is <span class="math math-inline" role="math" aria-label="$0$">0</span> when <span class="math math-inline" role="math" aria-label="$k&gt;\deg P$">k&gt;° P</span>.</li><li>The polynomial division algorithm (polynomisk divisionsalgoritme) gives unique <span class="math math-inline" role="math" aria-label="$Q,R$">Q,R</span> with <span class="math math-inline" role="math" aria-label="$N=QM+R$">N=QM+R</span> and <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span>.</li><li>The factor theorem says <span class="math math-inline" role="math" aria-label="$x-x_0$">x-x<sub>0</sub></span> divides <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> if and only if <span class="math math-inline" role="math" aria-label="$P(x_0)=0$">P(x<sub>0</sub>)=0</span>.</li><li>For nonzero polynomials, <span class="math math-inline" role="math" aria-label="$\deg(PQ)=\deg P+\deg Q$">°(PQ)=° P+° Q</span>.</li><li>A polynomial gcd (største fælles divisor) is determined only up to multiplication by a nonzero constant. The standard unique normalization is the monic gcd (den moniske gcd).</li><li>The Euclidean algorithm works for polynomials because every nonzero remainder has smaller degree than the divisor.</li><li>The extended Euclidean algorithm (udvidet Euklidisk algoritme) tracks coefficients <span class="math math-inline" role="math" aria-label="$s_i,t_i$">s<sub>i</sub>,t<sub>i</sub></span> and maintains <span class="math math-inline" role="math" aria-label="$r_i=s_iN+t_iM$">r<sub>i</sub>=s<sub>i</sub>N+t<sub>i</sub>M</span> at every row.</li><li>Bézout’s identity is <span class="math math-inline" role="math" aria-label="$D=sN+tM$">D=sN+tM</span>, where <span class="math math-inline" role="math" aria-label="$D$">D</span> is a gcd of <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span>. The coefficients are called Bézout coefficients (Bézout-koefficienter).</li><li><span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span> have a common root exactly when their gcd has a root. In particular, a nonconstant monic gcd proves that common roots exist.</li><li>The rational-root theorem says that if <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> in lowest terms is a root of an integer polynomial, then <span class="math math-inline" role="math" aria-label="$a$">a</span> divides the constant coefficient and <span class="math math-inline" role="math" aria-label="$b$">b</span> divides the leading coefficient.</li><li>Congruence modulo a polynomial: <span class="math math-inline" role="math" aria-label="$N\equiv M\pmod P$">N≡ M mod P</span> means <span class="math math-inline" role="math" aria-label="$P\mid(N-M)$">P∣(N-M)</span>; arithmetic works like modular arithmetic with <span class="math math-inline" role="math" aria-label="$\deg$">°</span> in place of absolute value, reducing remainders modulo <span class="math math-inline" role="math" aria-label="$P$">P</span>.</li></ul>
+<h2 id="formulae-identities">Formulae &amp; identities</h2>
+<h3 id="polynomials-degree-coefficients">Polynomials, degree, coefficients</h3>
+<h3 id="polynomial-over-a-field-p-x-anx-n-a1x-a0-an0-p-n-0-1-by-course-convention">Polynomial over a field. <span class="math math-inline" role="math" aria-label="$P(x)=a_nx^n+\cdots+a_1x+a_0$">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>1</sub>x+a<sub>0</sub></span>, <span class="math math-inline" role="math" aria-label="$a_n\ne0$">a<sub>n</sub>ne0</span>; <span class="math math-inline" role="math" aria-label="$\deg P=n$">° P=n</span>; <span class="math math-inline" role="math" aria-label="$\deg 0=-1$">° 0=-1</span> by course convention.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$\deg(x^5+3x^2-7)$">°(x<sup>5</sup>+3x<sup>2</sup>-7)</span>? - <span class="math math-inline" role="math" aria-label="$5$">5</span>. <strong>Answer:</strong> 5 — exam trap: the degree is the highest power with a nonzero coefficient.</li><li><span class="math math-inline" role="math" aria-label="$\deg 0$">° 0</span>? - <span class="math math-inline" role="math" aria-label="$-1$">-1</span> by convention, not <span class="math math-inline" role="math" aria-label="$0$">0</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$-1$">-1</span> — exam trap: the zero polynomial has no nonzero coefficient, so its degree is defined as <span class="math math-inline" role="math" aria-label="$-1$">-1</span>.</li></ol>
+<h3 id="coefficient-extraction-x-k-p-x-is-the-coefficient-of-x-k-x-k-p-0-for-k-p">Coefficient extraction. <span class="math math-inline" role="math" aria-label="$[x^k]P(x)$">[x<sup>k</sup>]P(x)</span> is the coefficient of <span class="math math-inline" role="math" aria-label="$x^k$">x<sup>k</sup></span>; <span class="math math-inline" role="math" aria-label="$[x^k]P=0$">[x<sup>k</sup>]P=0</span> for <span class="math math-inline" role="math" aria-label="$k&gt;\deg P$">k&gt;° P</span>.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$[x^2](3x^4+5x^2-1)$">[x<sup>2</sup>](3x<sup>4</sup>+5x<sup>2</sup>-1)</span>? - <span class="math math-inline" role="math" aria-label="$5$">5</span>. <strong>Answer:</strong> 5.</li><li><span class="math math-inline" role="math" aria-label="$[x^5](x^2+1)$">[x<sup>5</sup>](x<sup>2</sup>+1)</span>? - <span class="math math-inline" role="math" aria-label="$0$">0</span> since <span class="math math-inline" role="math" aria-label="$5&gt;\deg=2$">5&gt;°=2</span>. <strong>Answer:</strong> 0 — exam trap: coefficients beyond the degree are zero.</li></ol>
+<h3 id="division-algorithm">Division algorithm</h3>
+<h3 id="polynomial-division-n-qm-r-with-r-m-or-r-0-q-r-unique">Polynomial division. <span class="math math-inline" role="math" aria-label="$N=QM+R$">N=QM+R</span> with <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span> (or <span class="math math-inline" role="math" aria-label="$R=0$">R=0</span>); <span class="math math-inline" role="math" aria-label="$Q,R$">Q,R</span> unique.</h3>
+<ol><li>Divide <span class="math math-inline" role="math" aria-label="$x^3+x+1$">x<sup>3</sup>+x+1</span> by <span class="math math-inline" role="math" aria-label="$x^2+x+1$">x<sup>2</sup>+x+1</span>? - <span class="math math-inline" role="math" aria-label="$x^3+x+1=(x-1)(x^2+x+1)+(x+2)$">x<sup>3</sup>+x+1=(x-1)(x<sup>2</sup>+x+1)+(x+2)</span>, since <span class="math math-inline" role="math" aria-label="$(x-1)(x^2+x+1)=x^3-1$">(x-1)(x<sup>2</sup>+x+1)=x<sup>3</sup>-1</span> and remainder <span class="math math-inline" role="math" aria-label="$x+2$">x+2</span> has degree <span class="math math-inline" role="math" aria-label="$1&lt;2$">1&lt;2</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$Q=x-1,\ R=x+2$">Q=x-1, R=x+2</span>.</li><li>Is <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span> the right stopping test? - Yes: stop when the remainder&#x27;s degree is strictly below the divisor&#x27;s. <strong>Answer:</strong> Yes — exam trap: do not stop just because the remainder “looks small.”</li></ol>
+<h3 id="factor-theorem-and-roots">Factor theorem and roots</h3>
+<h3 id="factor-theorem-x-x0-p-x-p-x0-0-root-linear-factor">Factor theorem. <span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x)\iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x)⟺ P(x<sub>0</sub>)=0</span>: root <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> linear factor.</h3>
+<ol><li>Is <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span> a factor of <span class="math math-inline" role="math" aria-label="$x^3-1$">x<sup>3</sup>-1</span>? - <span class="math math-inline" role="math" aria-label="$1^3-1=0$">1<sup>3</sup>-1=0</span>, so yes. <strong>Answer:</strong> Yes — exam trap: check <span class="math math-inline" role="math" aria-label="$P(1)=0$">P(1)=0</span>, not <span class="math math-inline" role="math" aria-label="$P(-1)=0$">P(-1)=0</span>.</li><li>Root <span class="math math-inline" role="math" aria-label="$x_0=2$">x<sub>0</sub>=2</span> of <span class="math math-inline" role="math" aria-label="$x^2-5x+6$">x<sup>2</sup>-5x+6</span>? - <span class="math math-inline" role="math" aria-label="$4-10+6=0$">4-10+6=0</span>, so yes; hence <span class="math math-inline" role="math" aria-label="$x-2\mid P$">x-2∣ P</span>. <strong>Answer:</strong> Yes.</li></ol>
+<h3 id="fundamental-theorem-of-algebra-every-nonconstant-polynomial-over-c-has-a-root-over-c-p-of-degree-n-has-exactly-n-roots-counted-with-multiplicity">Fundamental theorem of algebra. Every nonconstant polynomial over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span> has a root; over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>, <span class="math math-inline" role="math" aria-label="$P$">P</span> of degree <span class="math math-inline" role="math" aria-label="$n$">n</span> has exactly <span class="math math-inline" role="math" aria-label="$n$">n</span> roots counted with multiplicity.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$x^2+1$">x<sup>2</sup>+1</span> over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>: root? - No real root. <strong>Answer:</strong> None over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span> — exam trap: over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>, roots <span class="math math-inline" role="math" aria-label="$i,-i$">i,-i</span> exist.</li><li>Over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>, degree-3 polynomial has how many roots? - <span class="math math-inline" role="math" aria-label="$3$">3</span> counted with multiplicity. <strong>Answer:</strong> 3 — exam trap: “counted with multiplicity” means repeated roots are counted repeatedly.</li></ol>
+<h3 id="degree-of-product">Degree of product</h3>
+<p><strong><span class="math math-inline" role="math" aria-label="$\deg(PQ)=\deg P+\deg Q$">°(PQ)=° P+° Q</span></strong> for nonzero <span class="math math-inline" role="math" aria-label="$P,Q$">P,Q</span> over a field.</p>
+<ol><li><span class="math math-inline" role="math" aria-label="$\deg((x^2+1)(x^3-x))$">°((x<sup>2</sup>+1)(x<sup>3</sup>-x))</span>? - <span class="math math-inline" role="math" aria-label="$2+3=5$">2+3=5</span>. <strong>Answer:</strong> 5 — exam trap: degrees add; leading coefficients multiply and are nonzero over a field.</li><li>Over <span class="math math-inline" role="math" aria-label="$\mathbb Z/4\mathbb Z$">mathbb Z/4mathbb Z</span> (not a field)? - The formula can fail because leading coefficients may be zero divisors. <strong>Answer:</strong> Field assumption matters — exam trap: the course works over fields (<span class="math math-inline" role="math" aria-label="$\mathbb Q,\mathbb R,\mathbb C$">mathbb Q,mathbb R,mathbb C</span>).</li></ol>
+<h3 id="polynomial-gcd">Polynomial gcd</h3>
+<h3 id="polynomial-gcd-determined-only-up-to-a-nonzero-constant-factor-monic-normalization-makes-it-unique-d-n-and-d-m-and-every-common-divisor-divides-d">Polynomial gcd. Determined only up to a nonzero constant factor; monic normalization makes it unique. <span class="math math-inline" role="math" aria-label="$D\mid N$">D∣ N</span> and <span class="math math-inline" role="math" aria-label="$D\mid M$">D∣ M</span>, and every common divisor divides <span class="math math-inline" role="math" aria-label="$D$">D</span>.</h3>
+<ol><li>Monic gcd of <span class="math math-inline" role="math" aria-label="$x^2-1$">x<sup>2</sup>-1</span> and <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>? - <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span> (already monic). <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span> — exam trap: <span class="math math-inline" role="math" aria-label="$2x-2$">2x-2</span> is also a gcd but not monic.</li><li>Gcd up to constant: <span class="math math-inline" role="math" aria-label="$2x-2$">2x-2</span> vs <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>? - Associates; both valid gcds, monic one is <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>. <strong>Answer:</strong> Associates — exam trap: uniqueness only up to units.</li></ol>
+<h3 id="eea-and-b-zout">EEA and Bézout</h3>
+<h3 id="eea-initialization-r0-s0-t0-n-1-0-r1-s1-t1-m-0-1-invariant-ri-sin-tim-holds-at-every-row">EEA initialization. <span class="math math-inline" role="math" aria-label="$(r_0,s_0,t_0)=(N,1,0),\ (r_1,s_1,t_1)=(M,0,1)$">(r<sub>0</sub>,s<sub>0</sub>,t<sub>0</sub>)=(N,1,0), (r<sub>1</sub>,s<sub>1</sub>,t<sub>1</sub>)=(M,0,1)</span>; invariant <span class="math math-inline" role="math" aria-label="$r_i=s_iN+t_iM$">r<sub>i</sub>=s<sub>i</sub>N+t<sub>i</sub>M</span> holds at every row.</h3>
+<ol><li>Initial row for <span class="math math-inline" role="math" aria-label="$N=x^3+x+1,\ M=x^2+x+1$">N=x<sup>3</sup>+x+1, M=x<sup>2</sup>+x+1</span>? - <span class="math math-inline" role="math" aria-label="$r_0=N,s_0=1,t_0=0;\ r_1=M,s_1=0,t_1=1$">r<sub>0</sub>=N,s<sub>0</sub>=1,t<sub>0</sub>=0; r<sub>1</sub>=M,s<sub>1</sub>=0,t<sub>1</sub>=1</span>. <strong>Answer:</strong> Confirmed — exam trap: get the initial rows right before iterating.</li></ol>
+<h3 id="eea-remainder-update-ri-r-i-2-qi-r-i-1-where-qi-is-the-quotient-of-r-i-2-divided-by-r-i-1-update-si-s-i-2-qi-s-i-1-ti-t-i-2-qi-t-i-1-in-the-same-step">EEA remainder update. <span class="math math-inline" role="math" aria-label="$r_i=r_{i-2}-q_i r_{i-1}$">r<sub>i</sub>=r<sub>i-2</sub>-q<sub>i</sub> r<sub>i-1</sub></span> where <span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span> is the quotient of <span class="math math-inline" role="math" aria-label="$r_{i-2}$">r<sub>i-2</sub></span> divided by <span class="math math-inline" role="math" aria-label="$r_{i-1}$">r<sub>i-1</sub></span>; update <span class="math math-inline" role="math" aria-label="$s_i=s_{i-2}-q_i s_{i-1}$">s<sub>i</sub>=s<sub>i-2</sub>-q<sub>i</sub> s<sub>i-1</sub></span>, <span class="math math-inline" role="math" aria-label="$t_i=t_{i-2}-q_i t_{i-1}$">t<sub>i</sub>=t<sub>i-2</sub>-q<sub>i</sub> t<sub>i-1</sub></span> in the same step.</h3>
+<ol><li>Row 2 of the worked table: <span class="math math-inline" role="math" aria-label="$q_2=x-1,\ r_2=x+2,\ s_2=1,\ t_2=1-x$">q<sub>2</sub>=x-1, r<sub>2</sub>=x+2, s<sub>2</sub>=1, t<sub>2</sub>=1-x</span>. - Check: <span class="math math-inline" role="math" aria-label="$r_0-q_2r_1=N-(x-1)M=x+2$">r<sub>0</sub>-q<sub>2</sub>r<sub>1</sub>=N-(x-1)M=x+2</span> ✓. <strong>Answer:</strong> Confirmed — exam trap: update <span class="math math-inline" role="math" aria-label="$s$">s</span> and <span class="math math-inline" role="math" aria-label="$t$">t</span> together with <span class="math math-inline" role="math" aria-label="$r$">r</span>, using the same <span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span>.</li><li>Read last nonzero remainder: <span class="math math-inline" role="math" aria-label="$r_3=3$">r<sub>3</sub>=3</span>, Bézout <span class="math math-inline" role="math" aria-label="$3=(1-x)N+(x^2-2x+2)M$">3=(1-x)N+(x<sup>2</sup>-2x+2)M</span>. - From the table. <strong>Answer:</strong> Confirmed — exam trap: read from the last <strong>nonzero</strong> row, not the zero row.</li></ol>
+<h3 id="b-zout-identity-d-sn-tm-where-d-is-a-gcd-monic-normalization-divide-d-s-t-by-the-leading-coefficient-of-d">Bézout identity. <span class="math math-inline" role="math" aria-label="$D=sN+tM$">D=sN+tM</span> where <span class="math math-inline" role="math" aria-label="$D$">D</span> is a gcd; monic normalization: divide <span class="math math-inline" role="math" aria-label="$D,s,t$">D,s,t</span> by the leading coefficient of <span class="math math-inline" role="math" aria-label="$D$">D</span>.</h3>
+<ol><li>Monic form of <span class="math math-inline" role="math" aria-label="$3=(1-x)N+(x^2-2x+2)M$">3=(1-x)N+(x<sup>2</sup>-2x+2)M</span>? - Divide by <span class="math math-inline" role="math" aria-label="$3$">3</span>: <span class="math math-inline" role="math" aria-label="$1=\frac{1-x}{3}N+\frac{x^2-2x+2}{3}M$">1=(1-x)/(3)N+(x<sup>2</sup>-2x+2)/(3)M</span>. <strong>Answer:</strong> Monic gcd <span class="math math-inline" role="math" aria-label="$1$">1</span> with coefficients divided by <span class="math math-inline" role="math" aria-label="$3$">3</span> — exam trap: MCQs may ask for the table&#x27;s literal gcd (<span class="math math-inline" role="math" aria-label="$3$">3</span>) or the monic one (<span class="math math-inline" role="math" aria-label="$1$">1</span>); read the question carefully.</li></ol>
+<h3 id="integer-vs-polynomial-eea-same-table-structure-and-invariant-remainders-decrease-in-degree-polynomial-vs-numerically-integer-gcd-monic-vs-positive-coefficients-in-the-field-vs-integers">Integer vs polynomial EEA. Same table structure and invariant; remainders decrease in degree (polynomial) vs numerically (integer); gcd monic vs positive; coefficients in the field vs integers.</h3>
+<ol><li>Polynomial remainders decrease by what? - Degree. <strong>Answer:</strong> Degree — exam trap: not numerical size.</li></ol>
+<h3 id="common-roots">Common roots</h3>
+<h3 id="common-root-criterion-n-m-have-a-common-root-iff-their-gcd-has-a-root-nonconstant-gcd-common-root-constant-nonzero-gcd-no-common-root">Common root criterion. <span class="math math-inline" role="math" aria-label="$N,M$">N,M</span> have a common root iff their gcd has a root; nonconstant gcd <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> common root; constant (nonzero) gcd <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> no common root.</h3>
+<ol><li>Gcd of <span class="math math-inline" role="math" aria-label="$N,M$">N,M</span> from the worked example is <span class="math math-inline" role="math" aria-label="$1$">1</span>: common root? - No: constant gcd has no root. <strong>Answer:</strong> No common roots — exam trap: a constant gcd means coprime, not “common root everywhere.”</li><li>Gcd <span class="math math-inline" role="math" aria-label="$x-2$">x-2</span>: common root? - Yes: <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span> is a root of the gcd, hence of both. <strong>Answer:</strong> Yes — exam trap: root of gcd = common root.</li></ol>
+<h3 id="rational-root-theorem">Rational root theorem</h3>
+<h3 id="rational-root-theorem-reduced-root-a-b-of-cnx-n-c0-z-x-a-c0-b-cn">Rational root theorem. Reduced root <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> of <span class="math math-inline" role="math" aria-label="$c_nx^n+\cdots+c_0\in\mathbb Z[x]$">c<sub>n</sub>x<sup>n</sup>+⋯+c<sub>0</sub>∈mathbb Z[x]</span>: <span class="math math-inline" role="math" aria-label="$a\mid c_0$">a∣ c<sub>0</sub></span>, <span class="math math-inline" role="math" aria-label="$b\mid c_n$">b∣ c<sub>n</sub></span>.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$p(x)=2x^2+x-1$">p(x)=2x<sup>2</sup>+x-1</span>: candidates? - <span class="math math-inline" role="math" aria-label="$a\mid-1\Rightarrow a=\pm1$">a∣-1⇒ a=pm1</span>; <span class="math math-inline" role="math" aria-label="$b\mid2\Rightarrow b=1,2$">bmid2⇒ b=1,2</span>; candidates <span class="math math-inline" role="math" aria-label="$\pm1,\pm\tfrac12$">pm1,±tfrac12</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$\pm1,\pm1/2$">pm1,pm1/2</span> — exam trap: numerator divides the <em>constant</em> term; denominator divides the <em>leading</em> coefficient (do not reverse).</li><li>Test <span class="math math-inline" role="math" aria-label="$p(-1)$">p(-1)</span>? - <span class="math math-inline" role="math" aria-label="$2-1-1=0$">2-1-1=0</span> ✓; <span class="math math-inline" role="math" aria-label="$p(\tfrac12)=2(\tfrac14)+\tfrac12-1=0$">p(tfrac12)=2(tfrac14)+tfrac12-1=0</span> ✓. <strong>Answer:</strong> Both are roots — exam trap: candidates must be tested; the theorem only lists candidates.</li></ol>
+<h3 id="congruences-modulo-a-polynomial">Congruences modulo a polynomial</h3>
+<h3 id="polynomial-congruence-n-m-p-p-n-m-add-subtract-multiply-as-usual-reduce-any-polynomial-by-division-modulo-p-to-a-remainder-of-degree-p">Polynomial congruence. <span class="math math-inline" role="math" aria-label="$N\equiv M\pmod P\iff P\mid(N-M)$">N≡ M mod P⟺ P∣(N-M)</span>; add, subtract, multiply as usual; reduce any polynomial by division modulo <span class="math math-inline" role="math" aria-label="$P$">P</span> to a remainder of degree <span class="math math-inline" role="math" aria-label="$&lt;\deg P$">&lt;° P</span>.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$x^3\equiv?\pmod{x^2+1}$">x<sup>3</sup>≡? mod x<sup>2</sup>+1</span>: <span class="math math-inline" role="math" aria-label="$x^3=x(x^2+1)-x$">x<sup>3</sup>=x(x<sup>2</sup>+1)-x</span>, so <span class="math math-inline" role="math" aria-label="$x^3\equiv-x\pmod{x^2+1}$">x<sup>3</sup>≡-x mod x<sup>2</sup>+1</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$-x$">-x</span> — exam trap: reduce by replacing <span class="math math-inline" role="math" aria-label="$x^2\equiv-1$">x<sup>2</sup>≡-1</span>.</li><li><span class="math math-inline" role="math" aria-label="$(x^2+1)\equiv0\pmod{x^2+1}$">(x<sup>2</sup>+1)equiv0 mod x<sup>2</sup>+1</span>? - Yes: any polynomial is <span class="math math-inline" role="math" aria-label="$0$">0</span> modulo itself. <strong>Answer:</strong> Yes — exam trap: the modulus is <span class="math math-inline" role="math" aria-label="$0$">0</span> modulo itself.</li></ol>
+<h3 id="more-polynomial-facts">More polynomial facts</h3>
+<p><strong>Remainder theorem.</strong> <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> divided by <span class="math math-inline" role="math" aria-label="$x-x_0$">x-x<sub>0</sub></span> gives remainder <span class="math math-inline" role="math" aria-label="$P(x_0)$">P(x<sub>0</sub>)</span>: <span class="math math-inline" role="math" aria-label="$P(x)=(x-x_0)Q(x)+P(x_0)$">P(x)=(x-x<sub>0</sub>)Q(x)+P(x<sub>0</sub>)</span>.</p>
+<ol><li>Remainder of <span class="math math-inline" role="math" aria-label="$x^3-1$">x<sup>3</sup>-1</span> divided by <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>? - <span class="math math-inline" role="math" aria-label="$P(1)=0$">P(1)=0</span>. <strong>Answer:</strong> 0.</li><li>Remainder of <span class="math math-inline" role="math" aria-label="$x^2+1$">x<sup>2</sup>+1</span> divided by <span class="math math-inline" role="math" aria-label="$x-2$">x-2</span>? - <span class="math math-inline" role="math" aria-label="$P(2)=5$">P(2)=5</span>. <strong>Answer:</strong> 5.</li></ol>
+<h3 id="evaluation-homomorphism-p-p-x0-is-a-ring-homomorphism-from-the-polynomial-ring-to-the-field">Evaluation homomorphism. <span class="math math-inline" role="math" aria-label="$P\mapsto P(x_0)$">P↦ P(x<sub>0</sub>)</span> is a ring homomorphism from the polynomial ring to the field.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$(P+Q)(x_0)=P(x_0)+Q(x_0)$">(P+Q)(x<sub>0</sub>)=P(x<sub>0</sub>)+Q(x<sub>0</sub>)</span>? - Yes: evaluation preserves addition. <strong>Answer:</strong> Yes.</li><li><span class="math math-inline" role="math" aria-label="$(PQ)(x_0)=P(x_0)Q(x_0)$">(PQ)(x<sub>0</sub>)=P(x<sub>0</sub>)Q(x<sub>0</sub>)</span>? - Yes: evaluation preserves multiplication. <strong>Answer:</strong> Yes.</li></ol>
+<h3 id="polynomial-long-division-uniqueness-q-r-with-r-m-are-unique-if-n-q1m-r1-q2m-r2-then-q1-q2-m-r2-r1-forcing-q1-q2-r1-r2">Polynomial long division uniqueness. <span class="math math-inline" role="math" aria-label="$Q,R$">Q,R</span> with <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span> are unique; if <span class="math math-inline" role="math" aria-label="$N=Q_1M+R_1=Q_2M+R_2$">N=Q<sub>1</sub>M+R<sub>1</sub>=Q<sub>2</sub>M+R<sub>2</sub></span> then <span class="math math-inline" role="math" aria-label="$(Q_1-Q_2)M=R_2-R_1$">(Q<sub>1</sub>-Q<sub>2</sub>)M=R<sub>2</sub>-R<sub>1</sub></span>, forcing <span class="math math-inline" role="math" aria-label="$Q_1=Q_2,R_1=R_2$">Q<sub>1</sub>=Q<sub>2</sub>,R<sub>1</sub>=R<sub>2</sub></span>.</h3>
+<ol><li>Uniqueness relies on <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span>. <strong>Answer:</strong> Yes.</li><li>If two remainders both have degree <span class="math math-inline" role="math" aria-label="$&lt;\deg M$">&lt;° M</span> and agree on division, they are equal. <strong>Answer:</strong> Yes.</li></ol>
+<h3 id="roots-and-factorization-over-c-degree-n-polynomial-has-n-linear-factors-over-c-p-x-an-i-1-n-x-ri">Roots and factorization over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>. Degree <span class="math math-inline" role="math" aria-label="$n$">n</span> polynomial has <span class="math math-inline" role="math" aria-label="$n$">n</span> linear factors over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>: <span class="math math-inline" role="math" aria-label="$P(x)=a_n\prod_{i=1}^n(x-r_i)$">P(x)=a<sub>n</sub>prod<sub>i=1</sub><sup>n</sup>(x-r<sub>i</sub>)</span>.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$x^2+1=(x-i)(x+i)$">x<sup>2</sup>+1=(x-i)(x+i)</span> over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$(x-i)(x+i)$">(x-i)(x+i)</span>.</li><li>Over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>, <span class="math math-inline" role="math" aria-label="$x^2+1$">x<sup>2</sup>+1</span> is irreducible (no real root). <strong>Answer:</strong> Irreducible over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>.</li></ol>
+<h3 id="polynomial-congruence-addition-n-n-m-m-p-n-m-n-m-p-and-nm-n-m-p">Polynomial congruence addition. <span class="math math-inline" role="math" aria-label="$N\equiv N&#x27;,\ M\equiv M&#x27;\pmod P\Rightarrow N+M\equiv N&#x27;+M&#x27;\pmod P$">N≡ N', M≡ M' mod P⇒ N+M≡ N'+M' mod P</span> and <span class="math math-inline" role="math" aria-label="$NM\equiv N&#x27;M&#x27;\pmod P$">NM≡ N'M' mod P</span>.</h3>
+<ol><li>Congruence modulo a polynomial is an equivalence relation. <strong>Answer:</strong> True.</li><li>You may add, subtract, multiply both sides of a polynomial congruence. <strong>Answer:</strong> True.</li></ol>
+<h3 id="irreducible-polynomials-a-nonconstant-polynomial-with-no-nontrivial-factorization-over-c-only-degree-1-polynomials-are-irreducible">Irreducible polynomials. A nonconstant polynomial with no nontrivial factorization; over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span> only degree-1 polynomials are irreducible.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$x-2$">x-2</span> irreducible? - Yes (degree 1). <strong>Answer:</strong> Yes.</li><li><span class="math math-inline" role="math" aria-label="$x^2+1$">x<sup>2</sup>+1</span> irreducible over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span> but not over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>. <strong>Answer:</strong> Field-dependent.</li></ol>
+<h3 id="gcd-via-factorization-factor-both-polynomials-and-take-the-product-of-common-irreducible-factors-to-the-minimum-exponent">GCD via factorization. Factor both polynomials and take the product of common irreducible factors to the minimum exponent.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$\gcd(x^2-1,x-1)=x-1$">gcd(x<sup>2</sup>-1,x-1)=x-1</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>.</li><li><span class="math math-inline" role="math" aria-label="$\gcd(x^2+1,x-1)$">gcd(x<sup>2</sup>+1,x-1)</span> over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>? - 1 (coprime). <strong>Answer:</strong> 1.</li></ol>
+<p><strong>Common root and gcd already in main section; distinct entry:</strong> a nonconstant gcd proves common roots; a constant gcd means coprime.</p>
+<ol><li>Already main section. <strong>Answer:</strong> Nonconstant gcd <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> common root.</li><li>Constant nonzero gcd <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> no common root. <strong>Answer:</strong> No common root.</li></ol>
+<p><strong>Rational root theorem already in main section; distinct entry:</strong> candidates must be tested; the theorem gives only candidates.</p>
+<ol><li>Candidates need substitution to confirm. <strong>Answer:</strong> Test each candidate.</li><li>Reduced form <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> required; <span class="math math-inline" role="math" aria-label="$\pm2/2$">pm2/2</span> is not a separate candidate from <span class="math math-inline" role="math" aria-label="$\pm1$">pm1</span>. <strong>Answer:</strong> Use reduced fractions.</li></ol>
+<p><strong>Modulo a polynomial, reduce remainders to degree <span class="math math-inline" role="math" aria-label="$&lt;\deg P$">&lt;° P</span>. Already main section; distinct entry:</strong> use <span class="math math-inline" role="math" aria-label="$x^2\equiv-x-1$">x<sup>2</sup>≡-x-1</span> style substitutions.</p>
+<ol><li>Already main section. <strong>Answer:</strong> Reduce by division.</li><li>The remainder has degree strictly less than the modulus. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg P$">° R&lt;° P</span>.</li></ol>
+<h3 id="remainder-theorem-dividing-p-x-by-x-x0-gives-remainder-p-x0-p-x-x-x0-q-x-p-x0-x0-is-a-root-iff-p-x0-0">Remainder theorem. Dividing <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> by <span class="math math-inline" role="math" aria-label="$x-x_0$">x-x<sub>0</sub></span> gives remainder <span class="math math-inline" role="math" aria-label="$P(x_0)$">P(x<sub>0</sub>)</span>: <span class="math math-inline" role="math" aria-label="$P(x)=(x-x_0)Q(x)+P(x_0)$">P(x)=(x-x<sub>0</sub>)Q(x)+P(x<sub>0</sub>)</span>; <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> is a root iff <span class="math math-inline" role="math" aria-label="$P(x_0)=0$">P(x<sub>0</sub>)=0</span>.</h3>
+<ol><li>Remainder of <span class="math math-inline" role="math" aria-label="$x^3-1$">x<sup>3</sup>-1</span> divided by <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>? - <span class="math math-inline" role="math" aria-label="$P(1)=0$">P(1)=0</span>. <strong>Answer:</strong> 0.</li><li>Remainder of <span class="math math-inline" role="math" aria-label="$x^2+1$">x<sup>2</sup>+1</span> divided by <span class="math math-inline" role="math" aria-label="$x-2$">x-2</span>? - <span class="math math-inline" role="math" aria-label="$P(2)=5$">P(2)=5</span>. <strong>Answer:</strong> 5 — exam trap: remainder need not be 0.</li></ol>
+<h3 id="roots-and-factor-theorem-x0-is-a-root-of-p-iff-x-x0-p-over-c-a-degree-n-polynomial-splits-into-n-linear-factors">Roots and factor theorem. <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> is a root of <span class="math math-inline" role="math" aria-label="$P$">P</span> iff <span class="math math-inline" role="math" aria-label="$(x-x_0)\mid P$">(x-x<sub>0</sub>)∣ P</span>; over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span> a degree-<span class="math math-inline" role="math" aria-label="$n$">n</span> polynomial splits into <span class="math math-inline" role="math" aria-label="$n$">n</span> linear factors.</h3>
+<ol><li>Is <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span> a factor of <span class="math math-inline" role="math" aria-label="$x^3-1$">x<sup>3</sup>-1</span>? - Yes: <span class="math math-inline" role="math" aria-label="$P(1)=0$">P(1)=0</span>. <strong>Answer:</strong> Yes.</li><li>Is <span class="math math-inline" role="math" aria-label="$x^2+1$">x<sup>2</sup>+1</span> irreducible over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>? - Yes: no real root. <strong>Answer:</strong> Irreducible over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span> (factors over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>).</li></ol>
+<h3 id="polynomial-congruences-modulo-a-polynomial-m-n-n-m-iff-m-n-n-you-may-add-subtract-and-multiply-both-sides-then-reduce-remainders-to-degree-m">Polynomial congruences. Modulo a polynomial <span class="math math-inline" role="math" aria-label="$M$">M</span>, <span class="math math-inline" role="math" aria-label="$N\equiv N&#x27;\pmod M$">N≡ N' mod M</span> iff <span class="math math-inline" role="math" aria-label="$M\mid(N-N&#x27;)$">M∣(N-N')</span>; you may add, subtract and multiply both sides, then reduce remainders to degree <span class="math math-inline" role="math" aria-label="$&lt;\deg M$">&lt;° M</span>.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$x^2\equiv-1\pmod{x^2+1}$">x<sup>2</sup>≡-1 mod x<sup>2</sup>+1</span>? - Yes: <span class="math math-inline" role="math" aria-label="$x^2-(-1)=x^2+1$">x<sup>2</sup>-(-1)=x<sup>2</sup>+1</span> is divisible by <span class="math math-inline" role="math" aria-label="$x^2+1$">x<sup>2</sup>+1</span>. <strong>Answer:</strong> Yes.</li><li>Can you divide both sides of a polynomial congruence by a non-unit polynomial? - No: only by units (nonzero constants) generally. <strong>Answer:</strong> No — exam trap: cancellation needs a unit.</li></ol>
+<h3 id="common-roots-and-gcd-p-q-have-a-common-root-over-a-field-iff-p-q-is-nonconstant-euclid-s-algorithm-computes-the-gcd-via-repeated-division-with-remainder">Common roots and gcd. <span class="math math-inline" role="math" aria-label="$P,Q$">P,Q</span> have a common root over a field iff <span class="math math-inline" role="math" aria-label="$\gcd(P,Q)$">gcd(P,Q)</span> is nonconstant; Euclid&#x27;s algorithm computes the gcd via repeated division with remainder.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$\gcd(x^2-1,x-1)$">gcd(x<sup>2</sup>-1,x-1)</span>? - <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span> (nonconstant <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> common root <span class="math math-inline" role="math" aria-label="$1$">1</span>).</li><li><span class="math math-inline" role="math" aria-label="$\gcd(x^2+1,x-1)$">gcd(x<sup>2</sup>+1,x-1)</span> over <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>? - <span class="math math-inline" role="math" aria-label="$1$">1</span> (coprime, no common real root). <strong>Answer:</strong> 1 — exam trap: constant gcd means no common root.</li></ol>
+<h2 id="formulas">Formulas</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>When to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$P(x)=a_nx^n+\cdots+a_0,\quad \deg P=n,\ \deg0=-1$">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>0</sub>,  ° P=n, deg0=-1</span></td>
+<td>Identify degree and coefficients; zero polynomial convention.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$[x^k]P(x)$">[x<sup>k</sup>]P(x)</span></td>
+<td>Coefficient of <span class="math math-inline" role="math" aria-label="$x^k$">x<sup>k</sup></span>; <span class="math math-inline" role="math" aria-label="$0$">0</span> when <span class="math math-inline" role="math" aria-label="$k&gt;\deg P$">k&gt;° P</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N=QM+R,\quad \deg R&lt;\deg M$">N=QM+R,  ° R&lt;° M</span></td>
+<td>Polynomial division; <span class="math math-inline" role="math" aria-label="$Q,R$">Q,R</span> unique.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x)\iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x)⟺ P(x<sub>0</sub>)=0</span></td>
+<td>Factor theorem: root test as divisibility test.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\deg(PQ)=\deg P+\deg Q\ (P,Q\ne0)$">°(PQ)=° P+° Q (P,Qne0)</span></td>
+<td>Degree of a product over a field.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$D=\gcd(N,M)$">D=gcd(N,M)</span> unique up to nonzero constant; monic normalization</td>
+<td>Polynomial gcd: associates are equivalent.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(r_0,s_0,t_0)=(N,1,0),\ (r_1,s_1,t_1)=(M,0,1)$">(r<sub>0</sub>,s<sub>0</sub>,t<sub>0</sub>)=(N,1,0), (r<sub>1</sub>,s<sub>1</sub>,t<sub>1</sub>)=(M,0,1)</span></td>
+<td>Initialize polynomial extended Euclidean algorithm.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$r_i=r_{i-2}-q_i r_{i-1},\ s_i=s_{i-2}-q_i s_{i-1},\ t_i=t_{i-2}-q_i t_{i-1}$">r<sub>i</sub>=r<sub>i-2</sub>-q<sub>i</sub> r<sub>i-1</sub>, s<sub>i</sub>=s<sub>i-2</sub>-q<sub>i</sub> s<sub>i-1</sub>, t<sub>i</sub>=t<sub>i-2</sub>-q<sub>i</sub> t<sub>i-1</sub></span></td>
+<td>EEA row update with the same <span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$r_i=s_iN+t_iM$">r<sub>i</sub>=s<sub>i</sub>N+t<sub>i</sub>M</span></td>
+<td>EEA invariant; read Bézout coefficients from last nonzero row.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$D=sN+tM$">D=sN+tM</span></td>
+<td>Bézout identity for polynomial gcd.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N,M$">N,M</span> share a root <span class="math math-inline" role="math" aria-label="$\iff\gcd(N,M)$">iffgcd(N,M)</span> has a root</td>
+<td>Common-root test via the gcd.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> reduced root of <span class="math math-inline" role="math" aria-label="$c_nx^n+\cdots+c_0\in\mathbb Z[x]\Rightarrow a\mid c_0,\ b\mid c_n$">c<sub>n</sub>x<sup>n</sup>+⋯+c<sub>0</sub>∈mathbb Z[x]⇒ a∣ c<sub>0</sub>, b∣ c<sub>n</sub></span></td>
+<td>Rational-root theorem candidates.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N\equiv M\pmod P\iff P\mid(N-M)$">N≡ M mod P⟺ P∣(N-M)</span></td>
+<td>Congruence modulo a polynomial; reduce remainders to degree <span class="math math-inline" role="math" aria-label="$&lt;\deg P$">&lt;° P</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="worked-example">Worked example</h2>
+<p><strong>Problem.</strong> Use the extended Euclidean algorithm for</p>
+<span class="math math-display" role="math" aria-label="N(x)=x^3+x+1,\qquad M(x)=x^2+x+1">N(x)=x<sup>3</sup>+x+1,   M(x)=x<sup>2</sup>+x+1</span>
+<p>to find a gcd and Bézout coefficients.</p>
+<p><strong>Step 1 — perform the divisions.</strong></p>
+<span class="math math-display" role="math" aria-label="N=(x-1)M+(x+2),">N=(x-1)M+(x+2),</span>
+<p>because</p>
+<span class="math math-display" role="math" aria-label="(x-1)(x^2+x+1)=x^3-1.">(x-1)(x<sup>2</sup>+x+1)=x<sup>3</sup>-1.</span>
+<p>Next,</p>
+<span class="math math-display" role="math" aria-label="M=(x-1)(x+2)+3,">M=(x-1)(x+2)+3,</span>
+<p>since</p>
+<span class="math math-display" role="math" aria-label="(x-1)(x+2)=x^2+x-2.">(x-1)(x+2)=x<sup>2</sup>+x-2.</span>
+<p>Finally,</p>
+<span class="math math-display" role="math" aria-label="x+2=\frac{x+2}{3}\cdot3+0.">x+2=(x+2)/(3)cdot3+0.</span>
+<p><strong>Step 2 — build the full EEA table.</strong> Start with</p>
+<span class="math math-display" role="math" aria-label="(r_0,s_0,t_0)=(N,1,0),\qquad (r_1,s_1,t_1)=(M,0,1).">(r<sub>0</sub>,s<sub>0</sub>,t<sub>0</sub>)=(N,1,0),   (r<sub>1</sub>,s<sub>1</sub>,t<sub>1</sub>)=(M,0,1).</span>
+<p>For each <span class="math math-inline" role="math" aria-label="$i\ge2$">ige2</span>, divide <span class="math math-inline" role="math" aria-label="$r_{i-2}$">r<sub>i-2</sub></span> by <span class="math math-inline" role="math" aria-label="$r_{i-1}$">r<sub>i-1</sub></span> to get <span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span> and <span class="math math-inline" role="math" aria-label="$r_i$">r<sub>i</sub></span>, then update</p>
+<span class="math math-display" role="math" aria-label="(r_i,s_i,t_i) =(r_{i-2},s_{i-2},t_{i-2}) -q_i(r_{i-1},s_{i-1},t_{i-1}).">(r<sub>i</sub>,s<sub>i</sub>,t<sub>i</sub>) =(r<sub>i-2</sub>,s<sub>i-2</sub>,t<sub>i-2</sub>) -q<sub>i</sub>(r<sub>i-1</sub>,s<sub>i-1</sub>,t<sub>i-1</sub>).</span>
+<div class="table-wrap"><table><thead><tr>
+<th><span class="math math-inline" role="math" aria-label="$i$">i</span></th>
+<th><span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span></th>
+<th><span class="math math-inline" role="math" aria-label="$r_i$">r<sub>i</sub></span></th>
+<th><span class="math math-inline" role="math" aria-label="$s_i$">s<sub>i</sub></span></th>
+<th><span class="math math-inline" role="math" aria-label="$t_i$">t<sub>i</sub></span></th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$0$">0</span></td>
+<td>—</td>
+<td><span class="math math-inline" role="math" aria-label="$x^3+x+1$">x<sup>3</sup>+x+1</span></td>
+<td><span class="math math-inline" role="math" aria-label="$1$">1</span></td>
+<td><span class="math math-inline" role="math" aria-label="$0$">0</span></td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$1$">1</span></td>
+<td>—</td>
+<td><span class="math math-inline" role="math" aria-label="$x^2+x+1$">x<sup>2</sup>+x+1</span></td>
+<td><span class="math math-inline" role="math" aria-label="$0$">0</span></td>
+<td><span class="math math-inline" role="math" aria-label="$1$">1</span></td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$2$">2</span></td>
+<td><span class="math math-inline" role="math" aria-label="$x-1$">x-1</span></td>
+<td><span class="math math-inline" role="math" aria-label="$x+2$">x+2</span></td>
+<td><span class="math math-inline" role="math" aria-label="$1$">1</span></td>
+<td><span class="math math-inline" role="math" aria-label="$1-x$">1-x</span></td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$3$">3</span></td>
+<td><span class="math math-inline" role="math" aria-label="$x-1$">x-1</span></td>
+<td><span class="math math-inline" role="math" aria-label="$3$">3</span></td>
+<td><span class="math math-inline" role="math" aria-label="$1-x$">1-x</span></td>
+<td><span class="math math-inline" role="math" aria-label="$x^2-2x+2$">x<sup>2</sup>-2x+2</span></td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$4$">4</span></td>
+<td><span class="math math-inline" role="math" aria-label="$\dfrac{x+2}{3}$">(x+2)/(3)</span></td>
+<td><span class="math math-inline" role="math" aria-label="$0$">0</span></td>
+<td><span class="math math-inline" role="math" aria-label="$\dfrac{x^2+x+1}{3}$">(x<sup>2</sup>+x+1)/(3)</span></td>
+<td><span class="math math-inline" role="math" aria-label="$-\dfrac{x^3+x+1}{3}$">-(x<sup>3</sup>+x+1)/(3)</span></td>
+</tr>
+</tbody></table></div>
+<p>The last <strong>nonzero</strong> remainder is <span class="math math-inline" role="math" aria-label="$r_3=3$">r<sub>3</sub>=3</span>. Therefore</p>
+<span class="math math-display" role="math" aria-label="\boxed{3=(1-x)N+(x^2-2x+2)M}.">3=(1-x)N+(x<sup>2</sup>-2x+2)M.</span>
+<p>Thus <span class="math math-inline" role="math" aria-label="$3$">3</span> is a gcd in the course-book algorithm, and the Bézout coefficients are</p>
+<span class="math math-display" role="math" aria-label="s(x)=1-x,\qquad t(x)=x^2-2x+2.">s(x)=1-x,   t(x)=x<sup>2</sup>-2x+2.</span>
+<p><strong>Normalization trap.</strong> Over a field, nonzero constant multiples of a gcd are also gcds. The polynomial <span class="math math-inline" role="math" aria-label="$3$">3</span> and the polynomial <span class="math math-inline" role="math" aria-label="$1$">1</span> are associates, so both represent “coprime up to a unit.” The course-book EEA stops at the literal last nonzero remainder <span class="math math-inline" role="math" aria-label="$3$">3</span>; the usual monic gcd is <span class="math math-inline" role="math" aria-label="$1$">1</span>. Dividing the Bézout identity by <span class="math math-inline" role="math" aria-label="$3$">3</span> gives the monic form</p>
+<span class="math math-display" role="math" aria-label="\boxed{ 1=\frac{1-x}{3}N+ \frac{x^2-2x+2}{3}M }."> 1=(1-x)/(3)N+ (x<sup>2</sup>-2x+2)/(3)M .</span>
+<p>If an MCQ asks for the gcd produced by the displayed course table, choose <span class="math math-inline" role="math" aria-label="$3$">3</span>; if it explicitly asks for the <strong>monic</strong> gcd, choose <span class="math math-inline" role="math" aria-label="$1$">1</span>.</p>
+<p>Since the monic gcd is the constant <span class="math math-inline" role="math" aria-label="$1$">1</span>, it has no root, so <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span> have <strong>no common roots</strong>.</p>
+<p><strong>Rational-root example.</strong> For</p>
+<span class="math math-display" role="math" aria-label="p(x)=2x^2+x-1,">p(x)=2x<sup>2</sup>+x-1,</span>
+<p>the constant coefficient is <span class="math math-inline" role="math" aria-label="$c_0=-1$">c<sub>0</sub>=-1</span> and the leading coefficient is <span class="math math-inline" role="math" aria-label="$c_2=2$">c<sub>2</sub>=2</span>. If <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> is a reduced rational root, then</p>
+<span class="math math-display" role="math" aria-label="a\mid-1,\qquad b\mid2.">a∣-1,   bmid2.</span>
+<p>Hence the only candidates are</p>
+<span class="math math-display" role="math" aria-label="\pm1,\quad\pm\frac12.">pm1, ±frac12.</span>
+<p>Testing gives</p>
+<span class="math math-display" role="math" aria-label="p(-1)=0,\qquad p\left(\frac12\right)=0,">p(-1)=0,   p(frac12)=0,</span>
+<p>and indeed</p>
+<span class="math math-display" role="math" aria-label="p(x)=(2x-1)(x+1).">p(x)=(2x-1)(x+1).</span>
+<p><strong>How this differs from the integer EEA.</strong> The table structure and invariant are the same:</p>
+<span class="math math-display" role="math" aria-label="r_i=s_iN+t_iM.">r<sub>i</sub>=s<sub>i</sub>N+t<sub>i</sub>M.</span>
+<p>The differences are:</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Integer EEA</th>
+<th>Polynomial EEA</th>
+</tr></thead><tbody>
+<tr>
+<td>Remainders decrease numerically.</td>
+<td>Remainders decrease in degree.</td>
+</tr>
+<tr>
+<td>The gcd is conventionally positive.</td>
+<td>The gcd is conventionally monic.</td>
+</tr>
+<tr>
+<td>Bézout coefficients are integers.</td>
+<td>Bézout coefficients lie in the coefficient field.</td>
+</tr>
+<tr>
+<td>Division uses integer quotients.</td>
+<td>Division uses polynomial quotients in the field.</td>
+</tr>
+</tbody></table></div>
+<h2 id="calculator">Calculator</h2>
+<pre class="language-python"><code>from sympy import expand, symbols
+
+from discrete_tools import polynomial_extended_gcd, polynomial_gcd
+
+x = symbols(&quot;x&quot;)
+N = x**3 + x + 1
+M = x**2 + x + 1
+
+g, s, t = polynomial_extended_gcd(N, M)
+
+print(g.as_expr())  # 1 (the normalized monic gcd)
+print(s.as_expr())  # -x/3 + 1/3
+print(t.as_expr())  # x**2/3 - 2*x/3 + 2/3
+
+identity = expand(s.as_expr() * N + t.as_expr() * M)
+print(identity)  # 1
+
+print(polynomial_gcd(N, M).as_expr())  # 1</code></pre>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Giving the degree of the zero polynomial as <span class="math math-inline" role="math" aria-label="$0$">0</span>. The course convention is <span class="math math-inline" role="math" aria-label="$\deg0=-1$">deg0=-1</span>.</li><li>Stopping the division algorithm when the remainder is “small-looking” instead of checking <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span>.</li><li>Using <span class="math math-inline" role="math" aria-label="$x+x_0$">x+x<sub>0</sub></span> instead of <span class="math math-inline" role="math" aria-label="$x-x_0$">x-x<sub>0</sub></span> in the factor theorem.</li><li>Reading the gcd from the zero row. The gcd is the <strong>last nonzero</strong> remainder.</li><li>Reporting <span class="math math-inline" role="math" aria-label="$3$">3</span> as the monic gcd in the worked example. The literal course-table gcd is <span class="math math-inline" role="math" aria-label="$3$">3</span>, but its monic normalization is <span class="math math-inline" role="math" aria-label="$1$">1</span>.</li><li>Forgetting that gcds over a field are unique only up to a nonzero constant.</li><li>Using the quotient where the remainder belongs, or indexing <span class="math math-inline" role="math" aria-label="$q_i$">q<sub>i</sub></span> one step too early.</li><li>Updating only the remainders and forgetting the corresponding updates for both <span class="math math-inline" role="math" aria-label="$s_i$">s<sub>i</sub></span> and <span class="math math-inline" role="math" aria-label="$t_i$">t<sub>i</sub></span>.</li><li>Losing track of which polynomial is <span class="math math-inline" role="math" aria-label="$N$">N</span> and which is <span class="math math-inline" role="math" aria-label="$M$">M</span> in the Bézout identity.</li><li>Believing a constant gcd means the original polynomials have a common root. A nonzero constant has no root; a nonconstant gcd is what detects common roots.</li><li>Reversing the rational-root theorem: the numerator divides the <strong>constant</strong> coefficient, while the denominator divides the <strong>leading</strong> coefficient.</li><li>Listing non-reduced fractions as separate rational-root candidates or omitting negative candidates.</li><li>Treating the polynomial EEA as if integer remainders must decrease numerically. Polynomial remainders decrease by degree.</li><li>Applying field gcd rules without checking the coefficient domain; this course works over a field such as <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>, <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>, or <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>.</li></ul>
+<h2 id="worked-examples">Worked examples</h2>
+<p><strong>Example 2 — division with remainder.</strong> Divide <span class="math math-inline" role="math" aria-label="$N=x^4+1$">N=x<sup>4</sup>+1</span> by <span class="math math-inline" role="math" aria-label="$M=x^2+1$">M=x<sup>2</sup>+1</span>.</p>
+<p><strong>Statement.</strong> Find <span class="math math-inline" role="math" aria-label="$Q,R$">Q,R</span> with <span class="math math-inline" role="math" aria-label="$N=QM+R$">N=QM+R</span>, <span class="math math-inline" role="math" aria-label="$\deg R&lt;2$">° R&lt;2</span>.</p>
+<p><strong>Method.</strong> Polynomial long division, replacing <span class="math math-inline" role="math" aria-label="$x^2\equiv-1$">x<sup>2</sup>≡-1</span> as a check.</p>
+<p><strong>Steps.</strong></p>
+<ol><li><span class="math math-inline" role="math" aria-label="$x^4+1=x^2(x^2+1)-x^2+1=x^2(x^2+1)-(x^2+1)+2=(x^2-1)(x^2+1)+2$">x<sup>4</sup>+1=x<sup>2</sup>(x<sup>2</sup>+1)-x<sup>2</sup>+1=x<sup>2</sup>(x<sup>2</sup>+1)-(x<sup>2</sup>+1)+2=(x<sup>2</sup>-1)(x<sup>2</sup>+1)+2</span>.</li><li>So <span class="math math-inline" role="math" aria-label="$Q=x^2-1,\ R=2$">Q=x<sup>2</sup>-1, R=2</span>; <span class="math math-inline" role="math" aria-label="$\deg R=0&lt;2$">° R=0&lt;2</span> ✓.</li><li>Check: <span class="math math-inline" role="math" aria-label="$(x^2-1)(x^2+1)+2=x^4-1+2=x^4+1$">(x<sup>2</sup>-1)(x<sup>2</sup>+1)+2=x<sup>4</sup>-1+2=x<sup>4</sup>+1</span> ✓.</li></ol>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$Q=x^2-1,\ R=2$">Q=x<sup>2</sup>-1, R=2</span> — exam trap: verify <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span> as the stopping condition.</p>
+<p><strong>Example 3 — factor theorem.</strong> Is <span class="math math-inline" role="math" aria-label="$x+2$">x+2</span> a factor of <span class="math math-inline" role="math" aria-label="$x^3+8$">x<sup>3</sup>+8</span>?</p>
+<p><strong>Statement.</strong> Test <span class="math math-inline" role="math" aria-label="$P(-2)$">P(-2)</span>.</p>
+<p><strong>Method.</strong> Factor theorem with <span class="math math-inline" role="math" aria-label="$x_0=-2$">x<sub>0</sub>=-2</span> (note the sign: <span class="math math-inline" role="math" aria-label="$x-(-2)=x+2$">x-(-2)=x+2</span>).</p>
+<p><strong>Steps.</strong></p>
+<ol><li><span class="math math-inline" role="math" aria-label="$P(-2)=(-2)^3+8=-8+8=0$">P(-2)=(-2)<sup>3</sup>+8=-8+8=0</span> ✓.</li><li>Hence <span class="math math-inline" role="math" aria-label="$x+2\mid x^3+8$">x+2∣ x<sup>3</sup>+8</span>; indeed <span class="math math-inline" role="math" aria-label="$x^3+8=(x+2)(x^2-2x+4)$">x<sup>3</sup>+8=(x+2)(x<sup>2</sup>-2x+4)</span>.</li></ol>
+<p><strong>Answer.</strong> Yes — exam trap: use <span class="math math-inline" role="math" aria-label="$x_0=-2$">x<sub>0</sub>=-2</span> because the factor is <span class="math math-inline" role="math" aria-label="$x+2=x-(-2)$">x+2=x-(-2)</span>.</p>
+<p><strong>Example 4 — monic gcd vs table gcd.</strong> For the worked example pair, which value answers “find the monic gcd”?</p>
+<p><strong>Statement.</strong> Distinguish the literal EEA output from its monic normalization.</p>
+<p><strong>Method.</strong> Last nonzero remainder is <span class="math math-inline" role="math" aria-label="$3$">3</span>; monic form is <span class="math math-inline" role="math" aria-label="$1$">1</span>.</p>
+<p><strong>Steps.</strong></p>
+<ol><li>Table gcd: <span class="math math-inline" role="math" aria-label="$3$">3</span> (non-monic, but a valid gcd since units are invertible over <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>).</li><li>Monic gcd: divide by leading coefficient <span class="math math-inline" role="math" aria-label="$3$">3</span>: <span class="math math-inline" role="math" aria-label="$1$">1</span>.</li></ol>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$1$">1</span> is the monic gcd; <span class="math math-inline" role="math" aria-label="$3$">3</span> is the table&#x27;s literal gcd — exam trap: read whether the question says “monic.”</p>
+<p><strong>Example 5 — common root.</strong> <span class="math math-inline" role="math" aria-label="$N=x^2-1,\ M=x-1$">N=x<sup>2</sup>-1, M=x-1</span>: common root?</p>
+<p><strong>Statement.</strong> Compute gcd and check whether it has a root.</p>
+<p><strong>Method.</strong> <span class="math math-inline" role="math" aria-label="$\gcd(x^2-1,x-1)=x-1$">gcd(x<sup>2</sup>-1,x-1)=x-1</span>, nonconstant with root <span class="math math-inline" role="math" aria-label="$1$">1</span>.</p>
+<p><strong>Steps.</strong></p>
+<ol><li><span class="math math-inline" role="math" aria-label="$x^2-1=(x+1)(x-1)$">x<sup>2</sup>-1=(x+1)(x-1)</span>; gcd is <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>.</li><li><span class="math math-inline" role="math" aria-label="$x-1$">x-1</span> has root <span class="math math-inline" role="math" aria-label="$x=1$">x=1</span>; check <span class="math math-inline" role="math" aria-label="$N(1)=0,\ M(1)=0$">N(1)=0, M(1)=0</span> ✓.</li></ol>
+<p><strong>Answer.</strong> Yes, common root <span class="math math-inline" role="math" aria-label="$1$">1</span> — exam trap: the gcd&#x27;s root is the common root.</p>
+<p><strong>Example 6 — rational root theorem.</strong> Candidates for <span class="math math-inline" role="math" aria-label="$3x^3-7x^2+2x+2=0$">3x<sup>3</sup>-7x<sup>2</sup>+2x+2=0</span>.</p>
+<p><strong>Statement.</strong> List possible reduced rational roots.</p>
+<p><strong>Method.</strong> <span class="math math-inline" role="math" aria-label="$a\mid c_0=2\Rightarrow a\in\{\pm1,\pm2\}$">a∣ c<sub>0</sub>=2⇒ a∈{pm1,pm2}</span>; <span class="math math-inline" role="math" aria-label="$b\mid c_3=3\Rightarrow b\in\{1,3\}$">b∣ c<sub>3</sub>=3⇒ b∈{1,3}</span>; candidates <span class="math math-inline" role="math" aria-label="$\pm1,\pm2,\pm\tfrac13,\pm\tfrac23$">pm1,pm2,±tfrac13,±tfrac23</span>.</p>
+<p><strong>Steps.</strong></p>
+<ol><li>Numerator: <span class="math math-inline" role="math" aria-label="$\pm1,\pm2$">pm1,pm2</span>. Denominator: <span class="math math-inline" role="math" aria-label="$1,3$">1,3</span>.</li><li>Combined reduced candidates: <span class="math math-inline" role="math" aria-label="$\pm1,\pm2,\pm\frac13,\pm\frac23$">pm1,pm2,±frac13,±frac23</span>.</li><li>Each must still be tested by substitution; the theorem gives only candidates.</li></ol>
+<p><strong>Answer.</strong> Eight candidates — exam trap: numerator <span class="math math-inline" role="math" aria-label="$\mid$">∣</span> constant, denominator <span class="math math-inline" role="math" aria-label="$\mid$">∣</span> leading; do not reverse.</p>
+<p><strong>Example 7 — reduce modulo a polynomial.</strong> Reduce <span class="math math-inline" role="math" aria-label="$x^4+x+1$">x<sup>4</sup>+x+1</span> modulo <span class="math math-inline" role="math" aria-label="$x^2+x+1$">x<sup>2</sup>+x+1</span> over <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>.</p>
+<p><strong>Statement.</strong> Compute the remainder of degree <span class="math math-inline" role="math" aria-label="$&lt;2$">&lt;2</span>.</p>
+<p><strong>Method.</strong> Divide or use <span class="math math-inline" role="math" aria-label="$x^2\equiv-x-1$">x<sup>2</sup>≡-x-1</span>.</p>
+<p><strong>Steps.</strong></p>
+<ol><li><span class="math math-inline" role="math" aria-label="$x^2\equiv-x-1$">x<sup>2</sup>≡-x-1</span>; <span class="math math-inline" role="math" aria-label="$x^3\equiv x(-x-1)=-x^2-x\equiv(x+1)-x=1$">x<sup>3</sup>≡ x(-x-1)=-x<sup>2</sup>-x≡(x+1)-x=1</span>; so <span class="math math-inline" role="math" aria-label="$x^3\equiv1\pmod{x^2+x+1}$">x<sup>3</sup>equiv1 mod x<sup>2</sup>+x+1</span>.</li><li><span class="math math-inline" role="math" aria-label="$x^4\equiv x$">x<sup>4</sup>≡ x</span>. Hence <span class="math math-inline" role="math" aria-label="$x^4+x+1\equiv x+x+1=2x+1$">x<sup>4</sup>+x+1≡ x+x+1=2x+1</span>.</li><li>Check by division: <span class="math math-inline" role="math" aria-label="$x^4+x+1=(x^2-x)(x^2+x+1)+? $">x<sup>4</sup>+x+1=(x<sup>2</sup>-x)(x<sup>2</sup>+x+1)+?</span> Let&#x27;s verify: <span class="math math-inline" role="math" aria-label="$(x^2-x)(x^2+x+1)=x^4-x$">(x<sup>2</sup>-x)(x<sup>2</sup>+x+1)=x<sup>4</sup>-x</span>; so <span class="math math-inline" role="math" aria-label="$x^4+x+1-(x^4-x)=2x+1$">x<sup>4</sup>+x+1-(x<sup>4</sup>-x)=2x+1</span> ✓. Remainder <span class="math math-inline" role="math" aria-label="$2x+1$">2x+1</span>, degree <span class="math math-inline" role="math" aria-label="$1&lt;2$">1&lt;2</span> ✓.</li></ol>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$2x+1$">2x+1</span> — exam trap: reduce using <span class="math math-inline" role="math" aria-label="$x^2\equiv-x-1$">x<sup>2</sup>≡-x-1</span>, or divide; the remainder must have degree <span class="math math-inline" role="math" aria-label="$&lt;\deg$">&lt;°</span> modulus.</p>
+<h2 id="related">Related</h2>
+<ul><li>Cheatsheet: <code>../cheatsheets/polynomials.md</code></li><li>Exams: <code>../exams/e21.md</code>, <code>../exams/e23.md</code>, <code>../exams/e25.md</code></li><li>Guides: <code>../guides/polynomial-gcd.md</code>, <code>../guides/rational-root-theorem.md</code></li></ul>
+    <section class="related-cheatsheet"><h2>Topic cheatsheet</h2><p><a href="cheatsheet-polynomials.html">Open the Polynomials cheatsheet</a></p></section>
+    <section class="related-guides"><h2>Guided walkthroughs</h2><ul><li><a href="guide-euclidean-algorithm.html"><strong>Euclidean algorithm — guided walkthrough</strong></a><span>Given two positive integers a and b, how do you compute gcd(a,b), find Bézout coefficients u,v with gcd(a,b)=u a+v b, solve a linear Diophantine…</span></li></ul></section>
+    <section class="practice-list"><h2>Practice questions</h2><ul><li><a href="exam-e16.html#e16-q19">E16 · Q19</a><span>Følgende viser forløbet af Euklids algoritme, brugt på polynomierne N(x) = 8x^3 + 20x + 8, M(x) = 4x^3 + 8x + 4. {array}{c l} r k(x) &amp; forklaring 8x^3</span></li><li><a href="exam-e16.html#e16-q20">E16 · Q20</a><span>2. Redegør for om N(x) og M(x) har fælles rødder.</span></li><li><a href="exam-e19.html#e19-q21">E19 · Q21</a><span>N(x) og M(x) har ingen fælles rødder.</span></li><li><a href="exam-e19.html#e19-q22">E19 · Q22</a><span>M(x) går op i N(x) .</span></li><li><a href="exam-e19.html#e19-q23">E19 · Q23</a><span>R2(x) går op i R1(x) .</span></li><li><a href="exam-e19.html#e19-q24">E19 · Q24</a><span>R2(x) er en største fælles divisor for N(x) , M(x) .</span></li><li><a href="exam-e19.html#e19-q25">E19 · Q25</a><span>D(x) = x - 2 er en største fælles divisor for N(x) , M(x) .</span></li><li><a href="exam-e19.html#e19-q26">E19 · Q26</a><span>N(x) har en dobbeltrod.</span></li><li><a href="exam-e20.html#e20-q47">E20 · Q47</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e20.html#e20-q48">E20 · Q48</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e20.html#e20-q49">E20 · Q49</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e20.html#e20-q50">E20 · Q50</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e20.html#e20-q51">E20 · Q51</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e21.html#e21-q49">E21 · Q49</a><span>(Page 14-15) Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): R 2 = -2x^2 - 6x + 8, R 3 = 62x - 62, R 4 = 0. degree of R 1 (x) (= M(x))</span></li><li><a href="exam-e21.html#e21-q50">E21 · Q50</a><span>(Page 14-15) Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): R 2 = -2x^2 - 6x + 8, R 3 = 62x - 62, R 4 = 0. common roots of M and N</span></li><li><a href="exam-e23.html#e23-q37">E23 · Q37</a><span>Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): remainders R 2 = -2x^2 - 6x + 8, R 3 = 62x - 62, R 4 = 0. What is the greatest common div</span></li><li><a href="exam-e23.html#e23-q38">E23 · Q38</a><span>Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): remainders R 2 = -2x^2 - 6x + 8, R 3 = 62x - 62, R 4 = 0. How many common roots do N(x) a</span></li><li><a href="exam-e24.html#e24-q12">E24 · Q12</a><span>x^n + 1 is divisible by x+1 (for positive integer n )</span></li><li><a href="exam-e25.html#e25-q8">E25 · Q8</a><span>Find a greatest common divisor of the polynomials x^3 - 1 and x^3 + 2x^2 + 2x + 1 .</span></li></ul></section>
+    <p class="back-link no-print"><a href="../topics.html">← All topic guides</a></p>
+  </article>
+  <aside class="topic-sidebar" aria-labelledby="topic-sidebar-title">
+    <p id="topic-sidebar-title">All topics</p>
+    <ul><li><a class="" href="topic-binomial-theorem.html">Binomial Theorem (Binomialformlen)</a></li><li><a class="" href="topic-cantor-schroeder-bernstein.html">Cantor–Schröder–Bernstein (Cantor–Schröder–Bernstein-sætningen)</a></li><li><a class="" href="topic-congruences.html">Congruences</a></li><li><a class="" href="topic-counting.html">Counting (Tælling)</a></li><li><a class="" href="topic-functions.html">Functions</a></li><li><a class="" href="topic-graphs.html">Graphs (Grafte)</a></li><li><a class="" href="topic-inclusion-exclusion.html">Inclusion–Exclusion (Inklusion–Eksklusion)</a></li><li><a class="" href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li><a class="" href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li><a class="" href="topic-number-theory.html">Number Theory</a></li><li><a class="" href="topic-pigeonhole.html">Pigeonhole Principle (Hulprincippet)</a></li><li><a class="active" href="topic-polynomials.html">Polynomials (Polynomier)</a></li><li><a class="" href="topic-relations.html">Relations (Relationer)</a></li><li><a class="" href="topic-sets.html">Sets</a></li></ul>
+  </aside>
+</div>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

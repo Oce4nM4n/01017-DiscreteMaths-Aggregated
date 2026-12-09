@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 23 (Q23).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 23 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 23</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 23</h1>
+    <p class="question-ref no-print">Guides Q23 — <a href="exam-e23.html#e23-q23">E23 · Q23</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e23-exam-question-23">Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 23</h1>
+<p><strong>Question id:</strong> e23-q23 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E23 Exam <strong>Worked solution in one line:</strong> 36</p>
+<h2 id="the-question">The question</h2>
+<p>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc but not abc?</p>
+<h3 id="options">Options</h3>
+<ul><li>36 <strong>(correct)</strong></li><li>42</li><li>64</li><li>81</li><li>114</li><li>None of these</li></ul>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for &quot;how many ways&quot;, arrange, order, choose, select, committee, hand, circular/round table, necklace/bracelet, identical items into boxes, &quot;no fixed point&quot;, &quot;exactly k&quot;, &quot;together/adjacent&quot;, &quot;separated/not adjacent&quot;. These signal permutations, combinations, circular arrangements, stars &amp; bars, derangements, or adjacency restrictions.</p>
+<p>This is a counting question about permutations with combined adjacency restrictions. The giveaways are &quot;permutations&quot;, &quot;contain ab or bc but not abc&quot;. The right tool is inclusion-exclusion plus set difference: count permutations containing ab or bc, then remove those that also contain abc. &quot;But not&quot; is handled by complement within the previously counted set.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Identify the counting model: ordered or unordered, with or without repetition, distinct or identical objects.</li><li>Choose the rule: sum rule for alternatives (OR), product rule for sequential independent choices (AND).</li><li>Circular arrangements: rotations identified <span class="math math-inline" role="math" aria-label="\(\to (n-1)!\)">→ (n-1)!</span>; reflections also identified (bracelet) <span class="math math-inline" role="math" aria-label="\(\to (n-1)!/2\)">→ (n-1)!/2</span>.</li><li>Identical into distinct boxes: empty allowed <span class="math math-inline" role="math" aria-label="\(\binom{n+m-1}{m-1}\)">C(n+m-1,m-1)</span>; nonempty <span class="math math-inline" role="math" aria-label="\(\binom{n-1}{m-1}\)">C(n-1,m-1)</span>.</li><li>Adjacent: glue the pair (block method) and multiply by internal swaps.</li><li>Not adjacent: total minus adjacent (complement).</li><li>No fixed point: derangement <span class="math math-inline" role="math" aria-label="\(D_n\)">D<sub>n</sub></span>; exactly k fixed: <span class="math math-inline" role="math" aria-label="\(\binom{n}{k}D_{n-k}\)">C(n,k)D<sub>n-k</sub></span>.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>From question 22, 42 permutations contain ab or bc (<span class="math math-inline" role="math" aria-label="$24+24-6$">24+24-6</span>).</li><li>Among these, the ones containing abc: glue <span class="math math-inline" role="math" aria-label="$abc$">abc</span> into one block, permute <span class="math math-inline" role="math" aria-label="$\{abc,d,e\}$">{abc,d,e}</span> — 3 items — giving <span class="math math-inline" role="math" aria-label="$3! = 6$">3! = 6</span>. These are exactly the overlap already subtracted once in the inclusion-exclusion count.</li><li>Containing ab or bc but not abc: <span class="math math-inline" role="math" aria-label="$42-6 = 36$">42-6 = 36</span>. 36</li></ol>
+<h2 id="why-this-works">Why this works</h2>
+<p>The sum rule counts alternatives because the cases are disjoint. The product rule multiplies because each combination of independent choices produces a unique outcome. Dividing by k! in combinations removes the k! internal orderings that permutations count separately. Circular division by n removes the n rotations of each arrangement.</p>
+<p>The sum rule alone double-counts the overlap; inclusion-exclusion <span class="math math-inline" role="math" aria-label="$|A\cup B|=|A|+|B|-|A\cap B|$">|A∪ B|=|A|+|B|-|A∩ B|</span> gives the count for &quot;ab or bc&quot;. Then &quot;but not abc&quot; means subtracting the intersection with the &quot;abc&quot; set. Since every permutation containing abc automatically contains both ab and bc, the abc-set is contained inside the ab∪bc set, so we simply subtract <span class="math math-inline" role="math" aria-label="$3!=6$">3!=6</span> from 42.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><strong>Product rule:</strong> <span class="math math-inline" role="math" aria-label="$n_1n_2\cdots n_m$">n<sub>1</sub>n<sub>2</sub>⋯ n<sub>m</sub></span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n_i$">n<sub>i</sub></span> options for the <span class="math math-inline" role="math" aria-label="$i$">i</span>-th independent choice.</li><li>Conditions: choices independent and sequential (AND).</li><li>When to use it: counting outcomes of sequential independent choices.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Sum rule:</strong> <span class="math math-inline" role="math" aria-label="$N_1+N_2+\cdots+N_t$">N<sub>1</sub>+N<sub>2</sub>+⋯+N<sub>t</sub></span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$N_i$">N<sub>i</sub></span> outcomes in mutually exclusive case <span class="math math-inline" role="math" aria-label="$i$">i</span>.</li><li>Conditions: cases disjoint (OR).</li><li>When to use it: splitting into non-overlapping alternatives.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Permutation:</strong> <span class="math math-inline" role="math" aria-label="$P(n,k)=\dfrac{n!}{(n-k)!}$">P(n,k)=(n!)/((n-k)!)</span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> items, choose and order <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li>Conditions: order matters, no repetition.</li><li>When to use it: ordered selections.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Combination:</strong> <span class="math math-inline" role="math" aria-label="$\binom nk=\dfrac{n!}{k!(n-k)!}$">C(n,k)=(n!)/(k!(n-k)!)</span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> items, choose <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li>Conditions: order does not matter, no repetition.</li><li>When to use it: unordered selections.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Circular arrangements:</strong> <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> (rotations identified); <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> if reflections also identified (bracelet).<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> people/items around a circle.</li><li>Conditions: rotations (and possibly reflections) considered the same.</li><li>When to use it: round-table or necklace problems.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Stars &amp; bars:</strong> identical items into distinct boxes, empty allowed <span class="math math-inline" role="math" aria-label="$\binom{n+m-1}{m-1}$">C(n+m-1,m-1)</span>; nonempty <span class="math math-inline" role="math" aria-label="$\binom{n-1}{m-1}$">C(n-1,m-1)</span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> identical items, <span class="math math-inline" role="math" aria-label="$m$">m</span> distinct boxes.</li><li>Conditions: items identical, boxes distinct.</li><li>When to use it: distributing indistinguishable items.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Derangement:</strong> <span class="math math-inline" role="math" aria-label="$D_n$">D<sub>n</sub></span> counts permutations with no fixed point; exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> fixed: <span class="math math-inline" role="math" aria-label="$\binom{n}{k}D_{n-k}$">C(n,k)D<sub>n-k</sub></span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> items, none in its original position.</li><li>Conditions: no element maps to itself.</li><li>When to use it: &quot;no fixed point&quot; problems.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li>Product rule</li><li>Sum rule</li><li>Permutation <span class="math math-inline" role="math" aria-label="$P(n,k)$">P(n,k)</span></li><li>Combination <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span></li><li>Inclusion-exclusion <span class="math math-inline" role="math" aria-label="$|A\cup B|=|A|+|B|-|A\cap B|$">|A∪ B|=|A|+|B|-|A∩ B|</span></li><li>Set difference (&quot;but not&quot;): <span class="math math-inline" role="math" aria-label="$|A\setminus B|=|A|-|A\cap B|$">|A∖ B|=|A|-|A∩ B|</span></li><li>Block method for adjacency</li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Using <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> when order matters; a permutation is needed for ordered selections.</li><li>Using <span class="math math-inline" role="math" aria-label="$P(n,k)$">P(n,k)</span> when order does not matter; the extra <span class="math math-inline" role="math" aria-label="$k!$">k!</span> overcounts unordered groups.</li><li>Answering 42 (ab or bc) and forgetting to exclude abc.</li><li>Answering 6 (just abc) instead of subtracting it from 42.</li><li>Miscounting the overlap as <span class="math math-inline" role="math" aria-label="$4!$">4!</span> instead of <span class="math math-inline" role="math" aria-label="$3!$">3!</span>: &quot;abc&quot; is one block plus d and e, so 3 items.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Contain ab or bc but not either alone:</strong> i.e. contain both ab and bc, which forces abc: <span class="math math-inline" role="math" aria-label="$3!=6$">3!=6</span>.</li><li><strong>Contain ab but not bc:</strong> contain ab (<span class="math math-inline" role="math" aria-label="$24$">24</span>) minus contain both (<span class="math math-inline" role="math" aria-label="$6$">6</span>) = <span class="math math-inline" role="math" aria-label="$18$">18</span>.</li><li><strong>Circular arrangements:</strong> rotations identified would divide the linear counts by 5 where applicable.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>counting, permutations, combinations, inclusion-exclusion, block method, adjacency, ab or bc but not abc, abcde</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Notebook: <a href="../notebooks/counting.ipynb">counting.ipynb</a></li><li>Question on the site: 01017 Discrete Mathematics E23 Exam, question 23</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

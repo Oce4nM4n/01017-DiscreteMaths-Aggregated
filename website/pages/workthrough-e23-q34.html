@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 34 (Q34).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 34 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 34</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 34</h1>
+    <p class="question-ref no-print">Guides Q34 — <a href="exam-e23.html#e23-q34">E23 · Q34</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e23-exam-question-34">Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 34</h1>
+<p><strong>Question id:</strong> e23-q34 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E23 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$2^{79}$">2<sup>79</sup></span></p>
+<h2 id="the-question">The question</h2>
+<p>Let <span class="math math-inline" role="math" aria-label="$A = \{1, 2, \dots, 80\}$">A = {1, 2, dots, 80}</span>. How many subsets of <span class="math math-inline" role="math" aria-label="$A$">A</span> have an even number of elements?</p>
+<h3 id="options">Options</h3>
+<ul><li><span class="math math-inline" role="math" aria-label="$\binom{60}{20}$">C(60,20)</span></li><li><span class="math math-inline" role="math" aria-label="$2^{60}$">2<sup>60</sup></span></li><li><span class="math math-inline" role="math" aria-label="$\binom{80}{20}$">C(80,20)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{80}{40}$">C(80,40)</span></li><li><span class="math math-inline" role="math" aria-label="$2^{79}$">2<sup>79</sup></span> <strong>(correct)</strong></li><li>None of these</li></ul>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for &quot;how many ways&quot;, arrange, order, choose, select, committee, hand, circular/round table, necklace/bracelet, identical items into boxes, &quot;no fixed point&quot;, &quot;exactly k&quot;, &quot;together/adjacent&quot;, &quot;separated/not adjacent&quot;. These signal permutations, combinations, circular arrangements, stars &amp; bars, derangements, or adjacency restrictions.</p>
+<p>This is a counting question about subsets by parity of size. The giveaways are &quot;subsets&quot;, &quot;even number of elements&quot;, and powers-of-2 answers. An <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set has <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> even-sized subsets (and <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> odd-sized ones) for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>, provable by complement pairing or by the binomial theorem with <span class="math math-inline" role="math" aria-label="$(1+1)^n$">(1+1)<sup>n</sup></span> and <span class="math math-inline" role="math" aria-label="$(1-1)^n$">(1-1)<sup>n</sup></span>.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Identify the counting model: ordered or unordered, with or without repetition, distinct or identical objects.</li><li>Choose the rule: sum rule for alternatives (OR), product rule for sequential independent choices (AND).</li><li>Circular arrangements: rotations identified <span class="math math-inline" role="math" aria-label="\(\to (n-1)!\)">→ (n-1)!</span>; reflections also identified (bracelet) <span class="math math-inline" role="math" aria-label="\(\to (n-1)!/2\)">→ (n-1)!/2</span>.</li><li>Identical into distinct boxes: empty allowed <span class="math math-inline" role="math" aria-label="\(\binom{n+m-1}{m-1}\)">C(n+m-1,m-1)</span>; nonempty <span class="math math-inline" role="math" aria-label="\(\binom{n-1}{m-1}\)">C(n-1,m-1)</span>.</li><li>Adjacent: glue the pair (block method) and multiply by internal swaps.</li><li>Not adjacent: total minus adjacent (complement).</li><li>No fixed point: derangement <span class="math math-inline" role="math" aria-label="\(D_n\)">D<sub>n</sub></span>; exactly k fixed: <span class="math math-inline" role="math" aria-label="\(\binom{n}{k}D_{n-k}\)">C(n,k)D<sub>n-k</sub></span>.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>The question asks for the number of subsets of <span class="math math-inline" role="math" aria-label="$A=\{1,\dots,80\}$">A={1,dots,80}</span> with an even number of elements.</li><li>For every subset <span class="math math-inline" role="math" aria-label="$S\subseteq A$">S⊆ A</span>, its complement <span class="math math-inline" role="math" aria-label="$A\setminus S$">A∖ S</span> has size <span class="math math-inline" role="math" aria-label="$80-|S|$">80-|S|</span>, which has the same parity as <span class="math math-inline" role="math" aria-label="$|S|$">|S|</span> because 80 is even. This pairs up all <span class="math math-inline" role="math" aria-label="$2^{80}$">2<sup>80</sup></span> subsets within the same parity class.</li><li>Equivalently, <span class="math math-inline" role="math" aria-label="$(1+1)^{80}=\sum_k\binom{80}{k}$">(1+1)<sup>80</sup>=sum<sub>k</sub>C(80,k)</span> and <span class="math math-inline" role="math" aria-label="$(1-1)^{80}=\sum_k(-1)^k\binom{80}{k}$">(1-1)<sup>80</sup>=sum<sub>k</sub>(-1)<sup>k</sup>C(80,k)</span> together show exactly half have even size.</li><li>So the number of even-sized subsets is <span class="math math-inline" role="math" aria-label="$2^{80}/2=2^{79}$">2<sup>80</sup>/2=2<sup>79</sup></span>. <span class="math math-inline" role="math" aria-label="$2^{79}$">2<sup>79</sup></span></li></ol>
+<h2 id="why-this-works">Why this works</h2>
+<p>The sum rule counts alternatives because the cases are disjoint. The product rule multiplies because each combination of independent choices produces a unique outcome. Dividing by k! in combinations removes the k! internal orderings that permutations count separately. Circular division by n removes the n rotations of each arrangement.</p>
+<p>Every subset <span class="math math-inline" role="math" aria-label="$S\subseteq A$">S⊆ A</span> has a complement <span class="math math-inline" role="math" aria-label="$A\setminus S$">A∖ S</span> of size <span class="math math-inline" role="math" aria-label="$80-|S|$">80-|S|</span>, which has the same parity as <span class="math math-inline" role="math" aria-label="$|S|$">|S|</span> (since 80 is even). Complement pairs subsets of the same parity, so the <span class="math math-inline" role="math" aria-label="$2^{80}$">2<sup>80</sup></span> subsets split evenly between even and odd sizes: <span class="math math-inline" role="math" aria-label="$2^{80}/2=2^{79}$">2<sup>80</sup>/2=2<sup>79</sup></span>. Equivalently, <span class="math math-inline" role="math" aria-label="$(1+1)^{80}=\sum_k\binom{80}{k}$">(1+1)<sup>80</sup>=sum<sub>k</sub>C(80,k)</span> and <span class="math math-inline" role="math" aria-label="$(1-1)^{80}=\sum_k(-1)^k\binom{80}{k}$">(1-1)<sup>80</sup>=sum<sub>k</sub>(-1)<sup>k</sup>C(80,k)</span>; adding the two equations gives <span class="math math-inline" role="math" aria-label="$2^{80}=2\cdot(\text{even-sized count})$">2<sup>80</sup>=2·(even-sized count)</span>.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><strong>Product rule:</strong> <span class="math math-inline" role="math" aria-label="$n_1n_2\cdots n_m$">n<sub>1</sub>n<sub>2</sub>⋯ n<sub>m</sub></span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n_i$">n<sub>i</sub></span> options for the <span class="math math-inline" role="math" aria-label="$i$">i</span>-th independent choice.</li><li>Conditions: choices independent and sequential (AND).</li><li>When to use it: counting outcomes of sequential independent choices.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Sum rule:</strong> <span class="math math-inline" role="math" aria-label="$N_1+N_2+\cdots+N_t$">N<sub>1</sub>+N<sub>2</sub>+⋯+N<sub>t</sub></span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$N_i$">N<sub>i</sub></span> outcomes in mutually exclusive case <span class="math math-inline" role="math" aria-label="$i$">i</span>.</li><li>Conditions: cases disjoint (OR).</li><li>When to use it: splitting into non-overlapping alternatives.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Permutation:</strong> <span class="math math-inline" role="math" aria-label="$P(n,k)=\dfrac{n!}{(n-k)!}$">P(n,k)=(n!)/((n-k)!)</span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> items, choose and order <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li>Conditions: order matters, no repetition.</li><li>When to use it: ordered selections.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Combination:</strong> <span class="math math-inline" role="math" aria-label="$\binom nk=\dfrac{n!}{k!(n-k)!}$">C(n,k)=(n!)/(k!(n-k)!)</span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> items, choose <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li>Conditions: order does not matter, no repetition.</li><li>When to use it: unordered selections of fixed size.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Binomial theorem:</strong> <span class="math math-inline" role="math" aria-label="$(x+y)^n=\displaystyle\sum_{k=0}^n\binom nk x^{n-k}y^k$">(x+y)<sup>n</sup>=sum<sub>k=0</sub><sup>n</sup>C(n,k) x<sup>n-k</sup>y<sup>k</sup></span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> nonnegative integer; setting <span class="math math-inline" role="math" aria-label="$x=y=1$">x=y=1</span> gives <span class="math math-inline" role="math" aria-label="$2^n=\sum\binom nk$">2<sup>n</sup>=sumC(n,k)</span>; <span class="math math-inline" role="math" aria-label="$x=1,y=-1$">x=1,y=-1</span> gives <span class="math math-inline" role="math" aria-label="$0=\sum(-1)^k\binom nk$">0=∑(-1)<sup>k</sup>C(n,k)</span>.</li><li>Conditions: <span class="math math-inline" role="math" aria-label="$n\in\mathbb N$">n∈mathbb N</span>.</li><li>When to use it: proving half the subsets are even-sized via <span class="math math-inline" role="math" aria-label="$(1\pm1)^n$">(1pm1)<sup>n</sup></span>.</li><li>More detail: <a href="topic-binomial-theorem.html">topic guide</a> · <a href="cheatsheet-binomial-theorem.html">cheatsheet</a></li></ul></li><li><strong>Circular arrangements:</strong> <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> (rotations identified); <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> if reflections also identified (bracelet).<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> people/items around a circle.</li><li>Conditions: rotations (and possibly reflections) considered the same.</li><li>When to use it: round-table or necklace problems.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li><strong>Derangement:</strong> <span class="math math-inline" role="math" aria-label="$D_n$">D<sub>n</sub></span> counts permutations with no fixed point; exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> fixed: <span class="math math-inline" role="math" aria-label="$\binom nk D_{n-k}$">C(n,k) D<sub>n-k</sub></span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> items, none in its original position.</li><li>Conditions: no element maps to itself.</li><li>When to use it: &quot;no fixed point&quot; problems.</li><li>More detail: <a href="topic-counting.html">topic guide</a> · <a href="cheatsheet-counting.html">cheatsheet</a></li></ul></li><li>Product rule</li><li>Sum rule</li><li>Permutation <span class="math math-inline" role="math" aria-label="$P(n,k)$">P(n,k)</span></li><li>Combination <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span></li><li>Binomial theorem <span class="math math-inline" role="math" aria-label="$(1\pm1)^n$">(1pm1)<sup>n</sup></span> parity argument</li><li>Complement pairing</li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Using <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> for one fixed size; here we sum over all even sizes.</li><li>Choosing <span class="math math-inline" role="math" aria-label="$2^{80}$">2<sup>80</sup></span> (all subsets) instead of half of them.</li><li>Choosing <span class="math math-inline" role="math" aria-label="$2^{60}$">2<sup>60</sup></span> (subsets of <span class="math math-inline" role="math" aria-label="$\{1,\dots,60\}$">{1,dots,60}</span>) or <span class="math math-inline" role="math" aria-label="$2^{79}$">2<sup>79</sup></span> confused with other distractors.</li><li>Forgetting that <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span> is the exception: an empty set has 1 even-sized subset, not <span class="math math-inline" role="math" aria-label="$2^{-1}$">2<sup>-1</sup></span>.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Odd-sized subsets:</strong> also <span class="math math-inline" role="math" aria-label="$2^{79}$">2<sup>79</sup></span>, by the same complement argument.</li><li><strong>Set of odd size, e.g. <span class="math math-inline" role="math" aria-label="$\{1,\dots,79\}$">{1,dots,79}</span>:</strong> complement flips parity, but the binomial argument still gives <span class="math math-inline" role="math" aria-label="$2^{78}$">2<sup>78</sup></span> even-sized subsets (half of <span class="math math-inline" role="math" aria-label="$2^{79}$">2<sup>79</sup></span>).</li><li><strong>Subsets of size exactly 20:</strong> <span class="math math-inline" role="math" aria-label="$\binom{80}{20}$">C(80,20)</span> (question 32).</li><li><strong>Subsets with no element greater than 60:</strong> <span class="math math-inline" role="math" aria-label="$2^{60}$">2<sup>60</sup></span> (question 33).</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>counting, permutations, combinations, even-sized subsets, binomial theorem, 2^79, complement pairing</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Notebook: <a href="../notebooks/counting.ipynb">counting.ipynb</a></li><li>Calculator: subset_count_size</li><li>Question on the site: 01017 Discrete Mathematics E23 Exam, question 34</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 26 (Q26).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 26 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 26</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 26</h1>
+    <p class="question-ref no-print">Guides Q26 — <a href="exam-e23.html#e23-q26">E23 · Q26</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e23-exam-question-26">Guided workthrough: 01017 Discrete Mathematics E23 Exam - question 26</h1>
+<p><strong>Question id:</strong> e23-q26 <strong>Topic:</strong> graphs <strong>Exam:</strong> 01017 Discrete Mathematics E23 Exam <strong>Worked solution in one line:</strong> 32</p>
+<h2 id="the-question">The question</h2>
+<p>The number of edges in the 4-cube graph is</p>
+<h3 id="options">Options</h3>
+<ul><li>32 <strong>(correct)</strong></li><li>25</li><li>None of these</li><li>16</li><li>20</li><li>30</li></ul>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for vertices, edges, degree, path, cycle, tree, connected, complete graph K_n, bipartite, Eulerian, Hamiltonian, or graph drawings.</p>
+<p>This is a graphs question about a special graph family. The giveaways are &quot;4-cube graph&quot; and &quot;number of edges&quot;. The <span class="math math-inline" role="math" aria-label="$n$">n</span>-cube (hypercube) <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span> has vertices the <span class="math math-inline" role="math" aria-label="$n$">n</span>-bit strings, with edges between strings differing in exactly one bit. It is regular of degree <span class="math math-inline" role="math" aria-label="$n$">n</span>, bipartite, and has <span class="math math-inline" role="math" aria-label="$n\cdot2^{n-1}$">ncdot2<sup>n-1</sup></span> edges by the handshaking lemma.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Identify vertices V and edges E; n=|V|, m=|E|.</li><li>Degree: count incident edges (loops count twice).</li><li>Handshaking lemma: <span class="math math-inline" role="math" aria-label="\(\sum_v \deg(v)=2m\)">sum<sub>v</sub> °(v)=2m</span>; odd-degree vertices are even in number.</li><li>Tree: connected and acyclic <span class="math math-inline" role="math" aria-label="\(\iff\)">⟺</span> n-1 edges.</li><li>Bipartite: no odd cycles; edges only between two parts.</li><li>Eulerian: all degrees even and connected (closed edge-covering walk).</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>The <span class="math math-inline" role="math" aria-label="$n$">n</span>-cube graph has <span class="math math-inline" role="math" aria-label="$n\cdot2^{n-1}$">ncdot2<sup>n-1</sup></span> edges.</li><li>For <span class="math math-inline" role="math" aria-label="$n=4$">n=4</span>: <span class="math math-inline" role="math" aria-label="$4\cdot2^3=4\cdot8=32$">4cdot2<sup>3</sup>=4cdot8=32</span>.</li><li>So the 4-cube has 32 edges. 32</li></ol>
+<h2 id="why-this-works">Why this works</h2>
+<p>Each edge contributes 2 to the degree sum (one at each endpoint), so <span class="math math-inline" role="math" aria-label="\(\sum\deg=2m\)">∑°=2m</span>. A tree is minimally connected: remove any edge and it disconnects, add any edge and it creates a cycle—hence n-1 edges. Bipartite graphs alternate parts along any walk, so an odd cycle is impossible.</p>
+<p>The handshaking lemma <span class="math math-inline" role="math" aria-label="$\sum_v\deg(v)=2|E|$">sum<sub>v</sub>°(v)=2|E|</span> counts each edge twice (once at each endpoint). The <span class="math math-inline" role="math" aria-label="$n$">n</span>-cube has <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> vertices, each of degree <span class="math math-inline" role="math" aria-label="$n$">n</span> (flip any one of the <span class="math math-inline" role="math" aria-label="$n$">n</span> bits), so the degree sum is <span class="math math-inline" role="math" aria-label="$n\cdot2^n$">ncdot2<sup>n</sup></span>, and <span class="math math-inline" role="math" aria-label="$|E|=\frac{n\cdot2^n}{2}=n\cdot2^{n-1}$">|E|=(ncdot2<sup>n</sup>)/(2)=ncdot2<sup>n-1</sup></span>. Equivalently, choose which bit position varies (<span class="math math-inline" role="math" aria-label="$n$">n</span> choices) and the values of the other <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> bits (<span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> choices), giving <span class="math math-inline" role="math" aria-label="$n\cdot2^{n-1}$">ncdot2<sup>n-1</sup></span> edges. For <span class="math math-inline" role="math" aria-label="$n=4$">n=4</span>: <span class="math math-inline" role="math" aria-label="$4\cdot2^3=32$">4cdot2<sup>3</sup>=32</span>.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<ul><li><strong>Handshaking lemma:</strong> <span class="math math-inline" role="math" aria-label="$\displaystyle\sum_{v\in V}\deg(v)=2|E|$">sum<sub>v∈ V</sub>°(v)=2|E|</span>.<ul><li>What each variable means: sum of degrees over all vertices equals twice the edge count (each edge counted at both ends).</li><li>Conditions: any finite graph.</li><li>When to use it: finding edge counts from degrees, or checking whether a degree sequence is possible (sum must be even).</li><li>More detail: <a href="topic-graphs.html">topic guide</a> · <a href="cheatsheet-graphs.html">cheatsheet</a></li></ul></li><li><strong>Number of odd-degree vertices is even.</strong><ul><li>What each variable follows from the handshaking lemma.</li><li>Conditions: any finite graph.</li><li>When to use it: ruling out impossible degree sequences.</li><li>More detail: <a href="topic-graphs.html">topic guide</a> · <a href="cheatsheet-graphs.html">cheatsheet</a></li></ul></li><li><strong>Maximum edges:</strong> <span class="math math-inline" role="math" aria-label="$|E|\le\binom n2=\dfrac{n(n-1)}2$">|E|≤binom n2=(n(n-1))/(2)</span> for a simple graph on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices.<ul><li>What each variable means: complete graph <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> attains the bound.</li><li>Conditions: simple graph (no loops, no parallel edges).</li><li>When to use it: bounding or checking plausibility of edge counts.</li><li>More detail: <a href="topic-graphs.html">topic guide</a> · <a href="cheatsheet-graphs.html">cheatsheet</a></li></ul></li><li><strong>Complete graph:</strong> <span class="math math-inline" role="math" aria-label="$|E(K_n)|=\binom n2$">|E(K<sub>n</sub>)|=binom n2</span>, <span class="math math-inline" role="math" aria-label="$\deg(v)=n-1$">°(v)=n-1</span>.<ul><li>What each variable means: every pair of vertices adjacent.</li><li>Conditions: simple graph.</li><li>When to use it: the densest simple graph.</li><li>More detail: <a href="topic-graphs.html">topic guide</a> · <a href="cheatsheet-graphs.html">cheatsheet</a></li></ul></li><li><strong>Tree:</strong> <span class="math math-inline" role="math" aria-label="$|E|=n-1$">|E|=n-1</span> for a tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices (connected and acyclic).<ul><li>What each variable means: minimally connected graph.</li><li>Conditions: connected, acyclic, <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices.</li><li>When to use it: recognizing trees and their edge count.</li><li>More detail: <a href="topic-graphs.html">topic guide</a> · <a href="cheatsheet-graphs.html">cheatsheet</a></li></ul></li><li><strong>Euler circuit / path:</strong> circuit iff connected and all degrees even; path iff connected and exactly 0 or 2 odd-degree vertices.<ul><li>What each variable means: a walk using every edge once.</li><li>Conditions: connectedness plus degree parity.</li><li>When to use it: Eulerian-trail questions.</li><li>More detail: <a href="topic-graphs.html">topic guide</a> · <a href="cheatsheet-graphs.html">cheatsheet</a></li></ul></li><li><strong><span class="math math-inline" role="math" aria-label="$n$">n</span>-cube edges:</strong> <span class="math math-inline" role="math" aria-label="$|E(Q_n)|=n\cdot2^{n-1}$">|E(Q<sub>n</sub>)|=ncdot2<sup>n-1</sup></span>.<ul><li>What each variable means: <span class="math math-inline" role="math" aria-label="$n$">n</span> dimensions, <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> vertices each degree <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li><li>Conditions: hypercube graph <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span>.</li><li>When to use it: edge count of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-cube, as here.</li><li>More detail: <a href="topic-graphs.html">topic guide</a> · <a href="cheatsheet-graphs.html">cheatsheet</a></li></ul></li><li>Handshaking lemma <span class="math math-inline" role="math" aria-label="$\sum\deg(v)=2|E|$">∑°(v)=2|E|</span></li><li><span class="math math-inline" role="math" aria-label="$n$">n</span>-cube edge count <span class="math math-inline" role="math" aria-label="$n\cdot2^{n-1}$">ncdot2<sup>n-1</sup></span></li><li>Maximum edges <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span></li></ul>
+<h2 id="common-traps">Common traps</h2>
+<ul><li>Using the handshaking lemma as a sufficient condition: an even degree sum is necessary, not sufficient, for a graph to exist.</li><li>Forgetting loops count twice toward a vertex&#x27;s degree (the cube has no loops, but this matters in general).</li><li>Applying Dirac&#x27;s theorem to prove nonexistence; it only proves existence of a Hamilton circuit.</li><li>Confusing <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> vertices with <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> edges: the cube has 16 vertices but 32 edges.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>5-cube:</strong> <span class="math math-inline" role="math" aria-label="$|E(Q_5)|=5\cdot2^4=80$">|E(Q<sub>5</sub>)|=5cdot2<sup>4</sup>=80</span> edges.</li><li><strong>3-cube (ordinary cube):</strong> <span class="math math-inline" role="math" aria-label="$|E(Q_3)|=3\cdot2^2=12$">|E(Q<sub>3</sub>)|=3cdot2<sup>2</sup>=12</span> edges.</li><li><strong><span class="math math-inline" role="math" aria-label="$K_4$">K<sub>4</sub></span> (complete graph on 4 vertices):</strong> <span class="math math-inline" role="math" aria-label="$\binom42=6$">C(4,2)=6</span> edges — much sparser than the 4-cube despite also having 16... actually <span class="math math-inline" role="math" aria-label="$K_4$">K<sub>4</sub></span> has 4 vertices; compare <span class="math math-inline" role="math" aria-label="$K_{16}$">K<sub>16</sub></span> which has <span class="math math-inline" role="math" aria-label="$\binom{16}{2}=120$">C(16,2)=120</span> edges, far more than the 4-cube&#x27;s 32.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>graph, vertex, edge, degree, hypercube, n-cube, handshaking lemma, bipartite, Eulerian, 4-cube, 32 edges</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-graphs.html">Graphs</a></li><li>Cheatsheet: <a href="cheatsheet-graphs.html">Graphs</a></li><li>Notebook: <a href="../notebooks/graph_theory.ipynb">graph_theory.ipynb</a></li><li>Calculator: hypercube_info</li><li>Question on the site: 01017 Discrete Mathematics E23 Exam, question 26</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

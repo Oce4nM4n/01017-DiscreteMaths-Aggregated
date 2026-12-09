@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 8 (Q8).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 8 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 8</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 8</h1>
+    <p class="question-ref no-print">Guides Q8 — <a href="exam-sample2011.html#sample2011-q8">SAMPLE2011 · Q8</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-sample-exam-1-question-8">Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 8</h1>
+<p><strong>Question id:</strong> sample2011-q8 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics Sample Exam 1 <strong>Worked solution in one line:</strong> Gyldig (den logiske ækvivalens holder).</p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>logic, predicate logic, tableau, equivalence, quantifiers, forall forall, commutation, valid, gyldig, universal instantiation, quantifier negation, tableau closes</p>
+<h2 id="the-question">The question</h2>
+<p><strong>Danish (original):</strong></p>
+<p>Brug tableau-metoden til at vise at <span class="math math-inline" role="math" aria-label="$\forall x$">∀ x</span> <span class="math math-inline" role="math" aria-label="$\forall y$">∀ y</span> P(x, y) <span class="math math-inline" role="math" aria-label="$\equiv$">≡</span> <span class="math math-inline" role="math" aria-label="$\forall y$">∀ y</span> <span class="math math-inline" role="math" aria-label="$\forall x$">∀ x</span> P(x, y).</p>
+<div class="math math-display" role="math" aria-label="Mathematical array table"></div>
+<p><strong>English restatement:</strong></p>
+<p>Use the tableau method to show that ∀x ∀y P(x, y) ≡ ∀y ∀x P(x, y) — i.e. prove that two adjacent universal quantifiers commute.</p>
+<p><strong>Answer:</strong> Gyldig — the logical equivalence holds; universal quantifiers in a block commute.</p>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a predicate-logic tableau/proof question. The giveaways are:</p>
+<ul><li>&quot;tableau-metoden&quot; (the tableau method),</li><li>an equivalence ≡ between two quantified formulas,</li><li>the same quantifier type (∀∀) in a different order.</li></ul>
+<p>The method: to prove A ≡ B with a tableau, show that ¬(A ↔ B) is unsatisfiable — equivalently, assume one side and the negation of the other and derive a contradiction on every branch. If every branch closes, the assumption was unsatisfiable and the equivalence holds.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>An equivalence A ≡ B means A ↔ B is valid, i.e. there is no interpretation making A and B differ. In a tableau we start from the assumption that they differ — A true and B false — and decompose formulas using the tableau rules until each branch contains a contradiction. A closed branch means that assumption is impossible in any interpretation.</p>
+<p>Intuitively, ∀x ∀y P(x, y) and ∀y ∀x P(x, y) both say &quot;P holds for every pair (x, y)&quot;. The order in which we range over all pairs does not matter, so the two statements are true in exactly the same interpretations. The tableau makes this formal: from ¬∀y ∀x P(x, y) we get ∃y ∃x ¬P(x, y), pick witnesses a and b with ¬P(a, b), and from ∀x ∀y P(x, y) instantiate x := a, y := b to get P(a, b) — contradiction.</p>
+<p>Topic-specific points: quantifier order matters in general — ∀x ∃y is not the same as ∃y ∀x — but same-type blocks commute (∀∀ and ∃∃ commute). This question is the ∀∀ case. Vacuous truth also matters: if the domain is empty, both universal statements are vacuously true, so the equivalence still holds there.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Set up the equivalence proof.</strong> Showing ∀x ∀y P(x, y) ≡ ∀y ∀x P(x, y) means showing both entailments. By symmetry (swap x and y), one direction suffices; the other is identical. We prove: if ∀x ∀y P(x, y) is true then ∀y ∀x P(x, y) is true.</li><li><strong>Tableau assumption.</strong> Assume the premise and the negated conclusion:</li></ol>
+<ul><li>∀x ∀y P(x, y)       (assumed true)</li><li>¬∀y ∀x P(x, y)       (conclusion assumed false)</li></ul>
+<p>Equivalently we close the tableau for the set {∀x ∀y P(x, y), ¬∀y ∀x P(x, y)}.</p>
+<ol><li><strong>Decompose the negated universal:</strong></li></ol>
+<p>¬∀y ∀x P(x, y) ⇒ ∃y ¬∀x P(x, y)           (quantifier negation: ¬∀y Q(y) ≡ ∃y ¬Q(y)) ⇒ ∃y ∃x ¬P(x, y)           (quantifier negation again) ⇒ introduce witness b: ¬∀x P(x, b) ⇒ ∃x ¬P(x, b) ⇒ introduce witness a: ¬P(a, b)</p>
+<ol><li><strong>Instantiate the positive universal.</strong> From ∀x ∀y P(x, y), instantiate with the same witnesses that appeared on the negative side: x := a, y := b:</li></ol>
+<p>⇒ P(a, b)        (universal instantiation: ∀x ∀y P(x, y) ⇒ P(a, b))</p>
+<p>Using the same terms a, b is essential — that is where the two sides meet.</p>
+<ol><li><strong>Branch closes.</strong> The branch now contains both P(a, b) and ¬P(a, b), a contradiction, so it closes.</li><li><strong>Result.</strong> The only branch closes, so the assumption {∀x ∀y P(x, y), ¬∀y ∀x P(x, y)} is unsatisfiable; hence ∀x ∀y P(x, y) entails ∀y ∀x P(x, y). By symmetry the reverse entailment holds too, and the equivalence is valid.</li><li><strong>Empty-domain note.</strong> If the domain is empty, both ∀x ∀y P(x, y) and ∀y ∀x P(x, y) are vacuously true, so the equivalence holds in that interpretation as well.</li></ol>
+<p><strong>Answer:</strong> Gyldig (den logiske ækvivalens holder).</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<p>Every formula used, with meaning, conditions, and when to use it.</p>
+<ul><li><strong>Equivalence via tableau:</strong> A ≡ B is valid iff ¬(A ↔ B) is unsatisfiable iff a tableau for {A, ¬B} (and symmetrically {B, ¬A}) closes on every branch.<ul><li>When to use: proving quantified equivalences with the tableau method.</li><li>Link: <a href="topic-logic-and-proofs.html">Logic and Proofs topic guide</a>, <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs cheatsheet</a></li></ul></li><li><strong>Quantifier negation:</strong> ¬∀x P(x) ≡ ∃x ¬P(x);   ¬∃x P(x) ≡ ∀x ¬P(x)<ul><li>When to use: decomposing ¬∀y ∀x P(x, y) into ∃y ∃x ¬P(x, y).</li><li>Link: same as above</li></ul></li><li><strong>Universal instantiation:</strong> ∀x P(x) ⇒ P(a) for any term a.<ul><li>When to use: getting P(a, b) from ∀x ∀y P(x, y).</li><li>Link: same as above</li></ul></li><li><strong>Same-type quantifiers commute:</strong> ∀x ∀y P(x, y) ≡ ∀y ∀x P(x, y), and ∃x ∃y P(x, y) ≡ ∃y ∃x P(x, y). Mixed order does not commute: ∀x ∃y P(x, y) ≢ ∃y ∀x P(x, y).<ul><li>When to use: the core result of this question; contrast with question 6.</li><li>Link: same as above</li></ul></li><li><strong>Vacuous truth:</strong> a universal statement over an empty domain is true.<ul><li>When to use: checking the empty-domain edge case for the equivalence.</li><li>Link: same as above</li></ul></li></ul>
+<h3 id="formulae-used">Formulae used</h3>
+<p>¬(A ↔ B) unsatisfiable ⟺ A ≡ B; quantifier negation ¬∀x P ≡ ∃x ¬P; universal instantiation; ∀x ∀y P(x, y) ≡ ∀y ∀x P(x, y).</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Skipping the proof because it &quot;seems obvious&quot;:</strong> in a tableau exam you must show the decomposition steps and the closing branch with the same witnesses on both sides.</li><li><strong>Confusing with ∀∃ vs ∃∀:</strong> those do not commute (counterexample: P(x, y) = &quot;y &gt; x&quot; over ℝ — every x has a larger y, but no single y is larger than every x). Only same-type blocks (∀∀, ∃∃) commute.</li><li><strong>Using different witnesses:</strong> instantiating the positive side with terms different from a, b leaves no contradiction — you must meet at P(a, b) ∧ ¬P(a, b).</li><li><strong>Proving only one direction:</strong> equivalence needs both entailments (or one biconditional tableau); by symmetry the second direction is identical here.</li><li><strong>Empty domain:</strong> both sides are vacuously true over an empty domain, so no counterexample arises there either.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Existentials instead:</strong> ∃x ∃y P(x, y) ≡ ∃y ∃x P(x, y) — the same proof shape, also valid (existentials commute).</li><li><strong>Mixed quantifiers:</strong> ∀x ∃y P(x, y) ≡ ∃y ∀x P(x, y) is <strong>not valid</strong>: over ℝ, P(x, y) = &quot;y &gt; x&quot; makes the left side true (for every x there is a larger y) and the right side false (no single y is larger than every x).</li><li><strong>Specific relation P(x, y) = &quot;x = y&quot;:</strong> both sides are true trivially; P(x, y) = &quot;x &lt; y&quot;: both sides false (over ℕ, ∀x∀y x &lt; y fails since x = y is a counterexample) — false ≡ false, so equivalence still holds.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Previous: <a href="workthrough-sample2011-q7.html">Sample Exam 1, question 7</a> — translating &quot;π is not rational&quot; into predicate logic</li><li>Question on the site: 01017 Discrete Mathematics Sample Exam 1, question 8</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

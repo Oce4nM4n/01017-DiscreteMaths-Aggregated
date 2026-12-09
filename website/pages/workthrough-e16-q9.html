@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 9 (Q9).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 9 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 9</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 9</h1>
+    <p class="question-ref no-print">Guides Q9 — <a href="exam-e16.html#e16-q9">E16 · Q9</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e16-exam-question-9">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 9</h1>
+<p><strong>Question id:</strong> e16-q9 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics E16 Exam <strong>Worked solution in one line:</strong> True</p>
+<h2 id="the-question">The question</h2>
+<ol><li><span class="math math-inline" role="math" aria-label="$\exists y \forall x P(x, y) \to \forall x \exists y P(x, y)$">∃ y ∀ x P(x, y) → ∀ x ∃ y P(x, y)</span>.  (Hint: se besvarelse til Opgave 2.)</li></ol>
+<h2 id="strategy">Strategy</h2>
+<p>This is the valid direction of the quantifier swap. If <span class="math math-inline" role="math" aria-label="$\exists y \forall x\, P(x,y)$">∃ y ∀ x  P(x,y)</span> holds, there is one fixed <span class="math math-inline" role="math" aria-label="$y_0$">y<sub>0</sub></span> working for every <span class="math math-inline" role="math" aria-label="$x$">x</span>; reuse that same <span class="math math-inline" role="math" aria-label="$y_0$">y<sub>0</sub></span> for each <span class="math math-inline" role="math" aria-label="$x$">x</span> to satisfy <span class="math math-inline" role="math" aria-label="$\forall x \exists y\, P(x,y)$">∀ x ∃ y  P(x,y)</span>. Prove the implication holds in every interpretation — no counterexample exists for this direction.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for propositional and predicate-logic symbols: connectives (<span class="math math-inline" role="math" aria-label="\(\land, \lor, \to, \leftrightarrow, \neg\)">∧, ∨, →, ↔, ¬</span>) and quantifiers (<span class="math math-inline" role="math" aria-label="\(\forall, \exists\)">∀, ∃</span>). Phrases such as &quot;logical consequence&quot;, &quot;valid&quot;, &quot;tautology&quot;, &quot;counterexample&quot;, &quot;tableau&quot;, &quot;equivalent&quot;, or &quot;interpretation&quot; signal this question type. You may be asked to judge a formula as true/false, complete a tableau, or decide whether one formula entails another.</p>
+<p>This is a <strong>predicate-logic validity</strong> question — specifically the valid direction of the quantifier swap. You are given the implication <span class="math math-inline" role="math" aria-label="$\exists y \forall x\, P(x,y) \to \forall x \exists y\, P(x,y)$">∃ y ∀ x  P(x,y) → ∀ x ∃ y  P(x,y)</span> and asked whether it is valid (true in every interpretation).</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li><strong><span class="math math-inline" role="math" aria-label="$\exists y \forall x$">∃ y ∀ x</span> in the premise and <span class="math math-inline" role="math" aria-label="$\forall x \exists y$">∀ x ∃ y</span> in the conclusion</strong>: one fixed witness for all <span class="math math-inline" role="math" aria-label="$x$">x</span> implies a (possibly per-<span class="math math-inline" role="math" aria-label="$x$">x</span>) witness for each <span class="math math-inline" role="math" aria-label="$x$">x</span>.</li><li><strong>&quot;Hint: se besvarelse til Opgave 2&quot;</strong>: the intended solution mirrors the validity result for the corresponding direction in question 2/4.</li><li>This is the converse of the invalid formula in e16-q3, and unlike that one it is valid.</li></ul>
+<p>Formula family: predicate logic, quantifiers (<span class="math math-inline" role="math" aria-label="$\forall, \exists$">∀, ∃</span>), implication. The property tested is validity.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Translate the statement into symbolic logic using propositional variables and quantifiers.</li><li>Identify the main connective and the order of quantifiers.</li><li>Rewrite implications/equivalences using <span class="math math-inline" role="math" aria-label="\(p \to q \equiv \neg p \lor q\)">p → q ≡ ¬ p ∨ q</span> and <span class="math math-inline" role="math" aria-label="\(p \leftrightarrow q \equiv (p\to q)\land(q\to p)\)">p ↔ q ≡ (p→ q)∧(q→ p)</span>.</li><li>Apply De Morgan&#x27;s laws and the quantifier-negation rules to simplify.</li><li>For validity, check all valuations/models; to disprove, exhibit a single counterexample.</li><li>Conclude True/False (or valid/invalid) and justify with the governing rule.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Identify the formula.</strong> <span class="math math-display" role="math" aria-label="$$\exists y \forall x\, P(x, y) \;\to\; \forall x \exists y\, P(x, y).$$">∃ y ∀ x  P(x, y)  →  ∀ x ∃ y  P(x, y).</span></li><li><strong>Assume the premise holds in an arbitrary interpretation.</strong> Then there is a single element <span class="math math-inline" role="math" aria-label="$y_0$">y<sub>0</sub></span> of the domain such that <span class="math math-inline" role="math" aria-label="$P(x, y_0)$">P(x, y<sub>0</sub>)</span> is true for every <span class="math math-inline" role="math" aria-label="$x$">x</span>.</li><li><strong>Derive the conclusion.</strong> Take any <span class="math math-inline" role="math" aria-label="$x$">x</span> in the domain. The same <span class="math math-inline" role="math" aria-label="$y_0$">y<sub>0</sub></span> works for it, since <span class="math math-inline" role="math" aria-label="$P(x, y_0)$">P(x, y<sub>0</sub>)</span> holds for all <span class="math math-inline" role="math" aria-label="$x$">x</span>. Hence for every <span class="math math-inline" role="math" aria-label="$x$">x</span> there exists a <span class="math math-inline" role="math" aria-label="$y$">y</span> (namely <span class="math math-inline" role="math" aria-label="$y_0$">y<sub>0</sub></span>) such that <span class="math math-inline" role="math" aria-label="$P(x, y)$">P(x, y)</span>, i.e. <span class="math math-inline" role="math" aria-label="$\forall x \exists y\, P(x,y)$">∀ x ∃ y  P(x,y)</span>.</li><li><strong>Conclude.</strong> The premise being true forces the conclusion to be true in the same interpretation, so the implication is valid.</li></ol>
+<p>Final answer: True</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>Propositional logic is truth-functional: the truth of a compound formula depends only on the truth values of its parts. Quantifier order matters because <span class="math math-inline" role="math" aria-label="\(\forall x\exists y\)">∀ x∃ y</span> lets y depend on x, while <span class="math math-inline" role="math" aria-label="\(\exists y\forall x\)">∃ y∀ x</span> requires one y to work for every x. A tableau closes when a branch contains a contradiction, proving the original set unsatisfiable.</p>
+<p>If there is a single <span class="math math-inline" role="math" aria-label="$y_0$">y<sub>0</sub></span> such that <span class="math math-inline" role="math" aria-label="$P(x,y_0)$">P(x,y<sub>0</sub>)</span> holds for every <span class="math math-inline" role="math" aria-label="$x$">x</span>, then for any particular <span class="math math-inline" role="math" aria-label="$x$">x</span> we can simply choose <span class="math math-inline" role="math" aria-label="$y = y_0$">y = y<sub>0</sub></span> and get <span class="math math-inline" role="math" aria-label="$P(x,y)$">P(x,y)</span>. So the existence of one uniform witness guarantees the existence of a witness for each <span class="math math-inline" role="math" aria-label="$x$">x</span> individually. The implication therefore holds in every interpretation: whenever the premise is true the conclusion is true. This is the direction that <em>is</em> valid; the reverse direction (e16-q3) is not, because a per-<span class="math math-inline" role="math" aria-label="$x$">x</span> witness cannot in turn be merged into one uniform witness.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\exists y \forall x\, P \;\to\; \forall x \exists y\, P$">∃ y ∀ x  P  →  ∀ x ∃ y  P</span></td>
+<td>Valid quantifier direction</td>
+<td>predicate <span class="math math-inline" role="math" aria-label="$P$">P</span>, domain <span class="math math-inline" role="math" aria-label="$D$">D</span></td>
+<td>Always; one witness for all <span class="math math-inline" role="math" aria-label="$x$">x</span> implies a witness per <span class="math math-inline" role="math" aria-label="$x$">x</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x \exists y\, P \;\not\to\; \exists y \forall x\, P$">∀ x ∃ y  P  not→  ∃ y ∀ x  P</span></td>
+<td>Invalid quantifier direction (converse)</td>
+<td>predicate <span class="math math-inline" role="math" aria-label="$P$">P</span>, domain <span class="math math-inline" role="math" aria-label="$D$">D</span></td>
+<td>Not valid; refuted by domain <span class="math math-inline" role="math" aria-label="$\mathbb{N}$">ℕ</span>, <span class="math math-inline" role="math" aria-label="$P(x,y) \equiv x&lt;y$">P(x,y) ≡ x&lt;y</span> (e16-q3).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q$">p → q ≡ ¬ p ∨ q</span></td>
+<td>Implication rewrite</td>
+<td>propositions <span class="math math-inline" role="math" aria-label="$p, q$">p, q</span></td>
+<td>Always; false only when <span class="math math-inline" role="math" aria-label="$p$">p</span> is true and <span class="math math-inline" role="math" aria-label="$q$">q</span> is false.</td>
+</tr>
+</tbody></table></div>
+<p>Only the valid quantifier direction and implication semantics are actively used here.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Assuming both directions are valid.</strong> Only <span class="math math-inline" role="math" aria-label="$\exists y \forall x \to \forall x \exists y$">∃ y ∀ x → ∀ x ∃ y</span> is valid; the reverse is not (e16-q3).</li><li><strong>Thinking the per-<span class="math math-inline" role="math" aria-label="$x$">x</span> witness must be different.</strong> The conclusion <span class="math math-inline" role="math" aria-label="$\forall x \exists y$">∀ x ∃ y</span> allows reusing the same <span class="math math-inline" role="math" aria-label="$y$">y</span> for every <span class="math math-inline" role="math" aria-label="$x$">x</span>; it does not require a distinct witness per <span class="math math-inline" role="math" aria-label="$x$">x</span>.</li><li><strong>Confusing validity with truth in one model.</strong> Validity requires the implication to hold in every interpretation, which the argument above establishes.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If the direction were reversed</strong> (<span class="math math-inline" role="math" aria-label="$\forall x \exists y \to \exists y \forall x$">∀ x ∃ y → ∃ y ∀ x</span>): it becomes invalid — counterexample domain <span class="math math-inline" role="math" aria-label="$\mathbb{N}$">ℕ</span>, <span class="math math-inline" role="math" aria-label="$P(x,y) \equiv x&lt;y$">P(x,y) ≡ x&lt;y</span> (e16-q3).</li><li><strong>If no single <span class="math math-inline" role="math" aria-label="$y$">y</span> works for all <span class="math math-inline" role="math" aria-label="$x$">x</span>:</strong> then the premise is false, so the implication is vacuously true — still consistent with validity.</li><li><strong>Over an empty domain:</strong> standard first-order logic assumes a non-empty domain; edge cases are excluded.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>predicate logic, quantifier order, valid implication, converse, natural numbers, model, true</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Question on the site: 01017 Discrete Mathematics E16 Exam, question 9</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

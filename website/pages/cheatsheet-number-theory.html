@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Number Theory cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Number Theory cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Number Theory cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Number Theory cheatsheet</h1>
+  </header>
+  <h1 id="number-theory-cheatsheet">Number Theory cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Divides / divisor</td>
+<td>deler</td>
+<td><span class="math math-inline" role="math" aria-label="$a \mid b \iff \exists q\in\mathbb Z: b=aq$">a ∣ b ⟺ ∃ q∈mathbb Z: b=aq</span>.</td>
+</tr>
+<tr>
+<td>Prime</td>
+<td>et primtal</td>
+<td>Integer <span class="math math-inline" role="math" aria-label="$&gt;1$">&gt;1</span> whose only positive divisors are <span class="math math-inline" role="math" aria-label="$1$">1</span> and itself.</td>
+</tr>
+<tr>
+<td>Composite</td>
+<td>et sammensat tal</td>
+<td>Integer <span class="math math-inline" role="math" aria-label="$&gt;1$">&gt;1</span> that is not prime.</td>
+</tr>
+<tr>
+<td>Prime factorization</td>
+<td>primfaktorisering</td>
+<td>Unique (up to order) product of prime powers <span class="math math-inline" role="math" aria-label="$n = p_1^{e_1}\cdots p_k^{e_k}$">n = p<sub>1</sub><sup>e<sub>1</sub></sup>⋯ p<sub>k</sub><sup>e<sub>k</sub></sup></span> for <span class="math math-inline" role="math" aria-label="$n&gt;1$">n&gt;1</span>.</td>
+</tr>
+<tr>
+<td>Greatest common divisor</td>
+<td>største fælles divisor</td>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span>: largest <span class="math math-inline" role="math" aria-label="$d&gt;0$">d&gt;0</span> with <span class="math math-inline" role="math" aria-label="$d\mid a$">d∣ a</span> and <span class="math math-inline" role="math" aria-label="$d\mid b$">d∣ b</span>. <span class="math math-inline" role="math" aria-label="$\gcd(0,0)$">gcd(0,0)</span> undefined.</td>
+</tr>
+<tr>
+<td>Least common multiple</td>
+<td>mindste fælles multiple</td>
+<td><span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(a,b)$">lcm(a,b)</span>: smallest positive multiple of both <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span>.</td>
+</tr>
+<tr>
+<td>Bézout coefficients</td>
+<td>Bézout-koefficienter</td>
+<td>Integers <span class="math math-inline" role="math" aria-label="$s,t$">s,t</span> with <span class="math math-inline" role="math" aria-label="$\gcd(a,b)=sa+tb$">gcd(a,b)=sa+tb</span>.</td>
+</tr>
+<tr>
+<td>Extended Euclidean algorithm</td>
+<td>den udvidede Euclid-algoritme</td>
+<td>Computes <span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span> and Bézout coefficients <span class="math math-inline" role="math" aria-label="$s,t$">s,t</span> simultaneously.</td>
+</tr>
+<tr>
+<td>Division algorithm</td>
+<td>divisionsalgoritmen</td>
+<td><span class="math math-inline" role="math" aria-label="$a = bq + r$">a = bq + r</span> with <span class="math math-inline" role="math" aria-label="$0 \le r &lt; \lvert b\rvert$">0 ≤ r &lt; | b|</span> for <span class="math math-inline" role="math" aria-label="$b\ne 0$">b≠ 0</span>. Unique <span class="math math-inline" role="math" aria-label="$q,r$">q,r</span>.</td>
+</tr>
+<tr>
+<td>Euclid&#x27;s lemma</td>
+<td>Euclids lemma</td>
+<td>If prime <span class="math math-inline" role="math" aria-label="$p \mid ab$">p ∣ ab</span>, then <span class="math math-inline" role="math" aria-label="$p\mid a$">p∣ a</span> or <span class="math math-inline" role="math" aria-label="$p\mid b$">p∣ b</span>.</td>
+</tr>
+<tr>
+<td>Well-ordering principle</td>
+<td>velordningsprincippet</td>
+<td>Every nonempty subset of <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span> has a least element. Equivalent to induction.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement (with hypotheses)</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Fundamental Theorem of Arithmetic</td>
+<td>Every <span class="math math-inline" role="math" aria-label="$n&gt;1$">n&gt;1</span> has unique prime factorization <span class="math math-inline" role="math" aria-label="$n=\prod p_i^{e_i}$">n=∏ p<sub>i</sub><sup>e<sub>i</sub></sup></span></td>
+<td>Factor integers; compare exponents.</td>
+</tr>
+<tr>
+<td>Euclid&#x27;s lemma</td>
+<td>Prime <span class="math math-inline" role="math" aria-label="$p \mid ab \Rightarrow p\mid a \lor p\mid b$">p ∣ ab ⇒ p∣ a ∨ p∣ b</span></td>
+<td>Split prime divisibility across product.</td>
+</tr>
+<tr>
+<td>Bézout&#x27;s identity</td>
+<td><span class="math math-inline" role="math" aria-label="$\exists s,t\in\mathbb Z:\ \gcd(a,b)=sa+tb$">∃ s,t∈mathbb Z: gcd(a,b)=sa+tb</span></td>
+<td>Prove <span class="math math-inline" role="math" aria-label="$\gcd$">gcd</span> as linear combination; find modular inverses.</td>
+</tr>
+<tr>
+<td>Extended Euclid invariant</td>
+<td><span class="math math-inline" role="math" aria-label="$r_i = s_i a + t_i b$">r<sub>i</sub> = s<sub>i</sub> a + t<sub>i</sub> b</span> at every row of EEA table</td>
+<td>Track coefficients while computing <span class="math math-inline" role="math" aria-label="$\gcd$">gcd</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\gcd \cdot \operatorname{lcm}$">gcd · lcm</span></td>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(a,b) \cdot \operatorname{lcm}(a,b) = \lvert ab\rvert$">gcd(a,b) · lcm(a,b) = | ab|</span></td>
+<td>Compute one from the other.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\gcd$">gcd</span> reduction</td>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(a,b) = \gcd(b, a \bmod b)$">gcd(a,b) = gcd(b, a  mod  b)</span></td>
+<td>Core step of Euclidean algorithm.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\gcd$">gcd</span> power rule</td>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(a^k,b^k) = \gcd(a,b)^k$">gcd(a<sup>k</sup>,b<sup>k</sup>) = gcd(a,b)<sup>k</sup></span></td>
+<td>Simplify powers in gcd problems.</td>
+</tr>
+<tr>
+<td>Coprime sum/product</td>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(a,b)=1 \Rightarrow \gcd(a+b,ab)=1$">gcd(a,b)=1 ⇒ gcd(a+b,ab)=1</span></td>
+<td>Quick coprimality deduction.</td>
+</tr>
+<tr>
+<td>Divisibility of <span class="math math-inline" role="math" aria-label="$a^n \pm b^n$">a<sup>n</sup> ± b<sup>n</sup></span></td>
+<td><span class="math math-inline" role="math" aria-label="$a-b \mid a^n-b^n$">a-b ∣ a<sup>n</sup>-b<sup>n</sup></span>; <span class="math math-inline" role="math" aria-label="$a+b \mid a^n+b^n$">a+b ∣ a<sup>n</sup>+b<sup>n</sup></span> for odd <span class="math math-inline" role="math" aria-label="$n$">n</span></td>
+<td>Factor and prove divisibility.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a = bq + r,\ 0 \le r &lt; \lvert b\rvert$">a = bq + r, 0 ≤ r &lt; | b|</span></td>
+<td>Division with remainder.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a \mid b \iff \exists q\in\mathbb Z:\ b=aq$">a ∣ b ⟺ ∃ q∈mathbb Z: b=aq</span></td>
+<td>Divisibility definition.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$n = \prod p_i^{e_i}$">n = ∏ p<sub>i</sub><sup>e<sub>i</sub></sup></span></td>
+<td>Unique prime factorization (<span class="math math-inline" role="math" aria-label="$n&gt;1$">n&gt;1</span>).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \mid ab \Rightarrow p\mid a \lor p\mid b$">p ∣ ab ⇒ p∣ a ∨ p∣ b</span> (prime <span class="math math-inline" role="math" aria-label="$p$">p</span>)</td>
+<td>Euclid&#x27;s lemma.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$r_0=a,\ r_1=b,\ r_i = r_{i-2} \bmod r_{i-1}$">r<sub>0</sub>=a, r<sub>1</sub>=b, r<sub>i</sub> = r<sub>i-2</sub>  mod  r<sub>i-1</sub></span></td>
+<td>Euclid&#x27;s algorithm for <span class="math math-inline" role="math" aria-label="$\gcd$">gcd</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$r_{i-2} = q_i r_{i-1} + r_i$">r<sub>i-2</sub> = q<sub>i</sub> r<sub>i-1</sub> + r<sub>i</sub></span></td>
+<td>Record division line in EEA table.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$r_i = s_i a + t_i b$">r<sub>i</sub> = s<sub>i</sub> a + t<sub>i</sub> b</span></td>
+<td>Bézout invariant in EEA table.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(a,b) = sa + tb$">gcd(a,b) = sa + tb</span></td>
+<td>Write gcd as linear combination.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(a,b) = \lvert ab\rvert / \gcd(a,b)$">lcm(a,b) = | ab| / gcd(a,b)</span></td>
+<td>Compute lcm from gcd.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$d = \gcd(a,b) \Rightarrow d^2 \mid ab$">d = gcd(a,b) ⇒ d<sup>2</sup> ∣ ab</span></td>
+<td>Necessary condition for candidate gcd.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$ab \mid cd \land p\text{ prime}\mid a \Rightarrow p\mid c \lor p\mid d$">ab ∣ cd ∧ p prime∣ a ⇒ p∣ c ∨ p∣ d</span></td>
+<td>Reason about divisibility of products.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Euclid&#x27;s algorithm recipe</strong>: While <span class="math math-inline" role="math" aria-label="$b \ne 0$">b ≠ 0</span>: <span class="math math-inline" role="math" aria-label="$(a,b) \leftarrow (b, a \bmod b)$">(a,b) ← (b, a  mod  b)</span>. Last nonzero <span class="math math-inline" role="math" aria-label="$b$">b</span> is <span class="math math-inline" role="math" aria-label="$\gcd$">gcd</span>.</li><li><strong>Extended Euclid table</strong>: Columns <span class="math math-inline" role="math" aria-label="$r_i = q_i r_{i+1} + r_{i+2}$">r<sub>i</sub> = q<sub>i</sub> r<sub>i+1</sub> + r<sub>i+2</sub></span>, <span class="math math-inline" role="math" aria-label="$s_i$">s<sub>i</sub></span>, <span class="math math-inline" role="math" aria-label="$t_i$">t<sub>i</sub></span>. Start <span class="math math-inline" role="math" aria-label="$(s_0,t_0)=(1,0)$">(s<sub>0</sub>,t<sub>0</sub>)=(1,0)</span>, <span class="math math-inline" role="math" aria-label="$(s_1,t_1)=(0,1)$">(s<sub>1</sub>,t<sub>1</sub>)=(0,1)</span>. Update <span class="math math-inline" role="math" aria-label="$s_{i+2}=s_i-q_{i+1}s_{i+1}$">s<sub>i+2</sub>=s<sub>i</sub>-q<sub>i+1</sub>s<sub>i+1</sub></span>, <span class="math math-inline" role="math" aria-label="$t_{i+2}=t_i-q_{i+1}t_{i+1}$">t<sub>i+2</sub>=t<sub>i</sub>-q<sub>i+1</sub>t<sub>i+1</sub></span>. Last nonzero <span class="math math-inline" role="math" aria-label="$r_i$">r<sub>i</sub></span> is <span class="math math-inline" role="math" aria-label="$\gcd$">gcd</span>; its <span class="math math-inline" role="math" aria-label="$s_i,t_i$">s<sub>i</sub>,t<sub>i</sub></span> are Bézout coefficients.</li><li><strong>Modular inverse from EEA</strong>: If <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>, EEA gives <span class="math math-inline" role="math" aria-label="$sa+tm=1 \Rightarrow s \equiv a^{-1} \pmod m$">sa+tm=1 ⇒ s ≡ a<sup>-1</sup>  mod m</span>. Reduce <span class="math math-inline" role="math" aria-label="$s$">s</span> modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> to <span class="math math-inline" role="math" aria-label="$0 \le s &lt; m$">0 ≤ s &lt; m</span>.</li><li><strong>Candidate gcd test</strong>: For <span class="math math-inline" role="math" aria-label="$ab = N$">ab = N</span>, if <span class="math math-inline" role="math" aria-label="$d=\gcd(a,b)$">d=gcd(a,b)</span> then <span class="math math-inline" role="math" aria-label="$d^2 \mid N$">d<sup>2</sup> ∣ N</span>. Compare prime exponents: each exponent in <span class="math math-inline" role="math" aria-label="$d^2$">d<sup>2</sup></span> is <span class="math math-inline" role="math" aria-label="$\le$">≤</span> exponent in <span class="math math-inline" role="math" aria-label="$N$">N</span>.</li><li><strong><span class="math math-inline" role="math" aria-label="$\gcd\cdot\operatorname{lcm}=ab$">gcdcdotlcm=ab</span></strong>: Use to compute one from the other. <span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(12,18)=216/6=36$">lcm(12,18)=216/6=36</span>.</li><li><strong><span class="math math-inline" role="math" aria-label="$\gcd(a,b)=1 \Rightarrow \gcd(a+b,ab)=1$">gcd(a,b)=1 ⇒ gcd(a+b,ab)=1</span></strong>: Proof: any common prime divisor of <span class="math math-inline" role="math" aria-label="$a+b$">a+b</span> and <span class="math math-inline" role="math" aria-label="$ab$">ab</span> would divide <span class="math math-inline" role="math" aria-label="$a$">a</span> or <span class="math math-inline" role="math" aria-label="$b$">b</span> (by Euclid&#x27;s lemma on <span class="math math-inline" role="math" aria-label="$ab$">ab</span>), and then also the other, contradicting <span class="math math-inline" role="math" aria-label="$\gcd=1$">gcd=1</span>.</li><li><strong><span class="math math-inline" role="math" aria-label="$a^n - b^n$">a<sup>n</sup> - b<sup>n</sup></span> factorization</strong>: <span class="math math-inline" role="math" aria-label="$(a-b)(a^{n-1}+a^{n-2}b+\cdots+b^{n-1})$">(a-b)(a<sup>n-1</sup>+a<sup>n-2</sup>b+⋯+b<sup>n-1</sup>)</span>. Hence <span class="math math-inline" role="math" aria-label="$a-b \mid a^n-b^n$">a-b ∣ a<sup>n</sup>-b<sup>n</sup></span>.</li><li><strong><span class="math math-inline" role="math" aria-label="$a^n + b^n$">a<sup>n</sup> + b<sup>n</sup></span> for odd <span class="math math-inline" role="math" aria-label="$n$">n</span></strong>: <span class="math math-inline" role="math" aria-label="$(a+b)(a^{n-1}-a^{n-2}b+\cdots+b^{n-1})$">(a+b)(a<sup>n-1</sup>-a<sup>n-2</sup>b+⋯+b<sup>n-1</sup>)</span>. Hence <span class="math math-inline" role="math" aria-label="$a+b \mid a^n+b^n$">a+b ∣ a<sup>n</sup>+b<sup>n</sup></span> when <span class="math math-inline" role="math" aria-label="$n$">n</span> odd.</li><li><strong><span class="math math-inline" role="math" aria-label="$\gcd(a^k,b^k) = \gcd(a,b)^k$">gcd(a<sup>k</sup>,b<sup>k</sup>) = gcd(a,b)<sup>k</sup></span></strong>: Prime exponents multiply by <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li><strong>Prime factorization comparison</strong>: To test if <span class="math math-inline" role="math" aria-label="$d$">d</span> can be <span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span> given <span class="math math-inline" role="math" aria-label="$ab=N$">ab=N</span>, check <span class="math math-inline" role="math" aria-label="$d^2 \mid N$">d<sup>2</sup> ∣ N</span> (i.e., <span class="math math-inline" role="math" aria-label="$2\cdot\text{exponent in } d \le \text{exponent in } N$">2cdotexponent in  d ≤ exponent in  N</span>).</li><li><strong>Calculator</strong>: <code>extended_euclidean_table(662, 414)</code> prints full table with gcd=2, Bézout: -5<em>662 + 8</em>414. <code>lcm(24, 36)</code> returns 72.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Confusing divisor with multiple. In <span class="math math-inline" role="math" aria-label="$3\mid 12$">3∣ 12</span>, <span class="math math-inline" role="math" aria-label="$3$">3</span> is divisor, <span class="math math-inline" role="math" aria-label="$12$">12</span> is multiple.</li><li>Using <span class="math math-inline" role="math" aria-label="$a\mid b$">a∣ b</span> when only remainder computed. <span class="math math-inline" role="math" aria-label="$17=3\cdot5+2$">17=3cdot5+2</span> shows <span class="math math-inline" role="math" aria-label="$5\nmid 17$">5∤ 17</span>.</li><li>Testing primality up to <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span>. For composite <span class="math math-inline" role="math" aria-label="$n$">n</span>, test prime divisors up to <span class="math math-inline" role="math" aria-label="$\sqrt n$">sqrt n</span> only.</li><li>Assuming prime factor order matters. <span class="math math-inline" role="math" aria-label="$12=2^2\cdot3=3\cdot2^2$">12=2<sup>2</sup>cdot3=3cdot2<sup>2</sup></span> is same factorization.</li><li>Applying Euclid&#x27;s lemma to composite factor. <span class="math math-inline" role="math" aria-label="$6\mid ab$">6∣ ab</span> does NOT imply <span class="math math-inline" role="math" aria-label="$6\mid a$">6∣ a</span> or <span class="math math-inline" role="math" aria-label="$6\mid b$">6∣ b</span>.</li><li>Stopping Euclid at zero remainder and reporting zero as gcd. Gcd is the <strong>last nonzero</strong> remainder.</li><li>Confusing <span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span> with Bézout coefficient. Coefficients are <span class="math math-inline" role="math" aria-label="$s,t$">s,t</span> in <span class="math math-inline" role="math" aria-label="$sa+tb=\gcd(a,b)$">sa+tb=gcd(a,b)</span>.</li><li>Dividing by gcd without checking divisibility. <span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(12,18)=36$">lcm(12,18)=36</span> because <span class="math math-inline" role="math" aria-label="$12\cdot18=216$">12cdot18=216</span>, <span class="math math-inline" role="math" aria-label="$216/6=36$">216/6=36</span>.</li><li>Assuming <span class="math math-inline" role="math" aria-label="$\gcd(a,b)\mid\gcd(c,d)$">gcd(a,b)∣gcd(c,d)</span> follows from <span class="math math-inline" role="math" aria-label="$ab\mid cd$">ab∣ cd</span>. Counterexample: <span class="math math-inline" role="math" aria-label="$6\cdot1\mid2\cdot3$">6cdot1mid2cdot3</span>, but <span class="math math-inline" role="math" aria-label="$\gcd(6,1)=6\nmid1=\gcd(2,3)$">gcd(6,1)=6nmid1=gcd(2,3)</span>.</li><li>Checking only <span class="math math-inline" role="math" aria-label="$d\mid ab$">d∣ ab</span> for candidate gcd. Stronger necessary test: <span class="math math-inline" role="math" aria-label="$d^2 \mid ab$">d<sup>2</sup> ∣ ab</span>; compare prime exponents.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Compute</strong> <span class="math math-inline" role="math" aria-label="$\gcd(662, 414)$">gcd(662, 414)</span> and Bézout coefficients.   Answer: <span class="math math-inline" role="math" aria-label="$\gcd=2$">gcd=2</span>; <span class="math math-inline" role="math" aria-label="$2 = (-5)\cdot662 + 8\cdot414$">2 = (-5)cdot662 + 8cdot414</span>.</li><li><strong>Given</strong> <span class="math math-inline" role="math" aria-label="$ab=5292=2^2\cdot3^3\cdot7^2$">ab=5292=2<sup>2</sup>cdot3<sup>3</sup>cdot7<sup>2</sup></span>, which cannot be <span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span>? Options: <span class="math math-inline" role="math" aria-label="$1, 3, 36, 42$">1, 3, 36, 42</span>.   Answer: <span class="math math-inline" role="math" aria-label="$36$">36</span> (since <span class="math math-inline" role="math" aria-label="$36^2=2^4\cdot3^4 \nmid 5292$">36<sup>2</sup>=2<sup>4</sup>cdot3<sup>4</sup> ∤ 5292</span>).</li><li><strong>Find</strong> <span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(24, 36)$">lcm(24, 36)</span> using <span class="math math-inline" role="math" aria-label="$\gcd\cdot\operatorname{lcm}=ab$">gcdcdotlcm=ab</span>.   Answer: <span class="math math-inline" role="math" aria-label="$\gcd=12$">gcd=12</span>, <span class="math math-inline" role="math" aria-label="$24\cdot36=864$">24cdot36=864</span>, <span class="math math-inline" role="math" aria-label="$\operatorname{lcm}=864/12=72$">lcm=864/12=72</span>.</li><li><strong>True/False</strong>: <span class="math math-inline" role="math" aria-label="$\gcd(a,b)=1 \Rightarrow \gcd(a+b,ab)=1$">gcd(a,b)=1 ⇒ gcd(a+b,ab)=1</span>.   Answer: True. Any common prime divisor would divide <span class="math math-inline" role="math" aria-label="$a$">a</span> or <span class="math math-inline" role="math" aria-label="$b$">b</span>, then both.</li><li><strong>Calculator</strong>: Run <code>extended_euclidean_table(252, 105)</code>.   Answer: Prints gcd=21, Bézout: <span class="math math-inline" role="math" aria-label="$21 = (-2)\cdot252 + 5\cdot105$">21 = (-2)cdot252 + 5cdot105</span>.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-number-theory.html">&lt;code&gt;/topics/number-theory/&lt;/code&gt;</a></li><li>Guide: <a href="guide-euclidean-algorithm.html">&lt;code&gt;/guides/euclidean-algorithm/&lt;/code&gt;</a></li><li>Topic: <a href="topic-congruences.html">&lt;code&gt;/topics/congruences/&lt;/code&gt;</a> (modular arithmetic uses these tools)</li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

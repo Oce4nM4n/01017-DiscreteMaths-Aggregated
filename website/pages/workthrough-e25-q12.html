@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 12 (Q12).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 12 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 12</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 12</h1>
+    <p class="question-ref no-print">Guides Q12 — <a href="exam-e25.html#e25-q12">E25 · Q12</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-12">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 12</h1>
+<p><strong>Question id:</strong> e25-q12 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$\forall x \in \mathbb{Q}^+ \exists a \in \mathbb{Z}^+ \exists b \in \mathbb{Z}^+ (x = \frac{a}{b} \wedge G(a, b))$">∀ x ∈ ℚ<sup>+</sup> ∃ a ∈ ℤ<sup>+</sup> ∃ b ∈ ℤ<sup>+</sup> (x = (a)/(b) ∧ G(a, b))</span></p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>logic, propositional logic, predicate logic, quantifier, tautology, valid, counterexample, tableau, logical consequence, implication, equivalence, De Morgan, rational, relatively prime, forall exists</p>
+<h2 id="the-question">The question</h2>
+<p>Consider the statement &quot;for every positive rational number <span class="math math-inline" role="math" aria-label="$x$">x</span> there are positive integers <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span> such that <span class="math math-inline" role="math" aria-label="$x = a/b$">x = a/b</span> and <span class="math math-inline" role="math" aria-label="$\gcd(a,b) = 1$">gcd(a,b) = 1</span>.&quot; Which of the following statements in predicate logic is equivalent to this if we let <span class="math math-inline" role="math" aria-label="$G(a,b)$">G(a,b)</span> denote &quot;<span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span> are relatively prime&quot;?</p>
+<h3 id="options">Options</h3>
+<ul><li><span class="math math-inline" role="math" aria-label="$\forall x \in \mathbb{Q}^+ \exists a \in \mathbb{Z}^+ \exists b \in \mathbb{Z}^+ (x = \frac{a}{b} \wedge G(a, b))$">∀ x ∈ ℚ<sup>+</sup> ∃ a ∈ ℤ<sup>+</sup> ∃ b ∈ ℤ<sup>+</sup> (x = (a)/(b) ∧ G(a, b))</span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$\forall x \in \mathbb{Q}^+ \exists a \in \mathbb{Z}^+ \exists b \in \mathbb{Z}^+ (x = \frac{a}{b} \rightarrow G(a, b))$">∀ x ∈ ℚ<sup>+</sup> ∃ a ∈ ℤ<sup>+</sup> ∃ b ∈ ℤ<sup>+</sup> (x = (a)/(b) → G(a, b))</span></li><li><span class="math math-inline" role="math" aria-label="$\forall x \in \mathbb{Q}^+ \exists a \in \mathbb{Z}^+ \exists b \in \mathbb{Z}^+ (G(a, b) \rightarrow x = \frac{a}{b} )$">∀ x ∈ ℚ<sup>+</sup> ∃ a ∈ ℤ<sup>+</sup> ∃ b ∈ ℤ<sup>+</sup> (G(a, b) → x = (a)/(b) )</span></li><li>It is not possible to translate this statement into predicate logic</li><li><span class="math math-inline" role="math" aria-label="$\forall x \in \mathbb{Q}^+ \forall a \in \mathbb{Z}^+ \forall b \in \mathbb{Z}^+ (x = \frac{a}{b} \wedge G(a, b))$">∀ x ∈ ℚ<sup>+</sup> ∀ a ∈ ℤ<sup>+</sup> ∀ b ∈ ℤ<sup>+</sup> (x = (a)/(b) ∧ G(a, b))</span></li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>predicate-logic formalisation</strong> question. The giveaways are an English sentence with &quot;for every&quot; and &quot;there are&quot;, plus candidate symbolic statements using quantifiers (<span class="math math-inline" role="math" aria-label="$\forall$">∀</span>, <span class="math math-inline" role="math" aria-label="$\exists$">∃</span>), connectives (<span class="math math-inline" role="math" aria-label="$\wedge$">∧</span>, <span class="math math-inline" role="math" aria-label="$\rightarrow$">→</span>), and a predicate <span class="math math-inline" role="math" aria-label="$G(a,b)$">G(a,b)</span>. You must match the logical structure: universal over <span class="math math-inline" role="math" aria-label="$x$">x</span>, existential over <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span>, and a conjunction (both conditions hold together).</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>The structure &quot;for every <span class="math math-inline" role="math" aria-label="$x$">x</span>, there exist <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span> such that (P AND Q)&quot; translates directly to <span class="math math-inline" role="math" aria-label="$\forall x\,\exists a\,\exists b\,(P\land Q)$">∀ x ∃ a ∃ b (P∧ Q)</span>. The connective between &quot;<span class="math math-inline" role="math" aria-label="$x=a/b$">x=a/b</span>&quot; and &quot;<span class="math math-inline" role="math" aria-label="$\gcd(a,b)=1$">gcd(a,b)=1</span>&quot; is AND because both must hold for the chosen witnesses. Using implication (<span class="math math-inline" role="math" aria-label="$\rightarrow$">→</span>) instead would weaken the claim: <span class="math math-inline" role="math" aria-label="$x=a/b\to G(a,b)$">x=a/b→ G(a,b)</span> is vacuously true for pairs where <span class="math math-inline" role="math" aria-label="$x\ne a/b$">x≠ a/b</span>, so it does not guarantee the existence of a suitable fraction. The quantifier order <span class="math math-inline" role="math" aria-label="$\forall x\,\exists a\,\exists b$">∀ x ∃ a ∃ b</span> matters: <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span> may depend on <span class="math math-inline" role="math" aria-label="$x$">x</span>. Swapping to <span class="math math-inline" role="math" aria-label="$\forall a\,\forall b$">∀ a ∀ b</span> would make the claim far too strong (it would require every positive integer pair to be a reduced fraction equal to every rational <span class="math math-inline" role="math" aria-label="$x$">x</span>).</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<p>The English statement: &quot;for every positive rational <span class="math math-inline" role="math" aria-label="$x$">x</span>, there exist positive integers <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span> such that (<span class="math math-inline" role="math" aria-label="$x=a/b$">x=a/b</span> AND <span class="math math-inline" role="math" aria-label="$\gcd(a,b)=1$">gcd(a,b)=1</span>).&quot;</p>
+<p>Let <span class="math math-inline" role="math" aria-label="$G(a,b)$">G(a,b)</span> abbreviate &quot;<span class="math math-inline" role="math" aria-label="$\gcd(a,b)=1$">gcd(a,b)=1</span>&quot; (<span class="math math-inline" role="math" aria-label="$a,b$">a,b</span> relatively prime). Then:</p>
+<ul><li>&quot;for every positive rational <span class="math math-inline" role="math" aria-label="$x$">x</span>&quot; <span class="math math-inline" role="math" aria-label="$\to \forall x\in\mathbb{Q}^+$">→ ∀ xinℚ<sup>+</sup></span></li><li>&quot;there are positive integers <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span>&quot; <span class="math math-inline" role="math" aria-label="$\to \exists a\in\mathbb{Z}^+\,\exists b\in\mathbb{Z}^+$">→ ∃ ainℤ<sup>+</sup> ∃ binℤ<sup>+</sup></span></li><li>&quot;<span class="math math-inline" role="math" aria-label="$x=a/b$">x=a/b</span> and <span class="math math-inline" role="math" aria-label="$\gcd(a,b)=1$">gcd(a,b)=1</span>&quot; <span class="math math-inline" role="math" aria-label="$\to (x=\frac{a}{b})\land G(a,b)$">→ (x=(a)/(b))∧ G(a,b)</span></li></ul>
+<p>Putting it together:</p>
+<span class="math math-display" role="math" aria-label="$$\forall x\in\mathbb{Q}^+\,\exists a\in\mathbb{Z}^+\,\exists b\in\mathbb{Z}^+\,\Bigl(x=\frac{a}{b}\land G(a,b)\Bigr).$$">∀ xinℚ<sup>+</sup> ∃ ainℤ<sup>+</sup> ∃ binℤ<sup>+</sup> (x=(a)/(b)∧ G(a,b)).</span>
+<p>Checking the distractors:</p>
+<ul><li>The implication version <span class="math math-inline" role="math" aria-label="$x=\frac{a}{b}\to G(a,b)$">x=(a)/(b)→ G(a,b)</span> is weaker: for any <span class="math math-inline" role="math" aria-label="$x$">x</span> we could pick <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span> with <span class="math math-inline" role="math" aria-label="$x\ne a/b$">x≠ a/b</span>, making the implication vacuously true, without actually representing <span class="math math-inline" role="math" aria-label="$x$">x</span> as a reduced fraction.</li><li><span class="math math-inline" role="math" aria-label="$G(a,b)\to x=\frac{a}{b}$">G(a,b)→ x=(a)/(b)</span> reverses the direction and does not capture the statement.</li><li>&quot;Not possible&quot; is false; the statement translates directly.</li><li>The all-universal version <span class="math math-inline" role="math" aria-label="$\forall x\,\forall a\,\forall b\,(x=\frac{a}{b}\land G(a,b))$">∀ x ∀ a ∀ b (x=(a)/(b)∧ G(a,b))</span> is far too strong and false.</li></ul>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$\forall x\in\mathbb{Q}^+\,\exists a\in\mathbb{Z}^+\,\exists b\in\mathbb{Z}^+(x=\frac{a}{b}\land G(a,b))$">∀ xinℚ<sup>+</sup> ∃ ainℤ<sup>+</sup> ∃ binℤ<sup>+</sup>(x=(a)/(b)∧ G(a,b))</span>.</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$p\to q\equiv\neg p\lor q$">p→ q≡¬ p∨ q</span> — implication rewrite. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg(p\to q)\equiv p\land\neg q$">¬(p→ q)≡ p∧¬ q</span> — negation of implication. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$p\to q\equiv\neg q\to\neg p$">p→ q≡¬ q→¬ p</span> — contrapositive. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$p\leftrightarrow q\equiv(p\to q)\land(q\to p)$">p↔ q≡(p→ q)∧(q→ p)</span> — biconditional. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg(p\land q)\equiv\neg p\lor\neg q$">¬(p∧ q)≡¬ p∨¬ q</span> — De Morgan. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg(p\lor q)\equiv\neg p\land\neg q$">¬(p∨ q)≡¬ p∧¬ q</span> — De Morgan. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)$">¬∀ x P(x)≡∃ x ¬ P(x)</span> — quantifier negation. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$">¬∃ x P(x)≡∀ x ¬ P(x)</span> — quantifier negation. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li>Modus ponens: <span class="math math-inline" role="math" aria-label="$p,\ p\to q\Rightarrow q$">p, p→ q⇒ q</span>. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li>Modus tollens: <span class="math math-inline" role="math" aria-label="$p\to q,\ \neg q\Rightarrow\neg p$">p→ q, ¬ q⇒¬ p</span>. Derivation: <code>../topics/logic-and-proofs.md</code>.</li></ul>
+<p><strong>Formulae used:</strong> implication rewrite, quantifier order (forall exists), conjunction vs implication.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Using implication instead of conjunction:</strong> <span class="math math-inline" role="math" aria-label="$x=\frac{a}{b}\to G(a,b)$">x=(a)/(b)→ G(a,b)</span> does not require that <span class="math math-inline" role="math" aria-label="$x$">x</span> actually equals <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span>; it is vacuously true otherwise.</li><li><strong>Wrong quantifier order:</strong> <span class="math math-inline" role="math" aria-label="$\forall x\exists a\exists b$">∀ x∃ a∃ b</span> lets <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span> depend on <span class="math math-inline" role="math" aria-label="$x$">x</span>; <span class="math math-inline" role="math" aria-label="$\exists a\exists b\forall x$">∃ a∃ b∀ x</span> would require one pair working for every <span class="math math-inline" role="math" aria-label="$x$">x</span> (impossible).</li><li><strong>All-universal overclaim:</strong> <span class="math math-inline" role="math" aria-label="$\forall x\forall a\forall b$">∀ x∀ a∀ b</span> is much stronger than &quot;for every <span class="math math-inline" role="math" aria-label="$x$">x</span> there exist some <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span>&quot;.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Non-reduced fraction allowed:</strong> drop <span class="math math-inline" role="math" aria-label="$G(a,b)$">G(a,b)</span>: <span class="math math-inline" role="math" aria-label="$\forall x\in\mathbb{Q}^+\,\exists a\in\mathbb{Z}^+\,\exists b\in\mathbb{Z}^+\,(x=\frac{a}{b})$">∀ xinℚ<sup>+</sup> ∃ ainℤ<sup>+</sup> ∃ binℤ<sup>+</sup> (x=(a)/(b))</span>. Trivially true (e.g. <span class="math math-inline" role="math" aria-label="$x=a/1$">x=a/1</span>).</li><li><strong>Integers instead of positive rationals:</strong> domain <span class="math math-inline" role="math" aria-label="$\mathbb{Q}$">ℚ</span> including negatives; still formalisable the same way with <span class="math math-inline" role="math" aria-label="$\mathbb{Q}$">ℚ</span>.</li><li><strong>Fixed denominator:</strong> &quot;<span class="math math-inline" role="math" aria-label="$\exists b\,\forall x\,\exists a\,(x=a/b)$">∃ b ∀ x ∃ a (x=a/b)</span>&quot; would mean one denominator works for all rationals — false, and shows quantifier order matters.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 12</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

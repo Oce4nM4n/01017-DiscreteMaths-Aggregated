@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notes — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Notes · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="notes-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html" aria-current="page">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<header class="page-header">
+  <p class="eyebrow">Notes</p>
+  <h1>Notes</h1>
+</header>
+<article class="doc-content"><h1 id="notes-01017-discrete-mathematics">Notes — 01017 Discrete Mathematics</h1>
+<h1 id="curriculum-overview-01017-discrete-mathematics">Curriculum Overview — 01017 Discrete Mathematics</h1>
+<p><strong>Course:</strong> 01017 Discrete Mathematics, DTU, term 2026 <strong>Official course page:</strong> &lt;https://www2.imm.dtu.dk/courses/01017/2026/#weekplan&gt; <strong>Machine-readable version:</strong> [<code>data/curriculum_mapping/curriculum.json</code>]](../../data/curriculum_mapping/curriculum.json)</p>
+<p>This document is the map between the course&#x27;s 13 teaching weeks and the study material in this repository. Every topic slug listed here has a matching cheatsheet at <code>content/topics/&lt;slug&gt;.md</code> and a rendered page on the website.</p>
+<hr>
+<h2 id="exam-format-what-this-shapes">Exam format — what this shapes</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Property</th>
+<th>Value</th>
+</tr></thead><tbody>
+<tr>
+<td>Format</td>
+<td>3-hour digital <strong>multiple-choice</strong> exam</td>
+</tr>
+<tr>
+<td>Scoring</td>
+<td>Exactly <strong>one correct answer</strong> per question; <strong>no negative marking</strong></td>
+</tr>
+<tr>
+<td>Multi-part questions</td>
+<td>Worth one point per part, all-or-nothing</td>
+</tr>
+<tr>
+<td>Exam weighting</td>
+<td>84% of the final grade</td>
+</tr>
+<tr>
+<td>Mandatory homeworks</td>
+<td>16% (4 × 4%)</td>
+</tr>
+<tr>
+<td>Pensum rule</td>
+<td>Everything covered in <strong>lectures, weekly exercises and mandatory homeworks</strong> may appear</td>
+</tr>
+<tr>
+<td>Permitted aids</td>
+<td>No internet, no AI; other aids per DTU&#x27;s exam-aids policy</td>
+</tr>
+</tbody></table></div>
+<p><strong>What this means for how to revise.</strong> Because there is no negative marking, you should <em>answer every question</em> — a guess costs nothing. But because there is exactly one correct answer, the exam rewards <em>recognising the problem type quickly</em> and <em>eliminating the plausible wrong option</em>, not just producing a number. The most common loss is not &quot;could not compute the answer&quot; but &quot;computed the right thing for the wrong model&quot; — counting permutations where the question wanted combinations, or using a formula whose hypotheses were not checked.</p>
+<p>That is why this repository is organised around <strong>problem types</strong> rather than around chapters: see <a href="problem-types.html"><code>documentation/problem_types.md</code></a> and <code>data/problem_database/problem_types.json</code>.</p>
+<hr>
+<h2 id="week-by-week-map">Week-by-week map</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Week</th>
+<th>Date</th>
+<th>Course topic</th>
+<th>Rosen sections</th>
+<th>Cheatsheet slug</th>
+<th>Priority</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>Sep 3</td>
+<td>Propositional and predicate logic</td>
+<td>1.1, 1.4</td>
+<td><code>logic-and-proofs</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sep 10</td>
+<td>Introduction to proofs; introduction to sets</td>
+<td>1.7, 2.1</td>
+<td><code>logic-and-proofs</code>, <code>sets</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sep 17</td>
+<td>Sets and functions</td>
+<td>2.2, 2.3</td>
+<td><code>sets</code>, <code>functions</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sep 24</td>
+<td>Modular arithmetic</td>
+<td>4.1, 4.3</td>
+<td><code>congruences</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Oct 1</td>
+<td>Primes and the Euclidean algorithm</td>
+<td>4.3</td>
+<td><code>number-theory</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Oct 8</td>
+<td>Chinese remainder theorem; mathematical induction</td>
+<td>4.4, 5.1</td>
+<td><code>congruences</code>, <code>induction-and-recursion</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Oct 22</td>
+<td>Induction and recursion</td>
+<td>5.1, 5.2, 5.3</td>
+<td><code>induction-and-recursion</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Oct 29</td>
+<td>Counting (incl. pigeonhole, permutations, combinations)</td>
+<td>6.1, 6.2, 6.3</td>
+<td><code>counting</code>, <code>pigeonhole</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Nov 5</td>
+<td>Binomial formula</td>
+<td>6.4</td>
+<td><code>binomial-theorem</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Nov 12</td>
+<td>Inclusion–exclusion</td>
+<td>8.5, 8.6</td>
+<td><code>inclusion-exclusion</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Nov 19</td>
+<td>Relations</td>
+<td>9.5, 9.6</td>
+<td><code>relations</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Nov 26</td>
+<td>Graphs and the Cantor–Schröder–Bernstein theorem</td>
+<td>10.1–10.5</td>
+<td><code>graphs</code>, <code>cantor-schroeder-bernstein</code></td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Dec 3</td>
+<td>Polynomials and the extended Euclidean algorithm</td>
+<td>Beelen et al. Ch. 6</td>
+<td><code>polynomials</code></td>
+<td><strong>high</strong></td>
+</tr>
+</tbody></table></div>
+<p>Every topic is high-priority: the pensum rule means the full 13 weeks are examinable, and no week has been identified as materially less exam-weighted than any other. Where time is short, prioritise the weeks with the most distinct mechanical procedures — 5 (Euclid), 6 (CRT), 8 (counting), 10 (inclusion–exclusion) and 13 (polynomial Euclid) — because those are the ones where a misstep is silent and self-checking is hard.</p>
+<hr>
+<h2 id="weekly-exercises-the-in-scope-problem-set">Weekly exercises — the in-scope problem set</h2>
+<p>These are the exercises the course designates as in scope. They are also the best predictor of the exam, since the pensum rule names them explicitly.</p>
+<div class="table-wrap"><table><thead><tr>
+<th>Week</th>
+<th>Section</th>
+<th>Exercises</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>1.1</td>
+<td>1, 3, <strong>11</strong>, 37, 53</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.4</td>
+<td>1, 31, 35, 37, 41, <strong>55</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.7</td>
+<td>3, <strong>11</strong>, 37, 41</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.1</td>
+<td><strong>15</strong>, 25, <strong>31</strong>, <strong>41</strong> (8th ed.: <strong>11</strong>, 21, <strong>27</strong>, <strong>37</strong>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2.2</td>
+<td>27, 29, 35, 47</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2.3</td>
+<td>9g, 21, 27, 73a</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4.1</td>
+<td>1, <strong>5</strong>, <strong>9</strong>, 17, 21, <strong>29</strong>, <strong>41</strong>, <strong>43</strong>, <strong>44</strong>, <strong>45</strong>, <strong>47</strong>, 51</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4.3</td>
+<td>3, <strong>11</strong>, 15, <strong>17</strong>, 31, <strong>33</strong>, 41, 43, <strong>49</strong>, 51, 55</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4.4</td>
+<td><strong>5</strong>, 7, <strong>9</strong>, <strong>11</strong>, 19, <strong>21</strong>, 24, 29, 35, <strong>39</strong>, 43, <strong>47</strong>, 53</td>
+</tr>
+<tr>
+<td>6</td>
+<td>5.1</td>
+<td>1, <strong>3</strong>, <strong>5</strong>, 7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5.1</td>
+<td><strong>19</strong>, <strong>51</strong>, 65, 75</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5.2</td>
+<td>5, <strong>27</strong> (8th ed.: 3, <strong>25</strong>)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5.3</td>
+<td>1, <strong>5</strong>, <strong>7</strong>, 13, 17, <strong>31</strong>, <strong>45</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>6.1</td>
+<td>1, <strong>21</strong>, <strong>25</strong>, <strong>47</strong>, 57, 69 (67 in 8th ed.)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>6.2</td>
+<td><strong>7</strong>, 13, <strong>17</strong>, 31, <strong>37</strong></td>
+</tr>
+<tr>
+<td>8</td>
+<td>6.3</td>
+<td><strong>7</strong>, <strong>23</strong>, 31, <strong>43</strong>, 47</td>
+</tr>
+<tr>
+<td>9</td>
+<td>6.4</td>
+<td>7, <strong>9</strong>, <strong>11</strong>, 17, <strong>21</strong>, 23, <strong>29</strong>, <strong>33</strong>, <strong>35</strong>, <strong>37</strong>, <strong>39</strong></td>
+</tr>
+<tr>
+<td>10</td>
+<td>8.5</td>
+<td>1, <strong>5</strong>, 9, <strong>11</strong>, <strong>15</strong>, <strong>23</strong>, 27</td>
+</tr>
+<tr>
+<td>10</td>
+<td>8.6</td>
+<td>3, <strong>5</strong>, <strong>7</strong>, 13, <strong>21</strong>, <strong>25</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>9.5</td>
+<td>1, 7, <strong>11</strong>, <strong>30</strong>, <strong>35</strong>, <strong>45</strong></td>
+</tr>
+<tr>
+<td>11</td>
+<td>9.6</td>
+<td><strong>1</strong>, <strong>3</strong>, 15, <strong>19</strong>, 20, <strong>33</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>10.1</td>
+<td><strong>11</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>10.2</td>
+<td><strong>5</strong>, <strong>47</strong> (43 in 8th ed.), 59 (55 in 8th ed.)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>10.3</td>
+<td>7, <strong>57</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>10.4</td>
+<td><strong>9</strong>, <strong>11</strong></td>
+</tr>
+<tr>
+<td>12</td>
+<td>10.5</td>
+<td>1, <strong>3</strong>, <strong>13</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Beelen 6</td>
+<td>6.16, 6.17 (except d), 6.18, 6.19</td>
+</tr>
+</tbody></table></div>
+<p>Bold numbers are the ones the course page marked as &quot;do first&quot;.</p>
+<h3 id="additional-exercise-statements-given-in-the-course-plan">Additional exercise statements given in the course plan</h3>
+<ul><li><strong>Week 2:</strong> &quot;Show you are smarter than Kenneth H. Rosen by giving a direct proof for Example 3 in Section 1.7.&quot;</li><li><strong>Week 5:</strong> &quot;Prove that for any integer <span class="math math-inline" role="math" aria-label="$n &gt; 1$">n &gt; 1</span> and non-negative integer <span class="math math-inline" role="math" aria-label="$k$">k</span>, the integer <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> divides <span class="math math-inline" role="math" aria-label="$n^k - 1$">n<sup>k</sup> - 1</span>.&quot; (Directly relevant to week 13&#x27;s polynomial divisibility, and a common exam shape.)</li><li><strong>Week 12:</strong> the graph-theoretic proof of Cantor–Schröder–Bernstein is Exercise 41 in Section 2.5 — i.e. the theorem is taught via graphs, not via cardinality arguments, and should be answered in those terms.</li></ul>
+<hr>
+<h2 id="textbook-mapping">Textbook mapping</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Textbook</th>
+<th>Used for</th>
+<th>File</th>
+</tr></thead><tbody>
+<tr>
+<td>Rosen, <em>Discrete Mathematics and Its Applications</em> (2025 release; 8th ed. acceptable)</td>
+<td>The backbone: logic, sets, functions, number theory, congruences, induction, counting, binomial, inclusion–exclusion, relations, graphs</td>
+<td><code>Kenneth Rosen - Discrete Mathematics and Its Applications - 8th edition.pdf</code></td>
+</tr>
+<tr>
+<td>Beelen et al., <em>Discrete Mathematics</em></td>
+<td>Week 13 only: polynomials and the extended Euclidean algorithm</td>
+<td><code>discrete_math_book.pdf</code></td>
+</tr>
+</tbody></table></div>
+<p>Both PDFs are gitignored and are <strong>not</strong> redistributed in this repository. The material in <code>content/</code> is original explanation written against these sources, with references retained rather than copyrighted text reproduced.</p>
+<hr>
+<h2 id="the-fourteen-topics">The fourteen topics</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Slug</th>
+<th>Title (Danish)</th>
+<th>Weeks</th>
+<th>Key problem types</th>
+</tr></thead><tbody>
+<tr>
+<td><code>logic-and-proofs</code></td>
+<td>Logik og beviser</td>
+<td>1–2</td>
+<td>Truth tables, tautology checking, choosing a proof technique</td>
+</tr>
+<tr>
+<td><code>sets</code></td>
+<td>Mængder</td>
+<td>2–3</td>
+<td>Set operations, cardinality, power sets, Cartesian products</td>
+</tr>
+<tr>
+<td><code>functions</code></td>
+<td>Funktioner</td>
+<td>3</td>
+<td>Injectivity, surjectivity, bijectivity, composition</td>
+</tr>
+<tr>
+<td><code>number-theory</code></td>
+<td>Talteori</td>
+<td>5</td>
+<td>gcd, Euclid, extended Euclid (Bézout), primes, totient</td>
+</tr>
+<tr>
+<td><code>congruences</code></td>
+<td>Kongruenser</td>
+<td>4, 6</td>
+<td>Solving congruences, CRT, modular arithmetic</td>
+</tr>
+<tr>
+<td><code>induction-and-recursion</code></td>
+<td>Induktion og rekursion</td>
+<td>6–7</td>
+<td>Induction, generalized induction, recursion evaluation</td>
+</tr>
+<tr>
+<td><code>counting</code></td>
+<td>Tælling</td>
+<td>8</td>
+<td>Permutations, combinations, restrictions, circular, derangements</td>
+</tr>
+<tr>
+<td><code>pigeonhole</code></td>
+<td>Skuffeprincippet</td>
+<td>8</td>
+<td>Pigeonhole, generalized form, subset-sum collisions</td>
+</tr>
+<tr>
+<td><code>binomial-theorem</code></td>
+<td>Binomialformlen</td>
+<td>9</td>
+<td>Coefficients of monomials in expansions</td>
+</tr>
+<tr>
+<td><code>inclusion-exclusion</code></td>
+<td>Inklusion–eksklusion</td>
+<td>10</td>
+<td>Overlapping restrictions, derangements, onto functions</td>
+</tr>
+<tr>
+<td><code>relations</code></td>
+<td>Relationer</td>
+<td>11</td>
+<td>Reflexive/symmetric/antisymmetric/transitive, partial and total orders</td>
+</tr>
+<tr>
+<td><code>graphs</code></td>
+<td>Grafte</td>
+<td>12</td>
+<td>Degrees, handshaking, Euler/Hamilton, planarity, colouring</td>
+</tr>
+<tr>
+<td><code>cantor-schroeder-bernstein</code></td>
+<td>Cantor–Schröder–Bernstein</td>
+<td>12</td>
+<td>Constructing a bijection from two injections</td>
+</tr>
+<tr>
+<td><code>polynomials</code></td>
+<td>Polynomier</td>
+<td>13</td>
+<td>Polynomial gcd, extended Euclid, irreducibility</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="how-the-pieces-connect">How the pieces connect</h2>
+<pre><code>                   course week plan
+                          │
+              data/curriculum_mapping/curriculum.json
+                          │
+        ┌─────────────────┼─────────────────┐
+        │                 │                 │
+   topic cheatsheets   exam question     problem-type
+   content/topics/     content/exams/    taxonomy
+        │                 │             data/problem_database/
+        │                 │                 │
+        └────────┬────────┴────────┬────────┘
+                 │                 │
+          scripts/build_site.py   notebooks/
+                 │                 │
+             website/          calculators in
+                            src/discrete_tools.py</code></pre>
+<ul><li>The <strong>topic cheatsheet</strong> answers &quot;what is the formula and how do I apply it&quot;.</li><li>The <strong>problem type</strong> answers &quot;which formula applies here&quot; — the index that turns a novel-looking exam question into a familiar one.</li><li>The <strong>exam question database</strong> answers &quot;has this exact shape appeared before&quot;.</li><li>The <strong>calculator</strong> answers &quot;let me check my arithmetic&quot;.</li></ul>
+<p>The intended use is: search the site for a keyword or problem type → land on a worked example → adapt it to the actual numbers → verify with the notebook.</p>
+<hr>
+<h1 id="learning-notes-distilled-from-the-seven-student-chats">Learning notes — distilled from the seven student chats</h1>
+<p>Cross-cutting study notes for DTU 01017 Discrete Mathematics, distilled from the seven archived study chats in <code>Learning/Learning/</code>. Each section is written so a student can revise from it directly.</p>
+<h2 id="per-chat-key-insights">Per-chat key insights</h2>
+<h3 id="1-inclusion-exclusion-applications">1. inclusion-exclusion-applications</h3>
+<ul><li>The inclusion–exclusion formula alternates signs: add single sets, subtract pairwise intersections, add triple intersections, and so on.</li><li>&quot;None of the properties&quot; uses the complementary form: start from the universe size and apply the same alternating sum.</li><li>Onto functions from an <span class="math math-inline" role="math" aria-label="$m$">m</span>-element set to an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set: <span class="math math-inline" role="math" aria-label="$\sum_{j=0}^n(-1)^j\binom nj(n-j)^m$">sum<sub>j=0</sub><sup>n</sup>(-1)<sup>j</sup>C(n,j)(n-j)<sup>m</sup></span>.</li><li>Derangements: <span class="math math-inline" role="math" aria-label="$D_n = n!\sum_{k=0}^n\frac{(-1)^k}{k!}$">D<sub>n</sub> = n!sum<sub>k=0</sub><sup>n</sup>((-1)<sup>k</sup>)/(k!)</span>; the student verified <span class="math math-inline" role="math" aria-label="$D_5 = 44$">D<sub>5</sub> = 44</span>.</li><li>Prime-counting sieve: integers in <span class="math math-inline" role="math" aria-label="$\{1,\dots,30\}$">{1,dots,30}</span> divisible by none of 2, 3, 5 equals 8 (seven primes plus 1).</li></ul>
+<h3 id="2-euclidean-algorithm">2. euclidean-algorithm</h3>
+<ul><li>The key invariant: <span class="math math-inline" role="math" aria-label="$\gcd(a,b) = \gcd(b, a \bmod b)$">gcd(a,b) = gcd(b, a  mod  b)</span> via division with remainder <span class="math math-inline" role="math" aria-label="$a = q b + r$">a = q b + r</span>.</li><li>Extended Euclid back-substitutes to give Bézout coefficients <span class="math math-inline" role="math" aria-label="$u,v$">u,v</span> with <span class="math math-inline" role="math" aria-label="$\gcd(a,b) = ua + vb$">gcd(a,b) = ua + vb</span>.</li><li>The modular inverse of <span class="math math-inline" role="math" aria-label="$a$">a</span> mod <span class="math math-inline" role="math" aria-label="$m$">m</span> exists iff <span class="math math-inline" role="math" aria-label="$\gcd(a,m)=1$">gcd(a,m)=1</span>; it is the Bézout coefficient of <span class="math math-inline" role="math" aria-label="$a$">a</span> reduced mod <span class="math math-inline" role="math" aria-label="$m$">m</span>.</li><li>Linear congruence <span class="math math-inline" role="math" aria-label="$ax\equiv b\pmod m$">ax≡ b mod m</span> has solutions iff <span class="math math-inline" role="math" aria-label="$\gcd(a,m)\mid b$">gcd(a,m)∣ b</span>.</li><li>Polynomial gcd works over fields (<span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>, <span class="math math-inline" role="math" aria-label="$\mathbb F_p$">mathbb F<sub>p</sub></span>) with monic normalization; over <span class="math math-inline" role="math" aria-label="$\mathbb Z[x]$">mathbb Z[x]</span> use Gauss&#x27;s lemma (content × primitive part). The student&#x27;s demo verified <span class="math math-inline" role="math" aria-label="$\gcd(252,105)=21$">gcd(252,105)=21</span> with <span class="math math-inline" role="math" aria-label="$u=-2, v=5$">u=-2, v=5</span>.</li></ul>
+<h3 id="3-odd-even-subsets">3. odd-even-subsets</h3>
+<ul><li>Half-parity principle: for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>, exactly <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> subsets have even size and <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> have odd size (toggle one fixed element to pair them).</li><li>Fails for <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span>: the empty set has one (even-sized) subset.</li><li>Splitting elements into odds and evens: choosing the odd part and even part independently multiplies the counts.</li><li><span class="math math-inline" role="math" aria-label="$r$">r</span>-types theorem: with <span class="math math-inline" role="math" aria-label="$r$">r</span> independent binary properties, each of the <span class="math math-inline" role="math" aria-label="$2^r$">2<sup>r</sup></span> parity classes has size <span class="math math-inline" role="math" aria-label="$2^{n-r}$">2<sup>n-r</sup></span>.</li></ul>
+<h3 id="4-circular-seating">4. circular-seating</h3>
+<ul><li>Circular permutations of <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct people: <span class="math math-inline" role="math" aria-label="$(k-1)!$">(k-1)!</span> — fix one person to break rotational symmetry.</li><li>Reflections identified (necklace/bracelet): <span class="math math-inline" role="math" aria-label="$(k-1)!/2$">(k-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$k\ge3$">kge3</span>.</li><li>Choose-then-arrange two-stage count: <span class="math math-inline" role="math" aria-label="$\binom nk(k-1)!$">C(n,k)(k-1)!</span>.</li><li>&quot;Two people together&quot; trick: glue them into one block, arrange <span class="math math-inline" role="math" aria-label="$(k-1)$">(k-1)</span> entities cyclically, multiply by <span class="math math-inline" role="math" aria-label="$2!$">2!</span> for the block&#x27;s internal order.</li></ul>
+<h3 id="5-generalized-induction">5. generalized-induction</h3>
+<ul><li>Induct on a well-founded order, not just one variable. For <span class="math math-inline" role="math" aria-label="$\mathbb N\times\mathbb N$">mathbb N×mathbb N</span> use lexicographic order: <span class="math math-inline" role="math" aria-label="$(a,b)&lt;(c,d)$">(a,b)&lt;(c,d)</span> iff <span class="math math-inline" role="math" aria-label="$a&lt;c$">a&lt;c</span>, or <span class="math math-inline" role="math" aria-label="$a=c$">a=c</span> and <span class="math math-inline" role="math" aria-label="$b&lt;d$">b&lt;d</span>.</li><li>Strengthen the hypothesis: assume the claim for <em>all</em> lexicographically smaller pairs, then the case split mirrors the recursive definition.</li><li>Base cases are the two edges (<span class="math math-inline" role="math" aria-label="$m=0$">m=0</span> for all <span class="math math-inline" role="math" aria-label="$n$">n</span>, and <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span> for all <span class="math math-inline" role="math" aria-label="$m$">m</span>).</li></ul>
+<h3 id="6-partitions-in-combinatorics">6. partitions-in-combinatorics</h3>
+<ul><li>Set partitions into exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> blocks: Stirling numbers of the second kind <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span>.</li><li>All set partitions (any number of blocks): Bell number <span class="math math-inline" role="math" aria-label="$B_n = \sum_k S(n,k)$">B<sub>n</sub> = sum<sub>k</sub> S(n,k)</span>.</li><li>Integer partitions <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span>: write <span class="math math-inline" role="math" aria-label="$n$">n</span> as a sum of positive integers, order ignored.</li><li>Cycle-type bridge: a block of size <span class="math math-inline" role="math" aria-label="$j$">j</span> seats in a circle in <span class="math math-inline" role="math" aria-label="$(j-1)!$">(j-1)!</span> ways. Permutations of <span class="math math-inline" role="math" aria-label="$n$">n</span> with profile <span class="math math-inline" role="math" aria-label="$1^{m_1}2^{m_2}\cdots$">1<sup>m<sub>1</sub></sup>2<sup>m<sub>2</sub></sup>⋯</span>: <span class="math math-inline" role="math" aria-label="$\dfrac{n!}{\prod_j (j!)^{m_j}\,m_j!}$">(n!)/(prod<sub>j</sub> (j!)<sup>m<sub>j</sub></sup> m<sub>j</sub>!)</span>.</li></ul>
+<h3 id="7-restricted-permutations">7. restricted-permutations</h3>
+<ul><li>Inclusion–exclusion over forbidden consecutive blocks: glue each forbidden block into one super-item.</li><li>Critical distinction: overlapping blocks (<span class="math math-inline" role="math" aria-label="$AB,BC$">AB,BC</span>) merge into one triple block (<span class="math math-inline" role="math" aria-label="$ABC$">ABC</span>); disjoint blocks (<span class="math math-inline" role="math" aria-label="$AB,CD$">AB,CD</span>) stay separate.</li><li>The transcript&#x27;s claimed correction &quot;658&quot; is impossible since <span class="math math-inline" role="math" aria-label="$5! = 120$">5! = 120</span>; the verified answer is <strong>64</strong>.</li></ul>
+<h2 id="cross-cutting-lessons-numbered-for-revision">Cross-cutting lessons (numbered for revision)</h2>
+<ol><li><strong>Always check the complement.</strong> &quot;None&quot; / &quot;avoid&quot; problems are usually solved as total minus union of bad events.</li><li><strong>Restricted permutations = inclusion–exclusion over forbidden blocks.</strong> Glue each forbidden pattern, then alternate signs over glued combinations.</li><li><strong>Generalized induction: strengthen the claim.</strong> Hypothesize &quot;all smaller pairs&quot; (or all smaller instances), not just the immediate predecessor.</li><li><strong>Half-parity halves the work.</strong> Instead of summing binomial coefficients, pair subsets by toggling one element to get <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> even and <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> odd.</li><li><strong>Verify numerically before writing down an answer.</strong> A claimed answer larger than the obvious total (e.g. 658 vs <span class="math math-inline" role="math" aria-label="$5!=120$">5!=120</span>) is impossible — the computation wins.</li><li><strong>Well-founded order matters.</strong> Induction on <span class="math math-inline" role="math" aria-label="$\mathbb N\times\mathbb N$">mathbb N×mathbb N</span> needs lexicographic (or another well-founded) order; state it explicitly.</li><li><strong>Polynomial gcds are up to a scalar.</strong> Normalize to monic over a field; over <span class="math math-inline" role="math" aria-label="$\mathbb Z[x]$">mathbb Z[x]</span> use Gauss&#x27;s lemma content × primitive part.</li><li><strong>Blocks are unordered.</strong> In cycle-type counting, divide by <span class="math math-inline" role="math" aria-label="$m_j!$">m<sub>j</sub>!</span> for blocks of the same size — omitting it overcounts.</li></ol>
+<h2 id="reusable-python-helpers-from-src-discretetools-py">Reusable Python helpers (from <code>src/discrete_tools.py</code>)</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Helper</th>
+<th>What it does</th>
+<th>Call example</th>
+</tr></thead><tbody>
+<tr>
+<td><code>inclusion_exclusion_count(sets)</code></td>
+<td>Union size of a sequence of sets via alternating sum.</td>
+<td><code>inclusion_exclusion_count([A, B, C])</code></td>
+</tr>
+<tr>
+<td><code>derangements_count(n)</code></td>
+<td><span class="math math-inline" role="math" aria-label="$D_n$">D<sub>n</sub></span>, derangements of <span class="math math-inline" role="math" aria-label="$n$">n</span> elements.</td>
+<td><code>derangements_count(5)</code> → 44</td>
+</tr>
+<tr>
+<td><code>count_permutations_with_constraints(items, must_not_contain_any=[...])</code></td>
+<td>Permutations avoiding given consecutive blocks.</td>
+<td><code>count_permutations_with_constraints(&#x27;ABCDE&#x27;, must_not_contain_any=[&#x27;AB&#x27;,&#x27;BC&#x27;,&#x27;CD&#x27;])</code> → 64</td>
+</tr>
+<tr>
+<td><code>extended_euclidean_table(a, b)</code></td>
+<td>gcd + Bézout coefficients as a polars table (prints <span class="math math-inline" role="math" aria-label="$gcd = ua+vb$">gcd = ua+vb</span>).</td>
+<td><code>extended_euclidean_table(252, 105)</code></td>
+</tr>
+<tr>
+<td><code>solve_linear_congruence(a, b, m)</code></td>
+<td>Solve <span class="math math-inline" role="math" aria-label="$ax\equiv b\pmod m$">ax≡ b mod m</span>; returns <code>(residue, period)</code> or <code>None</code>.</td>
+<td><code>solve_linear_congruence(18, 12, 30)</code> → <code>(4, 5)</code></td>
+</tr>
+<tr>
+<td><code>subset_count_size(n, k)</code></td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span>.</td>
+<td><code>subset_count_size(5, 2)</code> → 10</td>
+</tr>
+<tr>
+<td><code>subset_parity_counts_1_to_n(n)</code></td>
+<td>Parity split of subsets of <span class="math math-inline" role="math" aria-label="$\{1,\dots,n\}$">{1,dots,n}</span>.</td>
+<td><code>subset_parity_counts_1_to_n(5)</code></td>
+</tr>
+<tr>
+<td><code>circular_permutations(n)</code></td>
+<td><span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> circular arrangements.</td>
+<td><code>circular_permutations(5)</code> → 24</td>
+</tr>
+<tr>
+<td><code>circular_permutations_with_reflections(n)</code></td>
+<td><span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> (reflections identified).</td>
+<td><code>circular_permutations_with_reflections(6)</code> → 60</td>
+</tr>
+<tr>
+<td><code>set_partitions_count(n, k)</code></td>
+<td>Stirling <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span>.</td>
+<td><code>set_partitions_count(4, 2)</code> → 7</td>
+</tr>
+<tr>
+<td><code>integer_partition_count(n)</code></td>
+<td><span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span>.</td>
+<td><code>integer_partition_count(5)</code> → 7</td>
+</tr>
+<tr>
+<td><code>binomial_coefficient(n, k)</code></td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span>, 0 outside range.</td>
+<td><code>binomial_coefficient(4, 2)</code> → 6</td>
+</tr>
+</tbody></table></div>
+<p>All snippets in the guides run against <code>src/discrete_tools.py</code> via <code>PYTHONPATH=src .venv/bin/python</code>.</p>
+<h2 id="open-questions-from-the-chats-not-fully-answered">Open questions from the chats (not fully answered)</h2>
+<ul><li>Polynomial extended Euclid over <span class="math math-inline" role="math" aria-label="$\mathbb Z[x]$">mathbb Z[x]</span>: a Bézout identity need not exist there (e.g. <span class="math math-inline" role="math" aria-label="$\gcd(2,x)=1$">gcd(2,x)=1</span> but <span class="math math-inline" role="math" aria-label="$1=2u+xv$">1=2u+xv</span> has no solution); the demo shows the identity over <span class="math math-inline" role="math" aria-label="$\mathbb Q[x]$">mathbb Q[x]</span> only. A student-friendly statement of exactly when a <span class="math math-inline" role="math" aria-label="$\mathbb Z[x]$">mathbb Z[x]</span> Bézout identity exists was not fully resolved.</li><li>The restricted-permutations transcript contains a student answer of 658 and a teacher &quot;correction&quot; that is itself inconsistent (<span class="math math-inline" role="math" aria-label="$5! = 120$">5! = 120</span> bounds every answer). The verified answer 64 supersedes both; the transcript&#x27;s reasoning was never fully reconciled.</li><li>The prime-counting sieve example counts 1 together with the primes; a clean separation of &quot;primes in a range&quot; from &quot;numbers not divisible by small primes&quot; (Legendre&#x27;s formula connection) was mentioned but not developed.</li></ul></article>
+<p class="back-link no-print"><a href="../index.html">← Back to home</a></p>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

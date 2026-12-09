@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 23 (Q23).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 23 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 23</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 23</h1>
+    <p class="question-ref no-print">Guides Q23 — <a href="exam-e19.html#e19-q23">E19 · Q23</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-23">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 23</h1>
+<p><strong>Question id:</strong> e19-q23 <strong>Topic:</strong> polynomials <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> True</p>
+<h2 id="the-question">The question</h2>
+<p><span class="math math-inline" role="math" aria-label="$R2(x)$">R2(x)</span> går op i <span class="math math-inline" role="math" aria-label="$R1(x)$">R1(x)</span>.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for polynomials <span class="math math-inline" role="math" aria-label="\(P(x)\)">P(x)</span>, powers <span class="math math-inline" role="math" aria-label="\(x^n\)">x<sup>n</sup></span>, roots, polynomial gcd, the Euclidean algorithm on polynomials, rational roots, or phrases like &quot;common roots&quot;, &quot;divides&quot;, &quot;degree&quot;, &quot;monic&quot;. Questions may ask for the number of common roots, the gcd, or a rational root.</p>
+<p>This is a <strong>polynomial divisibility</strong> question in the polynomials family. You must decide whether remainder polynomial <span class="math math-inline" role="math" aria-label="$R2$">R2</span> divides remainder polynomial <span class="math math-inline" role="math" aria-label="$R1$">R1</span>.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li>&quot;går op i&quot; (divides / goes into) signals divisibility.</li><li><span class="math math-inline" role="math" aria-label="$R1$">R1</span> and <span class="math math-inline" role="math" aria-label="$R2$">R2</span> are remainders from the Euclidean algorithm on <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span>: <span class="math math-inline" role="math" aria-label="$R1=M=(x-2)(3x+2)$">R1=M=(x-2)(3x+2)</span> and <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}(x-2)$">R2=-(32)/(9)(x-2)</span> (from the worked context).</li><li>Divisibility here is immediate because <span class="math math-inline" role="math" aria-label="$R2$">R2</span> is a nonzero constant multiple of the factor <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>, which divides <span class="math math-inline" role="math" aria-label="$R1$">R1</span>.</li></ul>
+<p>Formula family: polynomials — polynomial division, divisibility, root-factor theorem, gcd up to a unit.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Write the polynomial in standard form <span class="math math-inline" role="math" aria-label="\(P(x)=a_nx^n+\cdots+a_0\)">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>0</sub></span>.</li><li>For polynomial division, use <span class="math math-inline" role="math" aria-label="\(N=QM+R\)">N=QM+R</span> with <span class="math math-inline" role="math" aria-label="\(\deg R &lt; \deg M\)">° R &lt; ° M</span>.</li><li>For common roots, compute the gcd via the polynomial Euclidean algorithm; the number of distinct roots equals the number of distinct linear factors of the monic gcd.</li><li>Use the root-factor theorem: <span class="math math-inline" role="math" aria-label="\(x-x_0 \mid P(x) \iff P(x_0)=0\)">x-x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>)=0</span>.</li><li>For rational roots, apply the rational-root theorem: reduced <span class="math math-inline" role="math" aria-label="\(a/b\)">a/b</span> has <span class="math math-inline" role="math" aria-label="\(a\mid c_0\)">a∣ c<sub>0</sub></span> and <span class="math math-inline" role="math" aria-label="\(b\mid c_n\)">b∣ c<sub>n</sub></span>.</li><li>Normalize the gcd to be monic before counting roots.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Identify the polynomials.</strong> From the Euclidean-algorithm context: <span class="math math-inline" role="math" aria-label="$R1=M=(x-2)(3x+2)$">R1=M=(x-2)(3x+2)</span> and <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}(x-2)$">R2=-(32)/(9)(x-2)</span>.</li><li><strong>Factor out the constant in <span class="math math-inline" role="math" aria-label="$R2$">R2</span>.</strong> <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}\cdot(x-2)$">R2=-(32)/(9)·(x-2)</span>. Since <span class="math math-inline" role="math" aria-label="$-\frac{32}{9}\ne0$">-(32)/(9)ne0</span> is a unit (nonzero constant), divisibility by <span class="math math-inline" role="math" aria-label="$R2$">R2</span> is the same as divisibility by <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>.</li><li><strong>Check <span class="math math-inline" role="math" aria-label="$(x-2)\mid R1$">(x-2)∣ R1</span>.</strong> <span class="math math-inline" role="math" aria-label="$R1=(x-2)(3x+2)$">R1=(x-2)(3x+2)</span>, so clearly <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span> is a factor of <span class="math math-inline" role="math" aria-label="$R1$">R1</span>.</li><li><strong>Explicit quotient (optional).</strong> <span class="math math-inline" role="math" aria-label="$R1/R2 = \frac{(x-2)(3x+2)}{-\frac{32}{9}(x-2)} = -\frac{9}{32}(3x+2)$">R1/R2 = ((x-2)(3x+2))/(-(32)/(9)(x-2)) = -(9)/(32)(3x+2)</span>, a polynomial. So the remainder is zero.</li><li><strong>Conclusion.</strong> <span class="math math-inline" role="math" aria-label="$R2$">R2</span> divides <span class="math math-inline" role="math" aria-label="$R1$">R1</span>. The claim is true.</li></ol>
+<p>Final answer: True.</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>The polynomial division algorithm works like integer division: repeatedly subtract multiples of the divisor to lower the degree. A degree-n polynomial has at most n roots because each root <span class="math math-inline" role="math" aria-label="\(x_0\)">x<sub>0</sub></span> contributes a factor <span class="math math-inline" role="math" aria-label="\((x-x_0)\)">(x-x<sub>0</sub>)</span>. The Euclidean algorithm preserves the gcd at each step, so the last nonzero remainder is the gcd up to a scalar.</p>
+<p>Divisibility <span class="math math-inline" role="math" aria-label="$R2\mid R1$">R2∣ R1</span> means <span class="math math-inline" role="math" aria-label="$R1=Q\cdot R2$">R1=Q· R2</span> for some polynomial <span class="math math-inline" role="math" aria-label="$Q$">Q</span> with zero remainder. Since <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}(x-2)$">R2=-(32)/(9)(x-2)</span> is just a nonzero constant times <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>, and <span class="math math-inline" role="math" aria-label="$(x-2)\mid R1=(x-2)(3x+2)$">(x-2)∣ R1=(x-2)(3x+2)</span>, we can take <span class="math math-inline" role="math" aria-label="$Q=(3x+2)\cdot(-\frac{9}{32})$">Q=(3x+2)·(-(9)/(32))</span> (a constant times <span class="math math-inline" role="math" aria-label="$(3x+2)$">(3x+2)</span>). More simply: a nonzero constant factor never affects divisibility, so <span class="math math-inline" role="math" aria-label="$R2\mid R1$">R2∣ R1</span> iff <span class="math math-inline" role="math" aria-label="$(x-2)\mid R1$">(x-2)∣ R1</span>, which holds. Constant multiples (units) are invisible to divisibility — this is the same principle that makes gcds unique only up to a nonzero constant.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N=QM+R,\ \deg R&lt;\deg M$">N=QM+R, ° R&lt;° M</span></td>
+<td>Polynomial division</td>
+<td>polynomials <span class="math math-inline" role="math" aria-label="$N,M,Q,R$">N,M,Q,R</span></td>
+<td><span class="math math-inline" role="math" aria-label="$M\mid N$">M∣ N</span> iff remainder <span class="math math-inline" role="math" aria-label="$R=0$">R=0</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x)\iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x)⟺ P(x<sub>0</sub>)=0</span></td>
+<td>Root-factor theorem</td>
+<td>polynomial <span class="math math-inline" role="math" aria-label="$P$">P</span>, root <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span></td>
+<td>Linear factor corresponds to a root.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$cP\mid Q\iff P\mid Q$">cP∣ Q⟺ P∣ Q</span> for nonzero constant <span class="math math-inline" role="math" aria-label="$c$">c</span></td>
+<td>Units don&#x27;t affect divisibility</td>
+<td>constant <span class="math math-inline" role="math" aria-label="$c\ne0$">cne0</span>, polynomials <span class="math math-inline" role="math" aria-label="$P,Q$">P,Q</span></td>
+<td>Multiplying by a nonzero constant never changes divisibility.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Being put off by the fraction <span class="math math-inline" role="math" aria-label="$-\frac{32}{9}$">-(32)/(9)</span>.</strong> A nonzero constant factor is irrelevant to divisibility; only <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span> matters.</li><li><strong>Confusing &quot;divides&quot; with &quot;is equal to.&quot;</strong> <span class="math math-inline" role="math" aria-label="$R2$">R2</span> need not equal <span class="math math-inline" role="math" aria-label="$R1$">R1</span> or a factor of <span class="math math-inline" role="math" aria-label="$R1$">R1</span> with matching constant; it only needs <span class="math math-inline" role="math" aria-label="$R1=Q\cdot R2$">R1=Q· R2</span>.</li><li><strong>Ignoring that gcd/divisibility is up to a unit.</strong> In polynomial rings over <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span> or <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span>, two polynomials that differ by a nonzero constant factor are equivalent for divisibility and gcd purposes.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}(x+2)$">R2=-(32)/(9)(x+2)</span>:</strong> then <span class="math math-inline" role="math" aria-label="$(x+2)\mid R1$">(x+2)∣ R1</span> too (since <span class="math math-inline" role="math" aria-label="$R1=(x-2)(3x+2)$">R1=(x-2)(3x+2)</span>... wait, <span class="math math-inline" role="math" aria-label="$(x+2)$">(x+2)</span> is not a factor of <span class="math math-inline" role="math" aria-label="$R1=(x-2)(3x+2)$">R1=(x-2)(3x+2)</span>). Then <span class="math math-inline" role="math" aria-label="$R2\nmid R1$">R2∤ R1</span> — False. So the specific factor <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span> matters.</li><li><strong>If <span class="math math-inline" role="math" aria-label="$R2=0$">R2=0</span>:</strong> divisibility by zero is undefined/false (you can&#x27;t divide by the zero polynomial).</li><li><strong>If <span class="math math-inline" role="math" aria-label="$R2$">R2</span> were a non-constant multiple of <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span> with an extra factor, e.g. <span class="math math-inline" role="math" aria-label="$R2=(x-2)(x+5)$">R2=(x-2)(x+5)</span>:</strong> then <span class="math math-inline" role="math" aria-label="$(x+5)\nmid R1$">(x+5)∤ R1</span>, so <span class="math math-inline" role="math" aria-label="$R2\nmid R1$">R2∤ R1</span> — False.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>divisibility, polynomial division, factor, remainder, gcd, polynomial</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-polynomials.html">Polynomials</a></li><li>Cheatsheet: <a href="cheatsheet-polynomials.html">Polynomials</a></li><li>Calculator: polynomial_gcd</li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 23</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

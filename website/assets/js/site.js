@@ -531,6 +531,91 @@
   window.addEventListener("hashchange", highlightArrival);
   if (window.location.hash) window.requestAnimationFrame(highlightArrival);
 
+  /* ------------------------------------------------------------------ */
+  /* KaTeX math rendering                                               */
+  /* Loads KaTeX + auto-render from the CDN (unless the page head       */
+  /* already loaded them) and typesets every math region in the body    */
+  /* once the DOM is ready. Invalid fragments are left untouched so a   */
+  /* render failure can never break the page.                           */
+  /* ------------------------------------------------------------------ */
+
+  var KATEX_CSS = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css";
+  var KATEX_JS = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js";
+  var AUTO_RENDER_JS =
+    "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js";
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var element = document.createElement("script");
+      element.src = src;
+      element.onload = resolve;
+      element.onerror = reject;
+      document.head.appendChild(element);
+    });
+  }
+
+  function loadStylesheet(href) {
+    if (document.querySelector('link[href="' + href + '"]')) {
+      return Promise.resolve();
+    }
+    return new Promise(function (resolve, reject) {
+      var element = document.createElement("link");
+      element.rel = "stylesheet";
+      element.href = href;
+      element.onload = resolve;
+      element.onerror = reject;
+      document.head.appendChild(element);
+    });
+  }
+
+  function renderMath() {
+    if (
+      typeof window.katex === "undefined" ||
+      typeof window.renderMathInElement === "undefined"
+    ) {
+      return;
+    }
+    try {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$", right: "$", display: false },
+        ],
+        throwOnError: false,
+      });
+    } catch (_error) {
+      // KaTeX is progressive enhancement: never break the page because of it.
+    }
+  }
+
+  function initMath() {
+    if (
+      typeof window.katex !== "undefined" &&
+      typeof window.renderMathInElement !== "undefined"
+    ) {
+      renderMath();
+      return;
+    }
+    loadStylesheet(KATEX_CSS)
+      .then(function () {
+        return loadScript(KATEX_JS);
+      })
+      .then(function () {
+        return loadScript(AUTO_RENDER_JS);
+      })
+      .then(renderMath, function () {
+        // CDN unavailable: the build-time pre-rendered math stays visible.
+      });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMath);
+  } else {
+    initMath();
+  }
+
 (function () {
   "use strict";
 

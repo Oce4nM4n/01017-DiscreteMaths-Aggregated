@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 16 (Q16).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 16 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 16</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 16</h1>
+    <p class="question-ref no-print">Guides Q16 — <a href="exam-e20.html#e20-q16">E20 · Q16</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e20-exam-question-16">Guided workthrough: 01017 Discrete Mathematics E20 Exam - question 16</h1>
+<p><strong>Question id:</strong> e20-q16 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics E20 Exam <strong>Worked solution in one line:</strong> Ikke korrekt formalisering</p>
+<h2 id="the-question">The question</h2>
+<p>(10%) Betragt fortolkningen F givet ved <span class="math math-inline" role="math" aria-label="$\bullet$">•</span> <span class="math math-inline" role="math" aria-label="$\mathrm{dom}(F) = \text{alle mennesker}$">dom(F) = alle mennesker</span> <span class="math math-inline" role="math" aria-label="$\bullet$">•</span> <span class="math math-inline" role="math" aria-label="$P^F = \{x \mid x \text{ følger kursus 01017}\}$">P<sup>F</sup> = {x ∣ x  følger kursus 01017}</span> <span class="math math-inline" role="math" aria-label="$\bullet$">•</span> <span class="math math-inline" role="math" aria-label="$Q^F = \{x \mid x \text{ studerer på DTU}\}$">Q<sup>F</sup> = {x ∣ x  studerer på DTU}</span> Vi ønsker at finde korrekte formaliseringer af følgende sætning: <span class="math math-inline" role="math" aria-label="$\text{&quot;Alle som følger kursus 01017 studerer på DTU&quot;}$">"Alle som følger kursus 01017 studerer på DTU"</span>. Hvilke af følgende formler er korrekte formaliseringer af sætningen? <span class="math math-inline" role="math" aria-label="$\forall x$">∀ x</span> (Q(x) <span class="math math-inline" role="math" aria-label="$\to$">→</span> P(x))</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for propositional and predicate-logic symbols: connectives (<span class="math math-inline" role="math" aria-label="\(\land, \lor, \to, \leftrightarrow, \neg\)">∧, ∨, →, ↔, ¬</span>) and quantifiers (<span class="math math-inline" role="math" aria-label="\(\forall, \exists\)">∀, ∃</span>). Phrases such as &quot;logical consequence&quot;, &quot;valid&quot;, &quot;tautology&quot;, &quot;counterexample&quot;, &quot;tableau&quot;, &quot;equivalent&quot;, or &quot;interpretation&quot; signal this question type. You may be asked to judge a formula as true/false, complete a tableau, or decide whether one formula entails another.</p>
+<p>This is a <strong>predicate-logic formalisation</strong> question. You are given an interpretation (a domain and the meanings of predicates <span class="math math-inline" role="math" aria-label="$P$">P</span> and $Q`), a Danish sentence, and a candidate formula, and asked whether the formula correctly formalises the sentence.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li>An interpretation with <span class="math math-inline" role="math" aria-label="$\mathrm{dom}(F)$">dom(F)</span> and predicate extensions <span class="math math-inline" role="math" aria-label="$P^F`, $">P<sup>F</sup>`,</span>Q^F`.</li><li>A sentence beginning &quot;Alle ...&quot; (&quot;All ...&quot;) — a universal claim.</li><li>A candidate formula with a quantifier (<span class="math math-inline" role="math" aria-label="$\forall` or $">∀` or</span>\exists<code>) and a connective ($\to</code>, <span class="math math-inline" role="math" aria-label="$\land`, $">∧`,</span>\leftrightarrow`).</li><li>The task &quot;Hvilke af følgende formler er korrekte formaliseringer&quot; — which formulas are correct formalisations.</li></ul>
+<p>Formula family: <strong>predicate logic with universal implication</strong>. &quot;All <span class="math math-inline" role="math" aria-label="$P$">P</span>&#x27;s are <span class="math math-inline" role="math" aria-label="$Q$">Q</span>&#x27;s&quot; is standardly formalised as $\forall x (P(x) \to Q(x))`.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Translate the statement into symbolic logic using propositional variables and quantifiers.</li><li>Identify the main connective and the order of quantifiers.</li><li>Rewrite implications/equivalences using <span class="math math-inline" role="math" aria-label="\(p \to q \equiv \neg p \lor q\)">p → q ≡ ¬ p ∨ q</span> and <span class="math math-inline" role="math" aria-label="\(p \leftrightarrow q \equiv (p\to q)\land(q\to p)\)">p ↔ q ≡ (p→ q)∧(q→ p)</span>.</li><li>Apply De Morgan&#x27;s laws and the quantifier-negation rules to simplify.</li><li>For validity, check all valuations/models; to disprove, exhibit a single counterexample.</li><li>Conclude True/False (or valid/invalid) and justify with the governing rule.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Identify the domain and predicates.</strong> The domain is all people. <span class="math math-inline" role="math" aria-label="$P(x)` means &quot;$">P(x)` means "</span>x<span class="math math-inline" role="math" aria-label="$ follows course 01017&quot; and $">follows course 01017" and</span>Q(x)<code> means &quot;$x</code> studies at DTU&quot;, by the interpretation $F`.</li><li><strong>Formalise the sentence.</strong> &quot;Alle som følger kursus 01017 studerer på DTU&quot; means: every person who follows 01017 studies at DTU, i.e. <span class="math math-inline" role="math" aria-label="$\forall x\,(P(x) \to Q(x))$">∀ x (P(x) → Q(x))</span>.</li><li><strong>Identify the candidate.</strong> The given formula is <span class="math math-inline" role="math" aria-label="$\forall x\,(Q(x) \to P(x))$">∀ x (Q(x) → P(x))</span>: every person who studies at DTU follows 01017.</li><li><strong>Compare.</strong> The candidate is the converse of the correct formalisation. The antecedent and consequent are swapped, so it expresses a different claim. For example, a person who studies at DTU but does <em>not</em> follow 01017 makes the sentence&#x27;s formalisation <span class="math math-inline" role="math" aria-label="$\forall x\,(P(x) \to Q(x))` true (vacuously, since $">∀ x (P(x) → Q(x))` true (vacuously, since</span>P(x)<code> is false) but makes $\forall x\,(Q(x) \to P(x))</code> false. Hence they are not equivalent.</li><li><strong>Final answer.</strong> Ikke korrekt formalisering — the given formula is the converse, not a correct formalisation of the sentence.</li></ol>
+<h2 id="why-this-works">Why this works</h2>
+<p>Propositional logic is truth-functional: the truth of a compound formula depends only on the truth values of its parts. Quantifier order matters because <span class="math math-inline" role="math" aria-label="\(\forall x\exists y\)">∀ x∃ y</span> lets y depend on x, while <span class="math math-inline" role="math" aria-label="\(\exists y\forall x\)">∃ y∀ x</span> requires one y to work for every x. A tableau closes when a branch contains a contradiction, proving the original set unsatisfiable.</p>
+<p>Formalisation works by matching the <strong>logical structure</strong> of the sentence, not the word order.</p>
+<ul><li>&quot;Alle som følger kursus 01017 studerer på DTU&quot; is a universal statement: it talks about <em>every</em> person in the domain. So the outer quantifier is $\forall x` over the domain &quot;alle mennesker&quot;.</li><li>The sentence says: <em>if</em> a person follows course 01017, <em>then</em> that person studies at DTU. That conditional is the implication $P(x) \to Q(x)` — the antecedent is &quot;follows 01017&quot; and the consequent is &quot;studies at DTU&quot;.</li><li>So the whole sentence is <span class="math math-inline" role="math" aria-label="$\forall x\,(P(x) \to Q(x))$">∀ x (P(x) → Q(x))</span>: &quot;for every person <span class="math math-inline" role="math" aria-label="$x$">x</span>, if <span class="math math-inline" role="math" aria-label="$x$">x</span> follows 01017 then <span class="math math-inline" role="math" aria-label="$x$">x</span> studies at DTU&quot;.</li></ul>
+<p>The candidate formula <span class="math math-inline" role="math" aria-label="$\forall x\,(Q(x) \to P(x))` is the **converse**: &quot;for every person $">∀ x (Q(x) → P(x))` is the **converse**: "for every person</span>x<code>, if $x</code> studies at DTU then <span class="math math-inline" role="math" aria-label="$x` follows 01017&quot;. A conditional and its converse are not equivalent — $">x` follows 01017". A conditional and its converse are not equivalent —</span>P \to Q<code> does not imply $Q \to P</code>. So the candidate says something different from the sentence and is not a correct formalisation.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \not\equiv q \to p` | Implication is not equivalent to its converse | propositions $">p → q ≢ q → p` | Implication is not equivalent to its converse | propositions</span>p, q`</td>
+<td><span class="math math-inline" role="math" aria-label="$P \to Q` and $">P → Q` and</span>Q \to P` have different truth tables; they differ exactly when <span class="math math-inline" role="math" aria-label="$P$">P</span> is false and <span class="math math-inline" role="math" aria-label="$Q$">Q</span> is true.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg q \to \neg p` | Contrapositive | propositions $">p → q ≡ ¬ q → ¬ p` | Contrapositive | propositions</span>p, q`</td>
+<td>Always; a conditional is equivalent to its contrapositive (but not to its converse or inverse).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x\,(P(x) \to Q(x))` | Universal implication (&quot;all P are Q&quot;) | predicates $">∀ x (P(x) → Q(x))` | Universal implication ("all P are Q") | predicates</span>P, Q<code>, variable $x</code> | Formalises &quot;all <span class="math math-inline" role="math" aria-label="$P$">P</span>&#x27;s are <span class="math math-inline" role="math" aria-label="$Q$">Q</span>&#x27;s&quot;. Not equivalent to <span class="math math-inline" role="math" aria-label="$\forall x\,(Q(x) \to P(x))$">∀ x (Q(x) → P(x))</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q` | Implication rewrite | propositions $">p → q ≡ ¬ p ∨ q` | Implication rewrite | propositions</span>p, q`</td>
+<td>Always; rewrites &quot;if <span class="math math-inline" role="math" aria-label="$p$">p</span> then <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot; as &quot;not <span class="math math-inline" role="math" aria-label="$p$">p</span> or $q`&quot;.</td>
+</tr>
+</tbody></table></div>
+<p>The only equivalent forms of <span class="math math-inline" role="math" aria-label="$\forall x\,(P(x) \to Q(x))` here are its contrapositive form $">∀ x (P(x) → Q(x))` here are its contrapositive form</span>\forall x (\neg Q(x) \to \neg P(x))<code> and $\neg \exists x\,(P(x) \land \neg Q(x))</code> — never its converse.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Confusing the converse with the original.</strong> $\forall x (Q(x) \to P(x))` swaps antecedent and consequent. Only the contrapositive is equivalent; the converse is not (this is the error in question 16).</li><li><strong>Confusing the converse with the contrapositive.</strong> <span class="math math-inline" role="math" aria-label="$\forall x\,(\neg Q(x) \to \neg P(x))` would be equivalent; $">∀ x (¬ Q(x) → ¬ P(x))` would be equivalent;</span>\forall x (Q(x) \to P(x))` is not.</li><li><strong>Thinking direction does not matter in &quot;if...then&quot;</strong>. &quot;If <span class="math math-inline" role="math" aria-label="$P$">P</span> then <span class="math math-inline" role="math" aria-label="$Q`&quot; is not the same as &quot;if $">Q`" is not the same as "if</span>Q<code> then $P</code>&quot;: a DTU student who doesn&#x27;t follow 01017 satisfies one but not the other.</li><li><strong>Assuming universal statements are interchangeable under swapping predicates.</strong> Swapping <span class="math math-inline" role="math" aria-label="$P` and $">P` and</span>Q` changes the meaning unless the formula is symmetric (e.g. a biconditional in special cases).</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li>**If the candidate were <span class="math math-inline" role="math" aria-label="$\forall x\,(\neg Q(x) \to \neg P(x))`** (the contrapositive): then it *would* be equivalent to $">∀ x (¬ Q(x) → ¬ P(x))`** (the contrapositive): then it *would* be equivalent to</span>\forall x (P(x) \to Q(x))` and hence a correct formalisation.</li><li><strong>If the sentence were &quot;Alle som studerer på DTU følger kursus 01017&quot;</strong>: then $\forall x (Q(x) \to P(x))` <em>would</em> be the correct formalisation, since the direction matches the sentence.</li><li>**If <span class="math math-inline" role="math" aria-label="$P` and $">P` and</span>Q<code> were swapped in the interpretation**: the same sentence &quot;Alle som følger kursus 01017 studerer på DTU&quot; would formalise as $\forall x\,(Q(x) \to P(x))</code> under the swapped meanings, so the candidate would then be correct — always read the interpretation carefully.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>formalisation, predicate logic, converse, implication, ∀→, universal quantifier, &quot;all A are B&quot;</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Simulations: <a href="../simulations/index.html">Interactive simulations</a> · <a href="../simulations/subsets.html">Odd &amp; even subsets — parity explorer</a></li><li>Question on the site: 01017 Discrete Mathematics E20 Exam, question 16</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

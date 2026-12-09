@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 16 (Q16).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 16 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 16</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 16</h1>
+    <p class="question-ref no-print">Guides Q16 — <a href="exam-e19.html#e19-q16">E19 · Q16</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-16">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 16</h1>
+<p><strong>Question id:</strong> e19-q16 <strong>Topic:</strong> induction-and-recursion <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$f(1) = \frac{1}{2}, f(2) = \frac{2}{3}, f(3) = \frac{3}{4}$">f(1) = (1)/(2), f(2) = (2)/(3), f(3) = (3)/(4)</span></p>
+<h2 id="the-question">The question</h2>
+<p><span class="math math-inline" role="math" aria-label="$f(n) = \sum_{k=1}^{n} \frac{1}{k(k+1)}$">f(n) = sum<sub>k=1</sub><sup>n</sup> (1)/(k(k+1))</span>. Udregn værdierne af <span class="math math-inline" role="math" aria-label="$f(1)$">f(1)</span>, <span class="math math-inline" role="math" aria-label="$f(2)$">f(2)</span> og <span class="math math-inline" role="math" aria-label="$f(3)$">f(3)</span>.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for &quot;prove for all n&quot;, &quot;by induction&quot;, recursive definitions, base case, inductive step, structural recursion, or sequences defined in terms of themselves. Questions ask to prove a property or evaluate a recursively defined function.</p>
+<p>This is a <strong>summation / partial-evaluation</strong> question in the induction-and-recursion family. You evaluate a finite sum for small values of <span class="math math-inline" role="math" aria-label="$n$">n</span>. The summand <span class="math math-inline" role="math" aria-label="$\frac1{k(k+1)}$">frac1k(k+1)</span> is a classic telescoping term.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> is defined as a sum <span class="math math-inline" role="math" aria-label="$\sum_{k=1}^n(\dots)$">sum<sub>k=1</sub><sup>n</sup>(dots)</span> — a sequence of partial sums.</li><li>The summand <span class="math math-inline" role="math" aria-label="$\frac1{k(k+1)}$">frac1k(k+1)</span> splits as <span class="math math-inline" role="math" aria-label="$\frac1k-\frac1{k+1}$">frac1k-frac1k+1</span> (telescoping).</li><li>You are asked for concrete values <span class="math math-inline" role="math" aria-label="$f(1),f(2),f(3)$">f(1),f(2),f(3)</span>, not a general proof (though induction would prove the pattern).</li></ul>
+<p>Formula family: induction-and-recursion — partial sums, telescoping, arithmetic-sum style identities. See also the induction-and-recursion formula explorer.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>State the proposition P(n) clearly.</li><li>Base case: prove P(0) or P(1) directly.</li><li>Inductive hypothesis: assume P(k) holds (or P(0)...P(k) for strong induction).</li><li>Inductive step: prove P(k+1) using the hypothesis; show each algebraic step explicitly.</li><li>For recursion: compute base values first, then each later value from earlier ones.</li><li>Conclude P(n) holds for all n by induction.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Write out the definition.</strong> <span class="math math-inline" role="math" aria-label="$f(n)=\sum_{k=1}^n\frac1{k(k+1)}$">f(n)=sum<sub>k=1</sub><sup>n</sup>frac1k(k+1)</span> adds the terms for <span class="math math-inline" role="math" aria-label="$k=1,\dots,n$">k=1,dots,n</span>.</li><li><strong>Compute <span class="math math-inline" role="math" aria-label="$f(1)$">f(1)</span>.</strong> Only <span class="math math-inline" role="math" aria-label="$k=1$">k=1</span>: <span class="math math-inline" role="math" aria-label="$f(1)=\frac1{1\cdot2}=\frac12$">f(1)=frac11cdot2=frac12</span>.</li><li><strong>Compute <span class="math math-inline" role="math" aria-label="$f(2)$">f(2)</span>.</strong> Terms <span class="math math-inline" role="math" aria-label="$k=1,2$">k=1,2</span>: <span class="math math-inline" role="math" aria-label="$f(2)=\frac12+\frac1{2\cdot3}=\frac12+\frac16=\frac36+\frac16=\frac46=\frac23$">f(2)=frac12+frac12cdot3=frac12+frac16=frac36+frac16=frac46=frac23</span>.</li><li><strong>Compute <span class="math math-inline" role="math" aria-label="$f(3)$">f(3)</span>.</strong> Add the <span class="math math-inline" role="math" aria-label="$k=3$">k=3</span> term to <span class="math math-inline" role="math" aria-label="$f(2)$">f(2)</span>: <span class="math math-inline" role="math" aria-label="$f(3)=\frac23+\frac1{3\cdot4}=\frac23+\frac1{12}=\frac8{12}+\frac1{12}=\frac9{12}=\frac34$">f(3)=frac23+frac13cdot4=frac23+frac112=frac812+frac112=frac912=frac34</span>.</li><li><strong>Telescoping check (optional but illuminating).</strong> <span class="math math-inline" role="math" aria-label="$\frac1{k(k+1)}=\frac1k-\frac1{k+1}$">frac1k(k+1)=frac1k-frac1k+1</span>, so <span class="math math-inline" role="math" aria-label="$f(n)=1-\frac1{n+1}=\frac{n}{n+1}$">f(n)=1-frac1n+1=(n)/(n+1)</span>: <span class="math math-inline" role="math" aria-label="$f(1)=\frac12$">f(1)=frac12</span>, <span class="math math-inline" role="math" aria-label="$f(2)=\frac23$">f(2)=frac23</span>, <span class="math math-inline" role="math" aria-label="$f(3)=\frac34$">f(3)=frac34</span> — matches.</li></ol>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$f(1) = \frac{1}{2}, f(2) = \frac{2}{3}, f(3) = \frac{3}{4}$">f(1) = (1)/(2), f(2) = (2)/(3), f(3) = (3)/(4)</span>.</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>Induction works because the natural numbers are well-ordered: if some n failed P(n), there would be a smallest counterexample. The base case rules out the smallest value, and the inductive step rules out any larger one, so no counterexample exists. Recursion mirrors this: define the simplest case, then build up.</p>
+<p>The summand is designed to telescope: <span class="math math-inline" role="math" aria-label="$\frac1{k(k+1)}=\frac1k-\frac1{k+1}$">frac1k(k+1)=frac1k-frac1k+1</span>. Writing out the sum, adjacent terms cancel: <span class="math math-inline" role="math" aria-label="$f(n)=\bigl(1-\tfrac12\bigr)+\bigl(\tfrac12-\tfrac13\bigr)+\cdots+\bigl(\tfrac1n-\tfrac1{n+1}\bigr)=1-\frac1{n+1}=\frac{n}{n+1}$">f(n)=(1-tfrac12)+(tfrac12-tfrac13)+⋯+(tfrac1n-tfrac1n+1)=1-frac1n+1=(n)/(n+1)</span>. This gives a closed form <span class="math math-inline" role="math" aria-label="$f(n)=\frac{n}{n+1}$">f(n)=(n)/(n+1)</span>, from which <span class="math math-inline" role="math" aria-label="$f(1)=\frac12$">f(1)=frac12</span>, <span class="math math-inline" role="math" aria-label="$f(2)=\frac23$">f(2)=frac23</span>, <span class="math math-inline" role="math" aria-label="$f(3)=\frac34$">f(3)=frac34</span> follow immediately. Even without spotting the telescoping, direct term-by-term evaluation gives the same values; the closed form is a check and generalises to all <span class="math math-inline" role="math" aria-label="$n$">n</span> (which e19-q18 proves by induction).</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\dfrac1{k(k+1)}=\dfrac1k-\dfrac1{k+1}$">dfrac1k(k+1)=dfrac1k-dfrac1k+1</span></td>
+<td>Telescoping partial fraction</td>
+<td>integer <span class="math math-inline" role="math" aria-label="$k\ge1$">kge1</span></td>
+<td>Splits the summand so adjacent terms cancel.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=1}^n\frac1{k(k+1)}=1-\dfrac1{n+1}=\dfrac{n}{n+1}$">sum<sub>k=1</sub><sup>n</sup>frac1k(k+1)=1-dfrac1n+1=(n)/(n+1)</span></td>
+<td>Telescoping sum (closed form)</td>
+<td>integer <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span></td>
+<td>Sum of the telescoping terms; each <span class="math math-inline" role="math" aria-label="$-\frac1{k+1}$">-frac1k+1</span> cancels the next <span class="math math-inline" role="math" aria-label="$+\frac1{k+1}$">+frac1k+1</span>. ·</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\displaystyle \sum_{k=1}^{n} k = \frac{n(n+1)}2$"> sum<sub>k=1</sub><sup>n</sup> k = (n(n+1))/(2)</span></td>
+<td>Arithmetic sum</td>
+<td>integer <span class="math math-inline" role="math" aria-label="$n$">n</span></td>
+<td>Not used directly here; listed for reference in this family.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Starting the sum at <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span>.</strong> The sum starts at <span class="math math-inline" role="math" aria-label="$k=1$">k=1</span>; the <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span> term would be undefined (division by zero).</li><li><strong>Adding denominators instead of fractions.</strong> <span class="math math-inline" role="math" aria-label="$\frac12+\frac16\ne\frac1{8}$">frac12+frac16≠frac18</span>; find a common denominator.</li><li><strong>Forgetting to simplify.</strong> <span class="math math-inline" role="math" aria-label="$\frac46=\frac23$">frac46=frac23</span> and <span class="math math-inline" role="math" aria-label="$\frac9{12}=\frac34$">frac912=frac34</span>; always reduce.</li><li><strong>Confusing <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> with the <span class="math math-inline" role="math" aria-label="$n$">n</span>th term.</strong> <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> is the cumulative sum up to <span class="math math-inline" role="math" aria-label="$n$">n</span>, not just the term <span class="math math-inline" role="math" aria-label="$\frac1{n(n+1)}$">frac1n(n+1)</span>.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If the sum went to <span class="math math-inline" role="math" aria-label="$n=4$">n=4</span>:</strong> <span class="math math-inline" role="math" aria-label="$f(4)=\frac34+\frac1{4\cdot5}=\frac34+\frac1{20}=\frac{16}{20}=\frac45$">f(4)=frac34+frac14cdot5=frac34+frac120=(16)/(20)=frac45</span> — matching <span class="math math-inline" role="math" aria-label="$\frac{n}{n+1}=\frac45$">(n)/(n+1)=frac45</span>.</li><li><strong>If the summand were <span class="math math-inline" role="math" aria-label="$\frac1{(k-1)k}$">frac1(k-1)k</span> for <span class="math math-inline" role="math" aria-label="$k=1\dots n$">k=1dots n</span>:</strong> the <span class="math math-inline" role="math" aria-label="$k=1$">k=1</span> term is undefined; you&#x27;d need to start at <span class="math math-inline" role="math" aria-label="$k=2$">k=2</span> or shift indices.</li><li><strong>If asked for a general <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span>:</strong> the closed form is <span class="math math-inline" role="math" aria-label="$\frac{n}{n+1}$">(n)/(n+1)</span>, provable by induction (see e19-q18).</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>summation, telescoping sum, partial sum, induction, closed form, recurrence</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li>Cheatsheet: <a href="cheatsheet-induction-and-recursion.html">Induction and Recursion</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 16</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

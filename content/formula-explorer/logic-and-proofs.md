@@ -150,3 +150,5 @@ Same single failing case, so equivalent.
 ## Related
 
 - Notebook: [logic_proofs.ipynb](../notebooks/logic_proofs.ipynb)
+- Topic guide: [Logic and proofs](../topics/logic-and-proofs.md)
+- Cheatsheet: [Logic and proofs](../cheatsheets/logic-and-proofs.md)

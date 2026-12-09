@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 14 (Q14).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 14 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 14</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 14</h1>
+    <p class="question-ref no-print">Guides Q14 — <a href="exam-e19.html#e19-q14">E19 · Q14</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-14">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 14</h1>
+<p><strong>Question id:</strong> e19-q14 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$\binom{13}{2} \cdot \binom{13}{1} = 78 \cdot 13 = 1014$">C(13,2) · C(13,1) = 78 · 13 = 1014</span></p>
+<h2 id="the-question">The question</h2>
+<p>Hvor mange forskellige hænder med 3 kort er der, hvor der er 2 hjerter og 1 klør. Der skelnes ikke mellem rækkefølge af de tre kort på hånden. Angiv løsningen med en formel, og husk at argumentere kort for dit svar.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for &quot;how many ways&quot;, arrange, order, choose, select, committee, hand, circular/round table, necklace/bracelet, identical items into boxes, &quot;no fixed point&quot;, &quot;exactly k&quot;, &quot;together/adjacent&quot;, &quot;separated/not adjacent&quot;. These signal permutations, combinations, circular arrangements, stars &amp; bars, derangements, or adjacency restrictions.</p>
+<p>This is a <strong>combinations / product-rule</strong> counting question. You choose cards from suits, order does not matter, and the choices are independent.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li>&quot;hvor mange forskellige hænder&quot; (how many different hands) and &quot;der skelnes ikke mellem rækkefølge&quot; (order does not matter) signal combinations, not permutations.</li><li>Choosing from two disjoint groups (hearts and clubs) and multiplying signals the product rule.</li><li>A standard deck has 13 cards in each suit.</li></ul>
+<p>Formula family: counting — combinations <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> and the product rule. Relevant simulation: none needed (no balls/boxes or inclusion-exclusion here).</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Identify the counting model: ordered or unordered, with or without repetition, distinct or identical objects.</li><li>Choose the rule: sum rule for alternatives (OR), product rule for sequential independent choices (AND).</li><li>Circular arrangements: rotations identified <span class="math math-inline" role="math" aria-label="\(\to (n-1)!\)">→ (n-1)!</span>; reflections also identified (bracelet) <span class="math math-inline" role="math" aria-label="\(\to (n-1)!/2\)">→ (n-1)!/2</span>.</li><li>Identical into distinct boxes: empty allowed <span class="math math-inline" role="math" aria-label="\(\binom{n+m-1}{m-1}\)">C(n+m-1,m-1)</span>; nonempty <span class="math math-inline" role="math" aria-label="\(\binom{n-1}{m-1}\)">C(n-1,m-1)</span>.</li><li>Adjacent: glue the pair (block method) and multiply by internal swaps.</li><li>Not adjacent: total minus adjacent (complement).</li><li>No fixed point: derangement <span class="math math-inline" role="math" aria-label="\(D_n\)">D<sub>n</sub></span>; exactly k fixed: <span class="math math-inline" role="math" aria-label="\(\binom{n}{k}D_{n-k}\)">C(n,k)D<sub>n-k</sub></span>.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Identify the structure.</strong> A hand = 2 hearts + 1 club, order irrelevant, cards are distinct.</li><li><strong>Choose the hearts.</strong> From 13 hearts choose 2: <span class="math math-inline" role="math" aria-label="$\binom{13}{2}=\frac{13\cdot12}{2}=78$">C(13,2)=(13cdot12)/(2)=78</span>. This already treats the two hearts as unordered.</li><li><strong>Choose the club.</strong> From 13 clubs choose 1: <span class="math math-inline" role="math" aria-label="$\binom{13}{1}=13$">C(13,1)=13</span>.</li><li><strong>Apply the product rule.</strong> The heart-choice and club-choice are independent, so multiply: <span class="math math-inline" role="math" aria-label="$78\cdot13$">78cdot13</span>.</li><li><strong>Compute.</strong> <span class="math math-inline" role="math" aria-label="$78\cdot13 = 1014$">78cdot13 = 1014</span>.</li><li><strong>Final answer.</strong> <span class="math math-inline" role="math" aria-label="$\binom{13}{2}\cdot\binom{13}{1}=78\cdot13=1014$">C(13,2)cdotC(13,1)=78cdot13=1014</span> different hands.</li></ol>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$\binom{13}{2} \cdot \binom{13}{1} = 78 \cdot 13 = 1014$">C(13,2) · C(13,1) = 78 · 13 = 1014</span>.</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>The sum rule counts alternatives because the cases are disjoint. The product rule multiplies because each combination of independent choices produces a unique outcome. Dividing by k! in combinations removes the k! internal orderings that permutations count separately. Circular division by n removes the n rotations of each arrangement.</p>
+<p>A hand is an unordered set of 3 cards: 2 hearts and 1 club. Since order doesn&#x27;t matter, we count subsets, not sequences. The two choices are independent:</p>
+<ul><li>choose which 2 of the 13 hearts: <span class="math math-inline" role="math" aria-label="$\binom{13}{2}$">C(13,2)</span> ways,</li><li>choose which 1 of the 13 clubs: <span class="math math-inline" role="math" aria-label="$\binom{13}{1}$">C(13,1)</span> ways.</li></ul>
+<p>By the product rule (independent choices multiply), the total is <span class="math math-inline" role="math" aria-label="$\binom{13}{2}\cdot\binom{13}{1}$">C(13,2)cdotC(13,1)</span>. We do not divide by anything extra: <span class="math math-inline" role="math" aria-label="$\binom{13}{2}$">C(13,2)</span> already treats the two hearts as unordered, and the single club has no internal order. Simulations like sim-balls-boxes are for indistinguishable objects into boxes — not needed here since the cards are distinct and suits are fixed.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk = \dfrac{n!}{k!(n-k)!}$">C(n,k) = (n!)/(k!(n-k)!)</span></td>
+<td>Combination</td>
+<td><span class="math math-inline" role="math" aria-label="$n$">n</span> objects, choose <span class="math math-inline" role="math" aria-label="$k$">k</span></td>
+<td>Counts unordered selections of <span class="math math-inline" role="math" aria-label="$k$">k</span> distinct objects from <span class="math math-inline" role="math" aria-label="$n$">n</span>; order does not matter.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N_1\cdot N_2\cdots N_m$">N<sub>1</sub>· N<sub>2</sub>⋯ N<sub>m</sub></span></td>
+<td>Product rule</td>
+<td><span class="math math-inline" role="math" aria-label="$m$">m</span> independent choices with <span class="math math-inline" role="math" aria-label="$N_i$">N<sub>i</sub></span> options each</td>
+<td>Multiply when choices are independent and combined to form one outcome.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\binom{13}{2}=78,\ \binom{13}{1}=13$">C(13,2)=78, C(13,1)=13</span></td>
+<td>Instantiation</td>
+<td>—</td>
+<td>13 hearts choose 2; 13 clubs choose 1.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Using a permutation <span class="math math-inline" role="math" aria-label="$P(n,k)$">P(n,k)</span>.</strong> That counts ordered selections and would overcount by <span class="math math-inline" role="math" aria-label="$2!$">2!</span> for the two hearts (and <span class="math math-inline" role="math" aria-label="$1!$">1!</span> for the club). Order does not matter here.</li><li><strong>Dividing by an extra symmetry factor.</strong> <span class="math math-inline" role="math" aria-label="$\binom{13}{2}$">C(13,2)</span> already removes the <span class="math math-inline" role="math" aria-label="$2!$">2!</span> internal order of the two hearts; dividing again would undercount.</li><li><strong>Mixing up suits.</strong> There are 13 hearts and 13 clubs; don&#x27;t swap the numbers or use 52.</li><li><strong>Treating the hand as ordered.</strong> The question explicitly says order does not matter, so we count sets/hands, not sequences.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If order mattered (3-card sequence):</strong> we&#x27;d use <span class="math math-inline" role="math" aria-label="$P(13,2)\cdot P(13,1)$">P(13,2)· P(13,1)</span> for ordered positions, then account for which position is the club — a larger number.</li><li><strong>If the hand were 2 hearts and 2 clubs (4 cards):</strong> <span class="math math-inline" role="math" aria-label="$\binom{13}{2}\cdot\binom{13}{2}=78\cdot78=6084$">C(13,2)cdotC(13,2)=78cdot78=6084</span>.</li><li><strong>If we wanted at least one heart:</strong> use the complement — total 3-card hands minus hands with no hearts — an inclusion-exclusion-style complement argument.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>combination, product rule, hand, cards, unordered selection, binomial coefficient, hearts, clubs, counting</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Simulation: <a href="../simulations/sim-balls-boxes.html">balls &amp; boxes</a> (for contrast: indistinguishable objects into boxes, not this problem)</li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 14</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

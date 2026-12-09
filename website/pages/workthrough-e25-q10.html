@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 10 (Q10).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 10 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 10</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 10</h1>
+    <p class="question-ref no-print">Guides Q10 — <a href="exam-e25.html#e25-q10">E25 · Q10</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-10">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 10</h1>
+<p><strong>Question id:</strong> e25-q10 <strong>Topic:</strong> induction-and-recursion <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$f(0) = 1, f(1) = 1, f(n) = f(n-1) + f(n-2)$">f(0) = 1, f(1) = 1, f(n) = f(n-1) + f(n-2)</span> for <span class="math math-inline" role="math" aria-label="$n \ge 2$">n ≥ 2</span>.</p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>induction, recursive, base case, inductive step, strong induction, structural induction, well-ordering, recurrence, closed form, Fibonacci, tiling, domino, 2x1 tiles</p>
+<h2 id="the-question">The question</h2>
+<p>Which of the following is a recursively defined function for the number of ways to tile an <span class="math math-inline" role="math" aria-label="$n \times 2$">n × 2</span> board using <span class="math math-inline" role="math" aria-label="$2 \times 1$">2 × 1</span> tiles.</p>
+<h3 id="options">Options</h3>
+<ul><li>All of these</li><li><span class="math math-inline" role="math" aria-label="$f(0) = 1, f(1) = 1, f(n) = f(n-1)f(n-2)$">f(0) = 1, f(1) = 1, f(n) = f(n-1)f(n-2)</span> for <span class="math math-inline" role="math" aria-label="$n \ge 2$">n ≥ 2</span>.</li><li><span class="math math-inline" role="math" aria-label="$f(0) = 1, f(1) = 1, f(n) = f(n-1) + f(n-2)$">f(0) = 1, f(1) = 1, f(n) = f(n-1) + f(n-2)</span> for <span class="math math-inline" role="math" aria-label="$n \ge 2$">n ≥ 2</span>. <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$f(0) = 0, f(1) = 1, f(n) = f(n-1) + f(n-2)$">f(0) = 0, f(1) = 1, f(n) = f(n-1) + f(n-2)</span> for <span class="math math-inline" role="math" aria-label="$n \ge 2$">n ≥ 2</span>.</li><li><span class="math math-inline" role="math" aria-label="$f(0) = 1, f(1) = 1, f(n) = 2f(n-2)$">f(0) = 1, f(1) = 1, f(n) = 2f(n-2)</span> for <span class="math math-inline" role="math" aria-label="$n \ge 2$">n ≥ 2</span>.</li><li>None of these</li><li><span class="math math-inline" role="math" aria-label="$f(0) = 0, f(1) = 1, f(n) = 2f(n-2)$">f(0) = 0, f(1) = 1, f(n) = 2f(n-2)</span> for <span class="math math-inline" role="math" aria-label="$n \ge 2$">n ≥ 2</span>.</li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>recurrence-from-combinatorics</strong> question. The giveaways are &quot;recursively defined function&quot;, &quot;number of ways to tile&quot;, and a board/tile setup. You derive a recurrence by considering the leftmost (or rightmost) edge of the board and decomposing into smaller subproblems. The result is the Fibonacci recurrence.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>Recursion mirrors induction: define the simplest cases (base values), then build each larger value from smaller ones. For tiling, look at the left edge of the <span class="math math-inline" role="math" aria-label="$n\times2$">ntimes2</span> board. A vertical domino covering the left edge leaves an <span class="math math-inline" role="math" aria-label="$(n-1)\times2$">(n-1)times2</span> board; two horizontal dominoes stacked cover the left edge and leave an <span class="math math-inline" role="math" aria-label="$(n-2)\times2$">(n-2)times2</span> board. These are mutually exclusive and exhaustive, so by the sum rule <span class="math math-inline" role="math" aria-label="$f(n)=f(n-1)+f(n-2)$">f(n)=f(n-1)+f(n-2)</span>. The base cases come from the smallest boards: the empty board (<span class="math math-inline" role="math" aria-label="$0\times2$">0times2</span>) has exactly one tiling (do nothing), and a <span class="math math-inline" role="math" aria-label="$1\times2$">1times2</span> board has exactly one tiling (one vertical domino).</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<p>Let <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> be the number of tilings of an <span class="math math-inline" role="math" aria-label="$n\times2$">ntimes2</span> board with <span class="math math-inline" role="math" aria-label="$2\times1$">2times1</span> dominoes.</p>
+<p>Look at the left edge of the board. There are two mutually exclusive ways to cover the cell(s) at the left edge:</p>
+<ol><li><strong>A vertical domino</strong> covers the leftmost column (both cells). This leaves an <span class="math math-inline" role="math" aria-label="$(n-1)\times2$">(n-1)times2</span> board, tiled in <span class="math math-inline" role="math" aria-label="$f(n-1)$">f(n-1)</span> ways.</li><li><strong>Two horizontal dominoes</strong>, one in each row, cover the leftmost two columns. This leaves an <span class="math math-inline" role="math" aria-label="$(n-2)\times2$">(n-2)times2</span> board, tiled in <span class="math math-inline" role="math" aria-label="$f(n-2)$">f(n-2)</span> ways.</li></ol>
+<p>By the sum rule,</p>
+<span class="math math-display" role="math" aria-label="$$f(n) = f(n-1) + f(n-2)\quad\text{for }n\ge2.$$">f(n) = f(n-1) + f(n-2)quadfor nge2.</span>
+<p>Base cases:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$f(0)=1$">f(0)=1</span>: the empty board has one tiling (the empty tiling).</li><li><span class="math math-inline" role="math" aria-label="$f(1)=1$">f(1)=1</span>: a <span class="math math-inline" role="math" aria-label="$1\times2$">1times2</span> board fits exactly one vertical domino.</li></ul>
+<p>So the recurrence is</p>
+<span class="math math-display" role="math" aria-label="$$f(0)=1,\quad f(1)=1,\quad f(n)=f(n-1)+f(n-2)\ (n\ge2),$$">f(0)=1,  f(1)=1,  f(n)=f(n-1)+f(n-2) (nge2),</span>
+<p>the Fibonacci recurrence. This matches option 3.</p>
+<p>Checking distractors:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$f(n)=f(n-1)f(n-2)$">f(n)=f(n-1)f(n-2)</span> multiplies instead of adds — wrong (choices are alternatives, not independent).</li><li><span class="math math-inline" role="math" aria-label="$f(0)=0$">f(0)=0</span> is wrong; the empty board has one tiling.</li><li><span class="math math-inline" role="math" aria-label="$f(n)=2f(n-2)$">f(n)=2f(n-2)</span> misses the vertical-domino case.</li></ul>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$f(0)=1, f(1)=1, f(n)=f(n-1)+f(n-2)$">f(0)=1, f(1)=1, f(n)=f(n-1)+f(n-2)</span> for <span class="math math-inline" role="math" aria-label="$n\ge2$">nge2</span>.</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$[P(b)\land\forall k\ge b\,(P(k)\Rightarrow P(k+1))]\Rightarrow\forall n\ge b\,P(n)$">[P(b)∧∀ k≥ b (P(k)⇒ P(k+1))]⇒∀ n≥ b P(n)</span> — principle of mathematical induction. Derivation: <code>../topics/induction-and-recursion.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$P(k)\Rightarrow P(k+1)$">P(k)⇒ P(k+1)</span> — inductive step. Derivation: <code>../topics/induction-and-recursion.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\displaystyle\sum_{k=1}^{n}k = \frac{n(n+1)}2$">sum<sub>k=1</sub><sup>n</sup>k = (n(n+1))/(2)</span> — arithmetic series. Derivation: <code>../topics/induction-and-recursion.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\displaystyle\sum_{k=1}^{n}k^2 = \frac{n(n+1)(2n+1)}6$">sum<sub>k=1</sub><sup>n</sup>k<sup>2</sup> = (n(n+1)(2n+1))/(6)</span> — sum of squares. Derivation: <code>../topics/induction-and-recursion.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\displaystyle\sum_{k=0}^{n}r^k = \frac{r^{n+1}-1}{r-1}$">sum<sub>k=0</sub><sup>n</sup>r<sup>k</sup> = (r<sup>n+1</sup>-1)/(r-1)</span> for <span class="math math-inline" role="math" aria-label="$r\ne1$">rne1</span> — geometric series. Derivation: <code>../topics/induction-and-recursion.md</code>.</li><li>Fibonacci recurrence: <span class="math math-inline" role="math" aria-label="$f(n)=f(n-1)+f(n-2)$">f(n)=f(n-1)+f(n-2)</span> with <span class="math math-inline" role="math" aria-label="$f(0)=f(1)=1$">f(0)=f(1)=1</span>. Derivation: <code>../topics/induction-and-recursion.md</code>.</li></ul>
+<p><strong>Formulae used:</strong> mathematical induction, Fibonacci recurrence.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Wrong base case:</strong> <span class="math math-inline" role="math" aria-label="$f(0)$">f(0)</span> must be 1 (empty board), not 0. An empty tiling is still a valid tiling.</li><li><strong>Multiplying instead of adding:</strong> the vertical-domino and two-horizontal-domino cases are alternatives, so add; they are not independent simultaneous choices, so do not multiply.</li><li><strong>Missing a case:</strong> failing to include the two-horizontal-domino case loses the <span class="math math-inline" role="math" aria-label="$f(n-2)$">f(n-2)</span> term.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong><span class="math math-inline" role="math" aria-label="$m\times2$">mtimes2</span> board with <span class="math math-inline" role="math" aria-label="$m$">m</span> not equal to <span class="math math-inline" role="math" aria-label="$n$">n</span>:</strong> same recurrence <span class="math math-inline" role="math" aria-label="$f(m)=f(m-1)+f(m-2)$">f(m)=f(m-1)+f(m-2)</span> with <span class="math math-inline" role="math" aria-label="$f(0)=f(1)=1$">f(0)=f(1)=1</span>; the board dimension is just renamed.</li><li><strong>Tiles of size <span class="math math-inline" role="math" aria-label="$1\times2$">1times2</span> and <span class="math math-inline" role="math" aria-label="$2\times2$">2times2</span>:</strong> then a right-edge decomposition gives <span class="math math-inline" role="math" aria-label="$f(n)=f(n-1)+f(n-2)$">f(n)=f(n-1)+f(n-2)</span> still, but with different base cases/weights if tiles are distinguishable.</li><li><strong>3-row board:</strong> the recurrence becomes more complex (involving more terms), illustrating that the decomposition depends on board shape.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li>Cheatsheet: <a href="cheatsheet-induction-and-recursion.html">Induction and Recursion</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 10</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

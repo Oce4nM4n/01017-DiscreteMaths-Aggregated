@@ -105,3 +105,5 @@ This page collects the polynomial formulas used across the polynomials workthrou
 
 - Notebook: [polynomials.ipynb](../notebooks/polynomials.ipynb)
 - Calculator: polynomial_gcd
+- Topic guide: [Polynomials](../topics/polynomials.md)
+- Cheatsheet: [Polynomials](../cheatsheets/polynomials.md)

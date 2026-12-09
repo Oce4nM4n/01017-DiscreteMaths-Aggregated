@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 17 (Q17).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 17 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 17</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 17</h1>
+    <p class="question-ref no-print">Guides Q17 — <a href="exam-e25.html#e25-q17">E25 · Q17</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-17">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 17</h1>
+<p><strong>Question id:</strong> e25-q17 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$(3n)!/2n^2$">(3n)!/2n<sup>2</sup></span></p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>counting, permutations, combinations, circular arrangement, stars and bars, derangement, adjacency, sum rule, product rule, binomial coefficient, multinomial, round table, bracelet, two tables</p>
+<h2 id="the-question">The question</h2>
+<p>Consider all possible seatings of 3n people around two tables, one with n seats and one with 2n.</p>
+<h3 id="options">Options</h3>
+<ul><li>(3n)!/2(n!)</li><li>(3n)!/4(n!)</li><li>(3n)!/4n</li><li>2(3n)!</li><li>(3n)!/2n^2 <strong>(correct)</strong></li><li>(3n)!/4n^2</li><li>(3n)!/8n^2</li><li>4(3n)!</li><li>None of these</li></ul>
+<h3 id="parts">Parts</h3>
+<h4 id="part-1-two-seatings-are-considered-the-same-when-each-person-has-the-same-left-and-right-neighbor">Part 1: two seatings are considered the same when each person has the same left and right neighbor</h4>
+<p>Options:</p>
+<ul><li>(3n)!/2(n!)</li><li>(3n)!/4(n!)</li><li>(3n)!/4n</li><li>2(3n)!</li><li>(3n)!/2n^2 <strong>(correct)</strong></li><li>(3n)!/4n^2</li><li>(3n)!/8n^2</li><li>4(3n)!</li><li>None of these</li></ul>
+<h4 id="part-2-two-seatings-are-considered-the-same-when-each-person-has-the-same-neighbors-not-caring-about-right-or-left">Part 2: two seatings are considered the same when each person has the same neighbors (not caring about right or left)</h4>
+<p>Options:</p>
+<ul><li>(3n)!/2(n!)</li><li>(3n)!/4(n!)</li><li>(3n)!/4n</li><li>2(3n)!</li><li>(3n)!/2n^2</li><li>(3n)!/4n^2</li><li>(3n)!/8n^2 <strong>(correct)</strong></li><li>4(3n)!</li><li>None of these</li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>circular arrangement with labeled tables</strong> question. The giveaways are &quot;seatings around tables&quot;, rotations identified, and possibly reflections identified. You choose which people go to which table (combination), then count circular orders at each table. Left/right mattering means rotations only are identified (<span class="math math-inline" role="math" aria-label="$(m-1)!$">(m-1)!</span>); not caring about left/right means reflections are also identified (bracelet, <span class="math math-inline" role="math" aria-label="$(m-1)!/2$">(m-1)!/2</span>).</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>Circular arrangements divide linear arrangements by the number of rotations: <span class="math math-inline" role="math" aria-label="$m$">m</span> people around a round table have <span class="math math-inline" role="math" aria-label="$(m-1)!$">(m-1)!</span> distinct seatings (fix one person to remove rotational symmetry). When left and right neighbors matter, mirror-image seatings are distinct (reflections not identified). When only the set of neighbors matters (not which side), each seating and its mirror are the same, so divide by an additional 2: <span class="math math-inline" role="math" aria-label="$(m-1)!/2$">(m-1)!/2</span>. The two tables are distinct (different sizes <span class="math math-inline" role="math" aria-label="$n$">n</span> and <span class="math math-inline" role="math" aria-label="$2n$">2n</span>), so no division for swapping tables. Choosing who sits at which table uses <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}$">C(3n,n)</span>, and the table seatings are independent, so multiply.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<p>There are <span class="math math-inline" role="math" aria-label="$3n$">3n</span> distinct people and two distinct tables (sizes <span class="math math-inline" role="math" aria-label="$n$">n</span> and <span class="math math-inline" role="math" aria-label="$2n$">2n</span>).</p>
+<h3 id="part-1-left-and-right-neighbor-matter-rotations-identified-reflections-distinct">Part 1: left and right neighbor matter (rotations identified, reflections distinct)</h3>
+<ol><li>Choose which <span class="math math-inline" role="math" aria-label="$n$">n</span> people sit at the <span class="math math-inline" role="math" aria-label="$n$">n</span>-seat table: <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}$">C(3n,n)</span> ways. The rest go to the <span class="math math-inline" role="math" aria-label="$2n$">2n</span>-seat table.</li><li>Seat the <span class="math math-inline" role="math" aria-label="$n$">n</span> people around the <span class="math math-inline" role="math" aria-label="$n$">n</span>-seat table: <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> circular orders (rotations identified, reflections distinct).</li><li>Seat the <span class="math math-inline" role="math" aria-label="$2n$">2n</span> people around the <span class="math math-inline" role="math" aria-label="$2n$">2n</span>-seat table: <span class="math math-inline" role="math" aria-label="$(2n-1)!$">(2n-1)!</span> circular orders.</li></ol>
+<p>Total:</p>
+<span class="math math-display" role="math" aria-label="$$\binom{3n}{n}(n-1)!(2n-1)! = \frac{(3n)!}{n!(2n)!}(n-1)!(2n-1)! = \frac{(3n)!}{n\cdot n \cdot (2n)\cdot(2n-1)\cdots}\cdots$$">C(3n,n)(n-1)!(2n-1)! = ((3n)!)/(n!(2n)!)(n-1)!(2n-1)! = ((3n)!)/(n· n · (2n)·(2n-1)⋯)⋯</span>
+<p>Let&#x27;s simplify carefully:</p>
+<span class="math math-display" role="math" aria-label="$$\frac{(3n)!}{n!(2n)!}\cdot(n-1)!\cdot(2n-1)! = \frac{(3n)!}{n\cdot(n-1)!\cdot(2n)\cdot(2n-1)!}\cdot(n-1)!\cdot(2n-1)! = \frac{(3n)!}{n\cdot(2n)} = \frac{(3n)!}{2n^2}.$$">((3n)!)/(n!(2n)!)·(n-1)!·(2n-1)! = ((3n)!)/(n·(n-1)!·(2n)·(2n-1)!)·(n-1)!·(2n-1)! = ((3n)!)/(n·(2n)) = ((3n)!)/(2n<sup>2</sup>).</span>
+<p>Correct option: <span class="math math-inline" role="math" aria-label="$(3n)!/2n^2$">(3n)!/2n<sup>2</sup></span>.</p>
+<h3 id="part-2-neighbors-only-left-right-not-distinguished-rotations-and-reflections-identified">Part 2: neighbors only, left/right not distinguished (rotations and reflections identified)</h3>
+<ol><li>Choose which <span class="math math-inline" role="math" aria-label="$n$">n</span> people at the <span class="math math-inline" role="math" aria-label="$n$">n</span>-seat table: <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}$">C(3n,n)</span> ways.</li><li>Circular orders with reflections identified: <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> for the <span class="math math-inline" role="math" aria-label="$n$">n</span>-table.</li><li><span class="math math-inline" role="math" aria-label="$(2n-1)!/2$">(2n-1)!/2</span> for the <span class="math math-inline" role="math" aria-label="$2n$">2n</span>-table.</li></ol>
+<p>Total:</p>
+<span class="math math-display" role="math" aria-label="$$\binom{3n}{n}\cdot\frac{(n-1)!}{2}\cdot\frac{(2n-1)!}{2} = \frac{(3n)!}{2n^2}\cdot\frac{1}{4} = \frac{(3n)!}{8n^2}.$$">C(3n,n)·((n-1)!)/(2)·((2n-1)!)/(2) = ((3n)!)/(2n<sup>2</sup>)·(1)/(4) = ((3n)!)/(8n<sup>2</sup>).</span>
+<p>Correct option: <span class="math math-inline" role="math" aria-label="$(3n)!/8n^2$">(3n)!/8n<sup>2</sup></span>.</p>
+<p><strong>Final answer:</strong> <span class="math math-inline" role="math" aria-label="$(3n)!/2n^2$">(3n)!/2n<sup>2</sup></span> (Part 1 headline); Part 2 is <span class="math math-inline" role="math" aria-label="$(3n)!/8n^2$">(3n)!/8n<sup>2</sup></span>.</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$n_1n_2\cdots n_m$">n<sub>1</sub>n<sub>2</sub>⋯ n<sub>m</sub></span> — product rule. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$N_1+N_2+\cdots+N_t$">N<sub>1</sub>+N<sub>2</sub>+⋯+N<sub>t</sub></span> — sum rule. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$P(n,k)=\dfrac{n!}{(n-k)!}$">P(n,k)=(n!)/((n-k)!)</span> — permutations. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\binom{n}{k}=\dfrac{n!}{k!(n-k)!}$">C(n,k)=(n!)/(k!(n-k)!)</span> — combinations. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> — circular arrangements of <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct items (rotations identified). Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> — bracelet arrangements (rotations and reflections identified). Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> — total subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> — functions from <span class="math math-inline" role="math" aria-label="$n$">n</span>-element domain to <span class="math math-inline" role="math" aria-label="$m$">m</span>-element codomain. Derivation: <code>../topics/counting.md</code>.</li></ul>
+<p><strong>Formulae used:</strong> product rule, combinations, circular arrangement, bracelet arrangement.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Dividing by the wrong symmetry factor:</strong> rotations only <span class="math math-inline" role="math" aria-label="$\to$">→</span> divide by <span class="math math-inline" role="math" aria-label="$n$">n</span> (giving <span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span>); rotations and reflections <span class="math math-inline" role="math" aria-label="$\to$">→</span> divide by <span class="math math-inline" role="math" aria-label="$2n$">2n</span> (giving <span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span>).</li><li><strong>Treating the two tables as identical:</strong> they have different sizes (<span class="math math-inline" role="math" aria-label="$n$">n</span> vs <span class="math math-inline" role="math" aria-label="$2n$">2n</span>), so they are distinguishable; do not divide by 2 for swapping tables.</li><li><strong>Forgetting to choose who sits where:</strong> <span class="math math-inline" role="math" aria-label="$\binom{3n}{n}$">C(3n,n)</span> is essential; the people at each table must be selected before arranging them.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Three tables:</strong> add another combination step to choose who goes to each table, then multiply the circular orders for all three tables.</li><li><strong>All tables the same size:</strong> if the tables were indistinguishable (same size), divide additionally by the number of ways to permute the identical tables.</li><li><strong>One long table (linear):</strong> linear arrangements of <span class="math math-inline" role="math" aria-label="$3n$">3n</span> people would be <span class="math math-inline" role="math" aria-label="$(3n)!$">(3n)!</span>; dividing into two contiguous blocks introduces different counting.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 17</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

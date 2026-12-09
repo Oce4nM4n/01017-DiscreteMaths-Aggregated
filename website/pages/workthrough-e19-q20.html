@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 20 (Q20).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 20 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 20</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 20</h1>
+    <p class="question-ref no-print">Guides Q20 — <a href="exam-e19.html#e19-q20">E19 · Q20</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-20">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 20</h1>
+<p><strong>Question id:</strong> e19-q20 <strong>Topic:</strong> congruences <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$\{4, 26\}$">{4, 26}</span> (i.e. <span class="math math-inline" role="math" aria-label="$x \equiv 4 \pmod{22}$">x ≡ 4  mod 22</span>)</p>
+<h2 id="the-question">The question</h2>
+<p>Angiv løsningsmængden til <span class="math math-inline" role="math" aria-label="$34x \equiv 4 \pmod{44}$">34x ≡ 4  mod 44</span>.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for modular arithmetic: &quot;mod&quot;, congruence <span class="math math-inline" role="math" aria-label="\(a \equiv b \pmod m\)">a ≡ b  mod m</span>, gcd, multiplicative inverse, linear congruence <span class="math math-inline" role="math" aria-label="\(ax \equiv b \pmod m\)">ax ≡ b  mod m</span>, or phrases like &quot;inverse of&quot;, &quot;solvable&quot;, &quot;system of congruences&quot;. Questions often ask whether an inverse exists or how many solutions a congruence has.</p>
+<p>This is a <strong>linear congruence</strong> question in the congruences family: solve <span class="math math-inline" role="math" aria-label="$ax\equiv b\pmod m$">ax≡ b mod m</span> for <span class="math math-inline" role="math" aria-label="$x$">x</span>.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li>The form <span class="math math-inline" role="math" aria-label="$ax\equiv b\pmod m$">ax≡ b mod m</span> (here <span class="math math-inline" role="math" aria-label="$34x\equiv4\pmod{44}$">34xequiv4 mod 44</span>) signals this type.</li><li>The key first step is <span class="math math-inline" role="math" aria-label="$d=\gcd(a,m)$">d=gcd(a,m)</span>; solutions exist iff <span class="math math-inline" role="math" aria-label="$d\mid b$">d∣ b</span>.</li><li>If solvable, there are exactly <span class="math math-inline" role="math" aria-label="$d$">d</span> solutions modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>, found by dividing through by <span class="math math-inline" role="math" aria-label="$d$">d</span> and inverting the reduced coefficient.</li></ul>
+<p>Formula family: congruences — linear congruence solvability, Bézout/extended Euclid, modular inverse. Relevant simulation: euclid.html (extended Euclid).</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Write <span class="math math-inline" role="math" aria-label="\(a \equiv b \pmod m\)">a ≡ b  mod m</span> as <span class="math math-inline" role="math" aria-label="\(m \mid (a-b)\)">m ∣ (a-b)</span>.</li><li>For an inverse <span class="math math-inline" role="math" aria-label="\(a^{-1} \pmod m\)">a<sup>-1</sup>  mod m</span>, check <span class="math math-inline" role="math" aria-label="\(\gcd(a,m)=1\)">gcd(a,m)=1</span>; if not 1, no inverse exists.</li><li>For <span class="math math-inline" role="math" aria-label="\(ax \equiv b \pmod m\)">ax ≡ b  mod m</span>, solutions exist iff <span class="math math-inline" role="math" aria-label="\(d=\gcd(a,m)\)">d=gcd(a,m)</span> divides <span class="math math-inline" role="math" aria-label="\(b\)">b</span>. If so, divide through by d and solve the reduced congruence.</li><li>Use the extended Euclidean algorithm to find <span class="math math-inline" role="math" aria-label="\(sa+tm=d\)">sa+tm=d</span>; then <span class="math math-inline" role="math" aria-label="\(s\)">s</span> gives the inverse/coefficient.</li><li>For systems, check the Chinese remainder condition (pairwise coprime moduli) or compatibility via lcm.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Compute <span class="math math-inline" role="math" aria-label="$d=\gcd(34,44)$">d=gcd(34,44)</span>.</strong> <span class="math math-inline" role="math" aria-label="$44=1\cdot34+10$">44=1cdot34+10</span>, <span class="math math-inline" role="math" aria-label="$34=3\cdot10+4$">34=3cdot10+4</span>, <span class="math math-inline" role="math" aria-label="$10=2\cdot4+2$">10=2cdot4+2</span>, <span class="math math-inline" role="math" aria-label="$4=2\cdot2+0$">4=2cdot2+0</span>. So <span class="math math-inline" role="math" aria-label="$d=2$">d=2</span>.</li><li><strong>Check solvability.</strong> <span class="math math-inline" role="math" aria-label="$d=2$">d=2</span> and <span class="math math-inline" role="math" aria-label="$b=4$">b=4</span>; <span class="math math-inline" role="math" aria-label="$2\mid4$">2mid4</span>, so solutions exist. There are exactly <span class="math math-inline" role="math" aria-label="$d=2$">d=2</span> solutions modulo 44.</li><li><strong>Divide through by <span class="math math-inline" role="math" aria-label="$d=2$">d=2</span>.</strong> <span class="math math-inline" role="math" aria-label="$34x\equiv4\pmod{44}$">34xequiv4 mod 44</span> becomes <span class="math math-inline" role="math" aria-label="$17x\equiv2\pmod{22}$">17xequiv2 mod 22</span> (divide <span class="math math-inline" role="math" aria-label="$a,b,m$">a,b,m</span> by 2).</li><li><strong>Invert 17 modulo 22.</strong> Extended Euclid: <span class="math math-inline" role="math" aria-label="$22=1\cdot17+5$">22=1cdot17+5</span>, <span class="math math-inline" role="math" aria-label="$17=3\cdot5+2$">17=3cdot5+2</span>, <span class="math math-inline" role="math" aria-label="$5=2\cdot2+1$">5=2cdot2+1</span>. Back-substitute: <span class="math math-inline" role="math" aria-label="$1=5-2\cdot2=5-2(17-3\cdot5)=7\cdot5-2\cdot17=7(22-17)-2\cdot17=7\cdot22-9\cdot17$">1=5-2cdot2=5-2(17-3cdot5)=7cdot5-2cdot17=7(22-17)-2cdot17=7cdot22-9cdot17</span>. So <span class="math math-inline" role="math" aria-label="$-9\cdot17\equiv1\pmod{22}$">-9cdot17equiv1 mod 22</span>, and the inverse of 17 mod 22 is <span class="math math-inline" role="math" aria-label="$-9\equiv13$">-9equiv13</span> (check: <span class="math math-inline" role="math" aria-label="$17\cdot13=221=10\cdot22+1\equiv1$">17cdot13=221=10cdot22+1equiv1</span>).</li><li><strong>Solve.</strong> <span class="math math-inline" role="math" aria-label="$x\equiv2\cdot13=26\equiv4\pmod{22}$">xequiv2cdot13=26equiv4 mod 22</span>. So <span class="math math-inline" role="math" aria-label="$x\equiv4\pmod{22}$">xequiv4 mod 22</span>.</li><li><strong>Lift to modulo 44.</strong> The two solutions are <span class="math math-inline" role="math" aria-label="$4$">4</span> and <span class="math math-inline" role="math" aria-label="$4+22=26$">4+22=26</span>. Check: <span class="math math-inline" role="math" aria-label="$34\cdot4=136=3\cdot44+4\equiv4$">34cdot4=136=3cdot44+4equiv4</span>; <span class="math math-inline" role="math" aria-label="$34\cdot26=884=20\cdot44+4\equiv4$">34cdot26=884=20cdot44+4equiv4</span>.</li></ol>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$\{4, 26\}$">{4, 26}</span> (i.e. <span class="math math-inline" role="math" aria-label="$x \equiv 4 \pmod{22}$">x ≡ 4  mod 22</span>).</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>An inverse exists exactly when a and m share no common factor, because then some combination sa+tm=1 can be formed. The solvability condition d|b comes from the fact that every value of ax mod m is a multiple of d=gcd(a,m). The extended Euclidean algorithm tracks these combinations so we can read off s and t directly.</p>
+<p>For <span class="math math-inline" role="math" aria-label="$ax\equiv b\pmod m$">ax≡ b mod m</span>, every value of <span class="math math-inline" role="math" aria-label="$ax\bmod m$">ax mod  m</span> is a multiple of <span class="math math-inline" role="math" aria-label="$d=\gcd(a,m)$">d=gcd(a,m)</span>, so a solution can exist only if <span class="math math-inline" role="math" aria-label="$d\mid b$">d∣ b</span>. If <span class="math math-inline" role="math" aria-label="$d\mid b$">d∣ b</span>, divide the whole congruence by <span class="math math-inline" role="math" aria-label="$d$">d</span>: <span class="math math-inline" role="math" aria-label="$(a/d)x\equiv(b/d)\pmod{m/d}$">(a/d)x≡(b/d) mod m/d</span>. Now <span class="math math-inline" role="math" aria-label="$\gcd(a/d,m/d)=1$">gcd(a/d,m/d)=1</span>, so <span class="math math-inline" role="math" aria-label="$a/d$">a/d</span> has an inverse modulo <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span> (found via extended Euclid/Bézout), giving a unique solution <span class="math math-inline" role="math" aria-label="$x\equiv x_0\pmod{m/d}$">x≡ x<sub>0</sub> mod m/d</span>. Lifting back to modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>, the <span class="math math-inline" role="math" aria-label="$d$">d</span> solutions are <span class="math math-inline" role="math" aria-label="$x_0, x_0+\frac m d, x_0+2\frac m d,\dots,x_0+(d-1)\frac m d$">x<sub>0</sub>, x<sub>0</sub>+frac m d, x<sub>0</sub>+2frac m d,dots,x<sub>0</sub>+(d-1)frac m d</span>.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m\iff m\mid(a-b)$">a≡ b mod m⟺ m∣(a-b)</span></td>
+<td>Congruence definition</td>
+<td>integers <span class="math math-inline" role="math" aria-label="$a,b,m&gt;0$">a,b,m&gt;0</span></td>
+<td>Same remainder mod <span class="math math-inline" role="math" aria-label="$m$">m</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$ax\equiv b\pmod m$">ax≡ b mod m</span> solvable <span class="math math-inline" role="math" aria-label="$\iff d\mid b,\ d=\gcd(a,m)$">⟺ d∣ b, d=gcd(a,m)</span></td>
+<td>Linear congruence solvability</td>
+<td><span class="math math-inline" role="math" aria-label="$a,b,m$">a,b,m</span></td>
+<td>If solvable, exactly <span class="math math-inline" role="math" aria-label="$d$">d</span> solutions modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$sa+tm=d\Rightarrow$">sa+tm=d⇒</span> divide &amp; invert</td>
+<td>Extended Euclid / Bézout</td>
+<td><span class="math math-inline" role="math" aria-label="$a,m$">a,m</span></td>
+<td>Finds coefficients; <span class="math math-inline" role="math" aria-label="$s$">s</span> gives the inverse of <span class="math math-inline" role="math" aria-label="$a/d$">a/d</span> mod <span class="math math-inline" role="math" aria-label="$m/d$">m/d</span>.</td>
+</tr>
+<tr>
+<td>Solutions: <span class="math math-inline" role="math" aria-label="$x\equiv x_0\pmod{m/d}$">x≡ x<sub>0</sub> mod m/d</span>; <span class="math math-inline" role="math" aria-label="$d$">d</span> solutions mod <span class="math math-inline" role="math" aria-label="$m$">m</span></td>
+<td>Lifting solutions</td>
+<td><span class="math math-inline" role="math" aria-label="$x_0,m,d$">x<sub>0</sub>,m,d</span></td>
+<td><span class="math math-inline" role="math" aria-label="$x_0, x_0+m/d, \dots, x_0+(d-1)m/d$">x<sub>0</sub>, x<sub>0</sub>+m/d, dots, x<sub>0</sub>+(d-1)m/d</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Forgetting the solvability check <span class="math math-inline" role="math" aria-label="$d\mid b$">d∣ b</span>.</strong> If <span class="math math-inline" role="math" aria-label="$d\nmid b$">d∤ b</span> there are no solutions at all.</li><li><strong>Dividing only part of the congruence.</strong> You must divide <span class="math math-inline" role="math" aria-label="$a$">a</span>, <span class="math math-inline" role="math" aria-label="$b$">b</span>, AND the modulus <span class="math math-inline" role="math" aria-label="$m$">m</span> by <span class="math math-inline" role="math" aria-label="$d$">d</span>; the reduced modulus is <span class="math math-inline" role="math" aria-label="$m/d=22$">m/d=22</span>, not 44.</li><li><strong>Giving only one solution modulo 44.</strong> Since <span class="math math-inline" role="math" aria-label="$d=2$">d=2</span>, there are two solutions modulo 44: 4 and 26, not just 4.</li><li><strong>Using gcd instead of lcm / wrong modulus when lifting.</strong> The step size is <span class="math math-inline" role="math" aria-label="$m/d=22$">m/d=22</span>, and solutions repeat every 22 modulo 44.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If the congruence were <span class="math math-inline" role="math" aria-label="$34x\equiv5\pmod{44}$">34xequiv5 mod 44</span>:</strong> <span class="math math-inline" role="math" aria-label="$d=2\nmid5$">d=2nmid5</span>, so no solutions.</li><li><strong>If the modulus were prime (e.g. <span class="math math-inline" role="math" aria-label="$34x\equiv4\pmod{43}$">34xequiv4 mod 43</span>):</strong> <span class="math math-inline" role="math" aria-label="$\gcd(34,43)=1$">gcd(34,43)=1</span>, so exactly one solution modulo 43 (inverse always exists).</li><li><strong>If we wanted all integer solutions (not just mod 44):</strong> <span class="math math-inline" role="math" aria-label="$x=4+22t$">x=4+22t</span> for any integer <span class="math math-inline" role="math" aria-label="$t$">t</span>.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>linear congruence, gcd, solvability, extended Euclidean algorithm, modular inverse, multiple solutions, modulus</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-congruences.html">Congruences</a></li><li>Cheatsheet: <a href="cheatsheet-congruences.html">Congruences</a></li><li>Simulation: <a href="../simulations/euclid.html">Euclid</a> (extended Euclid finds the inverse)</li><li>Calculator: solve_linear_congruence</li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 20</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

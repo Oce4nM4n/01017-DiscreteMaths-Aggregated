@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 17 (Q17).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 17 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 17</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 17</h1>
+    <p class="question-ref no-print">Guides Q17 — <a href="exam-e19.html#e19-q17">E19 · Q17</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-17">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 17</h1>
+<p><strong>Question id:</strong> e19-q17 <strong>Topic:</strong> induction-and-recursion <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$f(n+1) = \frac{1}{(n+1)(n+2)} + f(n)$">f(n+1) = (1)/((n+1)(n+2)) + f(n)</span></p>
+<h2 id="the-question">The question</h2>
+<p>Vis at for <span class="math math-inline" role="math" aria-label="$n = 1, 2, 3, \ldots$">n = 1, 2, 3, …</span> gælder <span class="math math-inline" role="math" aria-label="$f(n+1) = \frac{1}{(n+1)(n+2)} + f(n)$">f(n+1) = (1)/((n+1)(n+2)) + f(n)</span>.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for &quot;prove for all n&quot;, &quot;by induction&quot;, recursive definitions, base case, inductive step, structural recursion, or sequences defined in terms of themselves. Questions ask to prove a property or evaluate a recursively defined function.</p>
+<p>This is a <strong>recurrence-relation</strong> question in the induction-and-recursion family. You derive how the <span class="math math-inline" role="math" aria-label="$(n+1)$">(n+1)</span>st partial sum relates to the <span class="math math-inline" role="math" aria-label="$n$">n</span>th by &quot;peeling off&quot; the last term of the sum.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$f$">f</span> is defined as a sum <span class="math math-inline" role="math" aria-label="$\sum_{k=1}^n(\dots)$">sum<sub>k=1</sub><sup>n</sup>(dots)</span> (from e19-q16), so <span class="math math-inline" role="math" aria-label="$f(n+1)$">f(n+1)</span> is the same sum extended by one term.</li><li>The goal is to express <span class="math math-inline" role="math" aria-label="$f(n+1)$">f(n+1)</span> in terms of <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> plus a single new summand — the hallmark of a recurrence / recursive step.</li><li>&quot;Vis at ... gælder&quot; (show that ... holds) means derive the identity, not prove by induction from scratch (though induction could be used).</li></ul>
+<p>Formula family: induction-and-recursion — recursive definition, telescoping, partial sums.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>State the proposition P(n) clearly.</li><li>Base case: prove P(0) or P(1) directly.</li><li>Inductive hypothesis: assume P(k) holds (or P(0)...P(k) for strong induction).</li><li>Inductive step: prove P(k+1) using the hypothesis; show each algebraic step explicitly.</li><li>For recursion: compute base values first, then each later value from earlier ones.</li><li>Conclude P(n) holds for all n by induction.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Write the definition of <span class="math math-inline" role="math" aria-label="$f(n+1)$">f(n+1)</span>.</strong> <span class="math math-inline" role="math" aria-label="$f(n+1)=\sum_{k=1}^{n+1}\frac1{k(k+1)}$">f(n+1)=sum<sub>k=1</sub><sup>n+1</sup>frac1k(k+1)</span>.</li><li><strong>Split off the final term.</strong> Separate the sum into the first <span class="math math-inline" role="math" aria-label="$n$">n</span> terms plus the <span class="math math-inline" role="math" aria-label="$(n+1)$">(n+1)</span>st term: <span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{n+1}\frac1{k(k+1)}=\left(\sum_{k=1}^{n}\frac1{k(k+1)}\right)+\frac1{(n+1)(n+2)}$">sum<sub>k=1</sub><sup>n+1</sup>frac1k(k+1)=(sum<sub>k=1</sub><sup>n</sup>frac1k(k+1))+frac1(n+1)(n+2)</span>.</li><li><strong>Recognise the first part as <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span>.</strong> By definition, <span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{n}\frac1{k(k+1)}=f(n)$">sum<sub>k=1</sub><sup>n</sup>frac1k(k+1)=f(n)</span>.</li><li><strong>Substitute.</strong> <span class="math math-inline" role="math" aria-label="$f(n+1)=f(n)+\frac1{(n+1)(n+2)}$">f(n+1)=f(n)+frac1(n+1)(n+2)</span>, which is the same as <span class="math math-inline" role="math" aria-label="$\frac1{(n+1)(n+2)}+f(n)$">frac1(n+1)(n+2)+f(n)</span>.</li><li><strong>Conclusion.</strong> The identity holds for every <span class="math math-inline" role="math" aria-label="$n=1,2,3,\dots$">n=1,2,3,dots</span> by the definition of the sum — no further assumption needed.</li></ol>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$f(n+1) = \frac{1}{(n+1)(n+2)} + f(n)$">f(n+1) = (1)/((n+1)(n+2)) + f(n)</span>.</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>Induction works because the natural numbers are well-ordered: if some n failed P(n), there would be a smallest counterexample. The base case rules out the smallest value, and the inductive step rules out any larger one, so no counterexample exists. Recursion mirrors this: define the simplest case, then build up.</p>
+<p>Since <span class="math math-inline" role="math" aria-label="$f(n+1)=\sum_{k=1}^{n+1}\frac1{k(k+1)}$">f(n+1)=sum<sub>k=1</sub><sup>n+1</sup>frac1k(k+1)</span> and <span class="math math-inline" role="math" aria-label="$f(n)=\sum_{k=1}^{n}\frac1{k(k+1)}$">f(n)=sum<sub>k=1</sub><sup>n</sup>frac1k(k+1)</span>, the two sums differ only in the final term <span class="math math-inline" role="math" aria-label="$k=n+1$">k=n+1</span>. Splitting the sum at <span class="math math-inline" role="math" aria-label="$n$">n</span> separates the already-computed part <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> from the new term <span class="math math-inline" role="math" aria-label="$\frac1{(n+1)(n+2)}$">frac1(n+1)(n+2)</span>. This is the recursive idea: build the next value from the previous value plus one increment. No induction hypothesis is needed — it&#x27;s a direct consequence of the definition — but it is exactly the &quot;inductive step&quot; shape used when proving the closed form <span class="math math-inline" role="math" aria-label="$f(n)=\frac{n}{n+1}$">f(n)=(n)/(n+1)</span> (e19-q18).</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f(n+1)=\left(\sum_{k=1}^{n}\frac1{k(k+1)}\right)+\frac1{(n+1)(n+2)}$">f(n+1)=(sum<sub>k=1</sub><sup>n</sup>frac1k(k+1))+frac1(n+1)(n+2)</span></td>
+<td>Splitting a sum at the last term</td>
+<td>integer <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span></td>
+<td>Separates the <span class="math math-inline" role="math" aria-label="$(n+1)$">(n+1)</span>st term from the first <span class="math math-inline" role="math" aria-label="$n$">n</span> terms.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f(n+1)=f(n)+\frac1{(n+1)(n+2)}$">f(n+1)=f(n)+frac1(n+1)(n+2)</span></td>
+<td>Recurrence relation</td>
+<td>integer <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span></td>
+<td>Each value builds on the previous value plus one increment.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$[P(b)\land\forall k\ge b\,(P(k)\Rightarrow P(k+1))]\Rightarrow\forall n\ge b\,P(n)$">[P(b)∧∀ k≥ b (P(k)⇒ P(k+1))]⇒∀ n≥ b P(n)</span></td>
+<td>Induction principle</td>
+<td>proposition <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span>, base <span class="math math-inline" role="math" aria-label="$b$">b</span></td>
+<td>Not needed to derive the recurrence, but this is the principle used to prove the closed form <span class="math math-inline" role="math" aria-label="$f(n)=\frac{n}{n+1}$">f(n)=(n)/(n+1)</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Thinking induction is required to show this identity.</strong> It follows directly from the definition by splitting the sum; induction is only needed to prove the closed form <span class="math math-inline" role="math" aria-label="$f(n)=\frac{n}{n+1}$">f(n)=(n)/(n+1)</span>.</li><li><strong>Using the wrong new term.</strong> The new term when going from <span class="math math-inline" role="math" aria-label="$n$">n</span> to <span class="math math-inline" role="math" aria-label="$n+1$">n+1</span> is <span class="math math-inline" role="math" aria-label="$\frac1{(n+1)(n+2)}$">frac1(n+1)(n+2)</span>, not <span class="math math-inline" role="math" aria-label="$\frac1{n(n+1)}$">frac1n(n+1)</span> (which is the last term of <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> itself).</li><li><strong>Off-by-one in the index.</strong> <span class="math math-inline" role="math" aria-label="$f(n+1)$">f(n+1)</span> sums to <span class="math math-inline" role="math" aria-label="$k=n+1$">k=n+1</span>; the added term uses <span class="math math-inline" role="math" aria-label="$k=n+1$">k=n+1</span>.</li><li><strong>Assuming <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span> when proving it.</strong> In a proper induction (e19-q18) you must derive <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span> from <span class="math math-inline" role="math" aria-label="$P(k)$">P(k)</span>, not assume it.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If the sum were <span class="math math-inline" role="math" aria-label="$\sum_{k=0}^n$">sum<sub>k=0</sub><sup>n</sup></span>:</strong> then <span class="math math-inline" role="math" aria-label="$f(n+1)=f(n)+\frac1{(n+1)(n+2)}$">f(n+1)=f(n)+frac1(n+1)(n+2)</span> still holds structurally, but the base value <span class="math math-inline" role="math" aria-label="$f(0)$">f(0)</span> would be <span class="math math-inline" role="math" aria-label="$\frac1{0\cdot1}$">frac10cdot1</span> undefined — so the sum must start at <span class="math math-inline" role="math" aria-label="$k=1$">k=1</span> (or be reindexed).</li><li><strong>If the summand were <span class="math math-inline" role="math" aria-label="$\frac1{k(k+2)}$">frac1k(k+2)</span>:</strong> it would not telescope as cleanly, and <span class="math math-inline" role="math" aria-label="$f(n+1)=f(n)+\frac1{(n+1)(n+3)}$">f(n+1)=f(n)+frac1(n+1)(n+3)</span> would be the corresponding recurrence.</li><li><strong>If asked to prove <span class="math math-inline" role="math" aria-label="$f(n)=\frac{n}{n+1}$">f(n)=(n)/(n+1)</span>:</strong> use this recurrence as the inductive step, with base <span class="math math-inline" role="math" aria-label="$f(1)=\frac12$">f(1)=frac12</span> (see e19-q18).</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>recurrence relation, telescoping sum, partial sum, induction, closed form, recursive step</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li>Cheatsheet: <a href="cheatsheet-induction-and-recursion.html">Induction and Recursion</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 17</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

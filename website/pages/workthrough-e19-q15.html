@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 15 (Q15).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 15 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 15</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 15</h1>
+    <p class="question-ref no-print">Guides Q15 — <a href="exam-e19.html#e19-q15">E19 · Q15</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-15">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 15</h1>
+<p><strong>Question id:</strong> e19-q15 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> 40</p>
+<h2 id="the-question">The question</h2>
+<p>Lad <span class="math math-inline" role="math" aria-label="$M = \{1, 2, \ldots, 180\}$">M = {1, 2, …, 180}</span> angive de positive heltal mellem 1 og 180. Beregn hvor mange af elementerne der er delelige med 6 eller 9 (eller begge dele). Retfærdiggør dit svar.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for &quot;how many ways&quot;, arrange, order, choose, select, committee, hand, circular/round table, necklace/bracelet, identical items into boxes, &quot;no fixed point&quot;, &quot;exactly k&quot;, &quot;together/adjacent&quot;, &quot;separated/not adjacent&quot;. These signal permutations, combinations, circular arrangements, stars &amp; bars, derangements, or adjacency restrictions.</p>
+<p>This is an <strong>inclusion-exclusion</strong> counting question. Count elements satisfying property A or property B by adding the individual counts and subtracting the overlap.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li>&quot;delelige med 6 eller 9 (eller begge dele)&quot; (divisible by 6 or 9, or both) signals a union of two sets with overlap.</li><li>Multiples of <span class="math math-inline" role="math" aria-label="$k$">k</span> in <span class="math math-inline" role="math" aria-label="$\{1,\dots,n\}$">{1,dots,n}</span> are counted by <span class="math math-inline" role="math" aria-label="$\lfloor n/k\rfloor$">⌊ n/k⌋</span>.</li><li>The overlap of &quot;multiples of 6&quot; and &quot;multiples of 9&quot; is &quot;multiples of lcm(6,9)=18&quot;.</li></ul>
+<p>Formula family: counting — inclusion-exclusion for two sets: <span class="math math-inline" role="math" aria-label="$|A\cup B|=|A|+|B|-|A\cap B|$">|A∪ B|=|A|+|B|-|A∩ B|</span>. Relevant simulation: sim-inclusion-exclusion.html.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Identify the counting model: ordered or unordered, with or without repetition, distinct or identical objects.</li><li>Choose the rule: sum rule for alternatives (OR), product rule for sequential independent choices (AND).</li><li>Circular arrangements: rotations identified <span class="math math-inline" role="math" aria-label="\(\to (n-1)!\)">→ (n-1)!</span>; reflections also identified (bracelet) <span class="math math-inline" role="math" aria-label="\(\to (n-1)!/2\)">→ (n-1)!/2</span>.</li><li>Identical into distinct boxes: empty allowed <span class="math math-inline" role="math" aria-label="\(\binom{n+m-1}{m-1}\)">C(n+m-1,m-1)</span>; nonempty <span class="math math-inline" role="math" aria-label="\(\binom{n-1}{m-1}\)">C(n-1,m-1)</span>.</li><li>Adjacent: glue the pair (block method) and multiply by internal swaps.</li><li>Not adjacent: total minus adjacent (complement).</li><li>No fixed point: derangement <span class="math math-inline" role="math" aria-label="\(D_n\)">D<sub>n</sub></span>; exactly k fixed: <span class="math math-inline" role="math" aria-label="\(\binom{n}{k}D_{n-k}\)">C(n,k)D<sub>n-k</sub></span>.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Define the sets.</strong> <span class="math math-inline" role="math" aria-label="$A=\{\text{multiples of 6 in }M\}$">A={multiples of 6 in M}</span>, <span class="math math-inline" role="math" aria-label="$B=\{\text{multiples of 9 in }M\}$">B={multiples of 9 in M}</span>. We want <span class="math math-inline" role="math" aria-label="$|A\cup B|$">|A∪ B|</span>.</li><li><strong>Count <span class="math math-inline" role="math" aria-label="$A$">A</span>.</strong> Multiples of 6 up to 180: <span class="math math-inline" role="math" aria-label="$\lfloor180/6\rfloor=30$">lfloor180/6⌋=30</span>. So <span class="math math-inline" role="math" aria-label="$|A|=30$">|A|=30</span>.</li><li><strong>Count <span class="math math-inline" role="math" aria-label="$B$">B</span>.</strong> Multiples of 9 up to 180: <span class="math math-inline" role="math" aria-label="$\lfloor180/9\rfloor=20$">lfloor180/9⌋=20</span>. So <span class="math math-inline" role="math" aria-label="$|B|=20$">|B|=20</span>.</li><li><strong>Count the intersection.</strong> A number divisible by both 6 and 9 is divisible by <span class="math math-inline" role="math" aria-label="$\mathrm{lcm}(6,9)=18$">lcm(6,9)=18</span>. Multiples of 18 up to 180: <span class="math math-inline" role="math" aria-label="$\lfloor180/18\rfloor=10$">lfloor180/18⌋=10</span>. So <span class="math math-inline" role="math" aria-label="$|A\cap B|=10$">|A∩ B|=10</span>.</li><li><strong>Apply inclusion-exclusion.</strong> <span class="math math-inline" role="math" aria-label="$|A\cup B|=|A|+|B|-|A\cap B|=30+20-10=40$">|A∪ B|=|A|+|B|-|A∩ B|=30+20-10=40</span>.</li><li><strong>Final answer.</strong> 40 elements are divisible by 6 or 9 (or both).</li></ol>
+<p>Final answer: 40.</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>The sum rule counts alternatives because the cases are disjoint. The product rule multiplies because each combination of independent choices produces a unique outcome. Dividing by k! in combinations removes the k! internal orderings that permutations count separately. Circular division by n removes the n rotations of each arrangement.</p>
+<p>If we just add the multiples of 6 and the multiples of 9, the numbers divisible by both (i.e. by lcm(6,9)=18) get counted twice. Inclusion-exclusion corrects this by subtracting the intersection once. The idea: <span class="math math-inline" role="math" aria-label="$|A\cup B|$">|A∪ B|</span> counts elements in A or B; <span class="math math-inline" role="math" aria-label="$|A|+|B|$">|A|+|B|</span> double-counts <span class="math math-inline" role="math" aria-label="$A\cap B$">A∩ B</span>, so subtract <span class="math math-inline" role="math" aria-label="$|A\cap B|$">|A∩ B|</span> to count each element exactly once. The floor function <span class="math math-inline" role="math" aria-label="$\lfloor n/k\rfloor$">⌊ n/k⌋</span> counts how many multiples of <span class="math math-inline" role="math" aria-label="$k$">k</span> lie in <span class="math math-inline" role="math" aria-label="$\{1,\dots,n\}$">{1,dots,n}</span> because they are <span class="math math-inline" role="math" aria-label="$k,2k,3k,\dots,\lfloor n/k\rfloor\cdot k$">k,2k,3k,dots,⌊ n/k⌋· k</span>.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$|A\cup B|=|A|+|B|-|A\cap B|$">|A∪ B|=|A|+|B|-|A∩ B|</span></td>
+<td>Inclusion-exclusion (two sets)</td>
+<td>sets <span class="math math-inline" role="math" aria-label="$A, B$">A, B</span></td>
+<td>Corrects double-counting of the overlap when counting a union.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lfloor n/k\rfloor$">⌊ n/k⌋</span></td>
+<td>Multiples count</td>
+<td><span class="math math-inline" role="math" aria-label="$n$">n</span> (range), <span class="math math-inline" role="math" aria-label="$k$">k</span> (divisor)</td>
+<td>Counts multiples of <span class="math math-inline" role="math" aria-label="$k$">k</span> in <span class="math math-inline" role="math" aria-label="$\{1,\dots,n\}$">{1,dots,n}</span>; they are <span class="math math-inline" role="math" aria-label="$k,2k,\dots,\lfloor n/k\rfloor k$">k,2k,dots,⌊ n/k⌋ k</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\mathrm{lcm}(6,9)=18$">lcm(6,9)=18</span></td>
+<td>Least common multiple</td>
+<td>—</td>
+<td>Divisible by both 6 and 9 iff divisible by 18.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Forgetting to subtract the intersection.</strong> <span class="math math-inline" role="math" aria-label="$30+20=50$">30+20=50</span> double-counts the 10 multiples of 18; the correct answer is 40.</li><li><strong>Using gcd instead of lcm for the intersection.</strong> Multiples of both 6 and 9 are multiples of lcm(6,9)=18, not gcd(6,9)=3.</li><li><strong>Using <span class="math math-inline" role="math" aria-label="$180/6$">180/6</span> without floor.</strong> Here both divisions are exact, but in general you need <span class="math math-inline" role="math" aria-label="$\lfloor\cdot\rfloor$">⌊·⌋</span> since only whole multiples count.</li><li><strong>Misreading &quot;eller begge dele.&quot;</strong> The phrase explicitly includes the overlap, so we want the union <span class="math math-inline" role="math" aria-label="$|A\cup B|$">|A∪ B|</span>, not the symmetric difference.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If the range were <span class="math math-inline" role="math" aria-label="$\{1,\dots,200\}$">{1,dots,200}</span>:</strong> <span class="math math-inline" role="math" aria-label="$|A|=\lfloor200/6\rfloor=33$">|A|=lfloor200/6⌋=33</span>, <span class="math math-inline" role="math" aria-label="$|B|=\lfloor200/9\rfloor=22$">|B|=lfloor200/9⌋=22</span>, <span class="math math-inline" role="math" aria-label="$|A\cap B|=\lfloor200/18\rfloor=11$">|A∩ B|=lfloor200/18⌋=11</span>, total <span class="math math-inline" role="math" aria-label="$33+22-11=44$">33+22-11=44</span>.</li><li><strong>If we wanted divisible by 6 AND 9:</strong> just the intersection, 10 (multiples of 18).</li><li><strong>If we wanted divisible by 6 but not 9:</strong> <span class="math math-inline" role="math" aria-label="$|A|-|A\cap B|=30-10=20$">|A|-|A∩ B|=30-10=20</span> (set difference).</li><li><strong>If a third divisor were added (e.g. 5):</strong> full inclusion-exclusion for three sets: add singles, subtract pairwise intersections, add back the triple intersection.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>inclusion-exclusion, multiples, lcm, floor, divisibility, counting, multiples of 6 or 9</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Simulation: <a href="../simulations/sim-inclusion-exclusion.html">inclusion-exclusion</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 15</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

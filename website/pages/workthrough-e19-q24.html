@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 24 (Q24).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 24 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 24</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 24</h1>
+    <p class="question-ref no-print">Guides Q24 — <a href="exam-e19.html#e19-q24">E19 · Q24</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-24">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 24</h1>
+<p><strong>Question id:</strong> e19-q24 <strong>Topic:</strong> polynomials <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> True</p>
+<h2 id="the-question">The question</h2>
+<p><span class="math math-inline" role="math" aria-label="$R2(x)$">R2(x)</span> er en største fælles divisor for <span class="math math-inline" role="math" aria-label="$N(x)$">N(x)</span>, <span class="math math-inline" role="math" aria-label="$M(x)$">M(x)</span>.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for polynomials <span class="math math-inline" role="math" aria-label="\(P(x)\)">P(x)</span>, powers <span class="math math-inline" role="math" aria-label="\(x^n\)">x<sup>n</sup></span>, roots, polynomial gcd, the Euclidean algorithm on polynomials, rational roots, or phrases like &quot;common roots&quot;, &quot;divides&quot;, &quot;degree&quot;, &quot;monic&quot;. Questions may ask for the number of common roots, the gcd, or a rational root.</p>
+<p>This is a <strong>polynomial gcd</strong> question in the polynomials family. You must decide whether a given polynomial is a greatest common divisor of <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span>.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li>&quot;største fælles divisor&quot; (greatest common divisor / gcd) signals this type.</li><li><span class="math math-inline" role="math" aria-label="$N(x)=(x-2)^2(x+2)$">N(x)=(x-2)<sup>2</sup>(x+2)</span>, <span class="math math-inline" role="math" aria-label="$M(x)=(3x+2)(x-2)$">M(x)=(3x+2)(x-2)</span>, <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}(x-2)$">R2=-(32)/(9)(x-2)</span> (from the Euclidean-algorithm context).</li><li>A gcd is unique only up to multiplication by a nonzero constant (a unit); <span class="math math-inline" role="math" aria-label="$R2$">R2</span> is a constant multiple of <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>.</li></ul>
+<p>Formula family: polynomials — gcd, Euclid&#x27;s algorithm, Bézout, defined up to a unit.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Write the polynomial in standard form <span class="math math-inline" role="math" aria-label="\(P(x)=a_nx^n+\cdots+a_0\)">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>0</sub></span>.</li><li>For polynomial division, use <span class="math math-inline" role="math" aria-label="\(N=QM+R\)">N=QM+R</span> with <span class="math math-inline" role="math" aria-label="\(\deg R &lt; \deg M\)">° R &lt; ° M</span>.</li><li>For common roots, compute the gcd via the polynomial Euclidean algorithm; the number of distinct roots equals the number of distinct linear factors of the monic gcd.</li><li>Use the root-factor theorem: <span class="math math-inline" role="math" aria-label="\(x-x_0 \mid P(x) \iff P(x_0)=0\)">x-x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>)=0</span>.</li><li>For rational roots, apply the rational-root theorem: reduced <span class="math math-inline" role="math" aria-label="\(a/b\)">a/b</span> has <span class="math math-inline" role="math" aria-label="\(a\mid c_0\)">a∣ c<sub>0</sub></span> and <span class="math math-inline" role="math" aria-label="\(b\mid c_n\)">b∣ c<sub>n</sub></span>.</li><li>Normalize the gcd to be monic before counting roots.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Factor both polynomials.</strong> <span class="math math-inline" role="math" aria-label="$N(x)=(x-2)^2(x+2)$">N(x)=(x-2)<sup>2</sup>(x+2)</span>, <span class="math math-inline" role="math" aria-label="$M(x)=(3x+2)(x-2)$">M(x)=(3x+2)(x-2)</span>.</li><li><strong>Find common factors.</strong> Both contain <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>. <span class="math math-inline" role="math" aria-label="$N$">N</span> has <span class="math math-inline" role="math" aria-label="$(x-2)^2$">(x-2)<sup>2</sup></span> but <span class="math math-inline" role="math" aria-label="$M$">M</span> only <span class="math math-inline" role="math" aria-label="$(x-2)^1$">(x-2)<sup>1</sup></span>, so the common part has <span class="math math-inline" role="math" aria-label="$(x-2)^1$">(x-2)<sup>1</sup></span>. <span class="math math-inline" role="math" aria-label="$(x+2)$">(x+2)</span> is not in <span class="math math-inline" role="math" aria-label="$M$">M</span>; <span class="math math-inline" role="math" aria-label="$(3x+2)$">(3x+2)</span> is not in <span class="math math-inline" role="math" aria-label="$N$">N</span>.</li><li><strong>Determine the gcd.</strong> <span class="math math-inline" role="math" aria-label="$\gcd(N,M)=x-2$">gcd(N,M)=x-2</span> up to a nonzero constant (the monic gcd is <span class="math math-inline" role="math" aria-label="$x-2$">x-2</span>).</li><li><strong>Compare with <span class="math math-inline" role="math" aria-label="$R2$">R2</span>.</strong> <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}(x-2)$">R2=-(32)/(9)(x-2)</span> is a nonzero constant multiple of <span class="math math-inline" role="math" aria-label="$x-2$">x-2</span>.</li><li><strong>Conclusion.</strong> Since gcds are defined up to a unit, <span class="math math-inline" role="math" aria-label="$R2$">R2</span> is a greatest common divisor. The claim is true.</li></ol>
+<p>Final answer: True.</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>The polynomial division algorithm works like integer division: repeatedly subtract multiples of the divisor to lower the degree. A degree-n polynomial has at most n roots because each root <span class="math math-inline" role="math" aria-label="\(x_0\)">x<sub>0</sub></span> contributes a factor <span class="math math-inline" role="math" aria-label="\((x-x_0)\)">(x-x<sub>0</sub>)</span>. The Euclidean algorithm preserves the gcd at each step, so the last nonzero remainder is the gcd up to a scalar.</p>
+<p>The gcd of two polynomials is the highest-degree polynomial that divides both, and it is unique only up to a nonzero constant factor (a &quot;unit&quot; in the polynomial ring). The common factor of <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span> is <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>: <span class="math math-inline" role="math" aria-label="$N=(x-2)\cdot(x-2)(x+2)$">N=(x-2)·(x-2)(x+2)</span> and <span class="math math-inline" role="math" aria-label="$M=(x-2)(3x+2)$">M=(x-2)(3x+2)</span>, and <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span> is the highest-degree common factor (no higher-degree polynomial divides both). Since <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}(x-2)$">R2=-(32)/(9)(x-2)</span> is just <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span> times a nonzero constant, <span class="math math-inline" role="math" aria-label="$R2$">R2</span> is a valid gcd — gcds are considered equal up to units.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(N,M)$">gcd(N,M)</span> defined up to a nonzero constant</td>
+<td>GCD uniqueness up to units</td>
+<td>polynomials <span class="math math-inline" role="math" aria-label="$N,M$">N,M</span></td>
+<td>In <span class="math math-inline" role="math" aria-label="$\mathbb Q[x]$">mathbb Q[x]</span> or <span class="math math-inline" role="math" aria-label="$\mathbb R[x]$">mathbb R[x]</span>, <span class="math math-inline" role="math" aria-label="$d$">d</span> and <span class="math math-inline" role="math" aria-label="$cd$">cd</span> (<span class="math math-inline" role="math" aria-label="$c\ne0$">cne0</span>) are both gcds.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N=QM+R,\ \deg R&lt;\deg M$">N=QM+R, ° R&lt;° M</span></td>
+<td>Polynomial division / Euclid</td>
+<td>polynomials <span class="math math-inline" role="math" aria-label="$N,M,Q,R$">N,M,Q,R</span></td>
+<td>Euclid&#x27;s algorithm: last nonzero remainder is the gcd up to a unit.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x)\iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x)⟺ P(x<sub>0</sub>)=0</span></td>
+<td>Root-factor theorem</td>
+<td>polynomial <span class="math math-inline" role="math" aria-label="$P$">P</span>, root <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span></td>
+<td>Used to spot common linear factors.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Demanding the gcd be monic.</strong> <span class="math math-inline" role="math" aria-label="$x-2$">x-2</span> is the monic gcd, but <span class="math math-inline" role="math" aria-label="$-\frac{32}{9}(x-2)$">-(32)/(9)(x-2)</span> is equally a valid gcd because gcds are unique only up to units.</li><li><strong>Thinking the constant factor invalidates it.</strong> Nonzero constant multiples never change divisibility, so they never change the gcd (up to equivalence).</li><li><strong>Taking too high a power.</strong> The gcd has <span class="math math-inline" role="math" aria-label="$(x-2)^1$">(x-2)<sup>1</sup></span> because <span class="math math-inline" role="math" aria-label="$M$">M</span> only has <span class="math math-inline" role="math" aria-label="$(x-2)^1$">(x-2)<sup>1</sup></span>, not <span class="math math-inline" role="math" aria-label="$(x-2)^2$">(x-2)<sup>2</sup></span>.</li><li><strong>Confusing &quot;a gcd&quot; with &quot;the monic gcd.&quot;</strong> The question says &quot;en største fælles divisor&quot; (a gcd), so any nonzero constant multiple qualifies.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If <span class="math math-inline" role="math" aria-label="$R2=x-2$">R2=x-2</span> exactly:</strong> that&#x27;s the monic gcd — True (same answer).</li><li><strong>If <span class="math math-inline" role="math" aria-label="$R2=-5(x-2)^2$">R2=-5(x-2)<sup>2</sup></span>:</strong> <span class="math math-inline" role="math" aria-label="$(x-2)^2\nmid M$">(x-2)<sup>2</sup>∤ M</span>, so this is not a common divisor at all — False.</li><li><strong>If <span class="math math-inline" role="math" aria-label="$R2=(x-2)(x+2)$">R2=(x-2)(x+2)</span>:</strong> <span class="math math-inline" role="math" aria-label="$(x+2)\nmid M$">(x+2)∤ M</span>, so not a common divisor — False.</li><li><strong>If the question required the monic gcd specifically:</strong> then <span class="math math-inline" role="math" aria-label="$R2=-\frac{32}{9}(x-2)$">R2=-(32)/(9)(x-2)</span> would not be monic, so the answer to &quot;is it THE monic gcd&quot; would be no — but the question only asks whether it is &quot;a&quot; gcd.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>gcd, greatest common divisor, polynomial gcd, unit, constant multiple, monic</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-polynomials.html">Polynomials</a></li><li>Cheatsheet: <a href="cheatsheet-polynomials.html">Polynomials</a></li><li>Calculator: polynomial_gcd</li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 24</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

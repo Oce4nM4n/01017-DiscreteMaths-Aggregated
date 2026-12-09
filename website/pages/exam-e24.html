@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Exam questions, answers, and worked solutions for 01017 Discrete Mathematics E24 Exam.">
+  <meta name="color-scheme" content="dark light">
+  <title>01017 Discrete Mathematics E24 Exam · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="exam-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html" aria-current="page">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li aria-current="page">E24</li></ol></nav>
+<header class="page-header exam-header">
+  <p class="eyebrow">Exam archive</p>
+  <h1>01017 Discrete Mathematics E24 Exam</h1>
+  <p class="lede">Attempt the questions first, then reveal the reasoned solutions.</p>
+  <dl class="exam-meta"><dt>Term</dt><dd>Autumn 2024</dd><dt>Source</dt><dd>01019 E24 Final Exam - Scoring and Functions in Discrete Mathematics.pdf</dd><dt>Answer format</dt><dd>One correct answer per question; no negative marking.</dd></dl>
+</header>
+<div class="exam-toolbar toolbar no-print" aria-label="Exam controls">
+  <button type="button" data-action="toggle-solutions" aria-pressed="false">
+    Hide all solutions
+  </button>
+  <button type="button" data-action="print-exam">Print exam paper</button>
+  <button type="button" data-action="print-key">Print answer key</button>
+  <a class="button-link" href="../exams.html">← All exams</a>
+</div>
+<nav class="exam-pagination no-print" aria-label="Exam navigation"><a class="exam-nav previous" href="exam-e23.html">← Previous exam: 01017 Discrete Mathematics E23 Exam</a><a class="exam-nav next" href="exam-e25.html">Next exam: 01017 Discrete Mathematics E25 Exam →</a></nav>
+<div class="print-only print-heading">
+  <h1>01017 Discrete Mathematics E24 Exam</h1>
+  <p>Autumn 2024</p>
+</div>
+<nav class="question-toc" aria-labelledby="toc-title"><h2 id="toc-title">Questions</h2><ol><li><a href="#e24-q1">Q1: If a, b, c, d are positive integers such that ab cd , which of the following must be true?</a></li><li><a href="#e24-q2">Q2: For n 4 , the number of edges in the n -cube Q n is</a></li><li><a href="#e24-q3">Q3: For each of the following, determine whether it is surjective/injective, or not a well def</a></li><li><a href="#e24-q4">Q4: Consider the complete graph K {2n} . (a): K {2n} has {2n}{2} edges; (b): K {2n} has 2 {n}{</a></li><li><a href="#e24-q5">Q5: A simple graph has degrees 2,2,3,3,3,3,3.</a></li><li><a href="#e24-q6">Q6: How many elements are in the union of four sets if each set has 200 elements, each pair sh</a></li><li><a href="#e24-q7">Q7: Suppose a,b,c,m are positive integers such that ac bc m . Which must be true?</a></li><li><a href="#e24-q8">Q8: If 2a+3 2b+3 m , which of the following does NOT necessarily have to be true?</a></li><li><a href="#e24-q9">Q9: Which of these are partitions of Z Z ? (a): {x or y odd} and {x,y even}; (b): {x,y odd} an</a></li><li><a href="#e24-q10">Q10: There exist infinitely many simple graphs such that all degrees are distinct. This stateme</a></li><li><a href="#e24-q11">Q11: Consider (2x^2 - 3y^3)^8 . The coefficient of x^8y^{12} and of x^6y^9 .</a></li><li><a href="#e24-q12">Q12: x^n + 1 is divisible by x+1 (for positive integer n )</a></li><li><a href="#e24-q13">Q13: The least number of cables to connect 10 computers to 5 printers so that any 5 computers c</a></li><li><a href="#e24-q14">Q14: Relations on 1,2,3,4,5,6 : R 1= (1,2),(2,3),(1,3),(4,5),(5,6),(4,6) , R 2= (1,1),(2,2),(3,</a></li><li><a href="#e24-q15">Q15: For each n , determine the multiplicative inverse of n 9 or that it does not exist ( n=6,2</a></li><li><a href="#e24-q16">Q16: Given a universal set U , which is necessarily equal to (B A) (C A) ?</a></li><li><a href="#e24-q17">Q17: 20 people are seated around a round table.</a></li><li><a href="#e24-q18">Q18: Let a,b be positive integers. Which can NOT necessarily be written as as+bt ?</a></li><li><a href="#e24-q19">Q19: Recursive definition of f(n)= n3 for n 3 .</a></li><li><a href="#e24-q20">Q20: For 2 n m , {n+m}{m+2} equals</a></li><li><a href="#e24-q21">Q21: Derangements of 1..7 ending with 1,2,3 in some order.</a></li><li><a href="#e24-q22">Q22: System: x 1 2 , x 4 5 , x 3 7 .</a></li><li><a href="#e24-q23">Q23: A simple graph on n 1 vertices has at most n2 edges (proved by induction).</a></li><li><a href="#e24-q24">Q24: x Z (x 1 ( y N (P(y) x&lt;y&lt;2x))) where P(x) means &quot;x is prime&quot;.</a></li><li><a href="#e24-q25">Q25: Let a,b be positive integers with ab=5292=2^2 3^3 7^2 . Which CANNOT be (a,b) ?</a></li><li><a href="#e24-q26">Q26: n+1 distinguishable balls into n distinct boxes.</a></li></ol></nav>
+<div class="question-list">
+  
+<article class="question" id="e24-q1" data-question-id="e24-q1">
+  <header class="question-header">
+    <h2 class="question-number">Question 1</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">If <span class="math math-inline" role="math" aria-label="$a, b, c, d$">a, b, c, d</span> are positive integers such that <span class="math math-inline" role="math" aria-label="$ab \mid cd$">ab ∣ cd</span>, which of the following must be true?</div>
+  <ol class="options"><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$a \mid \operatorname{lcm}(c,d)$">a ∣ lcm(c,d)</span> or <span class="math math-inline" role="math" aria-label="$b \mid \operatorname{lcm}(c,d)$">b ∣ lcm(c,d)</span></span></li><li class="option correct"><span class="option-text">If <span class="math math-inline" role="math" aria-label="$p$">p</span> is a prime that divides <span class="math math-inline" role="math" aria-label="$a$">a</span>, then <span class="math math-inline" role="math" aria-label="$p \mid c$">p ∣ c</span> or <span class="math math-inline" role="math" aria-label="$p \mid d$">p ∣ d</span></span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">None of these</span></li><li class="option"><span class="option-text">If <span class="math math-inline" role="math" aria-label="$b$">b</span> is prime, then <span class="math math-inline" role="math" aria-label="$b \mid \gcd(c,d)$">b ∣ gcd(c,d)</span></span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\gcd(a,b) \mid \gcd(c,d)$">gcd(a,b) ∣ gcd(c,d)</span></span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$a \mid c$">a ∣ c</span> or <span class="math math-inline" role="math" aria-label="$a \mid d$">a ∣ d</span> or <span class="math math-inline" role="math" aria-label="$b \mid c$">b ∣ c</span> or <span class="math math-inline" role="math" aria-label="$b \mid d$">b ∣ d</span></span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">If <span class="math math-inline" role="math" aria-label="$p$">p</span> is a prime that divides <span class="math math-inline" role="math" aria-label="$a$">a</span>, then <span class="math math-inline" role="math" aria-label="$p \mid c$">p ∣ c</span> or <span class="math math-inline" role="math" aria-label="$p \mid d$">p ∣ d</span></p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$ab \mid cd$">ab ∣ cd</span> means <span class="math math-inline" role="math" aria-label="$cd = abk$">cd = abk</span> for some integer <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li>If a prime <span class="math math-inline" role="math" aria-label="$p$">p</span> divides <span class="math math-inline" role="math" aria-label="$a$">a</span>, then <span class="math math-inline" role="math" aria-label="$p \mid ab$">p ∣ ab</span>, hence <span class="math math-inline" role="math" aria-label="$p \mid cd$">p ∣ cd</span>.</li><li>By Euclid&#x27;s lemma, <span class="math math-inline" role="math" aria-label="$p \mid c$">p ∣ c</span> or <span class="math math-inline" role="math" aria-label="$p \mid d$">p ∣ d</span>.</li><li>The other options need not hold (e.g. <span class="math math-inline" role="math" aria-label="$a=b=2,c=d=2$">a=b=2,c=d=2</span> gives <span class="math math-inline" role="math" aria-label="$ab=4\mid4=cd$">ab=4mid4=cd</span> but <span class="math math-inline" role="math" aria-label="$\gcd(a,b)=2\nmid\gcd(c,d)=2$">gcd(a,b)=2∤gcd(c,d)=2</span> actually holds; take <span class="math math-inline" role="math" aria-label="$a=2,b=3,c=2,d=3$">a=2,b=3,c=2,d=3</span>: <span class="math math-inline" role="math" aria-label="$ab=6\mid6=cd$">ab=6mid6=cd</span>, but <span class="math math-inline" role="math" aria-label="$a\nmid c$">a∤ c</span>, <span class="math math-inline" role="math" aria-label="$a\nmid d$">a∤ d</span>, <span class="math math-inline" role="math" aria-label="$b\nmid c$">b∤ c</span>, <span class="math math-inline" role="math" aria-label="$b\nmid d$">b∤ d</span>).</li><li>Final answer: If <span class="math math-inline" role="math" aria-label="$p$">p</span> is a prime that divides <span class="math math-inline" role="math" aria-label="$a$">a</span>, then <span class="math math-inline" role="math" aria-label="$p \mid c$">p ∣ c</span> or <span class="math math-inline" role="math" aria-label="$p \mid d$">p ∣ d</span></li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><span class="tag">divisibility</span><a class="tag" href="topic-number-theory.html">number theory</a><span class="tag">primes</span></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q1.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    
+    <a class="question-nav next" href="#e24-q2">Next: For n 4 , the number of edges in the n -cube Q n is →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q2" data-question-id="e24-q2">
+  <header class="question-header">
+    <h2 class="question-number">Question 2</h2>
+    <span class="difficulty difficulty-easy">easy</span>
+  </header>
+  <div class="question-statement">For <span class="math math-inline" role="math" aria-label="$n \ge 4$">n ≥ 4</span>, the number of edges in the <span class="math math-inline" role="math" aria-label="$n$">n</span>-cube <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span> is</div>
+  <ol class="options"><li class="option"><span class="option-text">None of these</span></li><li class="option"><span class="option-text">2^n + 16</span></li><li class="option correct"><span class="option-text">n 2^{n-1}</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">2^{n+1}</span></li><li class="option"><span class="option-text">n! + 8</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">n 2^{n-1}</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>The <span class="math math-inline" role="math" aria-label="$n$">n</span>-cube has <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> vertices, each of degree <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li><li>By the handshaking lemma, edges <span class="math math-inline" role="math" aria-label="$= (2^n \cdot n)/2 = n 2^{n-1}$">= (2<sup>n</sup> · n)/2 = n 2<sup>n-1</sup></span>.</li></ol>
+  </section>
+  <details class="calculator-call"><summary>Calculator</summary><pre><code>from discrete_tools import hypercube_info
+
+hypercube_info(...)  # supply the arguments from the question</code></pre><p class="hint">The topic guide shows the exact arguments and interpretation.</p></details>
+  <div class="tag-list" aria-label="Topics and tags"><span class="tag">edges</span><a class="tag" href="topic-graphs.html">graphs</a><span class="tag">hypercube</span></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q2.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q1">← Previous: If a, b, c, d are positive integers such that ab cd , which of the fol</a>
+    <a class="question-nav next" href="#e24-q3">Next: For each of the following, determine whether it is surjective/injectiv →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q3" data-question-id="e24-q3">
+  <header class="question-header">
+    <h2 class="question-number">Question 3</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">For each of the following, determine whether it is surjective/injective, or not a well defined function.</div>
+  <ol class="options"><li class="option"><span class="option-text">Not a well defined function</span></li><li class="option"><span class="option-text">Well defined but neither surjective nor injective</span></li><li class="option"><span class="option-text">Surjective but not injective</span></li><li class="option correct"><span class="option-text">Injective but not surjective</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">Both surjective and injective</span></li></ol>
+  <section class="question-part"><h4><span class="math math-inline" role="math" aria-label="$f : \mathbb{Z}^+ \to \mathbb{N}$">f : ℤ<sup>+</sup> → ℕ</span> given by <span class="math math-inline" role="math" aria-label="$f(x) = \lfloor \log_2 x \rfloor$">f(x) = ⌊ log<sub>2</sub> x ⌋</span></h4><div class="answer-block"><p><strong>Correct answer:</strong> Surjective but not injective</p><h5>Worked solution</h5><ol class="solution-steps"><li>Well defined: for <span class="math math-inline" role="math" aria-label="$x\ge1$">xge1</span>, <span class="math math-inline" role="math" aria-label="$\lfloor\log_2 x\rfloor\ge0$">⌊log<sub>2</sub> x⌋ge0</span> is in <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span>.</li><li>Not injective: <span class="math math-inline" role="math" aria-label="$f(2)=f(3)=1$">f(2)=f(3)=1</span>. Surjective: for any <span class="math math-inline" role="math" aria-label="$y\ge0$">yge0</span>, <span class="math math-inline" role="math" aria-label="$f(2^y)=y$">f(2<sup>y</sup>)=y</span>.</li></ol></div></section><section class="question-part"><h4><span class="math math-inline" role="math" aria-label="$f : \mathbb{R} \to \mathbb{Z}^+$">f : ℝ → ℤ<sup>+</sup></span> given by <span class="math math-inline" role="math" aria-label="$f(x) = \lfloor |x| \rfloor$">f(x) = ⌊ |x| ⌋</span></h4><div class="answer-block"><p><strong>Correct answer:</strong> Not a well defined function</p><h5>Worked solution</h5><ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$f(0)=\lfloor0\rfloor=0$">f(0)=lfloor0⌋=0</span>, but <span class="math math-inline" role="math" aria-label="$0\notin\mathbb{Z}^+$">0notinℤ<sup>+</sup></span> (positive integers).</li><li>So a domain element maps outside the codomain: not well defined.</li></ol></div></section><section class="question-part"><h4><span class="math math-inline" role="math" aria-label="$f : \mathbb{N} \to \mathbb{Z}^+$">f : ℕ → ℤ<sup>+</sup></span> given by <span class="math math-inline" role="math" aria-label="$f(x)=\lceil x/2\rceil$">f(x)=⌈ x/2⌉</span> if <span class="math math-inline" role="math" aria-label="$x$">x</span> even, <span class="math math-inline" role="math" aria-label="$-\lceil x/2\rceil$">-⌈ x/2⌉</span> if <span class="math math-inline" role="math" aria-label="$x$">x</span> odd</h4><div class="answer-block"><p><strong>Correct answer:</strong> Not a well defined function</p><h5>Worked solution</h5><ol class="solution-steps"><li>For odd <span class="math math-inline" role="math" aria-label="$x$">x</span>, <span class="math math-inline" role="math" aria-label="$f(x)=-\lceil x/2\rceil&lt;0$">f(x)=-⌈ x/2⌉&lt;0</span>, not in <span class="math math-inline" role="math" aria-label="$\mathbb{Z}^+$">ℤ<sup>+</sup></span>.</li><li>Not well defined as a function <span class="math math-inline" role="math" aria-label="$\mathbb N\to\mathbb Z^+$">mathbb N→mathbb Z<sup>+</sup></span>.</li></ol></div></section><section class="question-part"><h4><span class="math math-inline" role="math" aria-label="$f : \mathbb{R} \to \{-1,0,1\}$">f : ℝ → {-1,0,1}</span> given by <span class="math math-inline" role="math" aria-label="$f(x)=\lfloor x\rfloor-\lceil x\rceil$">f(x)=⌊ x⌋-⌈ x⌉</span></h4><div class="answer-block"><p><strong>Correct answer:</strong> Well defined but neither surjective nor injective</p><h5>Worked solution</h5><ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$f(x)=0$">f(x)=0</span> if <span class="math math-inline" role="math" aria-label="$x\in\mathbb Z$">x∈mathbb Z</span>, else <span class="math math-inline" role="math" aria-label="$-1$">-1</span>; always in <span class="math math-inline" role="math" aria-label="$\{-1,0,1\}$">{-1,0,1}</span>. Not injective (<span class="math math-inline" role="math" aria-label="$f(0.5)=f(1.5)=-1$">f(0.5)=f(1.5)=-1</span>).</li><li>Not surjective: value <span class="math math-inline" role="math" aria-label="$1$">1</span> is never output.</li></ol></div></section><section class="question-part"><h4><span class="math math-inline" role="math" aria-label="$f : \mathbb{N} \to \mathbb{N}$">f : ℕ → ℕ</span> given by <span class="math math-inline" role="math" aria-label="$f(x)=x^3+1$">f(x)=x<sup>3</sup>+1</span></h4><div class="answer-block"><p><strong>Correct answer:</strong> Injective but not surjective</p><h5>Worked solution</h5><ol class="solution-steps"><li>Injective: <span class="math math-inline" role="math" aria-label="$x^3+1=y^3+1\Rightarrow x=y$">x<sup>3</sup>+1=y<sup>3</sup>+1⇒ x=y</span>.</li><li>Not surjective: outputs are <span class="math math-inline" role="math" aria-label="$\ge2$">ge2</span>, so <span class="math math-inline" role="math" aria-label="$0$">0</span> and <span class="math math-inline" role="math" aria-label="$1$">1</span> are not hit.</li></ol></div></section>
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">Injective but not surjective</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>Five independent function-classification questions over <span class="math math-inline" role="math" aria-label="$\mathbb N=\{0,1,2,\dots\}$">mathbb N={0,1,2,dots}</span>.</li><li>Results: (1) surjective not injective; (2) not well defined; (3) not well defined; (4) neither; (5) injective not surjective.</li><li>Final answer: Injective but not surjective</li></ol>
+  </section>
+  <details class="calculator-call"><summary>Calculator</summary><pre><code>from discrete_tools import classify_function_finite
+
+classify_function_finite(...)  # supply the arguments from the question</code></pre><p class="hint">The topic guide shows the exact arguments and interpretation.</p></details>
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-functions.html">functions</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q3.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q2">← Previous: For n 4 , the number of edges in the n -cube Q n is</a>
+    <a class="question-nav next" href="#e24-q4">Next: Consider the complete graph K {2n} . (a): K {2n} has {2n}{2} edges; (b →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q4" data-question-id="e24-q4">
+  <header class="question-header">
+    <h2 class="question-number">Question 4</h2>
+    <span class="difficulty difficulty-easy">easy</span>
+  </header>
+  <div class="question-statement">Consider the complete graph <span class="math math-inline" role="math" aria-label="$K_{2n}$">K<sub>2n</sub></span>. (a): <span class="math math-inline" role="math" aria-label="$K_{2n}$">K<sub>2n</sub></span> has <span class="math math-inline" role="math" aria-label="$\binom{2n}{2}$">C(2n,2)</span> edges; (b): <span class="math math-inline" role="math" aria-label="$K_{2n}$">K<sub>2n</sub></span> has <span class="math math-inline" role="math" aria-label="$2\binom{n}{2}+n^{2}$">2C(n,2)+n<sup>2</sup></span> edges; (c): <span class="math math-inline" role="math" aria-label="$K_{2n}$">K<sub>2n</sub></span> has <span class="math math-inline" role="math" aria-label="$n(2n-1)$">n(2n-1)</span> edges.</div>
+  <ol class="options"><li class="option"><span class="option-text">(a) and (b) are true, but (c) is false</span></li><li class="option correct"><span class="option-text">(a) and (b) and (c) are all true</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">(a) and (c) are true, but (b) is false</span></li><li class="option"><span class="option-text">(b) and (c) are true, but (a) is false</span></li><li class="option"><span class="option-text">Precisely one of (a),(b),(c) is true</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">(a) and (b) and (c) are all true</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$\binom{2n}{2} = \frac{2n(2n-1)}{2} = n(2n-1)$">C(2n,2) = (2n(2n-1))/(2) = n(2n-1)</span>, so (a) and (c) state the same number of edges.</li><li><span class="math math-inline" role="math" aria-label="$2\binom{n}{2}+n^2 = n(n-1)+n^2 = 2n^2-n = n(2n-1) = \binom{2n}{2}$">2C(n,2)+n<sup>2</sup> = n(n-1)+n<sup>2</sup> = 2n<sup>2</sup>-n = n(2n-1) = C(2n,2)</span>, so (b) states the same number of edges too. All three of (a), (b) and (c) are true.</li><li>Final answer: (a) and (b) and (c) are all true</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-graphs.html">graphs</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q4.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q3">← Previous: For each of the following, determine whether it is surjective/injectiv</a>
+    <a class="question-nav next" href="#e24-q5">Next: A simple graph has degrees 2,2,3,3,3,3,3. →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q5" data-question-id="e24-q5">
+  <header class="question-header">
+    <h2 class="question-number">Question 5</h2>
+    <span class="difficulty difficulty-easy">easy</span>
+  </header>
+  <div class="question-statement">A simple graph has degrees 2,2,3,3,3,3,3.</div>
+  <ol class="options"><li class="option"><span class="option-text">Such a graph exists, and any such graph has less than 19 edges</span></li><li class="option correct"><span class="option-text">Such a graph does not exist</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">Such a graph exists, and any such graph has precisely 19 edges</span></li><li class="option"><span class="option-text">Such a graph exists, and any such graph has more than 19 edges</span></li><li class="option"><span class="option-text">There exists such a graph with more than 19 edges and another with less than 19 edges</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">Such a graph does not exist</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>Sum of degrees <span class="math math-inline" role="math" aria-label="$=2+2+3+3+3+3+3=19$">=2+2+3+3+3+3+3=19</span>, which is odd.</li><li>By the handshaking lemma the sum of degrees must be even, so no such simple graph exists.</li><li>Final answer: Such a graph does not exist</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-graphs.html">graphs</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q5.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q4">← Previous: Consider the complete graph K {2n} . (a): K {2n} has {2n}{2} edges; (b</a>
+    <a class="question-nav next" href="#e24-q6">Next: How many elements are in the union of four sets if each set has 200 el →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q6" data-question-id="e24-q6">
+  <header class="question-header">
+    <h2 class="question-number">Question 6</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">How many elements are in the union of four sets if each set has 200 elements, each pair shares 50, each three share 25, and all four share 5?</div>
+  <ol class="options"><li class="option"><span class="option-text">395</span></li><li class="option"><span class="option-text">695</span></li><li class="option"><span class="option-text">495</span></li><li class="option correct"><span class="option-text">595</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">None of these</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">595</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>Inclusion-exclusion: <span class="math math-inline" role="math" aria-label="$4\cdot200 - \binom42\cdot50 + \binom43\cdot25 - \binom44\cdot5$">4cdot200 - C(4,2)cdot50 + C(4,3)cdot25 - C(4,4)cdot5</span></li><li><span class="math math-inline" role="math" aria-label="$= 800 - 6\cdot50 + 4\cdot25 - 5 = 800 - 300 + 100 - 5 = 595$">= 800 - 6cdot50 + 4cdot25 - 5 = 800 - 300 + 100 - 5 = 595</span>.</li></ol>
+  </section>
+  <details class="calculator-call"><summary>Calculator</summary><pre><code>from discrete_tools import inclusion_exclusion_count
+
+inclusion_exclusion_count(...)  # supply the arguments from the question</code></pre><p class="hint">The topic guide shows the exact arguments and interpretation.</p></details>
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-inclusion-exclusion.html">inclusion exclusion</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q6.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q5">← Previous: A simple graph has degrees 2,2,3,3,3,3,3.</a>
+    <a class="question-nav next" href="#e24-q7">Next: Suppose a,b,c,m are positive integers such that ac bc m . Which must b →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q7" data-question-id="e24-q7">
+  <header class="question-header">
+    <h2 class="question-number">Question 7</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">Suppose <span class="math math-inline" role="math" aria-label="$a,b,c,m$">a,b,c,m</span> are positive integers such that <span class="math math-inline" role="math" aria-label="$ac \equiv bc \pmod m$">ac ≡ bc  mod m</span>. Which must be true?</div>
+  <ol class="options"><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m$">a ≡ b  mod m</span></span></li><li class="option correct"><span class="option-text"><span class="math math-inline" role="math" aria-label="$a - b \in \{km : k \in \mathbb Z\}$">a - b ∈ {km : k ∈ mathbb Z}</span> if <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span></span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$c \mid m(a-b)$">c ∣ m(a-b)</span></span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod{cm}$">a ≡ b  mod cm</span></span></li><li class="option"><span class="option-text">None of these</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer"><span class="math math-inline" role="math" aria-label="$a - b \in \{km : k \in \mathbb Z\}$">a - b ∈ {km : k ∈ mathbb Z}</span> if <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span></p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$ac\equiv bc\pmod m$">ac≡ bc mod m</span> means <span class="math math-inline" role="math" aria-label="$m\mid c(a-b)$">m∣ c(a-b)</span>, so <span class="math math-inline" role="math" aria-label="$c(a-b)=mk$">c(a-b)=mk</span> for some <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li>If <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span>, then <span class="math math-inline" role="math" aria-label="$m\mid(a-b)$">m∣(a-b)</span>, i.e. <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m$">a≡ b mod m</span>.</li><li>Without <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span> we cannot cancel <span class="math math-inline" role="math" aria-label="$c$">c</span>.</li><li>Final answer: <span class="math math-inline" role="math" aria-label="$a - b \in \{km : k \in \mathbb Z\}$">a - b ∈ {km : k ∈ mathbb Z}</span> if <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span></li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-congruences.html">congruences</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q7.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q6">← Previous: How many elements are in the union of four sets if each set has 200 el</a>
+    <a class="question-nav next" href="#e24-q8">Next: If 2a+3 2b+3 m , which of the following does NOT necessarily have to b →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q8" data-question-id="e24-q8">
+  <header class="question-header">
+    <h2 class="question-number">Question 8</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">If <span class="math math-inline" role="math" aria-label="$2a+3 \equiv 2b+3 \pmod m$">2a+3 ≡ 2b+3  mod m</span>, which of the following does NOT necessarily have to be true?</div>
+  <ol class="options"><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$2a \equiv 2b \pmod m$">2a ≡ 2b  mod m</span></span></li><li class="option correct"><span class="option-text"><span class="math math-inline" role="math" aria-label="$a = km + b$">a = km + b</span> for some <span class="math math-inline" role="math" aria-label="$k \in \mathbb Z$">k ∈ mathbb Z</span></span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$14a \equiv 14b + 7m \pmod m$">14a ≡ 14b + 7m  mod m</span></span></li><li class="option"><span class="option-text">All of these are true</span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$m \mid 2(a-b)$">m ∣ 2(a-b)</span></span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer"><span class="math math-inline" role="math" aria-label="$a = km + b$">a = km + b</span> for some <span class="math math-inline" role="math" aria-label="$k \in \mathbb Z$">k ∈ mathbb Z</span></p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$2a+3\equiv2b+3\pmod m\Rightarrow2a\equiv2b\pmod m\Rightarrow m\mid2(a-b)$">2a+3equiv2b+3 mod mRightarrow2aequiv2b mod m⇒ mmid2(a-b)</span>.</li><li>Multiplying by 7: <span class="math math-inline" role="math" aria-label="$14a\equiv14b\pmod m$">14aequiv14b mod m</span>, and <span class="math math-inline" role="math" aria-label="$7m\equiv0\pmod m$">7mequiv0 mod m</span>, so <span class="math math-inline" role="math" aria-label="$14a\equiv14b+7m\pmod m$">14aequiv14b+7m mod m</span>.</li><li>But we cannot cancel the factor 2 unless <span class="math math-inline" role="math" aria-label="$\gcd(2,m)=1$">gcd(2,m)=1</span>; so <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m$">a≡ b mod m</span> need not hold.</li><li>Final answer: <span class="math math-inline" role="math" aria-label="$a = km + b$">a = km + b</span> for some <span class="math math-inline" role="math" aria-label="$k \in \mathbb Z$">k ∈ mathbb Z</span></li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-congruences.html">congruences</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q8.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q7">← Previous: Suppose a,b,c,m are positive integers such that ac bc m . Which must b</a>
+    <a class="question-nav next" href="#e24-q9">Next: Which of these are partitions of Z Z ? (a): {x or y odd} and {x,y even →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q9" data-question-id="e24-q9">
+  <header class="question-header">
+    <h2 class="question-number">Question 9</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">Which of these are partitions of <span class="math math-inline" role="math" aria-label="$\mathbb Z \times \mathbb Z$">mathbb Z × mathbb Z</span>? (a): {x or y odd} and {x,y even}; (b): {x,y odd} and {x,y even}; (c): {x or y odd} and {x or y even}.</div>
+  <ol class="options"><li class="option"><span class="option-text">None of them are</span></li><li class="option correct"><span class="option-text">(a) is a partition but (b),(c) are not</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">Precisely two of them are</span></li><li class="option"><span class="option-text">(b) is a partition but (a),(c) are not</span></li><li class="option"><span class="option-text">(c) is a partition but (a),(b) are not</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">(a) is a partition but (b),(c) are not</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>(a): the two sets are complementary (both even vs. not both even), disjoint, and cover all pairs <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> partition.</li><li>(b): misses mixed-parity pairs (one odd one even) <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> not a partition.</li><li>(c): the two sets overlap on mixed-parity pairs <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> not a partition.</li><li>Final answer: (a) is a partition but (b),(c) are not</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-relations.html">relations</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q9.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q8">← Previous: If 2a+3 2b+3 m , which of the following does NOT necessarily have to b</a>
+    <a class="question-nav next" href="#e24-q10">Next: There exist infinitely many simple graphs such that all degrees are di →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q10" data-question-id="e24-q10">
+  <header class="question-header">
+    <h2 class="question-number">Question 10</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">There exist infinitely many simple graphs such that all degrees are distinct. This statement can be proved to be</div>
+  <ol class="options"><li class="option"><span class="option-text">neither true nor false because some graphs have all degrees distinct and others do not</span></li><li class="option correct"><span class="option-text">false by the pigeonhole principle</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">false by giving a counterexample</span></li><li class="option"><span class="option-text">true by the pigeonhole principle</span></li><li class="option"><span class="option-text">true by induction</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">false by the pigeonhole principle</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>In any finite simple graph on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices, degrees lie in <span class="math math-inline" role="math" aria-label="$\{0,\dots,n-1\}$">{0,dots,n-1}</span> but <span class="math math-inline" role="math" aria-label="$0$">0</span> and <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> cannot both occur.</li><li>So at most <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> distinct degree values for <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> two vertices share a degree (pigeonhole).</li><li>Hence no finite simple graph has all degrees distinct.</li><li>Final answer: false by the pigeonhole principle</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-pigeonhole.html">pigeonhole</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q10.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q9">← Previous: Which of these are partitions of Z Z ? (a): {x or y odd} and {x,y even</a>
+    <a class="question-nav next" href="#e24-q11">Next: Consider (2x^2 - 3y^3)^8 . The coefficient of x^8y^{12} and of x^6y^9  →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q11" data-question-id="e24-q11">
+  <header class="question-header">
+    <h2 class="question-number">Question 11</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">Consider <span class="math math-inline" role="math" aria-label="$(2x^2 - 3y^3)^8$">(2x<sup>2</sup> - 3y<sup>3</sup>)<sup>8</sup></span>. The coefficient of <span class="math math-inline" role="math" aria-label="$x^8y^{12}$">x<sup>8</sup>y<sup>12</sup></span> and of <span class="math math-inline" role="math" aria-label="$x^6y^9$">x<sup>6</sup>y<sup>9</sup></span>.</div>
+  <ol class="options"><li class="option correct"><span class="option-text">90720</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">0</span></li><li class="option"><span class="option-text">-90720</span></li><li class="option"><span class="option-text">45360</span></li><li class="option"><span class="option-text">None of these</span></li></ol>
+  <section class="question-part"><h4>The coefficient of <span class="math math-inline" role="math" aria-label="$x^8 y^{12}$">x<sup>8</sup> y<sup>12</sup></span> is</h4><div class="answer-block"><p><strong>Correct answer:</strong> 90720</p><h5>Worked solution</h5><ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$k=4$">k=4</span>, coefficient <span class="math math-inline" role="math" aria-label="$\binom84 2^4(-3)^4=90720$">C(84,2)<sup>4</sup>(-3)<sup>4</sup>=90720</span>.</li></ol></div></section><section class="question-part"><h4>The coefficient of <span class="math math-inline" role="math" aria-label="$x^6 y^9$">x<sup>6</sup> y<sup>9</sup></span> is</h4><div class="answer-block"><p><strong>Correct answer:</strong> 0</p><h5>Worked solution</h5><ol class="solution-steps"><li>Inconsistent <span class="math math-inline" role="math" aria-label="$k$">k</span> (<span class="math math-inline" role="math" aria-label="$k=3$">k=3</span> vs <span class="math math-inline" role="math" aria-label="$k=5$">k=5</span>), so coefficient <span class="math math-inline" role="math" aria-label="$0$">0</span>.</li></ol></div></section>
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">90720</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>For <span class="math math-inline" role="math" aria-label="$x^8y^{12}$">x<sup>8</sup>y<sup>12</sup></span>: need <span class="math math-inline" role="math" aria-label="$2k=8$">2k=8</span> and <span class="math math-inline" role="math" aria-label="$3(8-k)=12$">3(8-k)=12</span>, both give <span class="math math-inline" role="math" aria-label="$k=4$">k=4</span>. Coefficient <span class="math math-inline" role="math" aria-label="$\binom84 2^4(-3)^4 = 70\cdot16\cdot81 = 90720$">C(84,2)<sup>4</sup>(-3)<sup>4</sup> = 70cdot16cdot81 = 90720</span>.</li><li>For <span class="math math-inline" role="math" aria-label="$x^6y^9$">x<sup>6</sup>y<sup>9</sup></span>: need <span class="math math-inline" role="math" aria-label="$2k=6\Rightarrow k=3$">2k=6⇒ k=3</span> but <span class="math math-inline" role="math" aria-label="$3(8-k)=9\Rightarrow k=5$">3(8-k)=9⇒ k=5</span>, inconsistent <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> coefficient <span class="math math-inline" role="math" aria-label="$0$">0</span>.</li></ol>
+  </section>
+  <details class="calculator-call"><summary>Calculator</summary><pre><code>from discrete_tools import coefficient_of_monomial
+
+coefficient_of_monomial(...)  # supply the arguments from the question</code></pre><p class="hint">The topic guide shows the exact arguments and interpretation.</p></details>
+  <div class="tag-list" aria-label="Topics and tags"><span class="tag">binomial</span><a class="tag" href="topic-binomial-theorem.html">binomial theorem</a><span class="tag">coefficient</span></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q11.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q10">← Previous: There exist infinitely many simple graphs such that all degrees are di</a>
+    <a class="question-nav next" href="#e24-q12">Next: x^n + 1 is divisible by x+1 (for positive integer n ) →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q12" data-question-id="e24-q12">
+  <header class="question-header">
+    <h2 class="question-number">Question 12</h2>
+    <span class="difficulty difficulty-easy">easy</span>
+  </header>
+  <div class="question-statement"><span class="math math-inline" role="math" aria-label="$x^n + 1$">x<sup>n</sup> + 1</span> is divisible by <span class="math math-inline" role="math" aria-label="$x+1$">x+1</span> (for positive integer <span class="math math-inline" role="math" aria-label="$n$">n</span>)</div>
+  <ol class="options"><li class="option"><span class="option-text">for each <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span></span></li><li class="option correct"><span class="option-text">for each odd <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span>, and for no even <span class="math math-inline" role="math" aria-label="$n$">n</span></span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">for each even <span class="math math-inline" role="math" aria-label="$n \ge 4$">n ≥ 4</span>, and for no odd <span class="math math-inline" role="math" aria-label="$n$">n</span></span></li><li class="option"><span class="option-text">for infinitely many, but not all, even <span class="math math-inline" role="math" aria-label="$n$">n</span>, and for no odd <span class="math math-inline" role="math" aria-label="$n$">n</span></span></li><li class="option"><span class="option-text">for <span class="math math-inline" role="math" aria-label="$n = 1$">n = 1</span> only</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">for each odd <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span>, and for no even <span class="math math-inline" role="math" aria-label="$n$">n</span></p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>By the remainder theorem, x + 1 divides x^n + 1 iff (-1)^n + 1 = 0.</li><li>(-1)^n + 1 = 0 iff n is odd.</li><li>So it is divisible for each odd n &gt;= 1, and for no even n.</li></ol>
+  </section>
+  <details class="calculator-call"><summary>Calculator</summary><pre><code>from discrete_tools import polynomial_gcd
+
+polynomial_gcd(...)  # supply the arguments from the question</code></pre><p class="hint">The topic guide shows the exact arguments and interpretation.</p></details>
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-polynomials.html">polynomials</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q12.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q11">← Previous: Consider (2x^2 - 3y^3)^8 . The coefficient of x^8y^{12} and of x^6y^9 </a>
+    <a class="question-nav next" href="#e24-q13">Next: The least number of cables to connect 10 computers to 5 printers so th →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q13" data-question-id="e24-q13">
+  <header class="question-header">
+    <h2 class="question-number">Question 13</h2>
+    <span class="difficulty difficulty-hard">hard</span>
+  </header>
+  <div class="question-statement">The least number of cables to connect 10 computers to 5 printers so that any 5 computers can access 5 different printers is</div>
+  <ol class="options"><li class="option"><span class="option-text">40</span></li><li class="option"><span class="option-text">None of these</span></li><li class="option correct"><span class="option-text">30</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">50</span></li><li class="option"><span class="option-text">100</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">30</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>Every printer must be reachable from every 5-subset of computers, so each printer must connect to at least <span class="math math-inline" role="math" aria-label="$10-4=6$">10-4=6</span> computers (else 5 computers avoid it).</li><li>5 printers <span class="math math-inline" role="math" aria-label="$\times$">×</span> 6 cables <span class="math math-inline" role="math" aria-label="$= 30$">= 30</span>, and this is achievable.</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-counting.html">counting</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q13.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q12">← Previous: x^n + 1 is divisible by x+1 (for positive integer n )</a>
+    <a class="question-nav next" href="#e24-q14">Next: Relations on 1,2,3,4,5,6 : R 1= (1,2),(2,3),(1,3),(4,5),(5,6),(4,6) ,  →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q14" data-question-id="e24-q14">
+  <header class="question-header">
+    <h2 class="question-number">Question 14</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">Relations on <span class="math math-inline" role="math" aria-label="$\{1,2,3,4,5,6\}$">{1,2,3,4,5,6}</span>: <span class="math math-inline" role="math" aria-label="$R_1=\{(1,2),(2,3),(1,3),(4,5),(5,6),(4,6)\}$">R<sub>1</sub>={(1,2),(2,3),(1,3),(4,5),(5,6),(4,6)}</span>, <span class="math math-inline" role="math" aria-label="$R_2=\{(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(1,2),(3,4),(5,6),(1,6)\}$">R<sub>2</sub>={(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(1,2),(3,4),(5,6),(1,6)}</span>, <span class="math math-inline" role="math" aria-label="$R_3=\{(1,2),(2,3),(3,4),(4,5),(5,6),(1,3),(2,4),(3,5),(4,6)\}$">R<sub>3</sub>={(1,2),(2,3),(3,4),(4,5),(5,6),(1,3),(2,4),(3,5),(4,6)}</span>.</div>
+  <ol class="options"><li class="option"><span class="option-text">an equivalence relation</span></li><li class="option"><span class="option-text">a partial ordering</span></li><li class="option"><span class="option-text">transitive and reflexive but not antisymmetric</span></li><li class="option correct"><span class="option-text">transitive and antisymmetric but not reflexive</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">none of these</span></li></ol>
+  <section class="question-part"><h4><span class="math math-inline" role="math" aria-label="$R_3$">R<sub>3</sub></span> is</h4><div class="answer-block"><p><strong>Correct answer:</strong> none of these</p><h5>Worked solution</h5><ol class="solution-steps"><li>R3 = {(1,2),(2,3),(3,4),(4,5),(5,6),(1,3),(2,4),(3,5),(4,6)} is NOT transitive, because (1,3) and (3,4) would force (1,4), which is missing. It is also not reflexive (no self-loops) and not antisymmetric-partial, so none of the listed classes applies.</li></ol></div></section><section class="question-part"><h4><span class="math math-inline" role="math" aria-label="$R_2$">R<sub>2</sub></span> is</h4><div class="answer-block"><p><strong>Correct answer:</strong> a partial ordering</p><h5>Worked solution</h5><ol class="solution-steps"><li>R2 contains all six self-loops so it is reflexive; it never relates two distinct elements in both directions so it is antisymmetric; the only non-loop pairs are (1,2),(3,4),(5,6),(1,6) and no two of them compose to a missing pair, so it is transitive. Reflexive + antisymmetric + transitive = partial order.</li></ol></div></section><section class="question-part"><h4><span class="math math-inline" role="math" aria-label="$R_1$">R<sub>1</sub></span> is</h4><div class="answer-block"><p><strong>Correct answer:</strong> transitive and antisymmetric but not reflexive</p><h5>Worked solution</h5><ol class="solution-steps"><li>R1 = {(1,2),(2,3),(1,3),(4,5),(5,6),(4,6)} is the two chains 1&lt;2&lt;3 and 4&lt;5&lt;6 with (1,3) and (4,6) added, so it is transitive and antisymmetric, but it has no self-loops so it is not reflexive and not a partial order.</li></ol></div></section>
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">transitive and antisymmetric but not reflexive</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>R1 = {(1,2),(2,3),(1,3),(4,5),(5,6),(4,6)} is transitive and antisymmetric but not reflexive (no self-loops).</li><li>R2 = {(1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(1,2),(3,4),(5,6),(1,6)} is reflexive, antisymmetric, and transitive, hence a partial ordering.</li><li>R3 = {(1,2),(2,3),(3,4),(4,5),(5,6),(1,3),(2,4),(3,5),(4,6)} is not transitive ((1,3),(3,4) missing (1,4)), not reflexive, and not antisymmetric-partial, so none of the listed classes applies.</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-relations.html">relations</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q14.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q13">← Previous: The least number of cables to connect 10 computers to 5 printers so th</a>
+    <a class="question-nav next" href="#e24-q15">Next: For each n , determine the multiplicative inverse of n 9 or that it do →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q15" data-question-id="e24-q15">
+  <header class="question-header">
+    <h2 class="question-number">Question 15</h2>
+    <span class="difficulty difficulty-easy">easy</span>
+  </header>
+  <div class="question-statement">For each <span class="math math-inline" role="math" aria-label="$n$">n</span>, determine the multiplicative inverse of <span class="math math-inline" role="math" aria-label="$n \bmod 9$">n  mod  9</span> or that it does not exist (<span class="math math-inline" role="math" aria-label="$n=6,2,7$">n=6,2,7</span>).</div>
+  <ol class="options"><li class="option correct"><span class="option-text">Does not exist</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">0</span></li><li class="option"><span class="option-text">1</span></li><li class="option"><span class="option-text">2</span></li><li class="option"><span class="option-text">3</span></li><li class="option"><span class="option-text">4</span></li><li class="option"><span class="option-text">5</span></li><li class="option"><span class="option-text">6</span></li></ol>
+  <section class="question-part"><h4>n = 6</h4><div class="answer-block"><p><strong>Correct answer:</strong> Does not exist</p><h5>Worked solution</h5><ol class="solution-steps"><li>gcd(6,9)=3, so no multiplicative inverse.</li></ol></div></section><section class="question-part"><h4>n = 2</h4><div class="answer-block"><p><strong>Correct answer:</strong> 5</p><h5>Worked solution</h5><ol class="solution-steps"><li>2*5=10≡1 mod 9.</li></ol></div></section><section class="question-part"><h4>n = 7</h4><div class="answer-block"><p><strong>Correct answer:</strong> 4</p><h5>Worked solution</h5><ol class="solution-steps"><li>7*4=28≡1 mod 9.</li></ol></div></section>
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">Does not exist</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$n=6$">n=6</span>: <span class="math math-inline" role="math" aria-label="$\gcd(6,9)=3\ne1\Rightarrow$">gcd(6,9)=3ne1⇒</span> no inverse.</li><li><span class="math math-inline" role="math" aria-label="$n=2$">n=2</span>: <span class="math math-inline" role="math" aria-label="$2\cdot5=10\equiv1\Rightarrow$">2cdot5=10equiv1⇒</span> inverse <span class="math math-inline" role="math" aria-label="$5$">5</span>.</li><li><span class="math math-inline" role="math" aria-label="$n=7$">n=7</span>: <span class="math math-inline" role="math" aria-label="$7\cdot4=28\equiv1\Rightarrow$">7cdot4=28equiv1⇒</span> inverse <span class="math math-inline" role="math" aria-label="$4$">4</span>.</li><li>Final answer: Does not exist</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-congruences.html">congruences</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q15.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q14">← Previous: Relations on 1,2,3,4,5,6 : R 1= (1,2),(2,3),(1,3),(4,5),(5,6),(4,6) , </a>
+    <a class="question-nav next" href="#e24-q16">Next: Given a universal set U , which is necessarily equal to (B A) (C A) ? →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q16" data-question-id="e24-q16">
+  <header class="question-header">
+    <h2 class="question-number">Question 16</h2>
+    <span class="difficulty difficulty-easy">easy</span>
+  </header>
+  <div class="question-statement">Given a universal set <span class="math math-inline" role="math" aria-label="$U$">U</span>, which is necessarily equal to <span class="math math-inline" role="math" aria-label="$(B \setminus A) \cup (C \setminus A)$">(B ∖ A) ∪ (C ∖ A)</span>?</div>
+  <ol class="options"><li class="option"><span class="option-text">∅</span></li><li class="option correct"><span class="option-text">(B <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> C) <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> A</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">((U <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> B) <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> (U <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> C)) <span class="math math-inline" role="math" aria-label="$\cap$">∩</span> A</span></li><li class="option"><span class="option-text">(B <span class="math math-inline" role="math" aria-label="$\cap$">∩</span> C) <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> A</span></li><li class="option"><span class="option-text">None of these</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">(B <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> C) <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> A</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>(B <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> A) <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> (C <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> A) = (B <span class="math math-inline" role="math" aria-label="$\cap$">∩</span> <span class="math math-inline" role="math" aria-label="$\overline{A}$">A</span>) <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> (C <span class="math math-inline" role="math" aria-label="$\cap$">∩</span> <span class="math math-inline" role="math" aria-label="$\overline{A}$">A</span>).</li><li>By distributivity this is (B <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> C) <span class="math math-inline" role="math" aria-label="$\cap$">∩</span> <span class="math math-inline" role="math" aria-label="$\overline{A}$">A</span> = (B <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> C) <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> A.</li><li>(B <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> C) <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> A. (B <span class="math math-inline" role="math" aria-label="$\cup$">∪</span> C) <span class="math math-inline" role="math" aria-label="$\setminus$">∖</span> A</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><span class="tag">set-operations</span><a class="tag" href="topic-sets.html">sets</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q16.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q15">← Previous: For each n , determine the multiplicative inverse of n 9 or that it do</a>
+    <a class="question-nav next" href="#e24-q17">Next: 20 people are seated around a round table. →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q17" data-question-id="e24-q17">
+  <header class="question-header">
+    <h2 class="question-number">Question 17</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">20 people are seated around a round table.</div>
+  <ol class="options"><li class="option"><span class="option-text">20^2</span></li><li class="option"><span class="option-text">19^2</span></li><li class="option"><span class="option-text">20!</span></li><li class="option"><span class="option-text">19!</span></li><li class="option correct"><span class="option-text">19!/2</span><span class="answer-marker">Correct answer</span></li></ol>
+  <section class="question-part"><h4>Two seatings identical if each person has the same two neighbors (no left/right). The number is</h4><div class="answer-block"><p><strong>Correct answer:</strong> 19!/2</p><h5>Worked solution</h5><ol class="solution-steps"><li>Fix one person to kill rotations: <span class="math math-inline" role="math" aria-label="$(20-1)! = 19!$">(20-1)! = 19!</span> oriented circular orders. Reversing the circle does not change who is next to whom, so each unoriented arrangement is counted twice: <span class="math math-inline" role="math" aria-label="$19!/2$">19!/2</span>.</li></ol></div></section><section class="question-part"><h4>Two seatings identical if each person has same left and right neighbor. The number is</h4><div class="answer-block"><p><strong>Correct answer:</strong> 19!</p><h5>Worked solution</h5><ol class="solution-steps"><li>Knowing every person&#x27;s left neighbour determines the whole directed cycle, so the only freedom left is the rotation, which is fixed by pinning one person: <span class="math math-inline" role="math" aria-label="$(20-1)! = 19!$">(20-1)! = 19!</span>. Left and right are distinguished, so there is no extra factor of 2.</li></ol></div></section><section class="question-part"><h4>Two seatings identical if each person has same left neighbor. The number is</h4><div class="answer-block"><p><strong>Correct answer:</strong> 19!</p><h5>Worked solution</h5><ol class="solution-steps"><li>Fixing only the left neighbour still determines the whole directed cycle, so the count is the same as fixing both neighbours: <span class="math math-inline" role="math" aria-label="$(20-1)! = 19!$">(20-1)! = 19!</span>.</li></ol></div></section>
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">19!/2</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>Same two neighbours (left/right not distinguished): fix one person, <span class="math math-inline" role="math" aria-label="$(20-1)! = 19!$">(20-1)! = 19!</span> oriented orders, divide by 2 for reversal <span class="math math-inline" role="math" aria-label="$\Rightarrow 19!/2$">⇒ 19!/2</span>.</li><li>Same left AND right neighbour: fixing left neighbour determines the directed cycle, rotation fixed by pinning one person <span class="math math-inline" role="math" aria-label="$\Rightarrow (20-1)! = 19!$">⇒ (20-1)! = 19!</span>.</li><li>Same left neighbour only: same reasoning as fixing both neighbours, the directed cycle is determined <span class="math math-inline" role="math" aria-label="$\Rightarrow 19!$">⇒ 19!</span>.</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-counting.html">counting</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q17.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q16">← Previous: Given a universal set U , which is necessarily equal to (B A) (C A) ?</a>
+    <a class="question-nav next" href="#e24-q18">Next: Let a,b be positive integers. Which can NOT necessarily be written as  →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q18" data-question-id="e24-q18">
+  <header class="question-header">
+    <h2 class="question-number">Question 18</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">Let <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span> be positive integers. Which can NOT necessarily be written as <span class="math math-inline" role="math" aria-label="$as+bt$">as+bt</span>?</div>
+  <ol class="options"><li class="option"><span class="option-text">All of these can be written as <span class="math math-inline" role="math" aria-label="$as+bt$">as+bt</span> for some integers <span class="math math-inline" role="math" aria-label="$s,t$">s,t</span></span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\gcd(a,b) - 17\operatorname{lcm}(a,b)$">gcd(a,b) - 17lcm(a,b)</span></span></li><li class="option correct"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(a,b)/\gcd(a,b)$">lcm(a,b)/gcd(a,b)</span></span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\gcd(2a,6b)$">gcd(2a,6b)</span></span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span></span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer"><span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(a,b)/\gcd(a,b)$">lcm(a,b)/gcd(a,b)</span></p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$\gcd(a,b)=sa+tb$">gcd(a,b)=sa+tb</span> by Bezout, so it can be written.</li><li><span class="math math-inline" role="math" aria-label="$\gcd(2a,6b)$">gcd(2a,6b)</span> is a linear combination of <span class="math math-inline" role="math" aria-label="$2a,6b$">2a,6b</span>, hence of <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span>.</li><li><span class="math math-inline" role="math" aria-label="$\gcd(a,b)-17\operatorname{lcm}(a,b)$">gcd(a,b)-17lcm(a,b)</span> is a multiple of <span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span>, hence a linear combination.</li><li><span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(a,b)/\gcd(a,b)$">lcm(a,b)/gcd(a,b)</span> need not be a multiple of <span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span> (e.g. <span class="math math-inline" role="math" aria-label="$a=6,b=10$">a=6,b=10</span>: ratio <span class="math math-inline" role="math" aria-label="$15$">15</span>, not divisible by <span class="math math-inline" role="math" aria-label="$\gcd=2$">gcd=2</span>).</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-number-theory.html">number theory</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q18.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q17">← Previous: 20 people are seated around a round table.</a>
+    <a class="question-nav next" href="#e24-q19">Next: Recursive definition of f(n)= n3 for n 3 . →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q19" data-question-id="e24-q19">
+  <header class="question-header">
+    <h2 class="question-number">Question 19</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">Recursive definition of <span class="math math-inline" role="math" aria-label="$f(n)=\binom n3$">f(n)=binom n3</span> for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>.</div>
+  <ol class="options"><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$f(3)=1$">f(3)=1</span> and <span class="math math-inline" role="math" aria-label="$f(n)=\binom n2 f(n-1)$">f(n)=binom n2 f(n-1)</span> for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span></span></li><li class="option"><span class="option-text">None of these</span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$f(4)=1$">f(4)=1</span> and <span class="math math-inline" role="math" aria-label="$f(n)=n+f(n-1)$">f(n)=n+f(n-1)</span> for <span class="math math-inline" role="math" aria-label="$n&gt;4$">n&gt;4</span></span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$f(3)=1$">f(3)=1</span> and <span class="math math-inline" role="math" aria-label="$f(n)=\binom n3 + f(n-1)$">f(n)=binom n3 + f(n-1)</span> for <span class="math math-inline" role="math" aria-label="$n&gt;3$">n&gt;3</span></span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$f(n)=\binom n3$">f(n)=binom n3</span></span></li><li class="option correct"><span class="option-text"><span class="math math-inline" role="math" aria-label="$f(3)=1$">f(3)=1</span> and <span class="math math-inline" role="math" aria-label="$f(n)=\frac{(n-1)(n-2)}2+f(n-1)$">f(n)=((n-1)(n-2))/(2)+f(n-1)</span> for <span class="math math-inline" role="math" aria-label="$n&gt;3$">n&gt;3</span></span><span class="answer-marker">Correct answer</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer"><span class="math math-inline" role="math" aria-label="$f(3)=1$">f(3)=1</span> and <span class="math math-inline" role="math" aria-label="$f(n)=\frac{(n-1)(n-2)}2+f(n-1)$">f(n)=((n-1)(n-2))/(2)+f(n-1)</span> for <span class="math math-inline" role="math" aria-label="$n&gt;3$">n&gt;3</span></p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>By Pascal&#x27;s rule, C(n,3) = C(n-1,3) + C(n-1,2) = f(n-1) + (n-1)(n-2)/2.</li><li>With base case f(3) = C(3,3) = 1 this is the recursive definition.</li><li><span class="math math-inline" role="math" aria-label="$f(3)=1$">f(3)=1</span> and <span class="math math-inline" role="math" aria-label="$f(n)=\frac{(n-1)(n-2)}2+f(n-1)$">f(n)=((n-1)(n-2))/(2)+f(n-1)</span> for <span class="math math-inline" role="math" aria-label="$n&gt;3. $">n&gt;3.</span>f(3)=1<span class="math math-inline" role="math" aria-label="$ and $">and</span>f(n)=<span class="math math-inline" role="math" aria-label="$\frac{(n-1)(n-2)}$">frac(n-1)(n-2)</span>2+f(n-1)<span class="math math-inline" role="math" aria-label="$ for $">for</span>n&gt;3</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-counting.html">counting</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q19.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q18">← Previous: Let a,b be positive integers. Which can NOT necessarily be written as </a>
+    <a class="question-nav next" href="#e24-q20">Next: For 2 n m , {n+m}{m+2} equals →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q20" data-question-id="e24-q20">
+  <header class="question-header">
+    <h2 class="question-number">Question 20</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">For <span class="math math-inline" role="math" aria-label="$2\le n\le m$">2≤ n≤ m</span>, <span class="math math-inline" role="math" aria-label="$\binom{n+m}{m+2}$">C(n+m,m+2)</span> equals</div>
+  <ol class="options"><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n} \binom{n}{k}\binom{m}{m-k}$">sum<sub>k=0</sub><sup>n</sup> C(n,k)C(m,m-k)</span></span></li><li class="option correct"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\sum_{k=2}^{n} \binom{n}{k}\binom{m}{m+2-k}$">sum<sub>k=2</sub><sup>n</sup> C(n,k)C(m,m+2-k)</span></span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n+2} \binom{n}{k}\binom{m}{n-k}$">sum<sub>k=0</sub><sup>n+2</sup> C(n,k)C(m,n-k)</span></span></li><li class="option"><span class="option-text">None of these</span></li><li class="option"><span class="option-text"><span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{n} \binom{n}{k}\binom{m}{m+1-k}$">sum<sub>k=1</sub><sup>n</sup> C(n,k)C(m,m+1-k)</span></span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer"><span class="math math-inline" role="math" aria-label="$\sum_{k=2}^{n} \binom{n}{k}\binom{m}{m+2-k}$">sum<sub>k=2</sub><sup>n</sup> C(n,k)C(m,m+2-k)</span></p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>By Vandermonde, <span class="math math-inline" role="math" aria-label="$C(n+m,m+2) = \sum_k C(n,k) C(m,m+2-k)$">C(n+m,m+2) = sum<sub>k</sub> C(n,k) C(m,m+2-k)</span>.</li><li>C(n,k) = 0 for k &gt; n and C(m,m+2-k) = 0 for k &lt; 2, so the effective lower limit is k = 2.</li><li><span class="math math-inline" role="math" aria-label="$\sum_{k=2}^{n} C(n,k) C(m,m+2-k)$">sum<sub>k=2</sub><sup>n</sup> C(n,k) C(m,m+2-k)</span>. <span class="math math-inline" role="math" aria-label="$\sum_{k=2}^{n} \binom{n}{k}\binom{m}{m+2-k}$">sum<sub>k=2</sub><sup>n</sup> C(n,k)C(m,m+2-k)</span></li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><span class="tag">binomial</span><a class="tag" href="topic-binomial-theorem.html">binomial theorem</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q20.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q19">← Previous: Recursive definition of f(n)= n3 for n 3 .</a>
+    <a class="question-nav next" href="#e24-q21">Next: Derangements of 1..7 ending with 1,2,3 in some order. →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q21" data-question-id="e24-q21">
+  <header class="question-header">
+    <h2 class="question-number">Question 21</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">Derangements of 1..7 ending with 1,2,3 in some order.</div>
+  <ol class="options"><li class="option"><span class="option-text">3!(4! - 1)</span></li><li class="option"><span class="option-text">3!4!/2</span></li><li class="option"><span class="option-text">3!4!</span></li><li class="option correct"><span class="option-text">3!(4! - 3!)</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">None of these</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">3!(4! - 3!)</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>Last three positions are {1,2,3} in some order: 3! ways; automatically not fixed points there.</li><li>First four positions are {4,5,6,7} with position 4 not getting value 4: <span class="math math-inline" role="math" aria-label="$4!-3! = 24-6=18$">4!-3! = 24-6=18</span>.</li><li>Total <span class="math math-inline" role="math" aria-label="$=3!(4!-3!)=6\cdot18=108$">=3!(4!-3!)=6cdot18=108</span>.</li></ol>
+  </section>
+  <details class="calculator-call"><summary>Calculator</summary><pre><code>from discrete_tools import derangements_count
+
+derangements_count(...)  # supply the arguments from the question</code></pre><p class="hint">The topic guide shows the exact arguments and interpretation.</p></details>
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-counting.html">counting</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q21.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q20">← Previous: For 2 n m , {n+m}{m+2} equals</a>
+    <a class="question-nav next" href="#e24-q22">Next: System: x 1 2 , x 4 5 , x 3 7 . →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q22" data-question-id="e24-q22">
+  <header class="question-header">
+    <h2 class="question-number">Question 22</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">System: <span class="math math-inline" role="math" aria-label="$x\equiv1\pmod2$">xequiv1 mod 2</span>, <span class="math math-inline" role="math" aria-label="$x\equiv4\pmod5$">xequiv4 mod 5</span>, <span class="math math-inline" role="math" aria-label="$x\equiv3\pmod7$">xequiv3 mod 7</span>.</div>
+  <ol class="options"><li class="option"><span class="option-text">{12 + 70k | k ∈ Z}</span></li><li class="option"><span class="option-text">{8 + 70k | k ∈ Z}</span></li><li class="option"><span class="option-text">{1 + 2k | k ∈ Z} ∪ {4 + 5k | k ∈ Z} ∪ {3 + 7k | k ∈ Z}</span></li><li class="option"><span class="option-text">{70 + 12k | k ∈ Z}</span></li><li class="option"><span class="option-text">{8 + 14k | k ∈ Z}</span></li><li class="option correct"><span class="option-text">{59 + 70k | k ∈ Z}</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">None of these</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">{59 + 70k | k ∈ Z}</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>Moduli 2,5,7 coprime <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> unique mod 70.</li><li><span class="math math-inline" role="math" aria-label="$x\equiv1\pmod2$">xequiv1 mod 2</span> and <span class="math math-inline" role="math" aria-label="$x\equiv4\pmod5$">xequiv4 mod 5</span>: <span class="math math-inline" role="math" aria-label="$x=4+5k\Rightarrow4+5k\equiv1\pmod2\Rightarrow k\equiv1\pmod2\Rightarrow x\equiv9\pmod{10}$">x=4+5kRightarrow4+5kequiv1 mod 2⇒ kequiv1 mod 2⇒ xequiv9 mod 10</span>. Actually solve: numbers <span class="math math-inline" role="math" aria-label="$\equiv4\pmod5$">equiv4 mod 5</span>: 4,9,14,19,... odd one is 9 <span class="math math-inline" role="math" aria-label="$\Rightarrow x\equiv9\pmod{10}$">⇒ xequiv9 mod 10</span>.</li><li><span class="math math-inline" role="math" aria-label="$x\equiv9\pmod{10}$">xequiv9 mod 10</span> and <span class="math math-inline" role="math" aria-label="$x\equiv3\pmod7$">xequiv3 mod 7</span>: <span class="math math-inline" role="math" aria-label="$x=9+10k\Rightarrow9+10k\equiv3\pmod7\Rightarrow2+3k\equiv3\Rightarrow3k\equiv1\Rightarrow k\equiv5\pmod7\Rightarrow x\equiv9+50=59\pmod{70}$">x=9+10kRightarrow9+10kequiv3 mod 7Rightarrow2+3kequiv3Rightarrow3kequiv1⇒ kequiv5 mod 7⇒ xequiv9+50=59 mod 70</span>.  Wait 3k≡1 mod7 → k≡5 (3<em>5=15≡1). x=9+10</em>5=59. Yes.</li><li>Solution <span class="math math-inline" role="math" aria-label="$\{59+70k\}$">{59+70k}</span>. Verified with discrete_tools.congruences_system_solver.</li><li>Final answer: {59 + 70k | k ∈ Z}</li></ol>
+  </section>
+  <details class="calculator-call"><summary>Calculator</summary><pre><code>from discrete_tools import congruences_system_solver
+
+congruences_system_solver(...)  # supply the arguments from the question</code></pre><p class="hint">The topic guide shows the exact arguments and interpretation.</p></details>
+  <div class="tag-list" aria-label="Topics and tags"><span class="tag">chinese-remainder</span><a class="tag" href="topic-congruences.html">congruences</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q22.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q21">← Previous: Derangements of 1..7 ending with 1,2,3 in some order.</a>
+    <a class="question-nav next" href="#e24-q23">Next: A simple graph on n 1 vertices has at most n2 edges (proved by inducti →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q23" data-question-id="e24-q23">
+  <header class="question-header">
+    <h2 class="question-number">Question 23</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">A simple graph on <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span> vertices has at most <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span> edges (proved by induction).</div>
+  <ol class="options"><li class="option"><span class="option-text">A</span></li><li class="option"><span class="option-text">B</span></li><li class="option"><span class="option-text">C</span></li><li class="option"><span class="option-text">D</span></li><li class="option correct"><span class="option-text">E</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">F</span></li><li class="option"><span class="option-text">G</span></li><li class="option"><span class="option-text">There are no the proof complete</span></li></ol>
+  <section class="question-part"><h4>The first text fragment of the proof is</h4><div class="answer-block"><p><strong>Correct answer:</strong> E</p><h5>Worked solution</h5><ol class="solution-steps"><li>Base case <span class="math math-inline" role="math" aria-label="$n=1$">n=1</span>: a simple graph on 1 vertex has at most <span class="math math-inline" role="math" aria-label="$\binom12=0$">C(1,2)=0</span> edges. Fragment <span class="math math-inline" role="math" aria-label="$E$">E</span> states this.</li></ol></div></section><section class="question-part"><h4>The second text fragment of the proof is</h4><div class="answer-block"><p><strong>Correct answer:</strong> B</p><h5>Worked solution</h5><ol class="solution-steps"><li>Induction step assumes the statement for some fixed <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span> and proves for <span class="math math-inline" role="math" aria-label="$n+1$">n+1</span>: fragment <span class="math math-inline" role="math" aria-label="$B$">B</span>.</li></ol></div></section><section class="question-part"><h4>The third text fragment of the proof is</h4><div class="answer-block"><p><strong>Correct answer:</strong> F</p><h5>Worked solution</h5><ol class="solution-steps"><li>Take graph <span class="math math-inline" role="math" aria-label="$G$">G</span> on <span class="math math-inline" role="math" aria-label="$n+1$">n+1</span> vertices, remove a vertex <span class="math math-inline" role="math" aria-label="$v$">v</span> (at most <span class="math math-inline" role="math" aria-label="$n$">n</span> incident edges), apply hypothesis to the rest: fragment <span class="math math-inline" role="math" aria-label="$F$">F</span>.</li></ol></div></section><section class="question-part"><h4>The fourth text fragment of the proof is</h4><div class="answer-block"><p><strong>Correct answer:</strong> D</p><h5>Worked solution</h5><ol class="solution-steps"><li>Algebra: <span class="math math-inline" role="math" aria-label="$n+\binom n2 = \binom{n+1}2$">n+binom n2 = C(n+1,2)</span>: fragment <span class="math math-inline" role="math" aria-label="$D$">D</span>.</li></ol></div></section><section class="question-part"><h4>The fifth text fragment of the proof is</h4><div class="answer-block"><p><strong>Correct answer:</strong> C</p><h5>Worked solution</h5><ol class="solution-steps"><li>Conclusion by induction: fragment <span class="math math-inline" role="math" aria-label="$C$">C</span>.</li></ol></div></section>
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">E</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>Correct order: <span class="math math-inline" role="math" aria-label="$E$">E</span> (base <span class="math math-inline" role="math" aria-label="$n=1$">n=1</span>), <span class="math math-inline" role="math" aria-label="$B$">B</span> (hypothesis for fixed <span class="math math-inline" role="math" aria-label="$n$">n</span>), <span class="math math-inline" role="math" aria-label="$F$">F</span> (remove vertex), <span class="math math-inline" role="math" aria-label="$D$">D</span> (algebra), <span class="math math-inline" role="math" aria-label="$C$">C</span> (conclusion).</li><li>Fragment <span class="math math-inline" role="math" aria-label="$G$">G</span> is a flawed variant (adds vertex to arbitrary graph) and is not used.</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><span class="tag">induction</span><a class="tag" href="topic-induction-and-recursion.html">induction and recursion</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q23.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q22">← Previous: System: x 1 2 , x 4 5 , x 3 7 .</a>
+    <a class="question-nav next" href="#e24-q24">Next: x Z (x 1 ( y N (P(y) x&lt;y&lt;2x))) where P(x) means &quot;x is prime&quot;. →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q24" data-question-id="e24-q24">
+  <header class="question-header">
+    <h2 class="question-number">Question 24</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement"><span class="math math-inline" role="math" aria-label="$\forall x\in\mathbb Z\ (x&gt;1 \to (\exists y\in\mathbb N\ (P(y)\wedge x&lt;y&lt;2x)))$">∀ x∈mathbb Z (x&gt;1 → (∃ y∈mathbb N (P(y)∧ x&lt;y&lt;2x)))</span> where <span class="math math-inline" role="math" aria-label="$P(x)$">P(x)</span> means &quot;x is prime&quot;.</div>
+  <ol class="options"><li class="option"><span class="option-text">For every integer <span class="math math-inline" role="math" aria-label="$x$">x</span> greater than 1, every number strictly between <span class="math math-inline" role="math" aria-label="$x$">x</span> and <span class="math math-inline" role="math" aria-label="$2x$">2x</span> is prime.</span></li><li class="option"><span class="option-text">None of these</span></li><li class="option"><span class="option-text">For every integer <span class="math math-inline" role="math" aria-label="$x$">x</span>, either <span class="math math-inline" role="math" aria-label="$x&gt;1$">x&gt;1</span> or there is a prime <span class="math math-inline" role="math" aria-label="$y$">y</span> such that <span class="math math-inline" role="math" aria-label="$x&lt;y&lt;2x$">x&lt;y&lt;2x</span>.</span></li><li class="option"><span class="option-text">For any integer <span class="math math-inline" role="math" aria-label="$x&gt;1$">x&gt;1</span> and any prime <span class="math math-inline" role="math" aria-label="$y$">y</span>, if <span class="math math-inline" role="math" aria-label="$x&gt;1$">x&gt;1</span> then <span class="math math-inline" role="math" aria-label="$x&lt;y&lt;2x$">x&lt;y&lt;2x</span>.</span></li><li class="option correct"><span class="option-text">For every integer <span class="math math-inline" role="math" aria-label="$x&gt;1$">x&gt;1</span>, there is a prime <span class="math math-inline" role="math" aria-label="$y$">y</span> such that <span class="math math-inline" role="math" aria-label="$x&lt;y&lt;2x$">x&lt;y&lt;2x</span>.</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">There exist infinitely many primes.</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">For every integer <span class="math math-inline" role="math" aria-label="$x&gt;1$">x&gt;1</span>, there is a prime <span class="math math-inline" role="math" aria-label="$y$">y</span> such that <span class="math math-inline" role="math" aria-label="$x&lt;y&lt;2x$">x&lt;y&lt;2x</span>.</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>The formula states: for every integer x &gt; 1, there exists a prime y with x &lt; y &lt; 2x (P(y) means &quot;y is prime&quot;).</li><li>This is precisely Bertrand&#x27;s postulate form.</li><li>This is Bertrand&#x27;s postulate: for every integer <span class="math math-inline" role="math" aria-label="$x&gt;1$">x&gt;1</span>, there is a prime <span class="math math-inline" role="math" aria-label="$y$">y</span> such that <span class="math math-inline" role="math" aria-label="$x&lt;y&lt;2x$">x&lt;y&lt;2x</span>.</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><span class="tag">logic</span><a class="tag" href="topic-logic-and-proofs.html">logic and proofs</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q24.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q23">← Previous: A simple graph on n 1 vertices has at most n2 edges (proved by inducti</a>
+    <a class="question-nav next" href="#e24-q25">Next: Let a,b be positive integers with ab=5292=2^2 3^3 7^2 . Which CANNOT b →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q25" data-question-id="e24-q25">
+  <header class="question-header">
+    <h2 class="question-number">Question 25</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">Let <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span> be positive integers with <span class="math math-inline" role="math" aria-label="$ab=5292=2^2\cdot3^3\cdot7^2$">ab=5292=2<sup>2</sup>cdot3<sup>3</sup>cdot7<sup>2</sup></span>. Which CANNOT be <span class="math math-inline" role="math" aria-label="$\gcd(a,b)$">gcd(a,b)</span>?</div>
+  <ol class="options"><li class="option"><span class="option-text">1</span></li><li class="option"><span class="option-text">3</span></li><li class="option correct"><span class="option-text">36</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">42</span></li><li class="option"><span class="option-text">All of these are possible values for gcd(a, b)</span></li></ol>
+  
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">36</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li><span class="math math-inline" role="math" aria-label="$d=\gcd(a,b)\Rightarrow d\mid a$">d=gcd(a,b)⇒ d∣ a</span> and <span class="math math-inline" role="math" aria-label="$d\mid b\Rightarrow d^2\mid ab=5292$">d∣ b⇒ d<sup>2</sup>∣ ab=5292</span>.</li><li><span class="math math-inline" role="math" aria-label="$5292=2^2\cdot3^3\cdot7^2$">5292=2<sup>2</sup>cdot3<sup>3</sup>cdot7<sup>2</sup></span>, so <span class="math math-inline" role="math" aria-label="$d^2\mid5292$">d<sup>2</sup>mid5292</span> forces exponents of 2,3,7 in <span class="math math-inline" role="math" aria-label="$d$">d</span> to be <span class="math math-inline" role="math" aria-label="$\le1,\le1,\le1$">le1,le1,le1</span>, i.e. <span class="math math-inline" role="math" aria-label="$d\mid2\cdot3\cdot7=42$">dmid2cdot3cdot7=42</span>.</li><li><span class="math math-inline" role="math" aria-label="$36=2^2\cdot3^2$">36=2<sup>2</sup>cdot3<sup>2</sup></span> has <span class="math math-inline" role="math" aria-label="$36^2=2^4\cdot3^4\nmid5292$">36<sup>2</sup>=2<sup>4</sup>cdot3<sup>4</sup>nmid5292</span> (need <span class="math math-inline" role="math" aria-label="$2^4\mid2^2$">2<sup>4</sup>mid2<sup>2</sup></span>, false). So 36 cannot be a gcd.</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-number-theory.html">number theory</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q25.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q24">← Previous: x Z (x 1 ( y N (P(y) x&lt;y&lt;2x))) where P(x) means &quot;x is prime&quot;.</a>
+    <a class="question-nav next" href="#e24-q26">Next: n+1 distinguishable balls into n distinct boxes. →</a>
+  </nav>
+</article>
+
+<article class="question" id="e24-q26" data-question-id="e24-q26">
+  <header class="question-header">
+    <h2 class="question-number">Question 26</h2>
+    <span class="difficulty difficulty-medium">medium</span>
+  </header>
+  <div class="question-statement">n+1 distinguishable balls into n distinct boxes.</div>
+  <ol class="options"><li class="option"><span class="option-text">none of these</span></li><li class="option"><span class="option-text">2n!</span></li><li class="option correct"><span class="option-text">C(n+1,2)·n!</span><span class="answer-marker">Correct answer</span></li><li class="option"><span class="option-text">n^{n+1} - 2n!</span></li><li class="option"><span class="option-text">n^{n+1} - C(n+1,2)·n!</span></li></ol>
+  <section class="question-part"><h4>If at least one box is empty, the number of ways is</h4><div class="answer-block"><p><strong>Correct answer:</strong> n^{n+1} - C(n+1,2)·n!</p><h5>Worked solution</h5><ol class="solution-steps"><li>There are <span class="math math-inline" role="math" aria-label="$n^{n+1}$">n<sup>n+1</sup></span> assignments in total. The ones with no empty box are <span class="math math-inline" role="math" aria-label="$n!\binom{n+1}{2}$">n!C(n+1,2)</span> (see below), so at least one box is empty in <span class="math math-inline" role="math" aria-label="$n^{n+1} - n!\binom{n+1}{2}$">n<sup>n+1</sup> - n!C(n+1,2)</span> ways.</li></ol></div></section><section class="question-part"><h4>If no box is empty, the number of ways is</h4><div class="answer-block"><p><strong>Correct answer:</strong> C(n+1,2)·n!</p><h5>Worked solution</h5><ol class="solution-steps"><li>With <span class="math math-inline" role="math" aria-label="$n+1$">n+1</span> balls in <span class="math math-inline" role="math" aria-label="$n$">n</span> boxes and no empty box, exactly one box receives two balls and every other box receives one. Choose the double box (<span class="math math-inline" role="math" aria-label="$n$">n</span> ways), choose the two balls in it (<span class="math math-inline" role="math" aria-label="$\binom{n+1}{2}$">C(n+1,2)</span> ways) and permute the remaining <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> balls over the remaining boxes (<span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> ways): <span class="math math-inline" role="math" aria-label="$n\binom{n+1}{2}(n-1)! = n!\binom{n+1}{2}$">nC(n+1,2)(n-1)! = n!C(n+1,2)</span>.</li></ol></div></section>
+  <section class="answer-block">
+    <h3>Correct answer</h3>
+    <p class="correct-answer">C(n+1,2)·n!</p>
+    <h3>Worked solution</h3>
+    <ol class="solution-steps"><li>No box empty: exactly one box gets 2 balls. Choose the box (<span class="math math-inline" role="math" aria-label="$n$">n</span>), choose the 2 balls (<span class="math math-inline" role="math" aria-label="$\binom{n+1}{2}$">C(n+1,2)</span>), permute the rest (<span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span>): <span class="math math-inline" role="math" aria-label="$n\binom{n+1}{2}(n-1)! = n!\binom{n+1}{2} = C(n+1,2)·n!$">nC(n+1,2)(n-1)! = n!C(n+1,2) = C(n+1,2)·n!</span>.</li><li>At least one box empty: total <span class="math math-inline" role="math" aria-label="$n^{n+1}$">n<sup>n+1</sup></span> minus onto count <span class="math math-inline" role="math" aria-label="$n!\binom{n+1}{2}$">n!C(n+1,2)</span>, giving <span class="math math-inline" role="math" aria-label="$n^{n+1} - C(n+1,2)·n!$">n<sup>n+1</sup> - C(n+1,2)·n!</span>.</li></ol>
+  </section>
+  
+  <div class="tag-list" aria-label="Topics and tags"><a class="tag" href="topic-counting.html">counting</a></div>
+  <p class="workthrough-link no-print"><a href="workthrough-e24-q26.html">📖 Guided workthrough →</a></p>
+  <nav class="question-pagination" aria-label="Question navigation">
+    <a class="question-nav previous" href="#e24-q25">← Previous: Let a,b be positive integers with ab=5292=2^2 3^3 7^2 . Which CANNOT b</a>
+    
+  </nav>
+</article>
+
+</div>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

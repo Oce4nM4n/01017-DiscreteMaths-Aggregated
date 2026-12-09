@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 18 (Q18).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 18 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 18</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 18</h1>
+    <p class="question-ref no-print">Guides Q18 — <a href="exam-e16.html#e16-q18">E16 · Q18</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e16-exam-question-18">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 18</h1>
+<p><strong>Question id:</strong> e16-q18 <strong>Topic:</strong> congruences <strong>Exam:</strong> 01017 Discrete Mathematics E16 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$x \equiv 32 \pmod{42}$">x ≡ 32  mod 42</span> (i.e. <span class="math math-inline" role="math" aria-label="$\{32 + 42k \mid k \in \mathbb{Z}\}$">{32 + 42k ∣ k ∈ ℤ}</span>)</p>
+<h2 id="the-question">The question</h2>
+<p>Betragt følgende system af kongruensligninger</p>
+<span class="math math-display" role="math" aria-label="Aligned mathematical expression"><span class="math-aligned"><span class="math-aligned-row"><span class="math-aligned-cell">x</span><span class="math-aligned-cell">≡ 4  mod 14</span></span><span class="math-aligned-row"><span class="math-aligned-cell">x</span><span class="math-aligned-cell">≡ 2  mod 3</span></span></span></span>
+<p>Find løsningsmængden. Husk at angive passende mellemregninger.</p>
+<h2 id="strategy">Strategy</h2>
+<p>This is a system of linear congruences question. Unpack the first congruence as <span class="math math-inline" role="math" aria-label="$x = 4 + 14k$">x = 4 + 14k</span>, substitute into the second to get one linear congruence in <span class="math math-inline" role="math" aria-label="$k$">k</span>, solve it (using the inverse of 2 modulo 3), then substitute back to get <span class="math math-inline" role="math" aria-label="$x$">x</span>. Since <span class="math math-inline" role="math" aria-label="$\gcd(14,3)=1$">gcd(14,3)=1</span>, the solution is unique modulo <span class="math math-inline" role="math" aria-label="$42 = 14 \cdot 3$">42 = 14 · 3</span>.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for modular arithmetic: &quot;mod&quot;, congruence <span class="math math-inline" role="math" aria-label="\(a \equiv b \pmod m\)">a ≡ b  mod m</span>, gcd, multiplicative inverse, linear congruence <span class="math math-inline" role="math" aria-label="\(ax \equiv b \pmod m\)">ax ≡ b  mod m</span>, or phrases like &quot;inverse of&quot;, &quot;solvable&quot;, &quot;system of congruences&quot;. Questions often ask whether an inverse exists or how many solutions a congruence has.</p>
+<p>This is a <strong>system of linear congruences</strong> question (a Chinese-remainder-style problem). You are given two congruences with moduli 14 and 3 and asked for the full solution set.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li><strong>&quot;kongruensligninger&quot;</strong> and the notation <span class="math math-inline" role="math" aria-label="$x \equiv a \pmod m$">x ≡ a  mod m</span>: modular arithmetic.</li><li><strong>A system of two congruences</strong>: solve them simultaneously.</li><li><strong>Moduli 14 and 3 are coprime</strong> (<span class="math math-inline" role="math" aria-label="$\gcd(14,3) = 1$">gcd(14,3) = 1</span>): the Chinese remainder theorem applies, so the solution is unique modulo <span class="math math-inline" role="math" aria-label="$14 \cdot 3 = 42$">14 · 3 = 42</span>.</li><li><strong>&quot;Find løsningsmængden&quot;</strong>: give all solutions, expressed as a congruence class.</li></ul>
+<p>Formula family: congruences, modular arithmetic. The property tested is solving a simultaneous system of congruences.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Write a \equiv b (mod m) as m | (a - b).</li><li>For an inverse a^{-1} (mod m), check \gcd(a, m) = 1; otherwise no inverse exists.</li><li>For ax \equiv b (mod m), solutions exist iff d = \gcd(a, m) divides b.</li><li>Use extended Euclid to find sa + tm = d; then s gives the inverse/coefficient.</li><li>For systems of congruences, check coprime moduli (Chinese remainder) or compatibility via lcm.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Unpack the first congruence.</strong> <span class="math math-inline" role="math" aria-label="$x \equiv 4 \pmod{14}$">x ≡ 4  mod 14</span> means <span class="math math-inline" role="math" aria-label="$x = 4 + 14k$">x = 4 + 14k</span> for some <span class="math math-inline" role="math" aria-label="$k \in \mathbb{Z}$">k ∈ ℤ</span>.</li><li><strong>Substitute into the second congruence.</strong> <span class="math math-inline" role="math" aria-label="$4 + 14k \equiv 2 \pmod{3}$">4 + 14k ≡ 2  mod 3</span>. Reduce coefficients modulo 3: <span class="math math-inline" role="math" aria-label="$4 \equiv 1$">4 ≡ 1</span> and <span class="math math-inline" role="math" aria-label="$14 \equiv 2$">14 ≡ 2</span>, so <span class="math math-display" role="math" aria-label="$$1 + 2k \equiv 2 \pmod{3}.$$">1 + 2k ≡ 2  mod 3.</span></li><li><strong>Solve the linear congruence for k.</strong> Subtract 1: <span class="math math-display" role="math" aria-label="$$2k \equiv 1 \pmod{3}.$$">2k ≡ 1  mod 3.</span> Multiply by the inverse of 2 modulo 3. Since <span class="math math-inline" role="math" aria-label="$2 \cdot 2 = 4 \equiv 1 \pmod{3}$">2 · 2 = 4 ≡ 1  mod 3</span>, the inverse of 2 is 2, so <span class="math math-display" role="math" aria-label="$$k \equiv 2 \cdot 1 \equiv 2 \pmod{3}.$$">k ≡ 2 · 1 ≡ 2  mod 3.</span> Hence <span class="math math-inline" role="math" aria-label="$k = 2 + 3m$">k = 2 + 3m</span> for some <span class="math math-inline" role="math" aria-label="$m \in \mathbb{Z}$">m ∈ ℤ</span>.</li><li><strong>Substitute back into x.</strong> <span class="math math-display" role="math" aria-label="$$x = 4 + 14k = 4 + 14(2 + 3m) = 4 + 28 + 42m = 32 + 42m.$$">x = 4 + 14k = 4 + 14(2 + 3m) = 4 + 28 + 42m = 32 + 42m.</span></li><li><strong>Check.</strong> <span class="math math-inline" role="math" aria-label="$32 \equiv 4 \pmod{14}$">32 ≡ 4  mod 14</span> (since <span class="math math-inline" role="math" aria-label="$32 - 4 = 28 = 2 \cdot 14$">32 - 4 = 28 = 2 · 14</span>) and <span class="math math-inline" role="math" aria-label="$32 \equiv 2 \pmod{3}$">32 ≡ 2  mod 3</span> (since <span class="math math-inline" role="math" aria-label="$32 - 2 = 30 = 10 \cdot 3$">32 - 2 = 30 = 10 · 3</span>). ✓</li><li><strong>Uniqueness.</strong> Because <span class="math math-inline" role="math" aria-label="$\gcd(14,3) = 1$">gcd(14,3) = 1</span>, the solution is unique modulo <span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(14,3) = 42$">lcm(14,3) = 42</span>.</li></ol>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$x \equiv 32 \pmod{42}$">x ≡ 32  mod 42</span> (i.e. <span class="math math-inline" role="math" aria-label="$\{32 + 42k \mid k \in \mathbb{Z}\}$">{32 + 42k ∣ k ∈ ℤ}</span>)</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>An inverse exists exactly when a and m share no common factor, because then some combination sa+tm=1 can be formed. The solvability condition d|b comes from the fact that every value of ax mod m is a multiple of d=gcd(a,m). The extended Euclidean algorithm tracks these combinations so we can read off s and t directly.</p>
+<p>The first congruence <span class="math math-inline" role="math" aria-label="$x \equiv 4 \pmod{14}$">x ≡ 4  mod 14</span> means <span class="math math-inline" role="math" aria-label="$x = 4 + 14k$">x = 4 + 14k</span> for some integer <span class="math math-inline" role="math" aria-label="$k$">k</span>. Substituting this into the second congruence turns the system into one linear congruence in <span class="math math-inline" role="math" aria-label="$k$">k</span>. Because <span class="math math-inline" role="math" aria-label="$\gcd(14,3)=1$">gcd(14,3)=1</span>, we can divide/cancel freely modulo 3 and solve for <span class="math math-inline" role="math" aria-label="$k$">k</span>, then substitute back to get <span class="math math-inline" role="math" aria-label="$x$">x</span>. Since the moduli are coprime, all solutions form a single class modulo <span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(14,3) = 42$">lcm(14,3) = 42</span>. This is exactly the constructive content of the Chinese remainder theorem: a unique solution modulo the product of the coprime moduli.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m \iff m \mid (a - b)$">a ≡ b  mod m ⟺ m ∣ (a - b)</span></td>
+<td>Congruence definition</td>
+<td>integers <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span>; modulus <span class="math math-inline" role="math" aria-label="$m$">m</span></td>
+<td>The definition of congruence as divisibility of the difference.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m \iff a \bmod m = b \bmod m$">a ≡ b  mod m ⟺ a  mod  m = b  mod  m</span></td>
+<td>Residue equality</td>
+<td>integers <span class="math math-inline" role="math" aria-label="$a, b$">a, b</span>; modulus <span class="math math-inline" role="math" aria-label="$m$">m</span></td>
+<td>Congruent numbers have the same remainder mod <span class="math math-inline" role="math" aria-label="$m$">m</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$ac \equiv bc \pmod m,\ \gcd(c,m)=1 \Rightarrow a \equiv b \pmod m$">ac ≡ bc  mod m, gcd(c,m)=1 ⇒ a ≡ b  mod m</span></td>
+<td>Cancellation</td>
+<td>integers <span class="math math-inline" role="math" aria-label="$a, b, c$">a, b, c</span>; modulus <span class="math math-inline" role="math" aria-label="$m$">m</span></td>
+<td>You may cancel <span class="math math-inline" role="math" aria-label="$c$">c</span> only when it is coprime to the modulus.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a^{-1} \pmod m$">a<sup>-1</sup>  mod m</span> exists <span class="math math-inline" role="math" aria-label="$\iff \gcd(a,m)=1$">⟺ gcd(a,m)=1</span></td>
+<td>Modular inverse existence</td>
+<td>integer <span class="math math-inline" role="math" aria-label="$a$">a</span>; modulus <span class="math math-inline" role="math" aria-label="$m$">m</span></td>
+<td>An inverse exists exactly when <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$m$">m</span> are coprime.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$sa + tm = 1 \Rightarrow a^{-1} \equiv s \pmod m$">sa + tm = 1 ⇒ a<sup>-1</sup> ≡ s  mod m</span></td>
+<td>Inverse from Bézout</td>
+<td>integers <span class="math math-inline" role="math" aria-label="$a, m$">a, m</span>; coefficients <span class="math math-inline" role="math" aria-label="$s, t$">s, t</span></td>
+<td>Bézout&#x27;s combination <span class="math math-inline" role="math" aria-label="$sa+tm=1$">sa+tm=1</span> reduces mod <span class="math math-inline" role="math" aria-label="$m$">m</span> to give the inverse.</td>
+</tr>
+</tbody></table></div>
+<p>Only the congruence definition, reduction modulo 3, cancellation by the invertible factor 2, and the coprime-modulus uniqueness are actively used here.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Cancelling a factor without checking coprimality.</strong> You may cancel 2 modulo 3 only because <span class="math math-inline" role="math" aria-label="$\gcd(2,3)=1$">gcd(2,3)=1</span>; cancelling a non-coprime factor is invalid.</li><li><strong>Assuming an inverse exists when <span class="math math-inline" role="math" aria-label="$\gcd(a,m) \ne 1$">gcd(a,m) ≠ 1</span>.</strong> Here every coefficient we invert is coprime to its modulus.</li><li><strong>Forgetting the modulus of the final answer.</strong> The solution is unique modulo <span class="math math-inline" role="math" aria-label="$42 = 14 \cdot 3$">42 = 14 · 3</span> (because the moduli are coprime), not modulo 14 or 3 alone.</li><li><strong>Giving only one representative instead of the full solution set.</strong> The answer is the whole class <span class="math math-inline" role="math" aria-label="$32 + 42\mathbb{Z}$">32 + 42ℤ</span>, not just 32.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If the moduli were not coprime:</strong> a solution exists only if the residues agree modulo <span class="math math-inline" role="math" aria-label="$\gcd(m_1,m_2)$">gcd(m<sub>1</sub>,m<sub>2</sub>)</span>; otherwise the system is inconsistent, and when consistent the solution is unique modulo <span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(m_1,m_2)$">lcm(m<sub>1</sub>,m<sub>2</sub>)</span>.</li><li><strong>Different residues:</strong> the same substitution method applies; the final representative changes but the modulus stays 42 (for coprime 14 and 3).</li><li><strong>If a coefficient were not coprime to its modulus:</strong> the linear congruence <span class="math math-inline" role="math" aria-label="$ck \equiv d \pmod m$">ck ≡ d  mod m</span> might have no solution or multiple solutions; check <span class="math math-inline" role="math" aria-label="$\gcd(c,m) \mid d$">gcd(c,m) ∣ d</span> first.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>congruences, modular arithmetic, modulus, system of congruences, Chinese remainder, inverse, linear congruence</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-congruences.html">Congruences</a></li><li>Cheatsheet: <a href="cheatsheet-congruences.html">Congruences</a></li><li>Question on the site: 01017 Discrete Mathematics E16 Exam, question 18</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

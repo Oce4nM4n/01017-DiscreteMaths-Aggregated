@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Graphs cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Graphs cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Graphs cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Graphs cheatsheet</h1>
+  </header>
+  <h1 id="graphs-cheatsheet">Graphs cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Graph</td>
+<td>en graf</td>
+<td><span class="math math-inline" role="math" aria-label="$G=(V,E)$">G=(V,E)</span>: vertices (toppe) <span class="math math-inline" role="math" aria-label="$V$">V</span> and edges (kanter) <span class="math math-inline" role="math" aria-label="$E$">E</span>.</td>
+</tr>
+<tr>
+<td>Simple graph</td>
+<td>en enkel graf</td>
+<td>No loops, no parallel edges.</td>
+</tr>
+<tr>
+<td>Multigraph</td>
+<td>en multigraf</td>
+<td>Allows parallel edges.</td>
+</tr>
+<tr>
+<td>Pseudograph</td>
+<td>en pseudograf</td>
+<td>Allows loops and parallel edges.</td>
+</tr>
+<tr>
+<td>Directed graph</td>
+<td>en orienteret graf</td>
+<td>Edges have direction; arcs.</td>
+</tr>
+<tr>
+<td>Degree</td>
+<td>grad</td>
+<td><span class="math math-inline" role="math" aria-label="$\deg(v)$">°(v)</span>: incident edges; loop counts 2.</td>
+</tr>
+<tr>
+<td>Handshaking lemma</td>
+<td>håndtrykslemma</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{v\in V}\deg(v) = 2\lvert E\rvert$">sum<sub>v∈ V</sub>°(v) = 2| E|</span>.</td>
+</tr>
+<tr>
+<td>Complete graph</td>
+<td>en fuldstændig graf</td>
+<td><span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span>: all <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span> edges; degree <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span>.</td>
+</tr>
+<tr>
+<td>Bipartite graph</td>
+<td>en bipartit graf</td>
+<td><span class="math math-inline" role="math" aria-label="$V=V_1\cup V_2$">V=V<sub>1</sub>∪ V<sub>2</sub></span> disjoint; every edge joins <span class="math math-inline" role="math" aria-label="$V_1$">V<sub>1</sub></span> to <span class="math math-inline" role="math" aria-label="$V_2$">V<sub>2</sub></span>.</td>
+</tr>
+<tr>
+<td>Complete bipartite</td>
+<td>en fuldstændig bipartit graf</td>
+<td><span class="math math-inline" role="math" aria-label="$K_{m,n}$">K<sub>m,n</sub></span>: <span class="math math-inline" role="math" aria-label="$mn$">mn</span> edges; degrees <span class="math math-inline" role="math" aria-label="$n$">n</span> and <span class="math math-inline" role="math" aria-label="$m$">m</span>.</td>
+</tr>
+<tr>
+<td>Hypercube / <span class="math math-inline" role="math" aria-label="$n$">n</span>-cube</td>
+<td>en hyperkube / <span class="math math-inline" role="math" aria-label="$n$">n</span>-kube</td>
+<td><span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span>: <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> vertices, degree <span class="math math-inline" role="math" aria-label="$n$">n</span>, <span class="math math-inline" role="math" aria-label="$n2^{n-1}$">n2<sup>n-1</sup></span> edges.</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>en sti</td>
+<td>Sequence of distinct vertices with consecutive edges.</td>
+</tr>
+<tr>
+<td>Cycle</td>
+<td>en cykel / kredsløb</td>
+<td>Closed path; distinct vertices except start=end.</td>
+</tr>
+<tr>
+<td>Connected</td>
+<td>sammenhængende</td>
+<td>Path between every pair of vertices.</td>
+</tr>
+<tr>
+<td>Tree</td>
+<td>et træ</td>
+<td>Connected acyclic graph; <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges.</td>
+</tr>
+<tr>
+<td>Euler circuit</td>
+<td>en Eulerkredsløb</td>
+<td>Uses every edge exactly once; returns to start.</td>
+</tr>
+<tr>
+<td>Euler path</td>
+<td>en Eulersti</td>
+<td>Uses every edge exactly once; different start/end allowed.</td>
+</tr>
+<tr>
+<td>Hamilton circuit</td>
+<td>en Hamiltonkredsløb</td>
+<td>Visits every vertex exactly once; returns to start.</td>
+</tr>
+<tr>
+<td>Isomorphic</td>
+<td>isomorfe</td>
+<td>Bijection <span class="math math-inline" role="math" aria-label="$V(G)\to V(H)$">V(G)→ V(H)</span> preserving adjacency.</td>
+</tr>
+<tr>
+<td>Planar graph</td>
+<td>en plan graf</td>
+<td>Drawable without edge crossings.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Handshaking lemma</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_v\deg(v)=2\lvert E\rvert$">sum<sub>v</sub>°(v)=2| E|</span>; number of odd-degree vertices is even</td>
+<td>Reject impossible degree sequences.</td>
+</tr>
+<tr>
+<td>Maximum edges simple</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert E\rvert \le \binom n2$">| E| ≤ binom n2</span> for simple graph on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices</td>
+<td>Bound edge count.</td>
+</tr>
+<tr>
+<td>Complete graph <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span></td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert E\rvert = \binom n2$">| E| = binom n2</span>, <span class="math math-inline" role="math" aria-label="$\deg(v)=n-1$">°(v)=n-1</span></td>
+<td>Standard reference graph.</td>
+</tr>
+<tr>
+<td>Complete bipartite <span class="math math-inline" role="math" aria-label="$K_{m,n}$">K<sub>m,n</sub></span></td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert E\rvert = mn$">| E| = mn</span>, <span class="math math-inline" role="math" aria-label="$\deg(v_1)=n$">°(v<sub>1</sub>)=n</span>, <span class="math math-inline" role="math" aria-label="$\deg(v_2)=m$">°(v<sub>2</sub>)=m</span></td>
+<td>Bipartite reference.</td>
+</tr>
+<tr>
+<td>Bipartite degree sums</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{v\in V_1}\deg(v) = \sum_{v\in V_2}\deg(v) = \lvert E\rvert$">sum<sub>v∈ V<sub>1</sub></sub>°(v) = sum<sub>v∈ V<sub>2</sub></sub>°(v) = | E|</span></td>
+<td>Check consistency of bipartite degree sequences.</td>
+</tr>
+<tr>
+<td>Hypercube <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span></td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert V\rvert=2^n$">| V|=2<sup>n</sup></span>, <span class="math math-inline" role="math" aria-label="$\lvert E\rvert=n2^{n-1}$">| E|=n2<sup>n-1</sup></span>, <span class="math math-inline" role="math" aria-label="$\deg(v)=n$">°(v)=n</span></td>
+<td>Standard family.</td>
+</tr>
+<tr>
+<td>Tree edges</td>
+<td>Connected acyclic <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> <span class="math math-inline" role="math" aria-label="$\lvert E\rvert = \lvert V\rvert - 1$">| E| = | V| - 1</span></td>
+<td>Characterize trees.</td>
+</tr>
+<tr>
+<td>Euler circuit</td>
+<td>Connected + all degrees even</td>
+<td>Closed trail using all edges.</td>
+</tr>
+<tr>
+<td>Euler path</td>
+<td>Connected + exactly 0 or 2 odd-degree vertices</td>
+<td>Trail using all edges (not necessarily closed).</td>
+</tr>
+<tr>
+<td>Dirac&#x27;s theorem</td>
+<td><span class="math math-inline" role="math" aria-label="$\deg(v)\ge n/2\ \forall v \Rightarrow$">°(v)≥ n/2 ∀ v ⇒</span> Hamilton circuit exists</td>
+<td>Sufficient (not necessary) for Hamilton cycle.</td>
+</tr>
+<tr>
+<td>Gale–Ryser (bipartite)</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum d_1 = \sum d_2$">∑ d<sub>1</sub> = ∑ d<sub>2</sub></span>, and for all <span class="math math-inline" role="math" aria-label="$k$">k</span>: <span class="math math-inline" role="math" aria-label="$\sum_{i=1}^k d_1^{(i)} \le \sum_{j=1}^{n_2} \min(d_2^{(j)}, k)$">sum<sub>i=1</sub><sup>k</sup> d<sub>1</sub><sup>(i)</sup> ≤ sum<sub>j=1</sub><sup>n<sub>2</sub></sup> min(d<sub>2</sub><sup>(j)</sup>, k)</span></td>
+<td>Realize bipartite degree sequences.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{v\in V}\deg(v) = 2\lvert E\rvert$">sum<sub>v∈ V</sub>°(v) = 2| E|</span></td>
+<td>Handshaking lemma; find <span class="math math-inline" role="math" aria-label="$\lvert E\rvert$">| E|</span> or reject sequence.</td>
+</tr>
+<tr>
+<td>Number of odd-degree vertices is even</td>
+<td>Quick rejection of degree sequence.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert E\rvert \le \binom n2 = n(n-1)/2$">| E| ≤ binom n2 = n(n-1)/2</span></td>
+<td>Max edges in simple graph.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert E(K_n)\rvert = \binom n2$">| E(K<sub>n</sub>)| = binom n2</span>, <span class="math math-inline" role="math" aria-label="$\deg(v)=n-1$">°(v)=n-1</span></td>
+<td>Complete graph stats.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert E(K_{m,n})\rvert = mn$">| E(K<sub>m,n</sub>)| = mn</span></td>
+<td>Complete bipartite edge count.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{V_1}\deg(v) = \sum_{V_2}\deg(v) = \lvert E\rvert$">sum<sub>V<sub>1</sub></sub>°(v) = sum<sub>V<sub>2</sub></sub>°(v) = | E|</span></td>
+<td>Bipartite degree sums equal.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert V(Q_n)\rvert=2^n$">| V(Q<sub>n</sub>)|=2<sup>n</sup></span>, <span class="math math-inline" role="math" aria-label="$\lvert E(Q_n)\rvert=n2^{n-1}$">| E(Q<sub>n</sub>)|=n2<sup>n-1</sup></span>, <span class="math math-inline" role="math" aria-label="$\deg(v)=n$">°(v)=n</span></td>
+<td>Hypercube stats.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert E\rvert = n-1$">| E| = n-1</span> for tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices</td>
+<td>Tree characterization.</td>
+</tr>
+<tr>
+<td>Euler circuit: connected + all degrees even</td>
+<td>Decide Euler circuit existence.</td>
+</tr>
+<tr>
+<td>Euler path: connected + 0 or 2 odd degrees</td>
+<td>Decide Euler path existence.</td>
+</tr>
+<tr>
+<td>Dirac: <span class="math math-inline" role="math" aria-label="$\deg(v)\ge n/2\ \forall v \Rightarrow$">°(v)≥ n/2 ∀ v ⇒</span> Hamilton circuit</td>
+<td>Sufficient condition for Hamilton cycle.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$G\cong H \iff \exists\phi:V(G)\to V(H)$">G≅ H ⟺ ∃φ:V(G)→ V(H)</span> bijection preserving adjacency</td>
+<td>Isomorphism definition.</td>
+</tr>
+<tr>
+<td>Digraph: <span class="math math-inline" role="math" aria-label="$\sum\deg^-(v)=\sum\deg^+(v)=\lvert E\rvert$">∑°<sup>-</sup>(v)=∑°<sup>+</sup>(v)=| E|</span></td>
+<td>Directed handshaking.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Handshaking lemma recipe</strong>: Sum degrees, divide by 2 <span class="math math-inline" role="math" aria-label="$\to$">→</span> edge count. If sum odd <span class="math math-inline" role="math" aria-label="$\to$">→</span> impossible. Count odd-degree vertices; if odd count <span class="math math-inline" role="math" aria-label="$\to$">→</span> impossible.</li><li><strong>Degree sequence graphical test (Erdős–Gallai / Havel–Hakimi)</strong>:<ol><li>Sort descending.</li><li>Remove first <span class="math math-inline" role="math" aria-label="$d$">d</span>, subtract 1 from next <span class="math math-inline" role="math" aria-label="$d$">d</span> entries.</li><li>Repeat until all zero (graphical) or negative/not enough entries (not graphical).</li></ol></li><li><strong>Bipartite realization</strong>: Sums must be equal. No degree in <span class="math math-inline" role="math" aria-label="$V_1$">V<sub>1</sub></span> exceeds <span class="math math-inline" role="math" aria-label="$\lvert V_2\rvert$">| V<sub>2</sub>|</span>, and vice versa. Then apply Gale–Ryser condition.</li><li><strong>Euler vs Hamilton</strong>: Euler counts <strong>edges</strong> (uses all edges); Hamilton counts <strong>vertices</strong> (visits all vertices). Don&#x27;t confuse.</li><li><strong>Euler criteria</strong>: Must be connected. Circuit: all degrees even. Path: exactly 0 or 2 odd degrees. Two odd <span class="math math-inline" role="math" aria-label="$\to$">→</span> path starts/ends at those vertices.</li><li><strong>Dirac is sufficient only</strong>: <span class="math math-inline" role="math" aria-label="$C_5$">C<sub>5</sub></span> has Hamilton cycle but <span class="math math-inline" role="math" aria-label="$\deg=2 &lt; 5/2$">°=2 &lt; 5/2</span>. Never use Dirac to prove NON-existence.</li><li><strong>Isomorphism</strong>: Equal <span class="math math-inline" role="math" aria-label="$|V|$">|V|</span>, <span class="math math-inline" role="math" aria-label="$|E|$">|E|</span>, degree sequences are NECESSARY not sufficient. Check adjacency preservation.</li><li><strong>Hypercube</strong>: <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span> is <span class="math math-inline" role="math" aria-label="$n$">n</span>-regular bipartite. Vertices = binary strings length <span class="math math-inline" role="math" aria-label="$n$">n</span>. Edges = differ in 1 bit. <span class="math math-inline" role="math" aria-label="$|E|=n2^{n-1}$">|E|=n2<sup>n-1</sup></span> (each edge counted at both ends).</li><li><strong>Tree properties</strong>: <span class="math math-inline" role="math" aria-label="$|E|=|V|-1$">|E|=|V|-1</span>. Exactly one path between any two vertices. Removing any edge disconnects.</li><li><strong>Planar bounds</strong>: For <span class="math math-inline" role="math" aria-label="$|V|\ge3$">|V|ge3</span>, <span class="math math-inline" role="math" aria-label="$|E|\le 3|V|-6$">|E|≤ 3|V|-6</span>. Bipartite planar: <span class="math math-inline" role="math" aria-label="$|E|\le 2|V|-4$">|E|≤ 2|V|-4</span>.</li><li><strong>Calculator</strong>: <code>degree_sequence_is_graphical([2,2,3,3,3,3,3])</code> returns False (sum 19 odd). <code>hypercube_info(4)</code> returns vertices=16, edges=32, degree=4. <code>bipartite_degree_check([5,5,5,5], [4,4,4,4,4])</code> returns &quot;Exists without multiple edges&quot;.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Forgetting loop contributes 2 to degree.</li><li>Dividing degree sum by 2 twice, or not dividing at all.</li><li>Checking only even degree sum; sequence can still be non-graphical.</li><li>Counting <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span> as vertices in <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> instead of edges.</li><li>Using <span class="math math-inline" role="math" aria-label="$n^2$">n<sup>2</sup></span> for <span class="math math-inline" role="math" aria-label="$K_{m,n}$">K<sub>m,n</sub></span> when <span class="math math-inline" role="math" aria-label="$m\ne n$">m≠ n</span>; edge count is <span class="math math-inline" role="math" aria-label="$mn$">mn</span>.</li><li>Applying bipartite handshaking to non-bipartite graph.</li><li>Counting <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span> edges as <span class="math math-inline" role="math" aria-label="$n2^n$">n2<sup>n</sup></span> instead of <span class="math math-inline" role="math" aria-label="$n2^{n-1}$">n2<sup>n-1</sup></span>.</li><li>Claiming tree has <span class="math math-inline" role="math" aria-label="$n$">n</span> edges. Tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices has <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges.</li><li>Forgetting connectivity for Euler criteria.</li><li>Saying exactly two odd degrees required for any Euler path. Zero odd gives circuit (also a path).</li><li>Treating Euler path as closed route. Non-circuit Euler path has different endpoints.</li><li>Claiming Dirac is necessary. It is sufficient only.</li><li>Treating equal degree sequences as proof of isomorphism. Non-isomorphic graphs can share degree sequence.</li><li>Using undirected handshaking for directed graph. Directed has separate in/out sums.</li><li>Allowing parallel edges when question says &quot;simple graph&quot;.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Handshaking</strong>: Degree sequence <span class="math math-inline" role="math" aria-label="$2,2,3,3,3,3,3$">2,2,3,3,3,3,3</span>. Possible?   Answer: Sum = 19 (odd) <span class="math math-inline" role="math" aria-label="$\to$">→</span> NO. Also 5 odd degrees (must be even).</li><li><strong>Euler</strong>: Connected graph degrees <span class="math math-inline" role="math" aria-label="$4,4,4,3,3$">4,4,4,3,3</span>.   Answer: Two odd <span class="math math-inline" role="math" aria-label="$\to$">→</span> Euler PATH (not circuit). Not necessarily Hamilton.</li><li><strong>Hypercube</strong>: <span class="math math-inline" role="math" aria-label="$Q_4$">Q<sub>4</sub></span> vertices, edges, degree?   Answer: <span class="math math-inline" role="math" aria-label="$2^4=16$">2<sup>4</sup>=16</span>, <span class="math math-inline" role="math" aria-label="$4\cdot2^3=32$">4cdot2<sup>3</sup>=32</span>, degree 4.</li><li><strong>Bipartite</strong>: <span class="math math-inline" role="math" aria-label="$V_1$">V<sub>1</sub></span> degrees <span class="math math-inline" role="math" aria-label="$[5,5,5,5]$">[5,5,5,5]</span>, <span class="math math-inline" role="math" aria-label="$V_2$">V<sub>2</sub></span> degrees <span class="math math-inline" role="math" aria-label="$[4,4,4,4,4]$">[4,4,4,4,4]</span>. Realizable?   Answer: Sums: <span class="math math-inline" role="math" aria-label="$20=20$">20=20</span>. Max degree 5 <span class="math math-inline" role="math" aria-label="$\le \lvert V_2\rvert=5$">≤ | V<sub>2</sub>|=5</span>; max 4 <span class="math math-inline" role="math" aria-label="$\le \lvert V_1\rvert=4$">≤ | V<sub>1</sub>|=4</span>. Gale–Ryser passes <span class="math math-inline" role="math" aria-label="$\to$">→</span> Yes, simple bipartite exists.</li><li><strong>Calculator</strong>: <code>bipartite_degree_check([5,5,5,5], [4,4,4,4,4])</code> returns &quot;Exists without multiple edges&quot;.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-graphs.html">&lt;code&gt;/topics/graphs/&lt;/code&gt;</a></li><li>Topic: <a href="topic-relations.html">&lt;code&gt;/topics/relations/&lt;/code&gt;</a> (Hasse diagrams)</li><li>Guide: <a href="guide-euclidean-algorithm.html">&lt;code&gt;/guides/euclidean-algorithm/&lt;/code&gt;</a> (not directly, but good for structure)</li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

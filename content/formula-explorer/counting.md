@@ -145,3 +145,5 @@ This page collects the counting formulas used across the counting workthroughs (
 
 - Notebook: [counting.ipynb](../notebooks/counting.ipynb)
 - Simulation: [balls and boxes](../simulations/sim-balls-boxes.html), [inclusion-exclusion](../simulations/sim-inclusion-exclusion.html)
+- Topic guide: [Counting](../topics/counting.md)
+- Cheatsheet: [Counting](../cheatsheets/counting.md)

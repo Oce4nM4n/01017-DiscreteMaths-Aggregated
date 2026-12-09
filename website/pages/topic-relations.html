@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Key facts, formulas, worked examples, and exam traps for Relations (Relationer).">
+  <meta name="color-scheme" content="dark light">
+  <title>Relations (Relationer) · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="topic-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html" aria-current="page">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../topics.html">Topics</a></li><li aria-current="page">Relations (Relationer)</li></ol></nav>
+<div class="topic-layout">
+  <article class="topic-content">
+    <header class="page-header">
+      <p class="eyebrow">Topic guide</p>
+      
+    </header>
+    
+    <h1 id="relations-relationer">Relations (Relationer)</h1>
+<h2 id="key-facts">Key facts</h2>
+<ul><li>A relation (en relation) on <span class="math math-inline" role="math" aria-label="$A$">A</span> is a subset <span class="math math-inline" role="math" aria-label="$R\subseteq A\times A$">R⊆ A× A</span>; it need not contain every ordered pair.</li><li>Reflexive (refleksiv): <span class="math math-inline" role="math" aria-label="$(x,x)\in R$">(x,x)∈ R</span> for every <span class="math math-inline" role="math" aria-label="$x\in A$">x∈ A</span>.</li><li>Irreflexive (irrefleksiv): <span class="math math-inline" role="math" aria-label="$(x,x)\notin R$">(x,x)∉ R</span> for every <span class="math math-inline" role="math" aria-label="$x\in A$">x∈ A</span>.</li><li>Symmetric (symmetrisk): <span class="math math-inline" role="math" aria-label="$(x,y)\in R\Rightarrow(y,x)\in R$">(x,y)∈ R⇒(y,x)∈ R</span>.</li><li>Antisymmetric (antisymmetrisk): <span class="math math-inline" role="math" aria-label="$(x,y)\in R$">(x,y)∈ R</span> and <span class="math math-inline" role="math" aria-label="$(y,x)\in R$">(y,x)∈ R</span> imply <span class="math math-inline" role="math" aria-label="$x=y$">x=y</span>.</li><li>Transitive (transitiv): <span class="math math-inline" role="math" aria-label="$(x,y)\in R$">(x,y)∈ R</span> and <span class="math math-inline" role="math" aria-label="$(y,z)\in R$">(y,z)∈ R</span> imply <span class="math math-inline" role="math" aria-label="$(x,z)\in R$">(x,z)∈ R</span>.</li><li>Symmetric and antisymmetric are different properties. A relation can be antisymmetric without being symmetric.</li><li>An equivalence relation (en ækvivalentrelation) is reflexive, symmetric, and transitive.</li><li>An equivalence relation partitions <span class="math math-inline" role="math" aria-label="$A$">A</span> into disjoint equivalence classes (ækvivalentklasser).</li><li>A partial order (en delvis ordning) is reflexive, antisymmetric, and transitive; a total order (en total ordning) additionally compares every pair.</li><li>A Hasse diagram (Hasse-diagram) draws only the covering relations: omit loops and edges implied by transitivity.</li><li>Composition of relations: <span class="math math-inline" role="math" aria-label="$S\circ R=\{(x,z):\exists y,\ xRy\land ySz\}$">S∘ R={(x,z):∃ y, xRy∧ ySz}</span>; apply <span class="math math-inline" role="math" aria-label="$R$">R</span> first.</li><li>A relation <span class="math math-inline" role="math" aria-label="$R$">R</span> is a function iff every <span class="math math-inline" role="math" aria-label="$x\in A$">x∈ A</span> is related to exactly one <span class="math math-inline" role="math" aria-label="$y\in A$">y∈ A</span>.</li></ul>
+<h2 id="formulae-identities">Formulae &amp; identities</h2>
+<h3 id="relation-definition">Relation definition</h3>
+<h3 id="relation-on-a-any-subset-r-a-a-there-are-2-a-2-relations-on-an-a-element-set-since-each-ordered-pair-is-independently-in-or-out">Relation on <span class="math math-inline" role="math" aria-label="$A$">A</span>. Any subset <span class="math math-inline" role="math" aria-label="$R\subseteq A\times A$">R⊆ A× A</span>; there are <span class="math math-inline" role="math" aria-label="$2^{|A|^2}$">2<sup>|A|<sup>2</sup></sup></span> relations on an <span class="math math-inline" role="math" aria-label="$|A|$">|A|</span>-element set since each ordered pair is independently in or out.</h3>
+<ol><li>Relations on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span>? - <span class="math math-inline" role="math" aria-label="$2^{4}=16$">2<sup>4</sup>=16</span> ordered pairs subsets. <strong>Answer:</strong> 16 — exam trap: count pairs (<span class="math math-inline" role="math" aria-label="$|A|^2=4$">|A|<sup>2</sup>=4</span>), not elements.</li><li>Is <span class="math math-inline" role="math" aria-label="$\varnothing$">∅</span> a relation on <span class="math math-inline" role="math" aria-label="$A$">A</span>? - Yes: <span class="math math-inline" role="math" aria-label="$\varnothing\subseteq A\times A$">∅⊆ A× A</span> (the empty relation). <strong>Answer:</strong> Yes — exam trap: the empty relation is irreflexive, symmetric, antisymmetric, transitive, but not reflexive (unless <span class="math math-inline" role="math" aria-label="$A=\varnothing$">A=∅</span>).</li></ol>
+<h3 id="reflexive-and-irreflexive">Reflexive and irreflexive</h3>
+<h3 id="reflexive-x-a-x-x-r-all-diagonal-pairs-x-x-must-be-present">Reflexive. <span class="math math-inline" role="math" aria-label="$\forall x\in A:\ (x,x)\in R$">∀ x∈ A: (x,x)∈ R</span>; all diagonal pairs <span class="math math-inline" role="math" aria-label="$(x,x)$">(x,x)</span> must be present.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$R=\{(1,1),(2,2)\}$">R={(1,1),(2,2)}</span> on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span> reflexive? - Yes: both diagonal pairs present. <strong>Answer:</strong> Yes.</li><li>Same <span class="math math-inline" role="math" aria-label="$R$">R</span> on <span class="math math-inline" role="math" aria-label="$\{1,2,3\}$">{1,2,3}</span> reflexive? - No: <span class="math math-inline" role="math" aria-label="$(3,3)$">(3,3)</span> missing. <strong>Answer:</strong> No — exam trap: reflexivity is relative to the chosen set <span class="math math-inline" role="math" aria-label="$A$">A</span>.</li></ol>
+<h3 id="irreflexive-x-a-x-x-r-no-diagonal-pairs">Irreflexive. <span class="math math-inline" role="math" aria-label="$\forall x\in A:\ (x,x)\notin R$">∀ x∈ A: (x,x)∉ R</span>; no diagonal pairs.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$R=\{(1,2),(2,3)\}$">R={(1,2),(2,3)}</span> on <span class="math math-inline" role="math" aria-label="$\{1,2,3\}$">{1,2,3}</span> irreflexive? - No diagonal pairs. <strong>Answer:</strong> Yes.</li><li>Can a relation be both reflexive and irreflexive? - Only on <span class="math math-inline" role="math" aria-label="$A=\varnothing$">A=∅</span>; otherwise impossible. <strong>Answer:</strong> Only on the empty set — exam trap: on a nonempty set they are opposites.</li></ol>
+<h3 id="symmetric-and-antisymmetric">Symmetric and antisymmetric</h3>
+<h3 id="symmetric-x-y-r-y-x-r-for-all-x-y-the-matrix-of-r-is-symmetric-across-the-diagonal">Symmetric. <span class="math math-inline" role="math" aria-label="$(x,y)\in R\Rightarrow(y,x)\in R$">(x,y)∈ R⇒(y,x)∈ R</span> for all <span class="math math-inline" role="math" aria-label="$x,y$">x,y</span>: the matrix of <span class="math math-inline" role="math" aria-label="$R$">R</span> is symmetric across the diagonal.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$R=\{(1,2),(2,1)\}$">R={(1,2),(2,1)}</span> on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span> symmetric? - Yes: both directions present. <strong>Answer:</strong> Yes.</li><li><span class="math math-inline" role="math" aria-label="$R=\{(1,2)\}$">R={(1,2)}</span> symmetric? - No: <span class="math math-inline" role="math" aria-label="$(2,1)$">(2,1)</span> missing. <strong>Answer:</strong> No — exam trap: one directed pair without its reverse breaks symmetry.</li></ol>
+<h3 id="antisymmetric-x-y-r-y-x-r-x-y-no-two-way-street-between-distinct-elements-diagonal-pairs-are-allowed">Antisymmetric. <span class="math math-inline" role="math" aria-label="$(x,y)\in R\land(y,x)\in R\Rightarrow x=y$">(x,y)∈ R∧(y,x)∈ R⇒ x=y</span>: no two-way street between distinct elements; diagonal pairs are allowed.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$R=\{(1,1),(1,2)\}$">R={(1,1),(1,2)}</span> antisymmetric? - Yes: the only pair with both directions would need <span class="math math-inline" role="math" aria-label="$(2,1)$">(2,1)</span>, absent. <strong>Answer:</strong> Yes — exam trap: diagonal pairs never violate antisymmetry since <span class="math math-inline" role="math" aria-label="$x=y$">x=y</span>.</li><li><span class="math math-inline" role="math" aria-label="$R=\{(1,2),(2,1)\}$">R={(1,2),(2,1)}</span> on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span> antisymmetric? - No: both directions with <span class="math math-inline" role="math" aria-label="$1\ne2$">1ne2</span>. <strong>Answer:</strong> No — exam trap: a relation can be neither symmetric nor antisymmetric (e.g. <span class="math math-inline" role="math" aria-label="$\{(1,2),(2,3),(3,1)\}$">{(1,2),(2,3),(3,1)}</span>), or both (only subsets of the diagonal).</li></ol>
+<h3 id="symmetric-antisymmetric-they-are-independent-properties-neither-implies-the-other">Symmetric ≠ antisymmetric. They are independent properties; neither implies the other.</h3>
+<ol><li>Divisibility <span class="math math-inline" role="math" aria-label="$a\mid b$">a∣ b</span> on <span class="math math-inline" role="math" aria-label="$\mathbb Z_{&gt;0}$">mathbb Z<sub>&gt;0</sub></span> antisymmetric? - If <span class="math math-inline" role="math" aria-label="$a\mid b$">a∣ b</span> and <span class="math math-inline" role="math" aria-label="$b\mid a$">b∣ a</span> then <span class="math math-inline" role="math" aria-label="$a=b$">a=b</span> (positive integers). <strong>Answer:</strong> Yes — exam trap: not symmetric since <span class="math math-inline" role="math" aria-label="$2\mid4$">2mid4</span> but <span class="math math-inline" role="math" aria-label="$4\nmid2$">4nmid2</span>.</li><li>Equality <span class="math math-inline" role="math" aria-label="$=$">=</span> both symmetric and antisymmetric? - Yes: <span class="math math-inline" role="math" aria-label="$x=y\Rightarrow y=x$">x=y⇒ y=x</span>, and <span class="math math-inline" role="math" aria-label="$x=y\land y=x\Rightarrow x=y$">x=y∧ y=x⇒ x=y</span> trivially. <strong>Answer:</strong> Yes — exam trap: equality is the standard example of both.</li></ol>
+<h3 id="transitive">Transitive</h3>
+<h3 id="transitive-x-y-r-y-z-r-x-z-r-check-only-composable-pairs-where-the-second-element-of-one-pair-equals-the-first-of-the-other">Transitive. <span class="math math-inline" role="math" aria-label="$(x,y)\in R\land(y,z)\in R\Rightarrow(x,z)\in R$">(x,y)∈ R∧(y,z)∈ R⇒(x,z)∈ R</span>: check only composable pairs where the second element of one pair equals the first of the other.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$R=\{(1,2),(2,3),(1,3)\}$">R={(1,2),(2,3),(1,3)}</span> transitive? - The only composable chain <span class="math math-inline" role="math" aria-label="$1R2,\ 2R3$">1R2, 2R3</span> requires <span class="math math-inline" role="math" aria-label="$1R3$">1R3</span>, present. <strong>Answer:</strong> Yes — exam trap: test composable pairs, not all pairs.</li><li><span class="math math-inline" role="math" aria-label="$R=\{(1,2),(2,3)\}$">R={(1,2),(2,3)}</span> transitive? - No: <span class="math math-inline" role="math" aria-label="$1R2,\ 2R3$">1R2, 2R3</span> but <span class="math math-inline" role="math" aria-label="$1R3$">1R3</span> missing. <strong>Answer:</strong> No — exam trap: one missing consequence breaks transitivity.</li></ol>
+<h3 id="transitive-closure-the-smallest-transitive-relation-containing-r-add-all-forced-consequences-x-z-for-chains-xry1r-rz">Transitive closure. The smallest transitive relation containing <span class="math math-inline" role="math" aria-label="$R$">R</span>: add all forced consequences <span class="math math-inline" role="math" aria-label="$(x,z)$">(x,z)</span> for chains <span class="math math-inline" role="math" aria-label="$xRy_1R\cdots Rz$">xRy<sub>1</sub>R⋯ Rz</span>.</h3>
+<ol><li>Transitive closure of <span class="math math-inline" role="math" aria-label="$\{(1,2),(2,3)\}$">{(1,2),(2,3)}</span>? - Add <span class="math math-inline" role="math" aria-label="$(1,3)$">(1,3)</span>: <span class="math math-inline" role="math" aria-label="$\{(1,2),(2,3),(1,3)\}$">{(1,2),(2,3),(1,3)}</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$\{(1,2),(2,3),(1,3)\}$">{(1,2),(2,3),(1,3)}</span> — exam trap: closure adds pairs, never removes them.</li><li>Transitive closure of <span class="math math-inline" role="math" aria-label="$\{(1,2),(2,1)\}$">{(1,2),(2,1)}</span>? - Add <span class="math math-inline" role="math" aria-label="$(1,1),(2,2)$">(1,1),(2,2)</span> (from <span class="math math-inline" role="math" aria-label="$1R2R1$">1R2R1</span> and <span class="math math-inline" role="math" aria-label="$2R1R2$">2R1R2</span>). <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$\{(1,2),(2,1),(1,1),(2,2)\}$">{(1,2),(2,1),(1,1),(2,2)}</span> — exam trap: two-cycles force diagonal pairs.</li></ol>
+<h3 id="equivalence-relations">Equivalence relations</h3>
+<h3 id="equivalence-relation-reflexive-symmetric-transitive-equivalence-classes-a-r-x-a-a-x-r-form-a-partition-of-a-pairwise-disjoint-covering-a">Equivalence relation. Reflexive + symmetric + transitive. Equivalence classes <span class="math math-inline" role="math" aria-label="$[a]_R=\{x\in A:(a,x)\in R\}$">[a]<sub>R</sub>={x∈ A:(a,x)∈ R}</span> form a partition of <span class="math math-inline" role="math" aria-label="$A$">A</span>: pairwise disjoint, covering <span class="math math-inline" role="math" aria-label="$A$">A</span>.</h3>
+<ol><li>Congruence modulo <span class="math math-inline" role="math" aria-label="$3$">3</span> on <span class="math math-inline" role="math" aria-label="$\mathbb Z$">mathbb Z</span> is an equivalence relation? - Reflexive (<span class="math math-inline" role="math" aria-label="$a-a=0$">a-a=0</span> divisible by 3), symmetric (<span class="math math-inline" role="math" aria-label="$a-b$">a-b</span> divisible by 3 iff <span class="math math-inline" role="math" aria-label="$b-a$">b-a</span> is), transitive (<span class="math math-inline" role="math" aria-label="$a-b,b-c$">a-b,b-c</span> divisible by 3 ⇒ <span class="math math-inline" role="math" aria-label="$a-c$">a-c</span> divisible by 3). <strong>Answer:</strong> Yes — exam trap: the classes are <span class="math math-inline" role="math" aria-label="$[0],[1],[2]\pmod3$">[0],[1],[2] mod 3</span>.</li><li>Classes of congruence mod 3 partition <span class="math math-inline" role="math" aria-label="$\mathbb Z$">mathbb Z</span>? - Yes: every integer is in exactly one class. <strong>Answer:</strong> Yes — exam trap: equivalence classes never overlap and cover everything.</li></ol>
+<h3 id="equivalence-class-a-r-x-a-arx-arb-a-r-b-r">Equivalence class. <span class="math math-inline" role="math" aria-label="$[a]_R=\{x\in A:aRx\}$">[a]<sub>R</sub>={x∈ A:aRx}</span>; <span class="math math-inline" role="math" aria-label="$aRb \iff [a]_R=[b]_R$">aRb ⟺ [a]<sub>R</sub>=[b]<sub>R</sub></span>.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$[1]$">[1]</span> for congruence mod 3? - <span class="math math-inline" role="math" aria-label="$\{\dots,-2,1,4,7,\dots\}=\{x:x\equiv1\pmod3\}$">{dots,-2,1,4,7,dots}={x:xequiv1 mod 3}</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$\{x\in\mathbb Z:x\equiv1\pmod3\}$">{x∈mathbb Z:xequiv1 mod 3}</span>.</li><li><span class="math math-inline" role="math" aria-label="$[1]_R=[2]_R$">[1]<sub>R</sub>=[2]<sub>R</sub></span> iff <span class="math math-inline" role="math" aria-label="$1R2$">1R2</span>? - Yes: elements are in the same class exactly when related. <strong>Answer:</strong> Yes — exam trap: different classes are disjoint.</li></ol>
+<h3 id="partial-and-total-orders">Partial and total orders</h3>
+<h3 id="partial-order-reflexive-antisymmetric-transitive-also-called-a-poset-a">Partial order. Reflexive + antisymmetric + transitive. Also called a poset <span class="math math-inline" role="math" aria-label="$(A,\preceq)$">(A,⪯)</span>.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$\subseteq$">⊆</span> on <span class="math math-inline" role="math" aria-label="$\mathcal P(\{1,2\})$">mathcal P({1,2})</span> a partial order? - Reflexive (<span class="math math-inline" role="math" aria-label="$A\subseteq A$">A⊆ A</span>), antisymmetric (<span class="math math-inline" role="math" aria-label="$A\subseteq B\land B\subseteq A\Rightarrow A=B$">A⊆ B∧ B⊆ A⇒ A=B</span>), transitive. <strong>Answer:</strong> Yes — exam trap: standard example.</li><li><span class="math math-inline" role="math" aria-label="$\le$">≤</span> on <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span> a partial order? - Yes; in fact a total order. <strong>Answer:</strong> Yes — every total order is a partial order.</li></ol>
+<h3 id="total-order-partial-order-where-every-pair-is-comparable-x-y-xry-yrx">Total order. Partial order where every pair is comparable: <span class="math math-inline" role="math" aria-label="$\forall x\ne y,\ xRy\lor yRx$">∀ x≠ y, xRy∨ yRx</span>.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$\le$">≤</span> on <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span> total? - Yes: any two reals are comparable. <strong>Answer:</strong> Yes.</li><li>Divisibility on <span class="math math-inline" role="math" aria-label="$\{1,2,3\}$">{1,2,3}</span> total? - No: <span class="math math-inline" role="math" aria-label="$2$">2</span> and <span class="math math-inline" role="math" aria-label="$3$">3</span> are incomparable (<span class="math math-inline" role="math" aria-label="$2\nmid3,\ 3\nmid2$">2nmid3, 3nmid2</span>). <strong>Answer:</strong> No — exam trap: partial orders need not compare every pair.</li></ol>
+<h3 id="hasse-diagram-cover-relations-draw-x-y-only-when-xry-x-y-and-there-is-no-z-with-xrz-zry-no-element-strictly-between-omit-loops-and-transitively-implied-edges">Hasse diagram / cover relations. Draw <span class="math math-inline" role="math" aria-label="$x\prec y$">x≺ y</span> only when <span class="math math-inline" role="math" aria-label="$xRy$">xRy</span>, <span class="math math-inline" role="math" aria-label="$x\ne y$">x≠ y</span>, and there is no <span class="math math-inline" role="math" aria-label="$z$">z</span> with <span class="math math-inline" role="math" aria-label="$xRz\land zRy$">xRz∧ zRy</span> (no element strictly between). Omit loops and transitively implied edges.</h3>
+<ol><li>Hasse diagram of <span class="math math-inline" role="math" aria-label="$(\{1,2,3\},\le)$">({1,2,3},≤)</span>? - Chain <span class="math math-inline" role="math" aria-label="$1\prec2\prec3$">1prec2prec3</span>; the edge <span class="math math-inline" role="math" aria-label="$1\prec3$">1prec3</span> is omitted (implied by transitivity). <strong>Answer:</strong> Two edges — exam trap: do not draw all comparable pairs; only covers.</li><li>Hasse diagram of divisibility on <span class="math math-inline" role="math" aria-label="$\{1,2,3,6\}$">{1,2,3,6}</span>? - <span class="math math-inline" role="math" aria-label="$1\prec2,\ 1\prec3,\ 2\prec6,\ 3\prec6$">1prec2, 1prec3, 2prec6, 3prec6</span>; <span class="math math-inline" role="math" aria-label="$1\prec6$">1prec6</span> omitted (implied via 2 or 3). <strong>Answer:</strong> Four edges forming a diamond — exam trap: <span class="math math-inline" role="math" aria-label="$1\mid6$">1mid6</span> directly but <span class="math math-inline" role="math" aria-label="$1\not\prec6$">1notprec6</span> in the cover sense because intermediates exist.</li></ol>
+<h3 id="composition-and-closure">Composition and closure</h3>
+<h3 id="composition-s-r-x-z-y-xry-ysz-apply-r-first-then-s-this-matches-function-composition-order-s-r-x-s-r-x-when-they-are-functions">Composition. <span class="math math-inline" role="math" aria-label="$S\circ R=\{(x,z):\exists y,\ xRy\land ySz\}$">S∘ R={(x,z):∃ y, xRy∧ ySz}</span>: apply <span class="math math-inline" role="math" aria-label="$R$">R</span> first, then <span class="math math-inline" role="math" aria-label="$S$">S</span>; this matches function composition order <span class="math math-inline" role="math" aria-label="$(S\circ R)(x)=S(R(x))$">(S∘ R)(x)=S(R(x))</span> when they are functions.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$R=\{(1,2)\},\ S=\{(2,3)\}$">R={(1,2)}, S={(2,3)}</span>: <span class="math math-inline" role="math" aria-label="$S\circ R$">S∘ R</span>? - <span class="math math-inline" role="math" aria-label="$(1,3)$">(1,3)</span> via <span class="math math-inline" role="math" aria-label="$y=2$">y=2</span>. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$\{(1,3)\}$">{(1,3)}</span> — exam trap: <span class="math math-inline" role="math" aria-label="$R\circ S$">R∘ S</span> would be empty here; order matters.</li><li><span class="math math-inline" role="math" aria-label="$R\circ R$">R∘ R</span> of <span class="math math-inline" role="math" aria-label="$\{(1,2),(2,3)\}$">{(1,2),(2,3)}</span>? - <span class="math math-inline" role="math" aria-label="$(1,3)$">(1,3)</span> only. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$\{(1,3)\}$">{(1,3)}</span>.</li></ol>
+<h3 id="function-test-r-a-b-is-a-function-iff-x-a-y-b-xry-each-row-of-the-relation-matrix-has-exactly-one-entry">Function test. <span class="math math-inline" role="math" aria-label="$R\subseteq A\times B$">R⊆ A× B</span> is a function iff <span class="math math-inline" role="math" aria-label="$\forall x\in A\ \exists!y\in B:\ xRy$">∀ x∈ A ∃!y∈ B: xRy</span> (each row of the relation matrix has exactly one entry).</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$R=\{(1,a),(2,b),(2,c)\}$">R={(1,a),(2,b),(2,c)}</span> a function? - No: <span class="math math-inline" role="math" aria-label="$2$">2</span> related to both <span class="math math-inline" role="math" aria-label="$b,c$">b,c</span>. <strong>Answer:</strong> No — exam trap: exactly one output per input.</li><li><span class="math math-inline" role="math" aria-label="$R=\{(1,a),(2,b)\}$">R={(1,a),(2,b)}</span> on <span class="math math-inline" role="math" aria-label="$A=\{1,2\}$">A={1,2}</span>? - Yes. <strong>Answer:</strong> Yes.</li></ol>
+<h3 id="more-relation-properties">More relation properties</h3>
+<p><strong>Number of reflexive relations on <span class="math math-inline" role="math" aria-label="$A$">A</span>.</strong> <span class="math math-inline" role="math" aria-label="$2^{|A|^2-|A|}$">2<sup>|A|<sup>2</sup>-|A|</sup></span>: the <span class="math math-inline" role="math" aria-label="$|A|$">|A|</span> diagonal pairs are forced present, the off-diagonal pairs are free.</p>
+<ol><li>Reflexive relations on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span>? - <span class="math math-inline" role="math" aria-label="$2^{4-2}=2^2=4$">2<sup>4-2</sup>=2<sup>2</sup>=4</span>. <strong>Answer:</strong> 4.</li><li>Reflexive relations on <span class="math math-inline" role="math" aria-label="$\varnothing$">∅</span>? - <span class="math math-inline" role="math" aria-label="$2^0=1$">2<sup>0</sup>=1</span> (the empty relation). <strong>Answer:</strong> 1.</li></ol>
+<h3 id="number-of-symmetric-relations-on-a-2-a-2-a-2-a-a-1-2-diagonal-pairs-free-each-off-diagonal-pair-x-y-chosen-together-with-its-reverse">Number of symmetric relations on <span class="math math-inline" role="math" aria-label="$A$">A</span>. <span class="math math-inline" role="math" aria-label="$2^{\binom{|A|}{2}+|A|}=2^{|A|(|A|+1)/2}$">2<sup>C(|A|,2)+|A|</sup>=2<sup>|A|(|A|+1)/2</sup></span>: diagonal pairs free, each off-diagonal pair <span class="math math-inline" role="math" aria-label="$\{x,y\}$">{x,y}</span> chosen together with its reverse.</h3>
+<ol><li>Symmetric relations on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span>? - <span class="math math-inline" role="math" aria-label="$2^{3}=8$">2<sup>3</sup>=8</span> (diagonal 2 free + one off-diagonal pair). <strong>Answer:</strong> 8.</li><li>Symmetric relations on <span class="math math-inline" role="math" aria-label="$\{1,2,3\}$">{1,2,3}</span>? - <span class="math math-inline" role="math" aria-label="$2^{6}=64$">2<sup>6</sup>=64</span>. <strong>Answer:</strong> 64.</li></ol>
+<h3 id="number-of-antisymmetric-relations-on-a-3-a-2-2-a-each-off-diagonal-pair-x-y-has-3-choices-neither-x-y-or-y-x-diagonal-pairs-free">Number of antisymmetric relations on <span class="math math-inline" role="math" aria-label="$A$">A</span>. <span class="math math-inline" role="math" aria-label="$3^{\binom{|A|}{2}}\cdot 2^{|A|}$">3<sup>C(|A|,2)</sup>· 2<sup>|A|</sup></span>: each off-diagonal pair <span class="math math-inline" role="math" aria-label="$\{x,y\}$">{x,y}</span> has 3 choices (neither, <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span>, or <span class="math math-inline" role="math" aria-label="$(y,x)$">(y,x)</span>), diagonal pairs free.</h3>
+<ol><li>Antisymmetric relations on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span>? - <span class="math math-inline" role="math" aria-label="$3^1\cdot2^2=12$">3<sup>1</sup>cdot2<sup>2</sup>=12</span>. <strong>Answer:</strong> 12.</li><li>Antisymmetric and reflexive on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span>? - Diagonal forced present; off-diagonal 3 choices: 3. <strong>Answer:</strong> 3.</li></ol>
+<h3 id="equivalence-relations-on-a-counted-by-bell-numbers-the-number-of-equivalence-relations-on-an-n-element-set-is-the-bell-number-bn-counts-partitions">Equivalence relations on <span class="math math-inline" role="math" aria-label="$A$">A</span> counted by Bell numbers. The number of equivalence relations on an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set is the Bell number <span class="math math-inline" role="math" aria-label="$B_n$">B<sub>n</sub></span> (counts partitions).</h3>
+<ol><li>Equivalence relations on a 3-element set? - <span class="math math-inline" role="math" aria-label="$B_3=5$">B<sub>3</sub>=5</span>. <strong>Answer:</strong> 5 — exam trap: equals the number of partitions.</li><li>Equivalence relations on a 2-element set? - <span class="math math-inline" role="math" aria-label="$B_2=2$">B<sub>2</sub>=2</span>. <strong>Answer:</strong> 2.</li></ol>
+<h3 id="transitive-relations-are-not-easily-counted-no-simple-closed-formula-checking-transitivity-requires-examining-composable-pairs">Transitive relations are not easily counted. No simple closed formula; checking transitivity requires examining composable pairs.</h3>
+<ol><li>Is transitivity decidable by checking composable pairs only? - Yes: only pairs <span class="math math-inline" role="math" aria-label="$(x,y),(y,z)$">(x,y),(y,z)</span> matter. <strong>Answer:</strong> Yes.</li><li>Does symmetry plus transitivity imply reflexivity? - No: the empty relation is symmetric and transitive but not reflexive on a nonempty set. <strong>Answer:</strong> No — exam trap.</li></ol>
+<h3 id="composition-is-associative-t-s-r-t-s-r-for-relations">Composition is associative. <span class="math math-inline" role="math" aria-label="$(T\circ S)\circ R=T\circ(S\circ R)$">(T∘ S)∘ R=T∘(S∘ R)</span> for relations.</h3>
+<ol><li>Composition order: apply the rightmost relation first. <strong>Answer:</strong> Rightmost first.</li><li>Is relation composition commutative? - No: <span class="math math-inline" role="math" aria-label="$S\circ R\ne R\circ S$">S∘ R≠ R∘ S</span> generally. <strong>Answer:</strong> No — exam trap.</li></ol>
+<h3 id="partial-orders-on-a-fixed-set-counted-by-complicated-formulas-small-cases-enumerated-the-subset-order-on-p-a-is-a-partial-order">Partial orders on a fixed set. Counted by complicated formulas; small cases enumerated. The subset order <span class="math math-inline" role="math" aria-label="$\subseteq$">⊆</span> on <span class="math math-inline" role="math" aria-label="$\mathcal P(A)$">mathcal P(A)</span> is a partial order.</h3>
+<ol><li><span class="math math-inline" role="math" aria-label="$\subseteq$">⊆</span> on <span class="math math-inline" role="math" aria-label="$\mathcal P(\{1,2\})$">mathcal P({1,2})</span>: how many comparable pairs? - List: <span class="math math-inline" role="math" aria-label="$(\varnothing,\varnothing),(\varnothing,\{1\}),\ldots$">(∅,∅),(∅,{1}),…</span> total <span class="math math-inline" role="math" aria-label="$|\{(X,Y):X\subseteq Y\}|=3^2=9$">|{(X,Y):X⊆ Y}|=3<sup>2</sup>=9</span> (each element: in neither, in Y only, in both). <strong>Answer:</strong> 9.</li><li>Comparable pairs <span class="math math-inline" role="math" aria-label="$=3^{|A|}$">=3<sup>|A|</sup></span> for the subset order. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$3^{|A|}$">3<sup>|A|</sup></span>.</li></ol>
+<h3 id="equivalence-classes-form-a-partition-already-in-main-section-distinct-entry-the-classes-are-pairwise-disjoint-and-their-union-is-a">Equivalence classes form a partition. Already in main section; distinct entry: the classes are pairwise disjoint and their union is <span class="math math-inline" role="math" aria-label="$A$">A</span>.</h3>
+<ol><li>Two distinct equivalence classes are disjoint. <strong>Answer:</strong> True.</li><li>Every element belongs to exactly one equivalence class. <strong>Answer:</strong> True.</li></ol>
+<h3 id="functions-as-relations-a-relation-r-a-b-is-a-function-iff-every-row-has-exactly-one-entry">Functions as relations. A relation <span class="math math-inline" role="math" aria-label="$R\subseteq A\times B$">R⊆ A× B</span> is a function iff every row has exactly one entry.</h3>
+<ol><li>Already in main section; distinct entry: matrix view. <strong>Answer:</strong> Each row exactly one entry.</li><li>Not every relation is a function. <strong>Answer:</strong> Correct.</li></ol>
+<h3 id="reflexive-symmetric-transitive-counts-small-cases-on-an-n-element-set-reflexive-relations-2-n-2-n-diagonal-forced-symmetric-2-n-n-1-2-equivalence-relations-bn-bell-number-counts-partitions">Reflexive, symmetric, transitive counts (small cases). On an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set: reflexive relations <span class="math math-inline" role="math" aria-label="$2^{n^2-n}$">2<sup>n<sup>2</sup>-n</sup></span> (diagonal forced), symmetric <span class="math math-inline" role="math" aria-label="$2^{n(n+1)/2}$">2<sup>n(n+1)/2</sup></span>, equivalence relations <span class="math math-inline" role="math" aria-label="$=B_n$">=B<sub>n</sub></span> (Bell number, counts partitions).</h3>
+<ol><li>Reflexive relations on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span>? - <span class="math math-inline" role="math" aria-label="$2^{4-2}=4$">2<sup>4-2</sup>=4</span>. <strong>Answer:</strong> 4.</li><li>Equivalence relations on a 3-element set? - <span class="math math-inline" role="math" aria-label="$B_3=5$">B<sub>3</sub>=5</span> (equals number of partitions). <strong>Answer:</strong> 5 — exam trap: equals Bell number.</li></ol>
+<h3 id="composition-of-relations-is-associative-but-not-commutative-r-s-q-r-s-q-apply-the-rightmost-relation-first-generally-r-s-s-r">Composition of relations is associative but not commutative. <span class="math math-inline" role="math" aria-label="$(R\circ S)\circ Q=R\circ(S\circ Q)$">(R∘ S)∘ Q=R∘(S∘ Q)</span>; apply the rightmost relation first; generally <span class="math math-inline" role="math" aria-label="$R\circ S\ne S\circ R$">R∘ S≠ S∘ R</span>.</h3>
+<ol><li>Composition order: which relation applies first in <span class="math math-inline" role="math" aria-label="$R\circ S$">R∘ S</span>? - <span class="math math-inline" role="math" aria-label="$S$">S</span> (rightmost) applies first. <strong>Answer:</strong> <span class="math math-inline" role="math" aria-label="$S$">S</span> first — exam trap: rightmost first.</li><li>Is relation composition commutative? - No: <span class="math math-inline" role="math" aria-label="$R\circ S\ne S\circ R$">R∘ S≠ S∘ R</span> generally. <strong>Answer:</strong> No.</li></ol>
+<h2 id="formulas">Formulas</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>When to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$R\subseteq A\times A$">R⊆ A× A</span></td>
+<td>A relation on <span class="math math-inline" role="math" aria-label="$A$">A</span> is any set of ordered pairs.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$2^{\lvert A\rvert^2}$">2<sup>| A|<sup>2</sup></sup></span></td>
+<td>Number of relations on an <span class="math math-inline" role="math" aria-label="$\lvert A\rvert$">| A|</span>-element set.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x\in A:\ (x,x)\in R$">∀ x∈ A: (x,x)∈ R</span></td>
+<td>Test reflexivity.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x\in A:\ (x,x)\notin R$">∀ x∈ A: (x,x)∉ R</span></td>
+<td>Test irreflexivity.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R\Rightarrow(y,x)\in R$">(x,y)∈ R⇒(y,x)∈ R</span></td>
+<td>Test symmetry.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R\land(y,x)\in R\Rightarrow x=y$">(x,y)∈ R∧(y,x)∈ R⇒ x=y</span></td>
+<td>Test antisymmetry.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R\land(y,z)\in R\Rightarrow(x,z)\in R$">(x,y)∈ R∧(y,z)∈ R⇒(x,z)∈ R</span></td>
+<td>Test transitivity.</td>
+</tr>
+<tr>
+<td>Reflexive <span class="math math-inline" role="math" aria-label="$\land$">∧</span> symmetric <span class="math math-inline" role="math" aria-label="$\land$">∧</span> transitive</td>
+<td>Conclude equivalence relation.</td>
+</tr>
+<tr>
+<td>Reflexive <span class="math math-inline" role="math" aria-label="$\land$">∧</span> antisymmetric <span class="math math-inline" role="math" aria-label="$\land$">∧</span> transitive</td>
+<td>Conclude partial order.</td>
+</tr>
+<tr>
+<td>Partial order <span class="math math-inline" role="math" aria-label="$\land\ \forall x\ne y:\ xRy\lor yRx$">∧ ∀ x≠ y: xRy∨ yRx</span></td>
+<td>Conclude total order.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$[a]_R=\{x\in A:(a,x)\in R\}$">[a]<sub>R</sub>={x∈ A:(a,x)∈ R}</span></td>
+<td>Equivalence class of <span class="math math-inline" role="math" aria-label="$a$">a</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$aRb\iff[a]_R=[b]_R$">aRb⟺[a]<sub>R</sub>=[b]<sub>R</sub></span></td>
+<td>Same class iff related.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$S\circ R=\{(x,z):\exists y,\ xRy\land ySz\}$">S∘ R={(x,z):∃ y, xRy∧ ySz}</span></td>
+<td>Composition: apply <span class="math math-inline" role="math" aria-label="$R$">R</span> first, then <span class="math math-inline" role="math" aria-label="$S$">S</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$x\prec y$">x≺ y</span> cover: <span class="math math-inline" role="math" aria-label="$xRy,\ x\ne y,\ \nexists z(xRz\land zRy)$">xRy, x≠ y, nexists z(xRz∧ zRy)</span></td>
+<td>Hasse-diagram edges; drop transitive consequences.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x\ \exists!y:\ xRy$">∀ x ∃!y: xRy</span></td>
+<td>Relation is a function (exactly one output per input).</td>
+</tr>
+</tbody></table></div>
+<h2 id="worked-example">Worked example</h2>
+<p><strong>Problem.</strong> Let <span class="math math-inline" role="math" aria-label="$S=\{1,2,3,4\}$">S={1,2,3,4}</span> and</p>
+<span class="math math-display" role="math" aria-label="R=\{(1,1),(2,2),(3,3),(4,4),(1,2),(2,3),(1,3),(2,4),(1,4)\}.">R={(1,1),(2,2),(3,3),(4,4),(1,2),(2,3),(1,3),(2,4),(1,4)}.</span>
+<p>Which description is correct?</p>
+<ol><li>Equivalence relation, but not a partial order.</li><li>Partial order, but not an equivalence relation.</li><li>Neither equivalence relation nor partial order.</li><li>Total order.</li></ol>
+<p><strong>Solution.</strong></p>
+<p>Check the properties in the fastest useful order.</p>
+<ol><li><strong>Reflexive:</strong> all four pairs <span class="math math-inline" role="math" aria-label="$(x,x)$">(x,x)</span> are present. So reflexivity holds.</li><li><strong>Symmetric:</strong> <span class="math math-inline" role="math" aria-label="$(1,2)\in R$">(1,2)∈ R</span>, but <span class="math math-inline" role="math" aria-label="$(2,1)\notin R$">(2,1)∉ R</span>. Symmetry fails, so <span class="math math-inline" role="math" aria-label="$R$">R</span> cannot be an equivalence relation. This eliminates option 1.</li><li><strong>Antisymmetric:</strong> no two different elements occur in both directions, so antisymmetry holds.</li><li><strong>Transitive:</strong> the only nontrivial composable chains are <span class="math math-display" role="math" aria-label="$$ 1R2,\ 2R3\Rightarrow1R3, $$">1R2, 2R3Rightarrow1R3,</span> <span class="math math-display" role="math" aria-label="$$ 1R2,\ 2R4\Rightarrow1R4, $$">1R2, 2R4Rightarrow1R4,</span> and <span class="math math-inline" role="math" aria-label="$(2,3),(3,3)$">(2,3),(3,3)</span> only requires <span class="math math-inline" role="math" aria-label="$(2,3)$">(2,3)</span>, which is present. Thus transitivity holds.</li></ol>
+<p>Therefore <span class="math math-inline" role="math" aria-label="$R$">R</span> is a <strong>partial order</strong>, but not an equivalence relation: <strong>option 2</strong>.</p>
+<p>It is not a total order because <span class="math math-inline" role="math" aria-label="$3$">3</span> and <span class="math math-inline" role="math" aria-label="$4$">4</span> are incomparable:</p>
+<span class="math math-display" role="math" aria-label="(3,4)\notin R\quad\text{and}\quad(4,3)\notin R.">(3,4)∉ Rquadand (4,3)∉ R.</span>
+<p>The Hasse diagram has only the covering relations</p>
+<span class="math math-display" role="math" aria-label="1\prec2,\qquad2\prec3,\qquad2\prec4.">1prec2,qquad2prec3,qquad2prec4.</span>
+<p>The edges <span class="math math-inline" role="math" aria-label="$1\prec3$">1prec3</span> and <span class="math math-inline" role="math" aria-label="$1\prec4$">1prec4</span> are omitted because transitivity already implies them.</p>
+<h2 id="calculator">Calculator</h2>
+<pre class="language-python"><code>from discrete_tools import classify_relation
+
+s = {1, 2, 3, 4}
+r = {
+    (1, 1), (2, 2), (3, 3), (4, 4),
+    (1, 2), (2, 3), (1, 3),
+    (2, 4), (1, 4),
+}
+
+result = classify_relation(s, r)
+print(result)
+# {&#x27;reflexive&#x27;: True, &#x27;irreflexive&#x27;: False, &#x27;symmetric&#x27;: False,
+#  &#x27;antisymmetric&#x27;: True, &#x27;transitive&#x27;: True,
+#  &#x27;classification&#x27;: [&#x27;Partial order&#x27;]}</code></pre>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Treating antisymmetric as “the relation contains <span class="math math-inline" role="math" aria-label="$(y,x)$">(y,x)</span> whenever it contains <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span>.” That is symmetry; antisymmetry forbids both directions unless <span class="math math-inline" role="math" aria-label="$x=y$">x=y</span>.</li><li>Claiming every relation is reflexive or irreflexive. A relation may be neither.</li><li>Testing transitivity on every pair rather than only on composable pairs <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span> and <span class="math math-inline" role="math" aria-label="$(y,z)$">(y,z)</span>.</li><li>Missing a transitive consequence and declaring the relation not transitive.</li><li>Concluding “equivalence” from symmetry and transitivity alone; reflexivity is also required.</li><li>Concluding “partial order” from reflexivity and antisymmetry alone; transitivity is also required.</li><li>Calling a partial order total without checking every pair of distinct elements.</li><li>Forgetting that divisibility on positive integers is reflexive, antisymmetric, and transitive, but not symmetric.</li><li>Including every transitive edge in a Hasse diagram. Draw only covering relations.</li><li>Assuming the direction of a Hasse diagram is fixed by convention; check which endpoint is larger in the stated order.</li><li>Confusing an equivalence class with a single representative of that class.</li><li>Thinking equivalence classes may overlap. Equivalence classes are pairwise disjoint and cover the whole set.</li></ul>
+<h2 id="worked-examples">Worked examples</h2>
+<p><strong>Example 2 — neither reflexive nor irreflexive.</strong> <span class="math math-inline" role="math" aria-label="$R=\{(1,1),(2,3)\}$">R={(1,1),(2,3)}</span> on <span class="math math-inline" role="math" aria-label="$\{1,2,3\}$">{1,2,3}</span>. Classify reflexivity.</p>
+<p><strong>Statement.</strong> Decide whether <span class="math math-inline" role="math" aria-label="$R$">R</span> is reflexive, irreflexive, both, or neither.</p>
+<p><strong>Method.</strong> Check diagonal pairs <span class="math math-inline" role="math" aria-label="$(1,1),(2,2),(3,3)$">(1,1),(2,2),(3,3)</span>.</p>
+<p><strong>Steps.</strong></p>
+<ol><li><span class="math math-inline" role="math" aria-label="$(1,1)\in R$">(1,1)∈ R</span>: not irreflexive.</li><li><span class="math math-inline" role="math" aria-label="$(2,2)\notin R$">(2,2)∉ R</span>: not reflexive.</li><li>Therefore neither — exam trap: reflexivity/irreflexivity are not exhaustive; mixed cases exist.</li></ol>
+<p><strong>Answer.</strong> Neither reflexive nor irreflexive.</p>
+<p><strong>Example 3 — symmetry and antisymmetry together.</strong> <span class="math math-inline" role="math" aria-label="$R=\{(1,1),(2,2)\}$">R={(1,1),(2,2)}</span> on <span class="math math-inline" role="math" aria-label="$\{1,2\}$">{1,2}</span>.</p>
+<p><strong>Statement.</strong> Is <span class="math math-inline" role="math" aria-label="$R$">R</span> symmetric? Antisymmetric?</p>
+<p><strong>Method.</strong> Both properties quantify over pairs in <span class="math math-inline" role="math" aria-label="$R$">R</span>.</p>
+<p><strong>Steps.</strong></p>
+<ol><li>Symmetric: every pair is diagonal, so <span class="math math-inline" role="math" aria-label="$(x,y)\in R\Rightarrow x=y\Rightarrow(y,x)=(x,x)\in R$">(x,y)∈ R⇒ x=y⇒(y,x)=(x,x)∈ R</span>. ✓</li><li>Antisymmetric: if <span class="math math-inline" role="math" aria-label="$(x,y),(y,x)\in R$">(x,y),(y,x)∈ R</span> then <span class="math math-inline" role="math" aria-label="$x=y$">x=y</span> (since both are diagonal). ✓</li></ol>
+<p><strong>Answer.</strong> Both symmetric and antisymmetric — exam trap: a relation can be both; the diagonal-only relations are exactly those.</p>
+<p><strong>Example 4 — equivalence classes.</strong> Congruence modulo 3 on <span class="math math-inline" role="math" aria-label="$\{0,1,2,3,4,5\}$">{0,1,2,3,4,5}</span>. List classes.</p>
+<p><strong>Statement.</strong> List the equivalence classes of <span class="math math-inline" role="math" aria-label="$a\sim b\iff a\equiv b\pmod3$">a∼ b⟺ a≡ b mod 3</span>.</p>
+<p><strong>Method.</strong> Group elements by remainder mod 3.</p>
+<p><strong>Steps.</strong></p>
+<ol><li>Remainder 0: <span class="math math-inline" role="math" aria-label="$\{0,3\}$">{0,3}</span>.</li><li>Remainder 1: <span class="math math-inline" role="math" aria-label="$\{1,4\}$">{1,4}</span>.</li><li>Remainder 2: <span class="math math-inline" role="math" aria-label="$\{2,5\}$">{2,5}</span>.</li><li>These three classes are disjoint and cover <span class="math math-inline" role="math" aria-label="$\{0,\dots,5\}$">{0,dots,5}</span>. ✓</li></ol>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$\{0,3\},\{1,4\},\{2,5\}$">{0,3},{1,4},{2,5}</span> — exam trap: each class is a set; do not confuse a class with one of its elements.</p>
+<p><strong>Example 5 — total order check.</strong> Divisibility on <span class="math math-inline" role="math" aria-label="$\{1,2,3\}$">{1,2,3}</span>. Is it a total order?</p>
+<p><strong>Statement.</strong> Check comparability of every pair.</p>
+<p><strong>Method.</strong> List pairs: <span class="math math-inline" role="math" aria-label="$1\mid2,\ 1\mid3,\ 1\mid1$">1mid2, 1mid3, 1mid1</span> etc.; check <span class="math math-inline" role="math" aria-label="$2$">2</span> vs <span class="math math-inline" role="math" aria-label="$3$">3</span>.</p>
+<p><strong>Steps.</strong></p>
+<ol><li>Reflexive: yes (<span class="math math-inline" role="math" aria-label="$n\mid n$">n∣ n</span>).</li><li>Antisymmetric: yes on positive integers.</li><li>Transitive: yes.</li><li>Comparable pairs: <span class="math math-inline" role="math" aria-label="$2$">2</span> and <span class="math math-inline" role="math" aria-label="$3$">3</span>: <span class="math math-inline" role="math" aria-label="$2\nmid3$">2nmid3</span> and <span class="math math-inline" role="math" aria-label="$3\nmid2$">3nmid2</span> → incomparable.</li></ol>
+<p><strong>Answer.</strong> Partial order but not total — exam trap: <span class="math math-inline" role="math" aria-label="$2$">2</span> and <span class="math math-inline" role="math" aria-label="$3$">3</span> are incomparable under divisibility.</p>
+<p><strong>Example 6 — Hasse diagram covers.</strong> Divisibility poset on <span class="math math-inline" role="math" aria-label="$\{1,2,3,6\}$">{1,2,3,6}</span>. List cover relations.</p>
+<p><strong>Statement.</strong> Draw only the cover relations (no element strictly between).</p>
+<p><strong>Steps.</strong></p>
+<ol><li><span class="math math-inline" role="math" aria-label="$1\mid2$">1mid2</span> and nothing between: <span class="math math-inline" role="math" aria-label="$1\prec2$">1prec2</span> ✓.</li><li><span class="math math-inline" role="math" aria-label="$1\mid3$">1mid3</span>: <span class="math math-inline" role="math" aria-label="$1\prec3$">1prec3</span> ✓.</li><li><span class="math math-inline" role="math" aria-label="$1\mid6$">1mid6</span>: but <span class="math math-inline" role="math" aria-label="$1\mid2\mid6$">1mid2mid6</span> and <span class="math math-inline" role="math" aria-label="$1\mid3\mid6$">1mid3mid6</span>, so <span class="math math-inline" role="math" aria-label="$6$">6</span> is not a cover of <span class="math math-inline" role="math" aria-label="$1$">1</span> ✗.</li><li><span class="math math-inline" role="math" aria-label="$2\mid6$">2mid6</span>: no element strictly between: <span class="math math-inline" role="math" aria-label="$2\prec6$">2prec6</span> ✓.</li><li><span class="math math-inline" role="math" aria-label="$3\mid6$">3mid6</span>: <span class="math math-inline" role="math" aria-label="$3\prec6$">3prec6</span> ✓.</li></ol>
+<p><strong>Answer.</strong> Covers: <span class="math math-inline" role="math" aria-label="$1\prec2,\ 1\prec3,\ 2\prec6,\ 3\prec6$">1prec2, 1prec3, 2prec6, 3prec6</span> (a diamond) — exam trap: <span class="math math-inline" role="math" aria-label="$1\prec6$">1prec6</span> is not drawn even though <span class="math math-inline" role="math" aria-label="$1\mid6$">1mid6</span>.</p>
+<h2 id="related">Related</h2>
+<ul><li>Cheatsheet: <code>../cheatsheets/relations.md</code></li><li>Exams: <code>../exams/e21.md</code>, <code>../exams/e22.md</code>, <code>../exams/e24.md</code></li><li>Guides: <code>../guides/posets.md</code>, <code>../guides/equivalence-classes.md</code></li></ul>
+    <section class="related-cheatsheet"><h2>Topic cheatsheet</h2><p><a href="cheatsheet-relations.html">Open the Relations cheatsheet</a></p></section>
+    
+    <section class="practice-list"><h2>Practice questions</h2><ul><li><a href="exam-e23.html#e23-q29">E23 · Q29</a><span>For each relation on {a, b, c, d}, decide which property it has (reflexive / symmetric / antisymmetric / transitive / none of these). {(a,b),(b,a),(b,</span></li><li><a href="exam-e23.html#e23-q30">E23 · Q30</a><span>For each relation on {a, b, c, d}, decide which property it has (reflexive / symmetric / antisymmetric / transitive / none of these). {(a,a),(b,b),(c,</span></li><li><a href="exam-e23.html#e23-q31">E23 · Q31</a><span>For each relation on {a, b, c, d}, decide which property it has (reflexive / symmetric / antisymmetric / transitive / none of these). {(a,b),(b,c),(c,</span></li><li><a href="exam-e24.html#e24-q9">E24 · Q9</a><span>Which of these are partitions of Z Z ? (a): {x or y odd} and {x,y even}; (b): {x,y odd} and {x,y even}; (c): {x or y odd} and {x or y even}.</span></li><li><a href="exam-e24.html#e24-q14">E24 · Q14</a><span>Relations on 1,2,3,4,5,6 : R 1= (1,2),(2,3),(1,3),(4,5),(5,6),(4,6) , R 2= (1,1),(2,2),(3,3),(4,4),(5,5),(6,6),(1,2),(3,4),(5,6),(1,6) , R 3= (1,2),(2</span></li><li><a href="exam-e25.html#e25-q21">E25 · Q21</a><span>For each relation on the set of four distinct elements a, b, c, d below, decide which property it has.</span></li></ul></section>
+    <p class="back-link no-print"><a href="../topics.html">← All topic guides</a></p>
+  </article>
+  <aside class="topic-sidebar" aria-labelledby="topic-sidebar-title">
+    <p id="topic-sidebar-title">All topics</p>
+    <ul><li><a class="" href="topic-binomial-theorem.html">Binomial Theorem (Binomialformlen)</a></li><li><a class="" href="topic-cantor-schroeder-bernstein.html">Cantor–Schröder–Bernstein (Cantor–Schröder–Bernstein-sætningen)</a></li><li><a class="" href="topic-congruences.html">Congruences</a></li><li><a class="" href="topic-counting.html">Counting (Tælling)</a></li><li><a class="" href="topic-functions.html">Functions</a></li><li><a class="" href="topic-graphs.html">Graphs (Grafte)</a></li><li><a class="" href="topic-inclusion-exclusion.html">Inclusion–Exclusion (Inklusion–Eksklusion)</a></li><li><a class="" href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li><a class="" href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li><a class="" href="topic-number-theory.html">Number Theory</a></li><li><a class="" href="topic-pigeonhole.html">Pigeonhole Principle (Hulprincippet)</a></li><li><a class="" href="topic-polynomials.html">Polynomials (Polynomier)</a></li><li><a class="active" href="topic-relations.html">Relations (Relationer)</a></li><li><a class="" href="topic-sets.html">Sets</a></li></ul>
+  </aside>
+</div>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>
