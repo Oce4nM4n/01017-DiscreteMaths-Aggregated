@@ -118,9 +118,8 @@ copyright-clean derivative: the question statements, answers, and worked solutio
 
 ## Sources
 
-This repository merges three earlier projects:
+This repository merges two earlier projects:
 
-- <https://github.com/SFSteffensen/Discrete-Math-DTU-tools> — the Python calculator library and notebooks
 - <https://github.com/sefischery/DiskretScripts> — the Danish-language helper scripts
 - `01017-discrete-math-cheatsheet` — the Typst cheat sheet
 

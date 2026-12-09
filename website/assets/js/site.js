@@ -372,9 +372,14 @@
       } else if (event.key === "ArrowUp") {
         event.preventDefault();
         setActive(activeIndex - 1);
-      } else if (event.key === "Enter" && links.length) {
+      } else if (event.key === "Enter") {
         event.preventDefault();
-        links[activeIndex >= 0 ? activeIndex : 0].click();
+        var query = input.value.trim();
+        if (query) {
+          var isInPages = window.location.pathname.indexOf("/pages/") !== -1;
+          var searchUrl = isInPages ? "../search.html" : "search.html";
+          window.location.href = searchUrl + "?q=" + encodeURIComponent(query);
+        }
       } else if (event.key === "Escape") {
         event.preventDefault();
         setVisible(false);

@@ -23,9 +23,6 @@ from urllib.parse import quote, unquote, urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-# Upstream source of the Python calculator library and notebooks.
-GITHUB_URL = "https://github.com/SFSteffensen/Discrete-Math-DTU-tools"
-
 CONTROLLED_TOPICS = (
     "logic-and-proofs",
     "sets",
@@ -373,6 +370,28 @@ class Guide:
 @dataclass
 class Cheatsheet:
     """A one-page topic cheatsheet from ``content/cheatsheets``."""
+
+    slug: str
+    title: str
+    markdown: str
+    html: str = ""
+    source_path: str = ""
+
+
+@dataclass
+class Derivation:
+    """A worked derivation (identity/theorem proof) from ``content/derivations``."""
+
+    slug: str
+    title: str
+    markdown: str
+    html: str = ""
+    source_path: str = ""
+
+
+@dataclass
+class FormulaExplorer:
+    """A formula-explorer reference page from ``content/formula-explorer``."""
 
     slug: str
     title: str
@@ -771,6 +790,78 @@ def load_cheatsheets(content_dir: Path) -> tuple[list[Cheatsheet], list[str]]:
     return cheatsheets, warnings
 
 
+def load_derivations(content_dir: Path) -> tuple[list[Derivation], list[str]]:
+    """Load the worked derivations from ``content/derivations``."""
+    warnings: list[str] = []
+    derivations: list[Derivation] = []
+    derivation_dir = content_dir / "derivations"
+    if not derivation_dir.exists():
+        warnings.append("content/derivations does not exist; no derivations were built")
+        return derivations, warnings
+
+    for path in sorted(derivation_dir.glob("*.md"), key=lambda item: item.name):
+        slug = _safe_slug(path.stem, path.stem)
+        try:
+            markdown = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            warnings.append(f"Skipping unreadable derivation {path.name}: {exc}")
+            continue
+        if not markdown.strip():
+            warnings.append(f"Derivation {path.name} is empty; skipping it")
+            continue
+        heading_match = re.search(r"^#\s+(.+?)\s*$", markdown, re.MULTILINE)
+        if heading_match:
+            title = _clean_text(heading_match.group(1))
+        else:
+            title = slug.replace("-", " ").title()
+        derivations.append(
+            Derivation(
+                slug=slug,
+                title=title,
+                markdown=markdown,
+                source_path=str(path.relative_to(content_dir.parent)),
+            )
+        )
+    return derivations, warnings
+
+
+def load_formula_explorer(content_dir: Path) -> tuple[list[FormulaExplorer], list[str]]:
+    """Load the formula-explorer reference pages from ``content/formula-explorer``."""
+    warnings: list[str] = []
+    explorers: list[FormulaExplorer] = []
+    explorer_dir = content_dir / "formula-explorer"
+    if not explorer_dir.exists():
+        warnings.append(
+            "content/formula-explorer does not exist; no formula-explorer pages were built"
+        )
+        return explorers, warnings
+
+    for path in sorted(explorer_dir.glob("*.md"), key=lambda item: item.name):
+        slug = _safe_slug(path.stem, path.stem)
+        try:
+            markdown = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            warnings.append(f"Skipping unreadable formula-explorer page {path.name}: {exc}")
+            continue
+        if not markdown.strip():
+            warnings.append(f"Formula-explorer page {path.name} is empty; skipping it")
+            continue
+        heading_match = re.search(r"^#\s+(.+?)\s*$", markdown, re.MULTILINE)
+        if heading_match:
+            title = _clean_text(heading_match.group(1))
+        else:
+            title = slug.replace("-", " ").title()
+        explorers.append(
+            FormulaExplorer(
+                slug=slug,
+                title=title,
+                markdown=markdown,
+                source_path=str(path.relative_to(content_dir.parent)),
+            )
+        )
+    return explorers, warnings
+
+
 def load_workthroughs(content_dir: Path) -> tuple[list[Workthrough], list[str]]:
     """Load the guided workthroughs from ``content/workthroughs``.
 
@@ -810,6 +901,66 @@ def load_workthroughs(content_dir: Path) -> tuple[list[Workthrough], list[str]]:
             )
         )
     return workthroughs, warnings
+
+
+def load_derivations(content_dir: Path) -> tuple[list[Derivation], list[str]]:
+    """Load derivation markdown files from ``content/derivations``."""
+    warnings: list[str] = []
+    derivations: list[Derivation] = []
+    derivations_dir = content_dir / "derivations"
+    if not derivations_dir.exists():
+        return derivations, warnings
+    for path in sorted(derivations_dir.glob("*.md")):
+        slug = path.stem
+        try:
+            markdown = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            warnings.append(f"Skipping unreadable derivation {path.name}: {exc}")
+            continue
+        if not markdown.strip():
+            warnings.append(f"Derivation {path.name} is empty; skipping it")
+            continue
+        heading_match = re.search(r"^#\s+(.+?)\s*$", markdown, re.MULTILINE)
+        title = _clean_text(heading_match.group(1)) if heading_match else slug.replace("-", " ").title()
+        derivations.append(
+            Derivation(
+                slug=slug,
+                title=title,
+                markdown=markdown,
+                source_path=str(path.relative_to(content_dir.parent)),
+            )
+        )
+    return derivations, warnings
+
+
+def load_formula_explorer(content_dir: Path) -> tuple[list[FormulaExplorer], list[str]]:
+    """Load formula-explorer markdown files from ``content/formula-explorer``."""
+    warnings: list[str] = []
+    pages: list[FormulaExplorer] = []
+    fe_dir = content_dir / "formula-explorer"
+    if not fe_dir.exists():
+        return pages, warnings
+    for path in sorted(fe_dir.glob("*.md")):
+        slug = path.stem
+        try:
+            markdown = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            warnings.append(f"Skipping unreadable formula-explorer {path.name}: {exc}")
+            continue
+        if not markdown.strip():
+            warnings.append(f"Formula-explorer {path.name} is empty; skipping it")
+            continue
+        heading_match = re.search(r"^#\s+(.+?)\s*$", markdown, re.MULTILINE)
+        title = _clean_text(heading_match.group(1)) if heading_match else slug.replace("-", " ").title()
+        pages.append(
+            FormulaExplorer(
+                slug=slug,
+                title=title,
+                markdown=markdown,
+                source_path=str(path.relative_to(content_dir.parent)),
+            )
+        )
+    return pages, warnings
 
 
 def load_curriculum_map(content_dir: Path) -> tuple[dict[str, object], list[str]]:
@@ -1000,6 +1151,13 @@ def _rewrite_content_links(
         (r'<a href="\.\./cheatsheets/([^./]+)\.md">(.+?)</a>', "cheatsheet-", "cheatsheets"),
         (r'<a href="\.\./workthroughs/([^./]+)\.md">(.+?)</a>', "workthrough-", "workthroughs"),
         (r'<a href="\.\./guides/([^./]+)\.md">(.+?)</a>', "guide-", "guides"),
+        # Derivations and formula explorer live in subdirectories at the site
+        # root; from pages/ (depth 1) they are reached as
+        # ../derivations/<slug>.html and ../formula-explorer/<slug>.html,
+        # optionally with a fragment.  Group 2 is an optional fragment, group 3
+        # is the link text.
+        (r'<a href="\.\./derivations/([^./#]+)\.md(#.+)?">(.+?)</a>', "../derivations/", "derivations"),
+        (r'<a href="\.\./formula-explorer/([^./#]+)\.md(#.+)?">(.+?)</a>', "../formula-explorer/", "formula-explorer"),
         (r'<a href="\./([^./]+)\.md">(.+?)</a>', "guide-", "guides"),
     )
     for pattern, output_prefix, subdir in link_patterns:
@@ -1007,7 +1165,14 @@ def _rewrite_content_links(
         def make_repl(output_prefix: str = output_prefix, subdir: str = subdir):
             def repl2(match: re.Match[str]) -> str:
                 slug = match.group(1)
-                text = match.group(2)
+                # Derivations/formula-explorer capture (slug, fragment, text);
+                # everything else captures (slug, text).
+                if match.lastindex == 3:
+                    fragment = match.group(2) or ""
+                    text = match.group(3)
+                else:
+                    fragment = ""
+                    text = match.group(2)
                 if content_dir is not None and not (
                     content_dir / subdir / f"{slug}.md"
                 ).exists():
@@ -1019,7 +1184,7 @@ def _rewrite_content_links(
                         )
                     return match.group(0)
                 return (
-                    f'<a href="{output_prefix}{html.escape(slug, quote=True)}.html">'
+                    f'<a href="{output_prefix}{html.escape(slug, quote=True)}.html{fragment}">'
                     f"{text}</a>"
                 )
             return repl2
@@ -1855,6 +2020,8 @@ def build_search_records(
     guides: Sequence[Guide] = (),
     simulations: Sequence[Simulation] = (),
     cheatsheets: Sequence[Cheatsheet] = (),
+    derivations: Sequence[Derivation] = (),
+    formula_explorers: Sequence[FormulaExplorer] = (),
     workthroughs: Sequence[Workthrough] = (),
 ) -> list[dict[str, object]]:
     """Build the flat, deterministic search index shared by JSON and JavaScript."""
@@ -2039,6 +2206,52 @@ def build_search_records(
                 "fields": fields,
                 "tags": ["workthrough"],
                 "url": f"pages/workthrough-{workthrough.slug}.html",
+            }
+        )
+    for derivation in sorted(derivations, key=lambda item: item.slug):
+        derivation_text = plain_text(derivation.markdown)
+        fields = {
+            "title": derivation.title,
+            "content": derivation_text,
+        }
+        search_text = "\n".join(
+            part for part in (derivation.title, derivation_text) if part
+        )
+        records.append(
+            {
+                "type": "derivation",
+                "id": derivation.slug,
+                "title": derivation.title,
+                "snippet": derivation_text[:260],
+                "text": search_text,
+                "search_text": search_text,
+                "aliases": [],
+                "fields": fields,
+                "tags": ["derivation"],
+                "url": f"pages/derivation-{derivation.slug}.html",
+            }
+        )
+    for explorer in sorted(formula_explorers, key=lambda item: item.slug):
+        explorer_text = plain_text(explorer.markdown)
+        fields = {
+            "title": explorer.title,
+            "content": explorer_text,
+        }
+        search_text = "\n".join(
+            part for part in (explorer.title, explorer_text) if part
+        )
+        records.append(
+            {
+                "type": "formula-explorer",
+                "id": explorer.slug,
+                "title": explorer.title,
+                "snippet": explorer_text[:260],
+                "text": search_text,
+                "search_text": search_text,
+                "aliases": [],
+                "fields": fields,
+                "tags": ["formula-explorer"],
+                "url": f"pages/formula-explorer-{explorer.slug}.html",
             }
         )
     return records
@@ -3181,6 +3394,7 @@ def render_search_page() -> str:
 <ul id="search-results-list" class="search-results-list" role="listbox" aria-label="Search results"></ul>
 <p id="no-results" class="search-message hidden">No matches found for your query and filters.</p>
 """
+    prefix = _root_prefix(0)
     return render_base_page(
         title="Search",
         description="Search every exam question, topic guide, walkthrough, simulation, cheatsheet, and calculator.",
@@ -3188,6 +3402,7 @@ def render_search_page() -> str:
         active="search",
         depth=0,
         body_class="search-page",
+        extra_scripts=f'<script src="{prefix}assets/js/search-page.js"></script>',
     )
 
 
@@ -3360,6 +3575,68 @@ def render_workthrough_page(
         active="workthroughs",
         depth=depth,
         body_class="workthrough-page",
+    )
+
+
+def render_derivation_page(title: str, body_html: str, depth: int = 1) -> str:
+    """Render a derivation page from pre-processed HTML content."""
+    prefix = _root_prefix(depth)
+    back = (
+        f'<p class="back-link no-print"><a href="{prefix}index.html">'
+        "← Home</a></p>"
+    )
+    breadcrumbs = _render_breadcrumbs(
+        (("Home", "index.html"), ("Derivations", ""), (title, "")), depth
+    )
+    body = f"""
+{breadcrumbs}
+<article class="derivation-content">
+  <header class="page-header">
+    <p class="eyebrow">Derivation</p>
+    <h1>{html.escape(title)}</h1>
+  </header>
+  {body_html}
+  {back}
+</article>
+"""
+    return render_base_page(
+        title=f"Derivation: {title}",
+        description=f"Derivation of {title}.",
+        body=body,
+        active="derivations",
+        depth=depth,
+        body_class="derivation-page",
+    )
+
+
+def render_formula_explorer_page(title: str, body_html: str, depth: int = 1) -> str:
+    """Render a formula-explorer page from pre-processed HTML content."""
+    prefix = _root_prefix(depth)
+    back = (
+        f'<p class="back-link no-print"><a href="{prefix}index.html">'
+        "← Home</a></p>"
+    )
+    breadcrumbs = _render_breadcrumbs(
+        (("Home", "index.html"), ("Formula explorer", ""), (title, "")), depth
+    )
+    body = f"""
+{breadcrumbs}
+<article class="formula-explorer-content">
+  <header class="page-header">
+    <p class="eyebrow">Formula explorer</p>
+    <h1>{html.escape(title)}</h1>
+  </header>
+  {body_html}
+  {back}
+</article>
+"""
+    return render_base_page(
+        title=f"Formula explorer: {title}",
+        description=f"Formula explorer for {title}.",
+        body=body,
+        active="formula-explorer",
+        depth=depth,
+        body_class="formula-explorer-page",
     )
 
 
@@ -4377,6 +4654,8 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
     guides, guide_warnings = load_guides(content_dir)
     simulations, simulation_warnings = load_simulations(content_dir)
     cheatsheets, cheatsheet_warnings = load_cheatsheets(content_dir)
+    derivations, derivation_warnings = load_derivations(content_dir)
+    formula_explorers, formula_explorer_warnings = load_formula_explorer(content_dir)
     workthroughs, workthrough_warnings = load_workthroughs(content_dir)
     curriculum, curriculum_warnings = load_curriculum_map(content_dir)
     problem_types, problem_types_warnings = load_problem_types(content_dir)
@@ -4396,6 +4675,8 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         *guide_warnings,
         *simulation_warnings,
         *cheatsheet_warnings,
+        *derivation_warnings,
+        *formula_explorer_warnings,
         *workthrough_warnings,
         *curriculum_warnings,
         *problem_types_warnings,
@@ -4414,6 +4695,20 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
     for cheatsheet in cheatsheets:
         cheatsheet.html = _rewrite_content_links(
             render_markdown(cheatsheet.markdown), content_dir, warnings, page_title="cheatsheets"
+        )
+    for derivation in derivations:
+        derivation.html = _rewrite_content_links(
+            render_markdown(derivation.markdown),
+            content_dir,
+            warnings,
+            page_title="derivations",
+        )
+    for explorer in formula_explorers:
+        explorer.html = _rewrite_content_links(
+            render_markdown(explorer.markdown),
+            content_dir,
+            warnings,
+            page_title="formula-explorer",
         )
     for workthrough in workthroughs:
         workthrough.html = _rewrite_content_links(
@@ -4457,7 +4752,7 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
     question_count = sum(len(exam.questions) for exam in exams)
     source_topics = [topic for topic in topics if not topic.is_placeholder]
     search_records = build_search_records(
-        exams, source_topics, guides, simulations, cheatsheets, workthroughs
+        exams, source_topics, guides, simulations, cheatsheets, derivations, formula_explorers, workthroughs
     )
 
     # Search records for the data- and documentation-backed pages.
@@ -4650,6 +4945,30 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
         _write_text(
             pages_dir / f"workthrough-{workthrough.slug}.html",
             render_workthrough_page(workthrough, exams, depth=1),
+        )
+
+    # Individual derivation and formula-explorer pages live in their own
+    # subdirectories at the site root (website/derivations/ and
+    # website/formula-explorer/), matching the ../derivations/ and
+    # ../formula-explorer/ links rewritten in workthrough content.
+    derivations_dir = website_dir / "derivations"
+    derivations_dir.mkdir(parents=True, exist_ok=True)
+    for stale in derivations_dir.glob("*.html"):
+        stale.unlink()
+    for derivation in derivations:
+        _write_text(
+            derivations_dir / f"{derivation.slug}.html",
+            render_derivation_page(derivation.title, derivation.html, depth=1),
+        )
+
+    formula_explorer_dir = website_dir / "formula-explorer"
+    formula_explorer_dir.mkdir(parents=True, exist_ok=True)
+    for stale in formula_explorer_dir.glob("*.html"):
+        stale.unlink()
+    for explorer in formula_explorers:
+        _write_text(
+            formula_explorer_dir / f"{explorer.slug}.html",
+            render_formula_explorer_page(explorer.title, explorer.html, depth=1),
         )
 
     # Data- and documentation-backed pages live in pages/ (depth 1).
