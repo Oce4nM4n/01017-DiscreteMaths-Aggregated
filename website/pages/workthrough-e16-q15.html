@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 15 (Q15).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 15 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 15</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 15</h1>
+    <p class="question-ref no-print">Guides Q15 — <a href="exam-e16.html#e16-q15">E16 · Q15</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e16-exam-question-15">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 15</h1>
+<p><strong>Question id:</strong> e16-q15 <strong>Topic:</strong> induction-and-recursion <strong>Exam:</strong> 01017 Discrete Mathematics E16 Exam <strong>Worked solution in one line:</strong> 54</p>
+<h2 id="the-question">The question</h2>
+<p>Funktionen f(n) er for n <span class="math math-inline" role="math" aria-label="$\in \mathbb{N}$">∈ ℕ</span> rekursivt defineret ved</p>
+<span class="math math-display" role="math" aria-label="Piecewise mathematical expression">f(n) = <span class="math-cases"><span class="math-case-row"><span class="math-case-cell">1</span><span class="math-case-cell">for  n = 0, 2 sum<sub>k=0</sub><sup>n-1</sup> f(k)</span><span class="math-case-cell">for  n = 1, 2, 3, ….</span></span></span></span>
+<p>Bestem f(4).</p>
+<h2 id="strategy">Strategy</h2>
+<p>This is a recursive-function evaluation question. Compute values in increasing order starting from the base case <span class="math math-inline" role="math" aria-label="$f(0)=1$">f(0)=1</span>; each later value <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> uses only earlier values <span class="math math-inline" role="math" aria-label="$f(k)$">f(k)</span> with <span class="math math-inline" role="math" aria-label="$k&lt;n$">k&lt;n</span>, so keep a running sum and build up to <span class="math math-inline" role="math" aria-label="$f(4)$">f(4)</span>. Do not try to prove a general statement — just iterate the recurrence to the requested value.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for &quot;prove for all n&quot;, &quot;by induction&quot;, recursive definitions, base case, inductive step, structural recursion, or sequences defined in terms of themselves. Questions ask to prove a property or evaluate a recursively defined function.</p>
+<p>This is a <strong>recursive-function evaluation</strong> question. A function is defined by giving a base value and a rule that computes each later value from earlier ones, and you are asked for a specific value, f(4).</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li><strong>A base case</strong> (<span class="math math-inline" role="math" aria-label="$f(0) = 1$">f(0) = 1</span>) and a <strong>recursive rule</strong> for <span class="math math-inline" role="math" aria-label="$n = 1, 2, 3, \ldots$">n = 1, 2, 3, …</span> that refers to earlier values <span class="math math-inline" role="math" aria-label="$f(k)$">f(k)</span>.</li><li><strong>A summation over earlier values</strong> (<span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n-1} f(k)$">sum<sub>k=0</sub><sup>n-1</sup> f(k)</span>): each new value depends on all previous ones.</li><li><strong>&quot;Bestem f(4)&quot;</strong>: compute a concrete value by stepping through the recursion, not by proving a general statement.</li></ul>
+<p>Formula family: induction and recursion, recurrence relations. The task is evaluation by iterating the recurrence.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>State the proposition P(n) clearly.</li><li>Base case: verify P(0) or P(1) directly.</li><li>Inductive hypothesis: assume P(k) holds for an arbitrary fixed k.</li><li>Inductive step: derive P(k+1) from P(k), showing every algebraic step explicitly.</li><li>For recursion: compute the base values first, then build each later value from earlier ones.</li><li>Conclude P(n) holds for all n by induction.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Base value.</strong> <span class="math math-inline" role="math" aria-label="$f(0) = 1$">f(0) = 1</span> (given directly by the definition).</li><li><strong>Compute f(1).</strong> For <span class="math math-inline" role="math" aria-label="$n=1$">n=1</span>, the sum runs from <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span> to <span class="math math-inline" role="math" aria-label="$0$">0</span>: <span class="math math-display" role="math" aria-label="$$f(1) = 2 \sum_{k=0}^{0} f(k) = 2 \cdot f(0) = 2 \cdot 1 = 2.$$">f(1) = 2 sum<sub>k=0</sub><sup>0</sup> f(k) = 2 · f(0) = 2 · 1 = 2.</span></li><li><strong>Compute f(2).</strong> For <span class="math math-inline" role="math" aria-label="$n=2$">n=2</span>, the sum runs from <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span> to <span class="math math-inline" role="math" aria-label="$1$">1</span>: <span class="math math-display" role="math" aria-label="$$f(2) = 2 \cdot (f(0) + f(1)) = 2 \cdot (1 + 2) = 2 \cdot 3 = 6.$$">f(2) = 2 · (f(0) + f(1)) = 2 · (1 + 2) = 2 · 3 = 6.</span></li><li><strong>Compute f(3).</strong> For <span class="math math-inline" role="math" aria-label="$n=3$">n=3</span>, the sum runs from <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span> to <span class="math math-inline" role="math" aria-label="$2$">2</span>: <span class="math math-display" role="math" aria-label="$$f(3) = 2 \cdot (f(0) + f(1) + f(2)) = 2 \cdot (1 + 2 + 6) = 2 \cdot 9 = 18.$$">f(3) = 2 · (f(0) + f(1) + f(2)) = 2 · (1 + 2 + 6) = 2 · 9 = 18.</span></li><li><strong>Compute f(4).</strong> For <span class="math math-inline" role="math" aria-label="$n=4$">n=4</span>, the sum runs from <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span> to <span class="math math-inline" role="math" aria-label="$3$">3</span>: <span class="math math-display" role="math" aria-label="$$f(4) = 2 \cdot (f(0) + f(1) + f(2) + f(3)) = 2 \cdot (1 + 2 + 6 + 18) = 2 \cdot 27 = 54.$$">f(4) = 2 · (f(0) + f(1) + f(2) + f(3)) = 2 · (1 + 2 + 6 + 18) = 2 · 27 = 54.</span></li><li><strong>Check (optional closed form).</strong> <span class="math math-inline" role="math" aria-label="$1, 2, 6, 18, 54$">1, 2, 6, 18, 54</span> matches <span class="math math-inline" role="math" aria-label="$f(n) = 2 \cdot 3^{n-1}$">f(n) = 2 · 3<sup>n-1</sup></span> for <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span> (<span class="math math-inline" role="math" aria-label="$2, 6, 18, 54$">2, 6, 18, 54</span>), confirming the iteration.</li></ol>
+<p>Final answer: 54</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>Induction works because the natural numbers are well-ordered: if some n failed P(n), there would be a smallest counterexample. The base case rules out the smallest value, and the inductive step rules out any larger one, so no counterexample exists. Recursion mirrors this: define the simplest case, then build up.</p>
+<p>A recursively defined function is well-founded: to compute <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> you only need values <span class="math math-inline" role="math" aria-label="$f(k)$">f(k)</span> with <span class="math math-inline" role="math" aria-label="$k &lt; n$">k &lt; n</span>, which are strictly smaller. So we can compute in increasing order — <span class="math math-inline" role="math" aria-label="$f(0)$">f(0)</span>, then <span class="math math-inline" role="math" aria-label="$f(1)$">f(1)</span>, then <span class="math math-inline" role="math" aria-label="$f(2)$">f(2)</span>, etc. — and each step uses only values already known. This mirrors induction: the base case starts the chain, and each step builds on the previous ones. Because <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> depends on the <em>sum</em> of all earlier values, we keep a running total rather than recomputing from scratch each time.</p>
+<p>As a check, the computed values <span class="math math-inline" role="math" aria-label="$f(1)=2, f(2)=6, f(3)=18, f(4)=54$">f(1)=2, f(2)=6, f(3)=18, f(4)=54</span> fit the closed form <span class="math math-inline" role="math" aria-label="$f(n) = 2 \cdot 3^{n-1}$">f(n) = 2 · 3<sup>n-1</sup></span> for <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span>: indeed <span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n-1} f(k) = 3^{n-1}$">sum<sub>k=0</sub><sup>n-1</sup> f(k) = 3<sup>n-1</sup></span>, so <span class="math math-inline" role="math" aria-label="$f(n) = 2 \cdot 3^{n-1}$">f(n) = 2 · 3<sup>n-1</sup></span>. This is optional; the direct iteration already gives f(4).</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$[P(b) \land \forall k \ge b\, (P(k) \Rightarrow P(k+1))] \Rightarrow \forall n \ge b\, P(n)$">[P(b) ∧ ∀ k ≥ b  (P(k) ⇒ P(k+1))] ⇒ ∀ n ≥ b  P(n)</span></td>
+<td>Induction principle</td>
+<td>proposition <span class="math math-inline" role="math" aria-label="$P(n)$">P(n)</span>, base <span class="math math-inline" role="math" aria-label="$b$">b</span></td>
+<td>Proves a property for all <span class="math math-inline" role="math" aria-label="$n \ge b$">n ≥ b</span> by base case and inductive step.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\displaystyle \sum_{k=0}^{n} r^k = \frac{r^{n+1}-1}{r-1}$"> sum<sub>k=0</sub><sup>n</sup> r<sup>k</sup> = (r<sup>n+1</sup>-1)/(r-1)</span></td>
+<td>Geometric series</td>
+<td>ratio <span class="math math-inline" role="math" aria-label="$r \ne 1$">r ≠ 1</span></td>
+<td>Used in the optional closed-form check; here <span class="math math-inline" role="math" aria-label="$\sum f(k)$">∑ f(k)</span> collapses to a power of 3.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f(n) = 2 \sum_{k=0}^{n-1} f(k)$">f(n) = 2 sum<sub>k=0</sub><sup>n-1</sup> f(k)</span></td>
+<td>Recursive definition</td>
+<td>function <span class="math math-inline" role="math" aria-label="$f$">f</span>, index <span class="math math-inline" role="math" aria-label="$n$">n</span></td>
+<td>Applies for <span class="math math-inline" role="math" aria-label="$n \ge 1$">n ≥ 1</span>; <span class="math math-inline" role="math" aria-label="$f(0)=1$">f(0)=1</span> is the base case.</td>
+</tr>
+</tbody></table></div>
+<p>Only the recursive definition and direct iteration are actively used here; the geometric series appears only in the optional closed-form check.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Using the wrong base case.</strong> The recursion starts at <span class="math math-inline" role="math" aria-label="$f(0)=1$">f(0)=1</span>; starting elsewhere shifts every later value.</li><li><strong>Recomputing from scratch or mis-summing.</strong> Each <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> is <span class="math math-inline" role="math" aria-label="$2$">2</span> times the sum of <em>all</em> earlier values; dropping a term (e.g. forgetting <span class="math math-inline" role="math" aria-label="$f(0)$">f(0)</span>) gives the wrong result.</li><li><strong>Computing f(n) in terms of itself.</strong> The rule for <span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> uses only <span class="math math-inline" role="math" aria-label="$f(k)$">f(k)</span> with <span class="math math-inline" role="math" aria-label="$k &lt; n$">k &lt; n</span>, so compute in increasing order.</li><li><strong>Arithmetic slip in the running total.</strong> <span class="math math-inline" role="math" aria-label="$1+2+6+18 = 27$">1+2+6+18 = 27</span>, and <span class="math math-inline" role="math" aria-label="$2 \cdot 27 = 54$">2 · 27 = 54</span> — check each addition.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If the base were <span class="math math-inline" role="math" aria-label="$f(0) = 2$">f(0) = 2</span> instead of 1:</strong> every value doubles, so <span class="math math-inline" role="math" aria-label="$f(4) = 108$">f(4) = 108</span>.</li><li><strong>If the multiplier were 3 instead of 2:</strong> the values would grow as <span class="math math-inline" role="math" aria-label="$f(n) = 3^n$">f(n) = 3<sup>n</sup></span> (with <span class="math math-inline" role="math" aria-label="$f(0)=1$">f(0)=1</span>), giving <span class="math math-inline" role="math" aria-label="$f(4) = 81$">f(4) = 81</span>.</li><li><strong>If the sum ran to <span class="math math-inline" role="math" aria-label="$n$">n</span> instead of <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span>:</strong> the definition would be self-referential (<span class="math math-inline" role="math" aria-label="$f(n)$">f(n)</span> on both sides) and not a valid recursion as stated.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>induction, recursion, recursive definition, base case, closed form, recurrence, summation</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-induction-and-recursion.html">Induction and Recursion</a></li><li>Cheatsheet: <a href="cheatsheet-induction-and-recursion.html">Induction and Recursion</a></li><li>Question on the site: 01017 Discrete Mathematics E16 Exam, question 15</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

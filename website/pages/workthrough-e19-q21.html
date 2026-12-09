@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 21 (Q21).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 21 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 21</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 21</h1>
+    <p class="question-ref no-print">Guides Q21 — <a href="exam-e19.html#e19-q21">E19 · Q21</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-21">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 21</h1>
+<p><strong>Question id:</strong> e19-q21 <strong>Topic:</strong> polynomials <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> False</p>
+<h2 id="the-question">The question</h2>
+<p><span class="math math-inline" role="math" aria-label="$N(x)$">N(x)</span> og <span class="math math-inline" role="math" aria-label="$M(x)$">M(x)</span> har ingen fælles rødder.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for polynomials <span class="math math-inline" role="math" aria-label="\(P(x)\)">P(x)</span>, powers <span class="math math-inline" role="math" aria-label="\(x^n\)">x<sup>n</sup></span>, roots, polynomial gcd, the Euclidean algorithm on polynomials, rational roots, or phrases like &quot;common roots&quot;, &quot;divides&quot;, &quot;degree&quot;, &quot;monic&quot;. Questions may ask for the number of common roots, the gcd, or a rational root.</p>
+<p>This is a <strong>common-root / gcd</strong> question in the polynomials family. Two polynomials are given (in factored form) and you must decide whether they share a root.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li>&quot;fælles rødder&quot; (common roots) signals this type.</li><li>The polynomials are presented as products of linear factors: <span class="math math-inline" role="math" aria-label="$N(x)=(x-2)^2(x+2)$">N(x)=(x-2)<sup>2</sup>(x+2)</span> and <span class="math math-inline" role="math" aria-label="$M(x)=(3x+2)(x-2)$">M(x)=(3x+2)(x-2)</span>.</li><li>A root shared by both appears as a common linear factor.</li></ul>
+<p>Formula family: polynomials — root-factor theorem, polynomial gcd, factorization. Relevant simulation: none needed.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Write the polynomial in standard form <span class="math math-inline" role="math" aria-label="\(P(x)=a_nx^n+\cdots+a_0\)">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>0</sub></span>.</li><li>For polynomial division, use <span class="math math-inline" role="math" aria-label="\(N=QM+R\)">N=QM+R</span> with <span class="math math-inline" role="math" aria-label="\(\deg R &lt; \deg M\)">° R &lt; ° M</span>.</li><li>For common roots, compute the gcd via the polynomial Euclidean algorithm; the number of distinct roots equals the number of distinct linear factors of the monic gcd.</li><li>Use the root-factor theorem: <span class="math math-inline" role="math" aria-label="\(x-x_0 \mid P(x) \iff P(x_0)=0\)">x-x<sub>0</sub> ∣ P(x) ⟺ P(x<sub>0</sub>)=0</span>.</li><li>For rational roots, apply the rational-root theorem: reduced <span class="math math-inline" role="math" aria-label="\(a/b\)">a/b</span> has <span class="math math-inline" role="math" aria-label="\(a\mid c_0\)">a∣ c<sub>0</sub></span> and <span class="math math-inline" role="math" aria-label="\(b\mid c_n\)">b∣ c<sub>n</sub></span>.</li><li>Normalize the gcd to be monic before counting roots.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Read off the factors.</strong> <span class="math math-inline" role="math" aria-label="$N(x)=(x-2)^2(x+2)$">N(x)=(x-2)<sup>2</sup>(x+2)</span> and <span class="math math-inline" role="math" aria-label="$M(x)=(3x+2)(x-2)$">M(x)=(3x+2)(x-2)</span>.</li><li><strong>Identify the roots of <span class="math math-inline" role="math" aria-label="$N$">N</span>.</strong> Roots are <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span> (multiplicity 2) and <span class="math math-inline" role="math" aria-label="$x=-2$">x=-2</span>.</li><li><strong>Identify the roots of <span class="math math-inline" role="math" aria-label="$M$">M</span>.</strong> Roots are <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span> (from <span class="math math-inline" role="math" aria-label="$x-2$">x-2</span>) and <span class="math math-inline" role="math" aria-label="$x=-2/3$">x=-2/3</span> (from <span class="math math-inline" role="math" aria-label="$3x+2=0$">3x+2=0</span>).</li><li><strong>Compare.</strong> Both lists contain <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span>. Indeed <span class="math math-inline" role="math" aria-label="$(x-2)\mid N(x)$">(x-2)∣ N(x)</span> and <span class="math math-inline" role="math" aria-label="$(x-2)\mid M(x)$">(x-2)∣ M(x)</span>.</li><li><strong>Conclusion.</strong> <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span> is a common root, so the statement &quot;no common roots&quot; is false.</li></ol>
+<p>Final answer: False.</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>The polynomial division algorithm works like integer division: repeatedly subtract multiples of the divisor to lower the degree. A degree-n polynomial has at most n roots because each root <span class="math math-inline" role="math" aria-label="\(x_0\)">x<sub>0</sub></span> contributes a factor <span class="math math-inline" role="math" aria-label="\((x-x_0)\)">(x-x<sub>0</sub>)</span>. The Euclidean algorithm preserves the gcd at each step, so the last nonzero remainder is the gcd up to a scalar.</p>
+<p>By the root-factor theorem, <span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x)$">x-x<sub>0</sub>∣ P(x)</span> iff <span class="math math-inline" role="math" aria-label="$P(x_0)=0$">P(x<sub>0</sub>)=0</span>, i.e. each linear factor <span class="math math-inline" role="math" aria-label="$(x-x_0)$">(x-x<sub>0</sub>)</span> corresponds to a root <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span>. Two polynomials share a root exactly when they share a linear factor (equivalently, their gcd is non-constant). Here both <span class="math math-inline" role="math" aria-label="$N$">N</span> and <span class="math math-inline" role="math" aria-label="$M$">M</span> contain the factor <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>, so both vanish at <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span>. Therefore they have a common root and the claim &quot;ingen fælles rødder&quot; is false.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x)\iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x)⟺ P(x<sub>0</sub>)=0</span></td>
+<td>Root-factor theorem</td>
+<td>polynomial <span class="math math-inline" role="math" aria-label="$P$">P</span>, root <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span></td>
+<td>A linear factor corresponds exactly to a root.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N=QM+R,\ \deg R&lt;\deg M$">N=QM+R, ° R&lt;° M</span></td>
+<td>Polynomial division</td>
+<td>polynomials <span class="math math-inline" role="math" aria-label="$N,M,Q,R$">N,M,Q,R</span></td>
+<td>Divide like integers; remainder has smaller degree than divisor.</td>
+</tr>
+<tr>
+<td>Common root <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> non-constant gcd</td>
+<td>GCD criterion</td>
+<td>polynomials <span class="math math-inline" role="math" aria-label="$N,M$">N,M</span></td>
+<td>They share a root iff <span class="math math-inline" role="math" aria-label="$\gcd(N,M)$">gcd(N,M)</span> is non-constant.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\deg(PQ)=\deg P+\deg Q$">°(PQ)=° P+° Q</span></td>
+<td>Degree multiplication</td>
+<td>nonzero polynomials <span class="math math-inline" role="math" aria-label="$P,Q$">P,Q</span></td>
+<td>Degree of a product is the sum of degrees.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Overlooking multiplicity.</strong> Even though <span class="math math-inline" role="math" aria-label="$(x-2)^2$">(x-2)<sup>2</sup></span> appears in <span class="math math-inline" role="math" aria-label="$N$">N</span>, the root <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span> is still shared with <span class="math math-inline" role="math" aria-label="$M$">M</span>; multiplicity doesn&#x27;t matter for &quot;is there a common root&quot;.</li><li><strong>Confusing the root with the factor.</strong> The factor is <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>; the root is <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span>. Don&#x27;t say the common root is &quot;<span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span>&quot;.</li><li><strong>Missing the second root of <span class="math math-inline" role="math" aria-label="$M$">M</span>.</strong> <span class="math math-inline" role="math" aria-label="$3x+2=0$">3x+2=0</span> gives <span class="math math-inline" role="math" aria-label="$x=-2/3$">x=-2/3</span>, but that&#x27;s not shared with <span class="math math-inline" role="math" aria-label="$N$">N</span>; the shared one is <span class="math math-inline" role="math" aria-label="$x=2$">x=2</span>.</li><li><strong>Thinking different leading coefficients prevent common roots.</strong> Leading coefficients don&#x27;t affect roots; <span class="math math-inline" role="math" aria-label="$(3x+2)$">(3x+2)</span> and <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span> are different factors but <span class="math math-inline" role="math" aria-label="$(x-2)$">(x-2)</span> is shared.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If <span class="math math-inline" role="math" aria-label="$M(x)=(3x+2)(x+2)$">M(x)=(3x+2)(x+2)</span>:</strong> then <span class="math math-inline" role="math" aria-label="$M$">M</span>&#x27;s roots are <span class="math math-inline" role="math" aria-label="$-2/3$">-2/3</span> and <span class="math math-inline" role="math" aria-label="$-2$">-2</span>, both shared with <span class="math math-inline" role="math" aria-label="$N$">N</span> (which has <span class="math math-inline" role="math" aria-label="$-2$">-2</span>) — still common roots; actually <span class="math math-inline" role="math" aria-label="$-2$">-2</span> is shared, so still False to &quot;no common roots&quot;.</li><li><strong>If <span class="math math-inline" role="math" aria-label="$N(x)=(x-3)^2(x+2)$">N(x)=(x-3)<sup>2</sup>(x+2)</span>:</strong> roots 3 and -2; <span class="math math-inline" role="math" aria-label="$M$">M</span> roots 2 and -2/3; no shared root — then &quot;no common roots&quot; would be True.</li><li><strong>If the question were about the gcd:</strong> <span class="math math-inline" role="math" aria-label="$\gcd(N,M)=(x-2)$">gcd(N,M)=(x-2)</span> (up to a nonzero constant), confirming the common root.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>common root, factor theorem, gcd, factorization, polynomial, root, double root</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-polynomials.html">Polynomials</a></li><li>Cheatsheet: <a href="cheatsheet-polynomials.html">Polynomials</a></li><li>Calculator: polynomial_gcd</li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 21</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

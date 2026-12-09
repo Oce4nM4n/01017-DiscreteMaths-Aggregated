@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 4 (Q4).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 4 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 4</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 4</h1>
+    <p class="question-ref no-print">Guides Q4 — <a href="exam-e25.html#e25-q4">E25 · Q4</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-4">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 4</h1>
+<p><strong>Question id:</strong> e25-q4 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> 64</p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>counting, permutations, combinations, inclusion-exclusion, adjacency, block method, circular arrangement, stars and bars, derangement, sum rule, product rule, binomial coefficient, subsequence</p>
+<h2 id="the-question">The question</h2>
+<p>Consider all permutations of ABCDE.</p>
+<h3 id="options">Options</h3>
+<ul><li>12</li><li>24</li><li>36</li><li>48</li><li>50</li><li>64 <strong>(correct)</strong></li><li>None of these</li></ul>
+<h3 id="parts">Parts</h3>
+<h4 id="part-1-how-many-contain-none-of-ab-bc-cd">Part 1: How many contain none of AB, BC, CD?</h4>
+<p>Options:</p>
+<ul><li>12</li><li>24</li><li>36</li><li>48</li><li>50</li><li>64 <strong>(correct)</strong></li><li>None of these</li></ul>
+<h4 id="part-2-how-many-contain-precisely-one-of-ab-cd">Part 2: How many contain precisely one of AB, CD?</h4>
+<p>Options:</p>
+<ul><li>12</li><li>24</li><li>36 <strong>(correct)</strong></li><li>48</li><li>50</li><li>64</li><li>None of these</li></ul>
+<h4 id="part-3-how-many-contain-ace">Part 3: How many contain ACE?</h4>
+<p>Options:</p>
+<ul><li>12</li><li>24</li><li>36</li><li>48</li><li>50</li><li>64</li><li>None of these</li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>counting with restrictions</strong> question. The giveaways are &quot;permutations of [letters]&quot; and conditions about certain letters appearing together (&quot;contain AB&quot;) or in a relative order (&quot;contain ACE&quot;). You decide whether order matters (permutation) or not (combination), then apply the sum/product rules, inclusion-exclusion, or the block/glue method for adjacency.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>Counting works by breaking a task into independent choices (product rule) or mutually exclusive alternatives (sum rule). When letters must appear adjacent, glue them into a single block and permute the blocks, then multiply by the internal arrangements. When a relative order is required (like A before C before E), exploit symmetry: among all permutations, each relative order of the involved letters is equally likely, so divide by the number of possible orders. Inclusion-exclusion alternates signs because overlaps between conditions are added back after being subtracted.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<p>There are <span class="math math-inline" role="math" aria-label="$5! = 120$">5! = 120</span> total permutations of the five distinct letters A, B, C, D, E.</p>
+<h3 id="part-1-how-many-contain-none-of-ab-bc-cd-2">Part 1: How many contain none of AB, BC, CD?</h3>
+<p>Let <span class="math math-inline" role="math" aria-label="$E_{AB}, E_{BC}, E_{CD}$">E<sub>AB</sub>, E<sub>BC</sub>, E<sub>CD</sub></span> be the events that the pair appears as a contiguous block (in that order).</p>
+<ul><li><strong>Single block:</strong> Treat the pair as one object. E.g. <span class="math math-inline" role="math" aria-label="$AB$">AB</span> as one block plus C, D, E gives 4 objects, so <span class="math math-inline" role="math" aria-label="$4! = 24$">4! = 24</span> permutations. Similarly for BC and CD. Sum: <span class="math math-inline" role="math" aria-label="$3\cdot 24 = 72$">3· 24 = 72</span>.</li><li><strong>Pairwise intersections:</strong><ul><li><span class="math math-inline" role="math" aria-label="$E_{AB}\cap E_{BC}$">E<sub>AB</sub>∩ E<sub>BC</sub></span>: the block is ABC (A-B-C contiguous), giving 3 objects ABC, D, E <span class="math math-inline" role="math" aria-label="$\Rightarrow 3! = 6$">⇒ 3! = 6</span>.</li><li><span class="math math-inline" role="math" aria-label="$E_{BC}\cap E_{CD}$">E<sub>BC</sub>∩ E<sub>CD</sub></span>: block BCD, giving 3 objects A, BCD, E <span class="math math-inline" role="math" aria-label="$\Rightarrow 3! = 6$">⇒ 3! = 6</span>.</li><li><span class="math math-inline" role="math" aria-label="$E_{AB}\cap E_{CD}$">E<sub>AB</sub>∩ E<sub>CD</sub></span>: two separate blocks AB and CD, plus E, giving 3 objects AB, CD, E <span class="math math-inline" role="math" aria-label="$\Rightarrow 3! = 6$">⇒ 3! = 6</span>.</li><li>Sum: <span class="math math-inline" role="math" aria-label="$6+6+6 = 18$">6+6+6 = 18</span>.</li></ul></li><li><strong>Triple intersection:</strong> block ABCD plus E, giving 2 objects <span class="math math-inline" role="math" aria-label="$\Rightarrow 2! = 2$">⇒ 2! = 2</span>.</li></ul>
+<p>By inclusion-exclusion, the number containing at least one of AB, BC, CD is</p>
+<span class="math math-display" role="math" aria-label="$$72 - 18 + 2 = 56.$$">72 - 18 + 2 = 56.</span>
+<p>So the number containing none is</p>
+<span class="math math-display" role="math" aria-label="$$120 - 56 = 64.$$">120 - 56 = 64.</span>
+<p>Correct option: 64.</p>
+<h3 id="part-2-how-many-contain-precisely-one-of-ab-cd-2">Part 2: How many contain precisely one of AB, CD?</h3>
+<ul><li>Contain AB as a block: <span class="math math-inline" role="math" aria-label="$4! = 24$">4! = 24</span>.</li><li>Contain CD as a block: <span class="math math-inline" role="math" aria-label="$4! = 24$">4! = 24</span>.</li><li>Contain both AB and CD: blocks AB, CD, plus E <span class="math math-inline" role="math" aria-label="$\Rightarrow 3! = 6$">⇒ 3! = 6</span>.</li></ul>
+<p>&quot;Precisely one&quot; means (AB only) or (CD only):</p>
+<span class="math math-display" role="math" aria-label="$$|AB| + |CD| - 2|AB\cap CD| = 24 + 24 - 2(6) = 36.$$">|AB| + |CD| - 2|AB∩ CD| = 24 + 24 - 2(6) = 36.</span>
+<p>(We subtract the intersection twice because it is included in both <span class="math math-inline" role="math" aria-label="$|AB|$">|AB|</span> and <span class="math math-inline" role="math" aria-label="$|CD|$">|CD|</span> but should be counted zero times.)</p>
+<p>Correct option: 36.</p>
+<h3 id="part-3-how-many-contain-ace-2">Part 3: How many contain ACE?</h3>
+<p>&quot;Contain ACE&quot; means A, C, E appear in that relative order as a subsequence (not necessarily adjacent). Among the <span class="math math-inline" role="math" aria-label="$5! = 120$">5! = 120</span> permutations, the three letters A, C, E can appear in <span class="math math-inline" role="math" aria-label="$3! = 6$">3! = 6</span> relative orders, all equally likely. Only one order is A before C before E. So</p>
+<span class="math math-display" role="math" aria-label="$$\text{count} = \frac{120}{6} = 20.$$">count = (120)/(6) = 20.</span>
+<p>Correct option: 20.</p>
+<p><strong>Final answer:</strong> 64 (Part 1), 36 (Part 2), 20 (Part 3). The headline option is 64.</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$n_1 n_2 \cdots n_m$">n<sub>1</sub> n<sub>2</sub> ⋯ n<sub>m</sub></span> — product rule: for a sequence of independent choices with <span class="math math-inline" role="math" aria-label="$n_i$">n<sub>i</sub></span> options each, multiply. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$N_1 + N_2 + \cdots + N_t$">N<sub>1</sub> + N<sub>2</sub> + ⋯ + N<sub>t</sub></span> — sum rule: for mutually exclusive alternatives, add. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$P(n,k) = \dfrac{n!}{(n-k)!}$">P(n,k) = (n!)/((n-k)!)</span> — permutations: ordered selection of <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct items. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\binom{n}{k} = \dfrac{n!}{k!(n-k)!}$">C(n,k) = (n!)/(k!(n-k)!)</span> — combinations: unordered selection of <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span>. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> — circular arrangements of <span class="math math-inline" role="math" aria-label="$n$">n</span> distinct items (rotations identified). Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$(n-1)!/2$">(n-1)!/2</span> — bracelet arrangements (rotations and reflections identified). Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> — number of subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> — functions from an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element domain to an <span class="math math-inline" role="math" aria-label="$m$">m</span>-element codomain. Derivation: <code>../topics/counting.md</code>.</li></ul>
+<p><strong>Formulae used:</strong> product rule, sum rule, permutations, combinations, inclusion-exclusion, block/glue method.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Using <span class="math math-inline" role="math" aria-label="$\binom{n}{k}$">C(n,k)</span> when order matters:</strong> a permutation is needed for ordered selections; <span class="math math-inline" role="math" aria-label="$\binom{n}{k}$">C(n,k)</span> undercounts by the internal <span class="math math-inline" role="math" aria-label="$k!$">k!</span> arrangements.</li><li><strong>Using <span class="math math-inline" role="math" aria-label="$P(n,k)$">P(n,k)</span> when order does not matter:</strong> the extra <span class="math math-inline" role="math" aria-label="$k!$">k!</span> overcounts unordered groups.</li><li><strong>Forgetting the block&#x27;s internal order:</strong> when gluing a pair like AB, the block itself has only 1 internal order (AB fixed), but if the pair could be AB or BA, multiply by 2.</li><li><strong>Dividing by the wrong symmetry factor:</strong> for circular arrangements, divide by <span class="math math-inline" role="math" aria-label="$n$">n</span> (rotations), not by <span class="math math-inline" role="math" aria-label="$n!$">n!</span>; for bracelets, divide by <span class="math math-inline" role="math" aria-label="$2n$">2n</span>.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Different forbidden blocks:</strong> If the condition were &quot;none of AB, CD&quot; (only two blocks), inclusion-exclusion would give <span class="math math-inline" role="math" aria-label="$120 - (24+24) + 6 = 78$">120 - (24+24) + 6 = 78</span>. The method is the same; only the events and their intersections change.</li><li><strong>Circular table:</strong> If the 5 people sat around a round table instead of a line, total arrangements would be <span class="math math-inline" role="math" aria-label="$(5-1)! = 24$">(5-1)! = 24</span>, and adjacency conditions would wrap around (E next to A). The block method still applies but the block count changes.</li><li><strong>Relative order reversed:</strong> &quot;contain ECA&quot; instead of &quot;contain ACE&quot; still gives <span class="math math-inline" role="math" aria-label="$120/6 = 20$">120/6 = 20</span>, because any one specific relative order of three distinct letters is equally likely.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 4</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

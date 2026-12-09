@@ -86,3 +86,5 @@ This page collects the modular-arithmetic formulas used across the congruences w
 - Notebook: [congruences.ipynb](../notebooks/congruences.ipynb)
 - Calculator: congruences_system_solver, solve_linear_congruence
 - Simulation: [Euclid's algorithm simulation](../simulations/euclid.html)
+- Topic guide: [Congruences](../topics/congruences.md)
+- Cheatsheet: [Congruences](../cheatsheets/congruences.md)

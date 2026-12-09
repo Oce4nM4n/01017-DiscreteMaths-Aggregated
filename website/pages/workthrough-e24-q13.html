@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 13 (Q13).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 13 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 13</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 13</h1>
+    <p class="question-ref no-print">Guides Q13 — <a href="exam-e24.html#e24-q13">E24 · Q13</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e24-exam-question-13">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 13</h1>
+<p><strong>Question id:</strong> e24-q13 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E24 Exam <strong>Worked solution in one line:</strong> 30</p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>counting, permutations, combinations, circular arrangement, stars and bars, derangement, adjacency, sum rule, product rule, binomial coefficient, pigeonhole, cables, printers</p>
+<h2 id="the-question">The question</h2>
+<p>The least number of cables to connect 10 computers to 5 printers so that any 5 computers can access 5 different printers is</p>
+<h3 id="options">Options</h3>
+<ul><li>40</li><li>None of these</li><li>30 <strong>(correct)</strong></li><li>50</li><li>100</li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>counting / extremal combinatorics</strong> question framed as a network design problem. You are asked for the minimum number of cables (edges in a bipartite graph between 10 computers and 5 printers) satisfying a reachability condition: any 5 computers can access 5 different printers (a matching saturating every 5-subset of computers). The giveaway keywords are &quot;least number&quot;, &quot;connect&quot;, &quot;any 5&quot;, &quot;5 different&quot;, &quot;computers&quot;, &quot;printers&quot;. This is essentially a Hall&#x27;s marriage / pigeonhole-style extremal problem.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>The method works by reasoning about what could go wrong. If a printer is connected to at most 5 computers, then there exist 5 computers (the other 5? Actually: 10 computers total; if printer <span class="math math-inline" role="math" aria-label="$p$">p</span> connects to <span class="math math-inline" role="math" aria-label="$\le 5$">≤ 5</span> computers, then there are at least 5 computers NOT connected to <span class="math math-inline" role="math" aria-label="$p$">p</span>) that cannot access <span class="math math-inline" role="math" aria-label="$p$">p</span>. But we need <em>every</em> 5-subset of computers to be able to access 5 <em>different</em> printers — in particular, every 5-subset must be able to access any given printer. So each printer must be reachable from enough computers that no 5-subset is entirely cut off from it. If printer <span class="math math-inline" role="math" aria-label="$p$">p</span> connects to only <span class="math math-inline" role="math" aria-label="$c$">c</span> computers, then the <span class="math math-inline" role="math" aria-label="$10-c$">10-c</span> other computers can&#x27;t reach <span class="math math-inline" role="math" aria-label="$p$">p</span>; we need <span class="math math-inline" role="math" aria-label="$10-c &lt; 5$">10-c &lt; 5</span> (so any 5-subset includes at least one connected to <span class="math math-inline" role="math" aria-label="$p$">p</span>), i.e. <span class="math math-inline" role="math" aria-label="$c\ge 6$">c≥ 6</span>. Hence each printer needs at least 6 cables, giving <span class="math math-inline" role="math" aria-label="$5\cdot6=30$">5cdot6=30</span>. This is achievable by connecting each printer to 6 computers.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>Model as a bipartite graph: 10 computer vertices, 5 printer vertices, cables = edges.</li><li>Requirement: any set of 5 computers can access 5 different printers. In particular, fix any one printer <span class="math math-inline" role="math" aria-label="$p$">p</span> and any set of 5 computers; those 5 computers must be able to access <span class="math math-inline" role="math" aria-label="$p$">p</span> (since they need 5 distinct printers and there are exactly 5 printers, each computer in the set needs a distinct printer, but more simply: the set must be able to reach all 5 printers? Actually &quot;access 5 different printers&quot; means the 5 computers can be matched to 5 distinct printers — so each of the 5 computers gets a distinct printer, meaning all 5 printers are used). So every 5-subset of computers must be able to reach every printer (since all 5 printers are used by the matching).</li><li>Consider one printer <span class="math math-inline" role="math" aria-label="$p$">p</span>. If <span class="math math-inline" role="math" aria-label="$p$">p</span> is connected to only <span class="math math-inline" role="math" aria-label="$c\le5$">cle5</span> computers, then choose 5 computers all from the <span class="math math-inline" role="math" aria-label="$10-c\ge5$">10-cge5</span> computers NOT connected to <span class="math math-inline" role="math" aria-label="$p$">p</span>. This 5-subset cannot access <span class="math math-inline" role="math" aria-label="$p$">p</span> at all, so it cannot access 5 different printers (it can access at most the other 4 printers). Contradiction.</li><li>Therefore each printer must be connected to at least <span class="math math-inline" role="math" aria-label="$10-4=6$">10-4=6</span> computers (so that at most 4 computers are disconnected from it, and any 5-subset must include a connected one).</li><li>Lower bound: 5 printers <span class="math math-inline" role="math" aria-label="$\times$">×</span> 6 cables = 30 cables.</li><li>Achievability: connect each printer to any 6 computers. Then any 5-subset of computers: for each printer, at most 4 computers are disconnected from it, so the 5-subset includes at least one computer connected to each printer. A matching exists (Hall&#x27;s condition holds since every printer connects to 6 computers and every 5-subset has at least one neighbor per printer). So 30 is sufficient.</li><li>Final answer: 30.</li></ol>
+<h2 id="formula-sheet">Formula sheet</h2>
+<p>Every formula used in this workthrough:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$n_1 n_2 \cdots n_m$">n<sub>1</sub> n<sub>2</sub> ⋯ n<sub>m</sub></span> — product rule: number of ways to make a sequence of independent choices.</li><li><span class="math math-inline" role="math" aria-label="$N_1 + N_2 + \cdots + N_t$">N<sub>1</sub> + N<sub>2</sub> + ⋯ + N<sub>t</sub></span> — sum rule: number of ways for mutually exclusive alternatives.</li><li><span class="math math-inline" role="math" aria-label="$P(n, k) = \dfrac{n!}{(n-k)!}$">P(n, k) = (n!)/((n-k)!)</span> — permutations: ordered selection of <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li><li><span class="math math-inline" role="math" aria-label="$\binom nk = \dfrac{n!}{k!(n-k)!}$">C(n,k) = (n!)/(k!(n-k)!)</span> — combinations: unordered selection of <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li><li><span class="math math-inline" role="math" aria-label="$(n-1)!$">(n-1)!</span> — circular arrangements (rotations identified).</li><li><span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> — number of subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set.</li><li><span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> — functions from an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element domain to an <span class="math math-inline" role="math" aria-label="$m$">m</span>-element codomain (each of <span class="math math-inline" role="math" aria-label="$n$">n</span> inputs has <span class="math math-inline" role="math" aria-label="$m$">m</span> choices).</li><li><span class="math math-inline" role="math" aria-label="$\dfrac{m!}{(m-n)!}$">(m!)/((m-n)!)</span> for <span class="math math-inline" role="math" aria-label="$m\ge n$">m≥ n</span> — injective functions / one-to-one assignments.</li><li>Hall&#x27;s marriage theorem (context): a matching saturating one side exists iff every subset has at least as many neighbors.</li></ul>
+<h3 id="formulae-used">Formulae used</h3>
+<p>Product rule, sum rule, binomial coefficient, Hall&#x27;s marriage theorem context, lower-bound counting (6 cables per printer).</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Assuming each computer needs a cable to each printer (50 cables).</strong> That&#x27;s sufficient but not minimal; sharing is allowed.</li><li><strong>Thinking 5 cables per printer suffices (25 total).</strong> Then 5 computers are disconnected from that printer, and those 5 form a bad subset.</li><li><strong>Confusing &quot;any 5 computers can access 5 different printers&quot; with &quot;each computer accesses a printer.&quot;</strong> The former requires a matching for every 5-subset, which is stronger.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If there were 12 computers and 5 printers, any 6 computers access 6 different printers:</strong> but there are only 5 printers, so impossible as stated; if &quot;access 5 different printers&quot;, each printer must connect to at least <span class="math math-inline" role="math" aria-label="$12-4=8$">12-4=8</span> computers <span class="math math-inline" role="math" aria-label="$\Rightarrow 40$">⇒ 40</span> cables.</li><li><strong>If any 4 computers must access 4 different printers (out of 5):</strong> each printer must connect to at least <span class="math math-inline" role="math" aria-label="$10-3=7$">10-3=7</span> computers <span class="math math-inline" role="math" aria-label="$\Rightarrow 35$">⇒ 35</span> cables.</li><li><strong>If each computer must connect to exactly one printer:</strong> that&#x27;s a different problem (each computer degree 1), total 10 cables, but doesn&#x27;t satisfy the matching requirement.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Notebook: <a href="../notebooks/counting.ipynb">counting.ipynb</a></li><li>Question on the site: 01017 Discrete Mathematics E24 Exam, question 13</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

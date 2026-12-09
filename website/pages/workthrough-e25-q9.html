@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 9 (Q9).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 9 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 9</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 9</h1>
+    <p class="question-ref no-print">Guides Q9 — <a href="exam-e25.html#e25-q9">E25 · Q9</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-9">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 9</h1>
+<p><strong>Question id:</strong> e25-q9 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$(\neg p \vee \neg q) \rightarrow (\neg(p \wedge q))$">(¬ p ∨ ¬ q) → (¬(p ∧ q))</span></p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>logic, propositional logic, predicate logic, quantifier, tautology, valid, counterexample, tableau, logical consequence, implication, equivalence, De Morgan, contrapositive</p>
+<h2 id="the-question">The question</h2>
+<p>Which of the following are tautologies?</p>
+<h3 id="options">Options</h3>
+<ul><li>None of these</li><li><span class="math math-inline" role="math" aria-label="$p \leftrightarrow q$">p ↔ q</span></li><li><span class="math math-inline" role="math" aria-label="$(p \rightarrow q) \vee (\neg q \rightarrow \neg p)$">(p → q) ∨ (¬ q → ¬ p)</span></li><li><span class="math math-inline" role="math" aria-label="$(\neg p \vee \neg q) \rightarrow (\neg(p \wedge q))$">(¬ p ∨ ¬ q) → (¬(p ∧ q))</span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$(p \vee q \vee r) \wedge (p \vee \neg q \vee \neg r)$">(p ∨ q ∨ r) ∧ (p ∨ ¬ q ∨ ¬ r)</span></li><li>All of these</li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>tautology</strong> question. The giveaways are the word &quot;tautology&quot; and a list of propositional formulas. You must decide which formula is true under every truth assignment to its variables. The toolkit is the implication rewrite, De Morgan&#x27;s laws, contrapositive, and truth-table/counterexample reasoning.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>Propositional logic is truth-functional: the truth of a compound formula depends only on the truth values of its atomic parts. A formula is a tautology if it is true for every assignment of truth values to its variables. To show a formula is <em>not</em> a tautology, exhibit one assignment (a counterexample) making it false. To show it <em>is</em> a tautology, reduce it to an obvious truth such as <span class="math math-inline" role="math" aria-label="$A\to A$">A→ A</span> or verify all rows of its truth table. Key equivalences: <span class="math math-inline" role="math" aria-label="$p\to q\equiv\neg p\lor q$">p→ q≡¬ p∨ q</span>, contrapositive <span class="math math-inline" role="math" aria-label="$p\to q\equiv\neg q\to\neg p$">p→ q≡¬ q→¬ p</span>, and De Morgan&#x27;s laws.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<p>Check each candidate:</p>
+<ol><li><strong><span class="math math-inline" role="math" aria-label="$p\leftrightarrow q$">p↔ q</span>:</strong> not a tautology. When <span class="math math-inline" role="math" aria-label="$p=\text{true}, q=\text{false}$">p=true, q=false</span>, it is false.</li><li><strong><span class="math math-inline" role="math" aria-label="$(p\rightarrow q)\vee(\neg q\rightarrow\neg p)$">(p→ q)∨(¬ q→¬ p)</span>:</strong> the two disjuncts are contrapositives, so they are logically equivalent. Hence this reduces to <span class="math math-inline" role="math" aria-label="$(p\to q)\vee(p\to q)\equiv p\to q$">(p→ q)∨(p→ q)≡ p→ q</span>, which is not a tautology (false when <span class="math math-inline" role="math" aria-label="$p=\text{true}, q=\text{false}$">p=true, q=false</span>).</li><li><strong><span class="math math-inline" role="math" aria-label="$(\neg p\vee\neg q)\rightarrow(\neg(p\wedge q))$">(¬ p∨¬ q)→(¬(p∧ q))</span>:</strong> by De Morgan, <span class="math math-inline" role="math" aria-label="$\neg p\vee\neg q\equiv\neg(p\wedge q)$">¬ p∨¬ q≡¬(p∧ q)</span>. So this is <span class="math math-inline" role="math" aria-label="$A\to A$">A→ A</span> where <span class="math math-inline" role="math" aria-label="$A=\neg(p\wedge q)$">A=¬(p∧ q)</span>, which is a tautology. ✓</li><li><strong><span class="math math-inline" role="math" aria-label="$(p\vee q\vee r)\wedge(p\vee\neg q\vee\neg r)$">(p∨ q∨ r)∧(p∨¬ q∨¬ r)</span>:</strong> not a tautology. Take <span class="math math-inline" role="math" aria-label="$p=q=r=\text{false}$">p=q=r=false</span>: the first clause is false, so the whole conjunction is false.</li></ol>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$(\neg p\vee\neg q)\rightarrow(\neg(p\wedge q))$">(¬ p∨¬ q)→(¬(p∧ q))</span>.</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q$">p → q ≡ ¬ p ∨ q</span> — implication rewrite. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg(p \to q) \equiv p \land \neg q$">¬(p → q) ≡ p ∧ ¬ q</span> — negation of implication. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg q \to \neg p$">p → q ≡ ¬ q → ¬ p</span> — contrapositive. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$p \leftrightarrow q \equiv (p\to q)\land(q\to p)$">p ↔ q ≡ (p→ q)∧(q→ p)</span> — biconditional. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg(p\land q) \equiv \neg p \lor \neg q$">¬(p∧ q) ≡ ¬ p ∨ ¬ q</span> — De Morgan. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg(p\lor q) \equiv \neg p \land \neg q$">¬(p∨ q) ≡ ¬ p ∧ ¬ q</span> — De Morgan. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg\forall x\,P(x) \equiv \exists x\,\neg P(x)$">¬∀ x P(x) ≡ ∃ x ¬ P(x)</span> — quantifier negation. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\neg\exists x\,P(x) \equiv \forall x\,\neg P(x)$">¬∃ x P(x) ≡ ∀ x ¬ P(x)</span> — quantifier negation. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li>Modus ponens: <span class="math math-inline" role="math" aria-label="$p,\ p\to q \Rightarrow q$">p, p→ q ⇒ q</span>. Derivation: <code>../topics/logic-and-proofs.md</code>.</li><li>Modus tollens: <span class="math math-inline" role="math" aria-label="$p\to q,\ \neg q \Rightarrow \neg p$">p→ q, ¬ q ⇒ ¬ p</span>. Derivation: <code>../topics/logic-and-proofs.md</code>.</li></ul>
+<p><strong>Formulae used:</strong> implication rewrite, contrapositive, De Morgan&#x27;s laws, biconditional.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Reading <span class="math math-inline" role="math" aria-label="$p\to q$">p→ q</span> as &quot;<span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot;:</strong> the conditional is false only for <span class="math math-inline" role="math" aria-label="$T\to F$">T→ F</span>.</li><li><strong>Treating &quot;or&quot; as exclusive-or:</strong> unless &quot;but not both&quot; is stated, use inclusive-or.</li><li><strong>Confusing converse/inverse with contrapositive:</strong> only a statement and its contrapositive are always equivalent. Here <span class="math math-inline" role="math" aria-label="$(p\to q)$">(p→ q)</span> and <span class="math math-inline" role="math" aria-label="$(\neg q\to\neg p)$">(¬ q→¬ p)</span> are contrapositives, hence equal — which is why option 2 collapses to <span class="math math-inline" role="math" aria-label="$p\to q$">p→ q</span>.</li><li><strong>Negating &quot;for every&quot; as &quot;for every ... not&quot;:</strong> the correct negation begins with &quot;there exists&quot;.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Different connective:</strong> <span class="math math-inline" role="math" aria-label="$(\neg p\vee\neg q)\wedge\neg(p\wedge q)$">(¬ p∨¬ q)∧¬(p∧ q)</span> would be <span class="math math-inline" role="math" aria-label="$A\wedge A\equiv A\equiv\neg(p\wedge q)$">A∧ A≡ A≡¬(p∧ q)</span>, not a tautology (false when <span class="math math-inline" role="math" aria-label="$p=q=\text{true}$">p=q=true</span>). The implication is essential.</li><li><strong>Three variables:</strong> <span class="math math-inline" role="math" aria-label="$(p\vee q\vee r)\rightarrow(p\wedge q\wedge r)$">(p∨ q∨ r)→(p∧ q∧ r)</span> is not a tautology (e.g. <span class="math math-inline" role="math" aria-label="$p=\text{true},q=\text{false},r=\text{false}$">p=true,q=false,r=false</span>).</li><li><strong>Checking by truth table:</strong> a formula with <span class="math math-inline" role="math" aria-label="$n$">n</span> variables has <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> rows; here <span class="math math-inline" role="math" aria-label="$n=2$">n=2</span> gives 4 rows, easy to verify fully.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 9</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

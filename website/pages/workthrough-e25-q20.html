@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20 (Q20).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20</h1>
+    <p class="question-ref no-print">Guides Q20 — <a href="exam-e25.html#e25-q20">E25 · Q20</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-20">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 20</h1>
+<p><strong>Question id:</strong> e25-q20 <strong>Topic:</strong> binomial-theorem <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$a = r-m$">a = r-m</span></p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>binomial theorem, expansion, coefficient, general term, pascal, binomial coefficient, monomial, index, Vandermonde, reindexing, convolution</p>
+<h2 id="the-question">The question</h2>
+<p>The formula <span class="math math-inline" role="math" aria-label="$\binom{m+n}{r} = \sum_{k=a}^{r} \binom{m}{r-k} \binom{n}{k}$">C(m+n,r) = sum<sub>k=a</sub><sup>r</sup> C(m,r-k) C(n,k)</span> is true for all integers m, n, r satisfying <span class="math math-inline" role="math" aria-label="$0 &lt; m &lt; r &lt; n$">0 &lt; m &lt; r &lt; n</span> if we let the summation start with</p>
+<h3 id="options">Options</h3>
+<ul><li>a=n</li><li>a = n-r</li><li>a=r</li><li>none of these are true</li><li>a=m</li><li>a = r-m <strong>(correct)</strong></li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>Vandermonde reindexing</strong> question. The giveaways are a binomial coefficient <span class="math math-inline" role="math" aria-label="$\binom{m+n}{r}$">C(m+n,r)</span> expressed as a sum of products <span class="math math-inline" role="math" aria-label="$\binom{m}{r-k}\binom{n}{k}$">C(m,r-k)C(n,k)</span>, and a request for the starting index <span class="math math-inline" role="math" aria-label="$a$">a</span>. The formula family is Vandermonde&#x27;s identity (a convolution of binomial coefficients) and the convention that <span class="math math-inline" role="math" aria-label="$\binom{p}{q}=0$">C(p,q)=0</span> when <span class="math math-inline" role="math" aria-label="$q$">q</span> is out of range.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>Vandermonde&#x27;s identity states <span class="math math-inline" role="math" aria-label="$\binom{m+n}{r}=\sum_k\binom{m}{k}\binom{n}{r-k}$">C(m+n,r)=sum<sub>k</sub>C(m,k)C(n,r-k)</span> (choosing <span class="math math-inline" role="math" aria-label="$r$">r</span> items from <span class="math math-inline" role="math" aria-label="$m+n$">m+n</span> by splitting into <span class="math math-inline" role="math" aria-label="$k$">k</span> from the first <span class="math math-inline" role="math" aria-label="$m$">m</span> and <span class="math math-inline" role="math" aria-label="$r-k$">r-k</span> from the second <span class="math math-inline" role="math" aria-label="$n$">n</span>). Reindexing with <span class="math math-inline" role="math" aria-label="$k&#x27;=r-k$">k'=r-k</span> swaps the two factors, giving <span class="math math-inline" role="math" aria-label="$\sum_{k&#x27;}\binom{m}{r-k&#x27;}\binom{n}{k&#x27;}$">sum<sub>k'</sub>C(m,r-k')C(n,k')</span> — exactly the printed form. A binomial coefficient <span class="math math-inline" role="math" aria-label="$\binom{p}{q}$">C(p,q)</span> is zero unless <span class="math math-inline" role="math" aria-label="$0\le q\le p$">0≤ q≤ p</span>. So <span class="math math-inline" role="math" aria-label="$\binom{m}{r-k}$">C(m,r-k)</span> is nonzero only when <span class="math math-inline" role="math" aria-label="$0\le r-k\le m$">0≤ r-k≤ m</span>, i.e. <span class="math math-inline" role="math" aria-label="$r-m\le k\le r$">r-m≤ k≤ r</span>. Combined with <span class="math math-inline" role="math" aria-label="$k\le r$">k≤ r</span> and the given <span class="math math-inline" role="math" aria-label="$m&lt;r&lt;n$">m&lt;r&lt;n</span>, the admissible range is <span class="math math-inline" role="math" aria-label="$r-m\le k\le r$">r-m≤ k≤ r</span>, so the sum starts at <span class="math math-inline" role="math" aria-label="$a=r-m$">a=r-m</span>. Terms outside the range vanish, so starting at <span class="math math-inline" role="math" aria-label="$a=r-m$">a=r-m</span> (or even lower) gives the same sum; <span class="math math-inline" role="math" aria-label="$a=r-m$">a=r-m</span> is the natural tight lower bound.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<p>The printed formula is</p>
+<span class="math math-display" role="math" aria-label="$$\binom{m+n}{r}=\sum_{k=a}^{r}\binom{m}{r-k}\binom{n}{k}.$$">C(m+n,r)=sum<sub>k=a</sub><sup>r</sup>C(m,r-k)C(n,k).</span>
+<p>Vandermonde&#x27;s identity:</p>
+<span class="math math-display" role="math" aria-label="$$\binom{m+n}{r}=\sum_{k}\binom{m}{k}\binom{n}{r-k}.$$">C(m+n,r)=sum<sub>k</sub>C(m,k)C(n,r-k).</span>
+<p>Reindex with <span class="math math-inline" role="math" aria-label="$j=r-k$">j=r-k</span> (so <span class="math math-inline" role="math" aria-label="$k=r-j$">k=r-j</span>):</p>
+<span class="math math-display" role="math" aria-label="$$\binom{m+n}{r}=\sum_{j}\binom{m}{r-j}\binom{n}{j},$$">C(m+n,r)=sum<sub>j</sub>C(m,r-j)C(n,j),</span>
+<p>which matches the printed form with <span class="math math-inline" role="math" aria-label="$k$">k</span> renamed to <span class="math math-inline" role="math" aria-label="$j$">j</span>.</p>
+<p>Now determine the range. Using the convention <span class="math math-inline" role="math" aria-label="$\binom{p}{q}=0$">C(p,q)=0</span> unless <span class="math math-inline" role="math" aria-label="$0\le q\le p$">0≤ q≤ p</span>:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$\binom{n}{k}$">C(n,k)</span> nonzero requires <span class="math math-inline" role="math" aria-label="$0\le k\le n$">0≤ k≤ n</span>.</li><li><span class="math math-inline" role="math" aria-label="$\binom{m}{r-k}$">C(m,r-k)</span> nonzero requires <span class="math math-inline" role="math" aria-label="$0\le r-k\le m$">0≤ r-k≤ m</span>, i.e. <span class="math math-inline" role="math" aria-label="$r-m\le k\le r$">r-m≤ k≤ r</span>.</li></ul>
+<p>Given <span class="math math-inline" role="math" aria-label="$0&lt;m&lt;r&lt;n$">0&lt;m&lt;r&lt;n</span>, the lower bound is <span class="math math-inline" role="math" aria-label="$k\ge r-m$">k≥ r-m</span> (since <span class="math math-inline" role="math" aria-label="$r-m&gt;0$">r-m&gt;0</span>) and the upper bound is <span class="math math-inline" role="math" aria-label="$k\le r$">k≤ r</span> (and <span class="math math-inline" role="math" aria-label="$k\le n$">k≤ n</span> is automatic since <span class="math math-inline" role="math" aria-label="$r&lt;n$">r&lt;n</span>). So the meaningful range is <span class="math math-inline" role="math" aria-label="$r-m\le k\le r$">r-m≤ k≤ r</span>, and the summation starts at</p>
+<span class="math math-display" role="math" aria-label="$$a=r-m.$$">a=r-m.</span>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$a=r-m$">a=r-m</span>.</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$(x+y)^n=\displaystyle\sum_{k=0}^{n}\binom nk x^{n-k}y^k$">(x+y)<sup>n</sup>=sum<sub>k=0</sub><sup>n</sup>C(n,k) x<sup>n-k</sup>y<sup>k</sup></span> — binomial expansion. Derivation: <code>../topics/binomial-theorem.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\binom nk=\dfrac{n!}{k!(n-k)!}$">C(n,k)=(n!)/(k!(n-k)!)</span> — binomial coefficient. Derivation: <code>../topics/binomial-theorem.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\binom nk=\binom n{n-k}$">C(n,k)=binom nn-k</span> — symmetry. Derivation: <code>../topics/binomial-theorem.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\binom{n+1}{k}=\binom n{k-1}+\binom nk$">C(n+1,k)=binom nk-1+C(n,k)</span> — Pascal&#x27;s rule. Derivation: <code>../topics/binomial-theorem.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\displaystyle\binom{m+n}{r}=\sum_{k=0}^{r}\binom mk\binom n{r-k}$">displaystyleC(m+n,r)=sum<sub>k=0</sub><sup>r</sup>C(m,k)binom nr-k</span> — Vandermonde&#x27;s identity. Derivation: <code>../topics/binomial-theorem.md</code>.</li><li>Convention: <span class="math math-inline" role="math" aria-label="$\binom pq=0$">C(p,q)=0</span> unless <span class="math math-inline" role="math" aria-label="$0\le q\le p$">0≤ q≤ p</span> — out-of-range binomial coefficients vanish. Derivation: <code>../topics/binomial-theorem.md</code>.</li></ul>
+<p><strong>Formulae used:</strong> binomial expansion, binomial coefficient, symmetry, Pascal&#x27;s rule, Vandermonde&#x27;s identity, out-of-range convention.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Wrong starting index:</strong> <span class="math math-inline" role="math" aria-label="$a=r-m$">a=r-m</span> comes from requiring <span class="math math-inline" role="math" aria-label="$r-k\le m$">r-k≤ m</span> (i.e. <span class="math math-inline" role="math" aria-label="$k\ge r-m$">k≥ r-m</span>). Picking <span class="math math-inline" role="math" aria-label="$a=0$">a=0</span> includes zero terms but still works numerically; <span class="math math-inline" role="math" aria-label="$a=r-m$">a=r-m</span> is the tight natural bound. Picking <span class="math math-inline" role="math" aria-label="$a=r$">a=r</span>, <span class="math math-inline" role="math" aria-label="$a=m$">a=m</span>, or <span class="math math-inline" role="math" aria-label="$a=n-r$">a=n-r</span> generally misses or wrongly includes terms.</li><li><strong>Ignoring the out-of-range convention:</strong> without <span class="math math-inline" role="math" aria-label="$\binom{p}{q}=0$">C(p,q)=0</span> for invalid <span class="math math-inline" role="math" aria-label="$q$">q</span>, the range of nonzero terms is unclear.</li><li><strong>Forgetting the condition <span class="math math-inline" role="math" aria-label="$m&lt;r&lt;n$">m&lt;r&lt;n</span>:</strong> it ensures <span class="math math-inline" role="math" aria-label="$r-m&gt;0$">r-m&gt;0</span> and <span class="math math-inline" role="math" aria-label="$r&lt;n$">r&lt;n</span>, so the lower bound <span class="math math-inline" role="math" aria-label="$r-m$">r-m</span> is positive and the upper bound <span class="math math-inline" role="math" aria-label="$r$">r</span> is below <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Different ordering:</strong> <span class="math math-inline" role="math" aria-label="$\sum_k\binom{m}{k}\binom{n}{r-k}$">sum<sub>k</sub>C(m,k)C(n,r-k)</span> (original Vandermonde form) starts at <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span> naturally because <span class="math math-inline" role="math" aria-label="$\binom{n}{r-k}$">C(n,r-k)</span> needs <span class="math math-inline" role="math" aria-label="$r-k\le n\Rightarrow k\ge r-n$">r-k≤ n⇒ k≥ r-n</span> (negative here, so 0) and <span class="math math-inline" role="math" aria-label="$\binom{m}{k}$">C(m,k)</span> needs <span class="math math-inline" role="math" aria-label="$k\le m$">k≤ m</span>. The reindexed form shifts the bound to <span class="math math-inline" role="math" aria-label="$r-m$">r-m</span>.</li><li><strong><span class="math math-inline" role="math" aria-label="$r\le m$">r≤ m</span>:</strong> then <span class="math math-inline" role="math" aria-label="$r-m\le0$">r-mle0</span>, so the lower bound <span class="math math-inline" role="math" aria-label="$k\ge r-m$">k≥ r-m</span> is satisfied by <span class="math math-inline" role="math" aria-label="$k\ge0$">kge0</span>, and the sum effectively starts at <span class="math math-inline" role="math" aria-label="$0$">0</span>.</li><li><strong>Three-way convolution:</strong> <span class="math math-inline" role="math" aria-label="$\sum_{i+j+k=r}\binom{m}{i}\binom{n}{j}\binom{p}{k}=\binom{m+n+p}{r}$">sum<sub>i+j+k=r</sub>C(m,i)C(n,j)C(p,k)=C(m+n+p,r)</span> generalises Vandermonde; the starting indices shift analogously.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-binomial-theorem.html">Binomial Theorem</a></li><li>Cheatsheet: <a href="cheatsheet-binomial-theorem.html">Binomial Theorem</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 20</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

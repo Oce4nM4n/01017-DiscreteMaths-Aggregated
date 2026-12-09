@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Cantor–Schröder–Bernstein cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Cantor–Schröder–Bernstein cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Cantor–Schröder–Bernstein cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Cantor–Schröder–Bernstein cheatsheet</h1>
+  </header>
+  <h1 id="cantor-schr-der-bernstein-cheatsheet">Cantor–Schröder–Bernstein cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Injection</td>
+<td>en injektion</td>
+<td>One-to-one function: <span class="math math-inline" role="math" aria-label="$f(x)=f(y)\Rightarrow x=y$">f(x)=f(y)⇒ x=y</span>.</td>
+</tr>
+<tr>
+<td>Surjection</td>
+<td>en surjektion</td>
+<td>Onto function: every codomain element is hit.</td>
+</tr>
+<tr>
+<td>Bijection</td>
+<td>en bijektion</td>
+<td>Both injective and surjective; one-to-one correspondence.</td>
+</tr>
+<tr>
+<td>Cardinality comparison</td>
+<td>størrelses-relation</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\rvert \le \lvert B\rvert \iff$">| A| ≤ | B| ⟺</span> there exists injection <span class="math math-inline" role="math" aria-label="$A\to B$">A→ B</span>.</td>
+</tr>
+<tr>
+<td>Layer / set-theoretic construction</td>
+<td>lags-konstruktion</td>
+<td><span class="math math-inline" role="math" aria-label="$A_0=A\setminus g(B)$">A<sub>0</sub>=A∖ g(B)</span>, <span class="math math-inline" role="math" aria-label="$A_{n+1}=g(f(A_n))$">A<sub>n+1</sub>=g(f(A<sub>n</sub>))</span>, <span class="math math-inline" role="math" aria-label="$C=\bigcup_{n\ge0}A_n$">C=bigcup<sub>nge0</sub>A<sub>n</sub></span>.</td>
+</tr>
+<tr>
+<td>Alternating graph</td>
+<td>skiftende graf</td>
+<td>Tagged <span class="math math-inline" role="math" aria-label="$A$">A</span>-vertices and <span class="math math-inline" role="math" aria-label="$B$">B</span>-vertices; arrows <span class="math math-inline" role="math" aria-label="$a\to f(a)$">a→ f(a)</span>, <span class="math math-inline" role="math" aria-label="$b\to g(b)$">b→ g(b)</span>.</td>
+</tr>
+<tr>
+<td>Component types</td>
+<td>komponent-typer</td>
+<td>Cycle, doubly infinite path, <span class="math math-inline" role="math" aria-label="$A$">A</span>-starting ray, <span class="math math-inline" role="math" aria-label="$B$">B</span>-starting ray.</td>
+</tr>
+<tr>
+<td>Image of <span class="math math-inline" role="math" aria-label="$f$">f</span></td>
+<td>billedet af <span class="math math-inline" role="math" aria-label="$f$">f</span></td>
+<td><span class="math math-inline" role="math" aria-label="$f(A) \subseteq B$">f(A) ⊆ B</span>; endpoints of <span class="math math-inline" role="math" aria-label="$f$">f</span>-arrows.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$B$">B</span>-starting ray</td>
+<td><span class="math math-inline" role="math" aria-label="$B$">B</span>-startende stråle</td>
+<td>Component beginning with a <span class="math math-inline" role="math" aria-label="$B$">B</span>-vertex having no incoming <span class="math math-inline" role="math" aria-label="$f$">f</span>-arrow.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>CSB theorem</td>
+<td>Injections <span class="math math-inline" role="math" aria-label="$f:A\to B$">f:A→ B</span> and <span class="math math-inline" role="math" aria-label="$g:B\to A$">g:B→ A</span> <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> bijection <span class="math math-inline" role="math" aria-label="$h:A\to B$">h:A→ B</span></td>
+<td>Prove equal cardinality without constructing explicit bijection.</td>
+</tr>
+<tr>
+<td>Finite sets</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\rvert\le\lvert B\rvert\land\lvert B\rvert\le\lvert A\rvert \Rightarrow \lvert A\rvert=\lvert B\rvert$">| A|≤| B|∧| B|≤| A| ⇒ | A|=| B|</span></td>
+<td>Trivial for finite; theorem extends to infinite.</td>
+</tr>
+<tr>
+<td>Set-theoretic bijection</td>
+<td><span class="math math-inline" role="math" aria-label="$h(a)=f(a)$">h(a)=f(a)</span> for <span class="math math-inline" role="math" aria-label="$a\in C$">a∈ C</span>; <span class="math math-inline" role="math" aria-label="$h(a)=g^{-1}(a)$">h(a)=g<sup>-1</sup>(a)</span> for <span class="math math-inline" role="math" aria-label="$a\notin C$">a∉ C</span></td>
+<td>Explicit construction from <span class="math math-inline" role="math" aria-label="$f,g$">f,g</span>.</td>
+</tr>
+<tr>
+<td>Graph bijection rule</td>
+<td>Use <span class="math math-inline" role="math" aria-label="$f$">f</span> on cycles, doubly infinite paths, <span class="math math-inline" role="math" aria-label="$A$">A</span>-rays; use <span class="math math-inline" role="math" aria-label="$g^{-1}$">g<sup>-1</sup></span> on <span class="math math-inline" role="math" aria-label="$B$">B</span>-rays</td>
+<td>Visual construction on alternating graph.</td>
+</tr>
+<tr>
+<td>Layer definition</td>
+<td><span class="math math-inline" role="math" aria-label="$A_0=A\setminus g(B)$">A<sub>0</sub>=A∖ g(B)</span>, <span class="math math-inline" role="math" aria-label="$A_{n+1}=g(f(A_n))$">A<sub>n+1</sub>=g(f(A<sub>n</sub>))</span>, <span class="math math-inline" role="math" aria-label="$C=\bigcup_{n\ge0}A_n$">C=bigcup<sub>nge0</sub>A<sub>n</sub></span></td>
+<td>Build the &quot;core&quot; set where <span class="math math-inline" role="math" aria-label="$f$">f</span> is used.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$B$">B</span>-ray identification</td>
+<td><span class="math math-inline" role="math" aria-label="$B\setminus f(A) = \{b\in B: b$">B∖ f(A) = {b∈ B: b</span> has no incoming <span class="math math-inline" role="math" aria-label="$f$">f</span>-arrow<span class="math math-inline" role="math" aria-label="$\}$">}</span></td>
+<td>Exactly the components needing shifted matching.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\rvert\le\lvert B\rvert \iff \exists\text{ injection }f:A\to B$">| A|≤| B| ⟺ ∃ injection f:A→ B</span></td>
+<td>Translate cardinality to function existence.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f:A\to B,\ g:B\to A$">f:A→ B, g:B→ A</span> injective <span class="math math-inline" role="math" aria-label="$\implies \exists$">⇒ ∃</span> bijection <span class="math math-inline" role="math" aria-label="$h:A\to B$">h:A→ B</span></td>
+<td>Apply CSB theorem.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$A_0=A\setminus g(B),\ A_{n+1}=g(f(A_n)),\ C=\bigcup_{n\ge0}A_n$">A<sub>0</sub>=A∖ g(B), A<sub>n+1</sub>=g(f(A<sub>n</sub>)), C=bigcup<sub>nge0</sub>A<sub>n</sub></span></td>
+<td>Construct CSB layers.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="Piecewise mathematical expression">h(a)=<span class="math-cases"><span class="math-case-row"><span class="math-case-cell">f(a),</span><span class="math-case-cell">a∈ C</span></span><span class="math-case-row"><span class="math-case-cell">g<sup>-1</sup>(a),</span><span class="math-case-cell">a∉ C</span></span></span></span></td>
+<td>Define the explicit bijection.</td>
+</tr>
+<tr>
+<td>Graph: use <span class="math math-inline" role="math" aria-label="$f$">f</span> on cycles, double-infinite paths, <span class="math math-inline" role="math" aria-label="$A$">A</span>-rays</td>
+<td>Matching rule for non-<span class="math math-inline" role="math" aria-label="$B$">B</span>-ray components.</td>
+</tr>
+<tr>
+<td>Graph: use <span class="math math-inline" role="math" aria-label="$g^{-1}$">g<sup>-1</sup></span> on <span class="math math-inline" role="math" aria-label="$B$">B</span>-rays</td>
+<td>Shifted matching covers first <span class="math math-inline" role="math" aria-label="$B$">B</span>-vertex.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$B\setminus f(A)=\{b\in B:b\text{ has no incoming }f\text{-arrow}\}$">B∖ f(A)={b∈ B:b has no incoming f-arrow}</span></td>
+<td>Identify <span class="math math-inline" role="math" aria-label="$B$">B</span>-rays in graph proof.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Set-theoretic construction recipe</strong>:<ol><li>Given injections <span class="math math-inline" role="math" aria-label="$f:A\to B$">f:A→ B</span>, <span class="math math-inline" role="math" aria-label="$g:B\to A$">g:B→ A</span>.</li><li>Compute <span class="math math-inline" role="math" aria-label="$A_0 = A \setminus g(B)$">A<sub>0</sub> = A ∖ g(B)</span> (elements of <span class="math math-inline" role="math" aria-label="$A$">A</span> not hit by <span class="math math-inline" role="math" aria-label="$g$">g</span>).</li><li>Iterate: <span class="math math-inline" role="math" aria-label="$A_{n+1} = g(f(A_n))$">A<sub>n+1</sub> = g(f(A<sub>n</sub>))</span>.</li><li>Let <span class="math math-inline" role="math" aria-label="$C = \bigcup_{n\ge0} A_n$">C = bigcup<sub>nge0</sub> A<sub>n</sub></span>.</li><li>Define <span class="math math-inline" role="math" aria-label="$h(a) = f(a)$">h(a) = f(a)</span> if <span class="math math-inline" role="math" aria-label="$a\in C$">a∈ C</span>, else <span class="math math-inline" role="math" aria-label="$h(a) = g^{-1}(a)$">h(a) = g<sup>-1</sup>(a)</span>.</li><li>Verify <span class="math math-inline" role="math" aria-label="$h$">h</span> is bijection: well-defined, injective, surjective.</li></ol></li><li><strong>Graph proof recipe</strong>:<ol><li>Draw disjoint copies of <span class="math math-inline" role="math" aria-label="$A$">A</span> and <span class="math math-inline" role="math" aria-label="$B$">B</span> (tag them to avoid overlap confusion).</li><li>Draw <span class="math math-inline" role="math" aria-label="$a \xrightarrow{f} f(a)$">a →f f(a)</span> for all <span class="math math-inline" role="math" aria-label="$a\in A$">a∈ A</span>; <span class="math math-inline" role="math" aria-label="$b \xrightarrow{g} g(b)$">b →g g(b)</span> for all <span class="math math-inline" role="math" aria-label="$b\in B$">b∈ B</span>.</li><li>Each vertex has exactly 1 outgoing arrow; at most 1 incoming.</li><li>Components are: cycles, doubly infinite paths, <span class="math math-inline" role="math" aria-label="$A$">A</span>-starting rays, <span class="math math-inline" role="math" aria-label="$B$">B</span>-starting rays.</li><li>On <span class="math math-inline" role="math" aria-label="$B$">B</span>-rays (starting with <span class="math math-inline" role="math" aria-label="$b_0$">b<sub>0</sub></span> having no <span class="math math-inline" role="math" aria-label="$f$">f</span>-arrow): use <span class="math math-inline" role="math" aria-label="$h(a_1)=b_0$">h(a<sub>1</sub>)=b<sub>0</sub></span>, <span class="math math-inline" role="math" aria-label="$h(a_2)=b_1,\dots$">h(a<sub>2</sub>)=b<sub>1</sub>,dots</span> i.e., <span class="math math-inline" role="math" aria-label="$h(a)=g^{-1}(a)$">h(a)=g<sup>-1</sup>(a)</span>.</li><li>On all other components: use <span class="math math-inline" role="math" aria-label="$h(a)=f(a)$">h(a)=f(a)</span>.</li></ol></li><li><strong>Finding injections</strong>: To prove <span class="math math-inline" role="math" aria-label="$\lvert A\rvert=\lvert B\rvert$">| A|=| B|</span>, find ANY injection <span class="math math-inline" role="math" aria-label="$f:A\to B$">f:A→ B</span> and <span class="math math-inline" role="math" aria-label="$g:B\to A$">g:B→ A</span>. They need not be bijections. Common tricks:<ul><li>For intervals: <span class="math math-inline" role="math" aria-label="$(0,1)\to(0,1]$">(0,1)→(0,1]</span> use <span class="math math-inline" role="math" aria-label="$f(x)=x$">f(x)=x</span> (misses 1); <span class="math math-inline" role="math" aria-label="$(0,1]\to(0,1)$">(0,1]→(0,1)</span> use <span class="math math-inline" role="math" aria-label="$g(x)=x/2$">g(x)=x/2</span>.</li><li>For <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span> and <span class="math math-inline" role="math" aria-label="$\mathbb Z$">mathbb Z</span>: <span class="math math-inline" role="math" aria-label="$f(n)=2n$">f(n)=2n</span>, <span class="math math-inline" role="math" aria-label="$g(z)=2\lvert z\rvert + [z&lt;0]$">g(z)=2| z| + [z&lt;0]</span>.</li><li>For <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span> and <span class="math math-inline" role="math" aria-label="$(0,1)$">(0,1)</span>: <span class="math math-inline" role="math" aria-label="$f(x)=\arctan(x)/\pi+1/2$">f(x)=arctan(x)/π+1/2</span>, <span class="math math-inline" role="math" aria-label="$g(y)=y$">g(y)=y</span>.</li></ul></li><li><strong>Verification checklist for <span class="math math-inline" role="math" aria-label="$h$">h</span></strong>:<ul><li>Well-defined into <span class="math math-inline" role="math" aria-label="$B$">B</span>: <span class="math math-inline" role="math" aria-label="$a\in C \Rightarrow f(a)\in B$">a∈ C ⇒ f(a)∈ B</span>; <span class="math math-inline" role="math" aria-label="$a\notin C \Rightarrow a\in g(B) \Rightarrow g^{-1}(a)$">a∉ C ⇒ a∈ g(B) ⇒ g<sup>-1</sup>(a)</span> exists.</li><li>Injective: <span class="math math-inline" role="math" aria-label="$f$">f</span> on <span class="math math-inline" role="math" aria-label="$C$">C</span>, <span class="math math-inline" role="math" aria-label="$g^{-1}$">g<sup>-1</sup></span> on complement; images disjoint because <span class="math math-inline" role="math" aria-label="$f(C)\subseteq f(A)$">f(C)⊆ f(A)</span> and <span class="math math-inline" role="math" aria-label="$g^{-1}(A\setminus C)\subseteq B\setminus f(A)$">g<sup>-1</sup>(A∖ C)⊆ B∖ f(A)</span>.</li><li>Surjective: <span class="math math-inline" role="math" aria-label="$f(C) \cup g^{-1}(A\setminus C) = f(A) \cup (B\setminus f(A)) = B$">f(C) ∪ g<sup>-1</sup>(A∖ C) = f(A) ∪ (B∖ f(A)) = B</span>.</li></ul></li><li><strong>Calculator</strong>: <code>cantor_schroeder_bernstein_bijection(A, B, f, g)</code> returns a bijection <span class="math math-inline" role="math" aria-label="$h:A\to B$">h:A→ B</span> from injections <span class="math math-inline" role="math" aria-label="$f,g$">f,g</span>.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Proving only <span class="math math-inline" role="math" aria-label="$\lvert A\rvert\le\lvert B\rvert$">| A|≤| B|</span> and <span class="math math-inline" role="math" aria-label="$\lvert B\rvert\le\lvert A\rvert$">| B|≤| A|</span> then assuming bijection without invoking theorem.</li><li>Treating an injection as a bijection. It may omit elements of its codomain.</li><li>Swapping <span class="math math-inline" role="math" aria-label="$f$">f</span> and <span class="math math-inline" role="math" aria-label="$g$">g</span> in layer construction. First layer is <span class="math math-inline" role="math" aria-label="$A\setminus g(B)$">A∖ g(B)</span>; next is <span class="math math-inline" role="math" aria-label="$g(f(A_n))$">g(f(A<sub>n</sub>))</span>.</li><li>Writing <span class="math math-inline" role="math" aria-label="$g^{-1}(a)$">g<sup>-1</sup>(a)</span> without checking <span class="math math-inline" role="math" aria-label="$a\in g(B)$">a∈ g(B)</span>. For <span class="math math-inline" role="math" aria-label="$a\notin C$">a∉ C</span>, <span class="math math-inline" role="math" aria-label="$a\notin A_0$">a∉ A<sub>0</sub></span> guarantees <span class="math math-inline" role="math" aria-label="$a\in g(B)$">a∈ g(B)</span>.</li><li>Reversing the two cases of <span class="math math-inline" role="math" aria-label="$h$">h</span>: use <span class="math math-inline" role="math" aria-label="$f$">f</span> on <span class="math math-inline" role="math" aria-label="$C$">C</span> and <span class="math math-inline" role="math" aria-label="$g^{-1}$">g<sup>-1</sup></span> outside <span class="math math-inline" role="math" aria-label="$C$">C</span>.</li><li>Forgetting graph proof needs tagged copies of <span class="math math-inline" role="math" aria-label="$A$">A</span> and <span class="math math-inline" role="math" aria-label="$B$">B</span> when sets overlap.</li><li>Believing alternating graph can have only cycles. Infinite components can be doubly infinite paths or rays.</li><li>Applying <span class="math math-inline" role="math" aria-label="$f$">f</span> to every <span class="math math-inline" role="math" aria-label="$A$">A</span>-vertex in graph proof. Misses first <span class="math math-inline" role="math" aria-label="$B$">B</span>-vertex of <span class="math math-inline" role="math" aria-label="$B$">B</span>-rays.</li><li>Applying <span class="math math-inline" role="math" aria-label="$g^{-1}$">g<sup>-1</sup></span> on component with no <span class="math math-inline" role="math" aria-label="$B$">B</span>-predecessor; no value to use.</li><li>Confusing <span class="math math-inline" role="math" aria-label="$f(A)$">f(A)</span> with <span class="math math-inline" role="math" aria-label="$g(B)$">g(B)</span>. <span class="math math-inline" role="math" aria-label="$f(A)$">f(A)</span> identifies <span class="math math-inline" role="math" aria-label="$f$">f</span>-arrow endpoints; <span class="math math-inline" role="math" aria-label="$g(B)$">g(B)</span> defines first layer.</li><li>Assuming finite-cardinality subtraction works for infinite sets. Layered proof is what makes theorem general.</li><li>Calling <span class="math math-inline" role="math" aria-label="$f(x)=x$">f(x)=x</span> a bijection from <span class="math math-inline" role="math" aria-label="$(0,1)$">(0,1)</span> to <span class="math math-inline" role="math" aria-label="$(0,1]$">(0,1]</span>; it is only an injection (misses 1).</li><li>Stopping after constructing candidate <span class="math math-inline" role="math" aria-label="$h$">h</span> without verifying it is injective and surjective.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Graph component</strong>: <span class="math math-inline" role="math" aria-label="$A=\{1,2\}$">A={1,2}</span>, <span class="math math-inline" role="math" aria-label="$B=\{3,4\}$">B={3,4}</span>, <span class="math math-inline" role="math" aria-label="$f(1)=3,f(2)=4$">f(1)=3,f(2)=4</span>, <span class="math math-inline" role="math" aria-label="$g(3)=2,g(4)=1$">g(3)=2,g(4)=1</span>. Component type?   Answer: Cycle <span class="math math-inline" role="math" aria-label="$1\xrightarrow{f}3\xrightarrow{g}2\xrightarrow{f}4\xrightarrow{g}1$">1→f3→g2→f4→g1</span>. Use <span class="math math-inline" role="math" aria-label="$f$">f</span> throughout: <span class="math math-inline" role="math" aria-label="$h(1)=3,h(2)=4$">h(1)=3,h(2)=4</span>.</li><li><strong>Set-theoretic layers</strong>: <span class="math math-inline" role="math" aria-label="$(0,1)\to(0,1]$">(0,1)→(0,1]</span> with <span class="math math-inline" role="math" aria-label="$f(x)=x$">f(x)=x</span>, <span class="math math-inline" role="math" aria-label="$g(x)=x/2$">g(x)=x/2</span>. Compute <span class="math math-inline" role="math" aria-label="$A_0$">A<sub>0</sub></span>.   Answer: <span class="math math-inline" role="math" aria-label="$A_0 = (0,1)\setminus(0,1/2] = (1/2,1)$">A<sub>0</sub> = (0,1)∖(0,1/2] = (1/2,1)</span>.</li><li><strong>Find injections</strong>: <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span> and <span class="math math-inline" role="math" aria-label="$\mathbb Z$">mathbb Z</span>.   Answer: <span class="math math-inline" role="math" aria-label="$f(n)=2n$">f(n)=2n</span> (<span class="math math-inline" role="math" aria-label="$\mathbb N\to\mathbb Z$">mathbb N→mathbb Z</span> even nonnegatives); <span class="math math-inline" role="math" aria-label="$g(z)=2\lvert z\rvert + [z&lt;0]$">g(z)=2| z| + [z&lt;0]</span> (<span class="math math-inline" role="math" aria-label="$\mathbb Z\to\mathbb N$">mathbb Z→mathbb N</span>).</li><li><strong>True/False</strong>: <span class="math math-inline" role="math" aria-label="$h(a)=f(a)$">h(a)=f(a)</span> for <span class="math math-inline" role="math" aria-label="$a\notin C$">a∉ C</span>, <span class="math math-inline" role="math" aria-label="$g^{-1}(a)$">g<sup>-1</sup>(a)</span> for <span class="math math-inline" role="math" aria-label="$a\in C$">a∈ C</span>.   Answer: False. Reverse: <span class="math math-inline" role="math" aria-label="$f$">f</span> on <span class="math math-inline" role="math" aria-label="$C$">C</span>, <span class="math math-inline" role="math" aria-label="$g^{-1}$">g<sup>-1</sup></span> on complement.</li><li><strong>Calculator</strong>: Run <code>cantor_schroeder_bernstein_bijection({1,2,3},{4,5,6}, {1:4,2:5,3:6}, {4:2,5:3,6:1})</code>.   Answer: Returns a bijection, e.g., <code>{1:4, 2:5, 3:6}</code> or <code>{1:6, 2:4, 3:5}</code> depending on construction.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-cantor-schroeder-bernstein.html">&lt;code&gt;/topics/cantor-schroeder-bernstein/&lt;/code&gt;</a></li><li>Topic: <a href="topic-functions.html">&lt;code&gt;/topics/functions/&lt;/code&gt;</a> (injections, bijections)</li><li>Topic: <a href="topic-sets.html">&lt;code&gt;/topics/sets/&lt;/code&gt;</a> (cardinality)</li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

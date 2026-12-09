@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Functions cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Functions cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Functions cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Functions cheatsheet</h1>
+  </header>
+  <h1 id="functions-cheatsheet">Functions cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Function</td>
+<td>en funktion</td>
+<td><span class="math math-inline" role="math" aria-label="$f: A \to B$">f: A → B</span> assigns exactly one <span class="math math-inline" role="math" aria-label="$b\in B$">b∈ B</span> to each <span class="math math-inline" role="math" aria-label="$a\in A$">a∈ A</span>.</td>
+</tr>
+<tr>
+<td>Domain</td>
+<td>definitionsmængden</td>
+<td>The set <span class="math math-inline" role="math" aria-label="$A$">A</span> of inputs.</td>
+</tr>
+<tr>
+<td>Codomain</td>
+<td>målmængden</td>
+<td>The set <span class="math math-inline" role="math" aria-label="$B$">B</span> of allowed outputs.</td>
+</tr>
+<tr>
+<td>Well-defined</td>
+<td>veldefineret</td>
+<td>Every <span class="math math-inline" role="math" aria-label="$a\in A$">a∈ A</span> has <span class="math math-inline" role="math" aria-label="$f(a)\in B$">f(a)∈ B</span>.</td>
+</tr>
+<tr>
+<td>Injective / one-to-one</td>
+<td>injektiv</td>
+<td><span class="math math-inline" role="math" aria-label="$f(x)=f(y) \Rightarrow x=y$">f(x)=f(y) ⇒ x=y</span>. Distinct inputs give distinct outputs.</td>
+</tr>
+<tr>
+<td>Surjective / onto</td>
+<td>surjektiv</td>
+<td><span class="math math-inline" role="math" aria-label="$\forall y\in B\,\exists x\in A: f(x)=y$">∀ y∈ B ∃ x∈ A: f(x)=y</span>. Every codomain element is hit.</td>
+</tr>
+<tr>
+<td>Bijective</td>
+<td>bijektiv</td>
+<td>Both injective and surjective.</td>
+</tr>
+<tr>
+<td>Inverse function</td>
+<td>invers funktionen</td>
+<td><span class="math math-inline" role="math" aria-label="$f^{-1}: B \to A$">f<sup>-1</sup>: B → A</span> with <span class="math math-inline" role="math" aria-label="$f^{-1}(f(x))=x$">f<sup>-1</sup>(f(x))=x</span> and <span class="math math-inline" role="math" aria-label="$f(f^{-1}(y))=y$">f(f<sup>-1</sup>(y))=y</span>. Exists iff <span class="math math-inline" role="math" aria-label="$f$">f</span> bijective.</td>
+</tr>
+<tr>
+<td>Composition</td>
+<td>sammensætningen</td>
+<td><span class="math math-inline" role="math" aria-label="$(f \circ g)(x) = f(g(x))$">(f ∘ g)(x) = f(g(x))</span>: apply <span class="math math-inline" role="math" aria-label="$g$">g</span> first, then <span class="math math-inline" role="math" aria-label="$f$">f</span>.</td>
+</tr>
+<tr>
+<td>Image</td>
+<td>billedet</td>
+<td><span class="math math-inline" role="math" aria-label="$f(S) = \{f(x): x \in S\}$">f(S) = {f(x): x ∈ S}</span> for <span class="math math-inline" role="math" aria-label="$S \subseteq A$">S ⊆ A</span>.</td>
+</tr>
+<tr>
+<td>Inverse image</td>
+<td>inversbilledet</td>
+<td><span class="math math-inline" role="math" aria-label="$f^{-1}(T) = \{x \in A: f(x) \in T\}$">f<sup>-1</sup>(T) = {x ∈ A: f(x) ∈ T}</span> for <span class="math math-inline" role="math" aria-label="$T \subseteq B$">T ⊆ B</span>.</td>
+</tr>
+<tr>
+<td>Restriction</td>
+<td>en restriktion</td>
+<td><span class="math math-inline" role="math" aria-label="$f\vert_S: S \to B$">fvert<sub>S</sub>: S → B</span> for <span class="math math-inline" role="math" aria-label="$S \subseteq A$">S ⊆ A</span>.</td>
+</tr>
+<tr>
+<td>Finite set bijection test</td>
+<td></td>
+<td>For finite <span class="math math-inline" role="math" aria-label="$A,B$">A,B</span> with <span class="math math-inline" role="math" aria-label="$\lvert A\rvert = \lvert B\rvert$">| A| = | B|</span>: injective <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> surjective <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> bijective.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Inverse exists</td>
+<td><span class="math math-inline" role="math" aria-label="$f$">f</span> has two-sided inverse <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> <span class="math math-inline" role="math" aria-label="$f$">f</span> is bijective</td>
+<td>Check bijectivity before finding <span class="math math-inline" role="math" aria-label="$f^{-1}$">f<sup>-1</sup></span>.</td>
+</tr>
+<tr>
+<td>Composition injective</td>
+<td><span class="math math-inline" role="math" aria-label="$f\circ g$">f∘ g</span> injective <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> <span class="math math-inline" role="math" aria-label="$g$">g</span> injective</td>
+<td>Deduce injectivity of parts from composition.</td>
+</tr>
+<tr>
+<td>Composition surjective</td>
+<td><span class="math math-inline" role="math" aria-label="$f\circ g$">f∘ g</span> surjective <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> <span class="math math-inline" role="math" aria-label="$f$">f</span> surjective</td>
+<td>Deduce surjectivity of parts from composition.</td>
+</tr>
+<tr>
+<td>Finite equal-size</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\rvert = \lvert B\rvert &lt; \infty$">| A| = | B| &lt; ∞</span>, <span class="math math-inline" role="math" aria-label="$f:A\to B$">f:A→ B</span>; then inj. <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> surj. <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> bij.</td>
+<td>Quick test for bijections on finite sets.</td>
+</tr>
+<tr>
+<td>Inverse of composition</td>
+<td><span class="math math-inline" role="math" aria-label="$(f \circ g)^{-1} = g^{-1} \circ f^{-1}$">(f ∘ g)<sup>-1</sup> = g<sup>-1</sup> ∘ f<sup>-1</sup></span></td>
+<td>Reverse order when inverting composition.</td>
+</tr>
+<tr>
+<td>Image/inverse image</td>
+<td><span class="math math-inline" role="math" aria-label="$f(S \cup T) = f(S) \cup f(T)$">f(S ∪ T) = f(S) ∪ f(T)</span>; <span class="math math-inline" role="math" aria-label="$f^{-1}(U \cup V) = f^{-1}(U) \cup f^{-1}(V)$">f<sup>-1</sup>(U ∪ V) = f<sup>-1</sup>(U) ∪ f<sup>-1</sup>(V)</span></td>
+<td>Distributivity over unions.</td>
+</tr>
+<tr>
+<td>Image intersection</td>
+<td><span class="math math-inline" role="math" aria-label="$f(S \cap T) \subseteq f(S) \cap f(T)$">f(S ∩ T) ⊆ f(S) ∩ f(T)</span> (equality iff injective)</td>
+<td>Check injectivity via image of intersection.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f: A \to B,\ \forall x\in A,\ f(x)\in B$">f: A → B, ∀ x∈ A, f(x)∈ B</span></td>
+<td>Well-definedness check.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f(x)=f(y) \Rightarrow x=y$">f(x)=f(y) ⇒ x=y</span></td>
+<td>Injectivity test.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall y\in B\,\exists x\in A:\ f(x)=y$">∀ y∈ B ∃ x∈ A: f(x)=y</span></td>
+<td>Surjectivity test.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f$">f</span> bijective <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> inj. <span class="math math-inline" role="math" aria-label="$\land$">∧</span> surj.</td>
+<td>Combine both tests.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\rvert = \lvert B\rvert &lt; \infty \land f:A\to B$">| A| = | B| &lt; ∞ ∧ f:A→ B</span> inj. <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> surj.</td>
+<td>Finite equal-cardinality shortcut.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(f \circ g)(x) = f(g(x))$">(f ∘ g)(x) = f(g(x))</span></td>
+<td>Evaluate composition (apply <span class="math math-inline" role="math" aria-label="$g$">g</span> first).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(f^{-1} \circ g^{-1}) = (g \circ f)^{-1}$">(f<sup>-1</sup> ∘ g<sup>-1</sup>) = (g ∘ f)<sup>-1</sup></span></td>
+<td>Inverse of composition.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f(S) = \{f(x): x\in S\}$">f(S) = {f(x): x∈ S}</span></td>
+<td>Compute image of subset.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f^{-1}(T) = \{x\in A: f(x)\in T\}$">f<sup>-1</sup>(T) = {x∈ A: f(x)∈ T}</span></td>
+<td>Compute inverse image of subset.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f^{-1}(f(x)) = x$">f<sup>-1</sup>(f(x)) = x</span> (if <span class="math math-inline" role="math" aria-label="$f$">f</span> injective)</td>
+<td>Left inverse property.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$f(f^{-1}(y)) = y$">f(f<sup>-1</sup>(y)) = y</span> (if <span class="math math-inline" role="math" aria-label="$f$">f</span> surjective)</td>
+<td>Right inverse property.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Well-definedness FIRST</strong>: Before testing inj./surj., verify <span class="math math-inline" role="math" aria-label="$\forall x\in A,\ f(x)\in B$">∀ x∈ A, f(x)∈ B</span>. A single output outside <span class="math math-inline" role="math" aria-label="$B$">B</span> invalidates the function.</li><li><strong>Injectivity test</strong>: Assume <span class="math math-inline" role="math" aria-label="$f(x_1)=f(x_2)$">f(x<sub>1</sub>)=f(x<sub>2</sub>)</span>, algebraically deduce <span class="math math-inline" role="math" aria-label="$x_1=x_2$">x<sub>1</sub>=x<sub>2</sub></span>. Or find <span class="math math-inline" role="math" aria-label="$x_1\ne x_2$">x<sub>1</sub>≠ x<sub>2</sub></span> with <span class="math math-inline" role="math" aria-label="$f(x_1)=f(x_2)$">f(x<sub>1</sub>)=f(x<sub>2</sub>)</span> as counterexample.</li><li><strong>Surjectivity test</strong>: For arbitrary <span class="math math-inline" role="math" aria-label="$y\in B$">y∈ B</span>, solve <span class="math math-inline" role="math" aria-label="$f(x)=y$">f(x)=y</span> for <span class="math math-inline" role="math" aria-label="$x\in A$">x∈ A</span>. Must work for EVERY <span class="math math-inline" role="math" aria-label="$y\in B$">y∈ B</span>.</li><li><strong>Finite equal-size shortcut</strong>: If <span class="math math-inline" role="math" aria-label="$\lvert A\rvert = \lvert B\rvert &lt; \infty$">| A| = | B| &lt; ∞</span>, proving injective OR surjective suffices for bijection. Does NOT work for infinite sets.</li><li><strong>Composition order</strong>: <span class="math math-inline" role="math" aria-label="$(f \circ g)(x) = f(g(x))$">(f ∘ g)(x) = f(g(x))</span> — <span class="math math-inline" role="math" aria-label="$g$">g</span> is applied FIRST. Common trap: evaluating left-to-right.</li><li><strong>Inverse of composition</strong>: <span class="math math-inline" role="math" aria-label="$(f \circ g)^{-1} = g^{-1} \circ f^{-1}$">(f ∘ g)<sup>-1</sup> = g<sup>-1</sup> ∘ f<sup>-1</sup></span> — order REVERSES.</li><li><strong>Image vs inverse image</strong>: <span class="math math-inline" role="math" aria-label="$f(S)$">f(S)</span> is outputs (subset of <span class="math math-inline" role="math" aria-label="$B$">B</span>); <span class="math math-inline" role="math" aria-label="$f^{-1}(T)$">f<sup>-1</sup>(T)</span> is inputs (subset of <span class="math math-inline" role="math" aria-label="$A$">A</span>). They are different operations — don&#x27;t confuse <span class="math math-inline" role="math" aria-label="$f^{-1}(T)$">f<sup>-1</sup>(T)</span> with inverse function.</li><li><strong>Codomain change</strong>: Surjectivity depends on codomain. <span class="math math-inline" role="math" aria-label="$x\mapsto x^2: \mathbb R \to [0,\infty)$">x↦ x<sup>2</sup>: mathbb R → [0,∞)</span> is surjective; same rule into <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span> is not.</li><li><strong>Strictly increasing <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> injective</strong>: But NOT surjective. E.g. <span class="math math-inline" role="math" aria-label="$f(x)=e^x: \mathbb R \to \mathbb R$">f(x)=e<sup>x</sup>: mathbb R → mathbb R</span> is injective, not surjective.</li><li><strong>Calculator</strong>: <code>classify_function_finite(domain, codomain, func)</code> returns <code>{&quot;well_defined&quot;, &quot;injective&quot;, &quot;surjective&quot;, &quot;classification&quot;}</code>.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Checking injectivity/surjectivity before well-definedness. An output outside codomain makes the function invalid.</li><li>Confusing injective and surjective. Injective compares <strong>inputs</strong> giving same output; surjective compares <strong>codomain elements</strong> with produced outputs.</li><li>Using <span class="math math-inline" role="math" aria-label="$\lvert A\rvert = \lvert B\rvert$">| A| = | B|</span> as only test for bijectivity on infinite sets. Shortcut valid only for finite sets.</li><li>Claiming strictly increasing function is surjective. Strict increase proves injectivity, not that every codomain value is hit.</li><li>Reading <span class="math math-inline" role="math" aria-label="$f^{-1}(S)$">f<sup>-1</sup>(S)</span> as inverse function applied to a set. Here it means inverse image (set of inputs).</li><li>Evaluating <span class="math math-inline" role="math" aria-label="$f \circ g$">f ∘ g</span> in written order. Apply <span class="math math-inline" role="math" aria-label="$g$">g</span> FIRST.</li><li>Assuming every function has an inverse. Two-sided inverse exists exactly for bijections.</li><li>Forgetting that changing codomain changes surjectivity question.</li><li>Inferring surjectivity merely because function has many outputs. Every codomain element must occur.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Classify</strong> <span class="math math-inline" role="math" aria-label="$f:\{1..8\}\to\{0,1,2,3\},\ f(x)=\lfloor\log_2 x\rfloor$">f:{1..8}→{0,1,2,3}, f(x)=⌊log<sub>2</sub> x⌋</span>.   Answer: Surjective but not injective (well-defined: yes; <span class="math math-inline" role="math" aria-label="$f(2)=f(3)=1$">f(2)=f(3)=1</span>; all <span class="math math-inline" role="math" aria-label="$0,1,2,3$">0,1,2,3</span> hit).</li><li><strong>Compose</strong>: <span class="math math-inline" role="math" aria-label="$f(x)=2x+1,\ g(x)=x^2$">f(x)=2x+1, g(x)=x<sup>2</sup></span>. Find <span class="math math-inline" role="math" aria-label="$(f\circ g)(2)$">(f∘ g)(2)</span> and <span class="math math-inline" role="math" aria-label="$(g\circ f)(2)$">(g∘ f)(2)</span>.   Answer: <span class="math math-inline" role="math" aria-label="$(f\circ g)(2)=f(4)=9$">(f∘ g)(2)=f(4)=9</span>; <span class="math math-inline" role="math" aria-label="$(g\circ f)(2)=g(5)=25$">(g∘ f)(2)=g(5)=25</span>. Order matters.</li><li><strong>Inverse</strong>: If <span class="math math-inline" role="math" aria-label="$f:A\to B$">f:A→ B</span> bijective, what is <span class="math math-inline" role="math" aria-label="$(f^{-1}\circ f)(x)$">(f<sup>-1</sup>∘ f)(x)</span>?   Answer: <span class="math math-inline" role="math" aria-label="$x$">x</span> (identity on <span class="math math-inline" role="math" aria-label="$A$">A</span>). And <span class="math math-inline" role="math" aria-label="$(f\circ f^{-1})(y)=y$">(f∘ f<sup>-1</sup>)(y)=y</span> (identity on <span class="math math-inline" role="math" aria-label="$B$">B</span>).</li><li><strong>True/False</strong>: <span class="math math-inline" role="math" aria-label="$f: \mathbb N \to \mathbb N,\ f(n)=n+1$">f: mathbb N → mathbb N, f(n)=n+1</span> is bijective.   Answer: False. Injective yes, but not surjective (0 not in image).</li><li><strong>Calculator</strong>: Run <code>classify_function_finite(range(1,9), range(4), lambda x: floor(log2(x)))</code>.   Answer: <code>{&quot;classification&quot;: &quot;Surjective but not injective&quot;, ...}</code>.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-functions.html">&lt;code&gt;/topics/functions/&lt;/code&gt;</a></li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

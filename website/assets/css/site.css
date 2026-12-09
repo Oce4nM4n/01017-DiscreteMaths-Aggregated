@@ -1,6 +1,10 @@
 /* 01017 Discrete Mathematics — site styles */
 /* Dark theme by default; light via prefers-color-scheme or localStorage toggle */
 
+/* KaTeX math rendering (CDN; auto-render is wired up in site.js). The stylesheet
+   is also linked directly from every page head by scripts/build_site.py. */
+@import url("https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css");
+
 :root {
   --bg: #0b0e13;
   --surface: #121823;

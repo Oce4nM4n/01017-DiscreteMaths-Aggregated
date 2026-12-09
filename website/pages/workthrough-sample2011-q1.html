@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 1 (Q1).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 1 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 1</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 1</h1>
+    <p class="question-ref no-print">Guides Q1 — <a href="exam-sample2011.html#sample2011-q1">SAMPLE2011 · Q1</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-sample-exam-1-question-1">Guided workthrough: 01017 Discrete Mathematics Sample Exam 1 - question 1</h1>
+<p><strong>Question id:</strong> sample2011-q1 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics Sample Exam 1 <strong>Worked solution in one line:</strong> A = 1/2, B = 1/2</p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>partial fractions, partial fraction decomposition, generating function, coefficient, geometric series, 1/(1-2x), 1/(1+2x), solve for A and B, difference of squares, counting</p>
+<h2 id="the-question">The question</h2>
+<p><strong>Danish (original):</strong></p>
+<ol><li>Skriv 1/(1 − 4x^2) på formen A/(1 − 2x) + B/(1 + 2x) for visse tal A og B.</li></ol>
+<p><strong>English restatement:</strong></p>
+<p>Write 1/(1 − 4x²) in the form A/(1 − 2x) + B/(1 + 2x) for certain numbers A and B. Find the values of A and B.</p>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a partial-fractions question that sits inside the counting topic because generating functions are used to encode counting sequences. The giveaways are:</p>
+<ul><li>a rational expression like 1/(1 − 4x²),</li><li>a request to rewrite it &quot;på formen ...&quot; (&quot;in the form ...&quot;) as A/(1 − 2x) + B/(1 + 2x),</li><li>the denominator factorises as a difference of squares: 1 − 4x² = (1 − 2x)(1 + 2x).</li></ul>
+<p>The formula family that applies is partial fraction decomposition followed by geometric-series expansion: 1/(1 − cx) = Σ cⁱxⁱ, which lets you read off coefficients aᵢ — that is exactly what question 2 does with this result. So this question is the &quot;split the fraction&quot; half of a generating-function problem.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>Partial fraction decomposition reverses adding fractions: instead of combining A/(1 − 2x) + B/(1 + 2x) into a single fraction, we split one fraction into two simpler pieces whose denominators are the factors of the original denominator. Multiplying both sides by the common denominator clears the fractions and gives a polynomial identity</p>
+<p>1 = A(1 + 2x) + B(1 − 2x)</p>
+<p>that must hold for every x. We can then choose convenient x values — the roots x = 1/2 and x = −1/2 — to kill one term at a time and solve for A and B separately. This works because if two polynomials agree for enough values of x, they are identical, so two well-chosen substitutions determine both unknowns.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li>Factor the denominator using the difference of squares:</li></ol>
+<p>1 − 4x² = (1 − 2x)(1 + 2x)</p>
+<ol><li>Set up the decomposition with unknown constants A and B:</li></ol>
+<p>1/((1 − 2x)(1 + 2x)) = A/(1 − 2x) + B/(1 + 2x)</p>
+<ol><li>Multiply both sides by the full denominator (1 − 2x)(1 + 2x) to clear fractions:</li></ol>
+<p>1 = A(1 + 2x) + B(1 − 2x)</p>
+<ol><li>Solve for A: substitute x = 1/2, which makes the B term vanish:</li></ol>
+<p>1 = A(1 + 2·1/2) + B(0) = 2A,  so  A = 1/2</p>
+<ol><li>Solve for B: substitute x = −1/2, which makes the A term vanish:</li></ol>
+<p>1 = A(0) + B(1 − 2·(−1/2)) = B(2),  so  B = 1/2</p>
+<ol><li>Check by recombining the fractions:</li></ol>
+<p>1/2 · 1/(1 − 2x) + 1/2 · 1/(1 + 2x) = 1/2 · [(1 + 2x) + (1 − 2x)] / ((1 − 2x)(1 + 2x)) = 1/2 · [2 / (1 − 4x²)] = 1/(1 − 4x²)  ✓</p>
+<ol><li><strong>Answer:</strong> A = 1/2, B = 1/2.</li></ol>
+<h2 id="formula-sheet">Formula sheet</h2>
+<p>Every formula used, with meaning, conditions, and when to use it.</p>
+<ul><li><strong>Partial fraction decomposition</strong><ul><li>Formula: 1/((1 − 2x)(1 + 2x)) = A/(1 − 2x) + B/(1 + 2x)  ⟺  1 = A(1 + 2x) + B(1 − 2x)</li><li>Variables: A, B are constants to find; x is the formal variable.</li><li>Condition: the denominator factorises into distinct linear factors, here (1 − 2x) and (1 + 2x).</li><li>When to use: when you need to split a rational generating function into simpler pieces whose series you already know.</li><li>Link: <a href="topic-counting.html">Counting topic guide</a>, <a href="cheatsheet-counting.html">Counting cheatsheet</a></li></ul></li><li><strong>Geometric series</strong><ul><li>Formula: 1/(1 − cx) = Σᵢ₌₀^∞ cⁱxⁱ = 1 + cx + c²x² + …</li><li>Variables: c is a constant; x is the indeterminate.</li><li>Condition: as an analytic series |cx| &lt; 1; as a generating function it is treated formally, so no convergence restriction is needed.</li><li>When to use: expanding each partial fraction into a power series so coefficients can be extracted (used in question 2).</li><li>Link: <a href="topic-counting.html">Counting topic guide</a>, <a href="cheatsheet-counting.html">Counting cheatsheet</a></li></ul></li><li><strong>Difference of squares</strong><ul><li>Formula: 1 − 4x² = (1 − 2x)(1 + 2x)</li><li>When to use: factorising the denominator before setting up partial fractions.</li><li>Link: <a href="topic-counting.html">Counting topic guide</a>, <a href="cheatsheet-counting.html">Counting cheatsheet</a></li></ul></li></ul>
+<h3 id="formulae-used">Formulae used</h3>
+<p>Partial fraction decomposition; geometric series 1/(1 − cx) = Σ cⁱxⁱ; coefficient extraction (question 2); difference of squares 1 − 4x² = (1 − 2x)(1 + 2x).</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Sign errors:</strong> the denominator factor is (1 + 2x), so substitutions and signs must be handled carefully — x = −1/2 makes (1 − 2x) = 2, not −2.</li><li><strong>Forgetting to multiply by the full denominator</strong> before substituting — without this step you would be dividing by zero at the roots.</li><li><strong>Choosing x values that don&#x27;t isolate an unknown</strong> — you must substitute a root of one of the factors (1 − 2x or 1 + 2x).</li><li><strong>Assuming A and B must be different</strong> — by symmetry here A = B = 1/2; don&#x27;t force them apart.</li><li><strong>Not checking by recombining</strong> — recombining the two fractions should return exactly 1/(1 − 4x²).</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Numerator doubled:</strong> For 2/(1 − 4x²) the same decomposition gives A = B = 1 — every result scales linearly with the numerator.</li><li><strong>Different base:</strong> For 1/(1 − 9x²) = 1/((1 − 3x)(1 + 3x)), substituting x = 1/3 and x = −1/3 again gives A = B = 1/2 (the 1/2 values are independent of c for 1/(1 − c²x²)), but the series in question 2 would become aᵢ = (1/2)(3ⁱ + (−3)ⁱ).</li><li><strong>Different split:</strong> If you wrote 1/(1 − 4x²) = A/(1 − 2x) − B/(1 + 2x) you would get A = 1/2, B = −1/2 — the sign is attached to the term, so keep the form in the question fixed.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Next part: <a href="workthrough-sample2011-q2.html">Sample Exam 1, question 2</a> — expands this decomposition into the power series Σ aᵢxⁱ</li><li>Question on the site: 01017 Discrete Mathematics Sample Exam 1, question 1</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

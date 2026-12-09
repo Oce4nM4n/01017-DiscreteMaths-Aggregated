@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Inclusion–Exclusion cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Inclusion–Exclusion cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Inclusion–Exclusion cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Inclusion–Exclusion cheatsheet</h1>
+  </header>
+  <h1 id="inclusion-exclusion-cheatsheet">Inclusion–Exclusion cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Inclusion–exclusion</td>
+<td>inklusion–eksklusion</td>
+<td>Alternating sum to count union of overlapping sets.</td>
+</tr>
+<tr>
+<td>Union</td>
+<td>foreningen</td>
+<td><span class="math math-inline" role="math" aria-label="$A_1\cup\cdots\cup A_n$">A<sub>1</sub>∪⋯∪ A<sub>n</sub></span>: elements in at least one set.</td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td>snitmængde</td>
+<td><span class="math math-inline" role="math" aria-label="$A_i\cap A_j$">A<sub>i</sub>∩ A<sub>j</sub></span>: elements in both sets.</td>
+</tr>
+<tr>
+<td>Complement form</td>
+<td>komplement-form</td>
+<td><span class="math math-inline" role="math" aria-label="$N_{\text{none}} = N - \lvert\bigcup A_i\rvert$">N<sub>none</sub> = N - |∪ A<sub>i</sub>|</span>: elements with none of the properties.</td>
+</tr>
+<tr>
+<td>Onto function</td>
+<td>en surjektiv funktion</td>
+<td>Every codomain element is hit at least once.</td>
+</tr>
+<tr>
+<td>Derangement</td>
+<td>en permutation uden faste pladser</td>
+<td>Permutation with no fixed points: <span class="math math-inline" role="math" aria-label="$D_n = n!\sum_{k=0}^n (-1)^k/k!$">D<sub>n</sub> = n!sum<sub>k=0</sub><sup>n</sup> (-1)<sup>k</sup>/k!</span>.</td>
+</tr>
+<tr>
+<td>Symmetric data</td>
+<td>symmetriske data</td>
+<td>Equal single sizes, equal pairwise intersections, etc. <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> binomial coefficients.</td>
+</tr>
+<tr>
+<td>Universe</td>
+<td>universet</td>
+<td>The ambient set <span class="math math-inline" role="math" aria-label="$U$">U</span> of size <span class="math math-inline" role="math" aria-label="$N$">N</span> containing all elements.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Two-set formula</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\cup B\rvert = \lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert$">| A∪ B| = | A|+| B|-| A∩ B|</span></td>
+<td>Basic union of two overlapping sets.</td>
+</tr>
+<tr>
+<td>Three-set formula</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\cup B\cup C\rvert = \sum\lvert A\rvert - \sum\lvert A\cap B\rvert + \lvert A\cap B\cap C\rvert$">| A∪ B∪ C| = ∑| A| - ∑| A∩ B| + | A∩ B∩ C|</span></td>
+<td>Standard three-set union.</td>
+</tr>
+<tr>
+<td>General union formula</td>
+<td><span class="math math-inline" role="math" aria-label="$\lvert\bigcup_{i=1}^n A_i\rvert = \sum_{\varnothing\ne J\subseteq[n]} (-1)^{\lvert J\rvert+1} \lvert\bigcap_{j\in J} A_j\rvert$">|bigcup<sub>i=1</sub><sup>n</sup> A<sub>i</sub>| = sum<sub>∅≠ J⊆[n]</sub> (-1)<sup>| J|+1</sup> |bigcap<sub>j∈ J</sub> A<sub>j</sub>|</span></td>
+<td>Any <span class="math math-inline" role="math" aria-label="$n$">n</span> sets; signs alternate.</td>
+</tr>
+<tr>
+<td>Complement / &quot;none&quot;</td>
+<td><span class="math math-inline" role="math" aria-label="$N_{\text{none}} = N - \sum\lvert A_i\rvert + \sum\lvert A_i\cap A_j\rvert - \cdots + (-1)^n\lvert A_1\cap\cdots\cap A_n\rvert$">N<sub>none</sub> = N - ∑| A<sub>i</sub>| + ∑| A<sub>i</sub>∩ A<sub>j</sub>| - ⋯ + (-1)<sup>n</sup>| A<sub>1</sub>∩⋯∩ A<sub>n</sub>|</span></td>
+<td>Count elements with NONE of the properties.</td>
+</tr>
+<tr>
+<td>Onto functions</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{j=0}^n (-1)^j \binom nj (n-j)^m$">sum<sub>j=0</sub><sup>n</sup> (-1)<sup>j</sup> C(n,j) (n-j)<sup>m</sup></span></td>
+<td>Surjective functions from <span class="math math-inline" role="math" aria-label="$m$">m</span>-domain to <span class="math math-inline" role="math" aria-label="$n$">n</span>-codomain.</td>
+</tr>
+<tr>
+<td>Derangements</td>
+<td><span class="math math-inline" role="math" aria-label="$D_n = \sum_{j=0}^n (-1)^j \binom nj (n-j)!$">D<sub>n</sub> = sum<sub>j=0</sub><sup>n</sup> (-1)<sup>j</sup> C(n,j) (n-j)!</span></td>
+<td>Permutations with no fixed points.</td>
+</tr>
+<tr>
+<td>Element in exactly <span class="math math-inline" role="math" aria-label="$r$">r</span> sets</td>
+<td>Counted <span class="math math-inline" role="math" aria-label="$\sum_{j=1}^r (-1)^{j+1}\binom rj = 1$">sum<sub>j=1</sub><sup>r</sup> (-1)<sup>j+1</sup>C(r,j) = 1</span> times</td>
+<td>Verifies formula correctness.</td>
+</tr>
+<tr>
+<td>Number of terms</td>
+<td><span class="math math-inline" role="math" aria-label="$2^n-1$">2<sup>n</sup>-1</span> nonempty intersections in formula for <span class="math math-inline" role="math" aria-label="$n$">n</span> sets</td>
+<td>Complexity check.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\cup B\rvert = \lvert A\rvert+\lvert B\rvert-\lvert A\cap B\rvert$">| A∪ B| = | A|+| B|-| A∩ B|</span></td>
+<td>Two-set union.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert A\cup B\cup C\rvert = \sum\lvert A\rvert - \sum\lvert A\cap B\rvert + \lvert A\cap B\cap C\rvert$">| A∪ B∪ C| = ∑| A| - ∑| A∩ B| + | A∩ B∩ C|</span></td>
+<td>Three-set union.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\lvert\bigcup A_i\rvert = \sum_{\varnothing\ne J} (-1)^{\lvert J\rvert+1} \lvert\bigcap_{j\in J} A_j\rvert$">|∪ A<sub>i</sub>| = sum<sub>∅≠ J</sub> (-1)<sup>| J|+1</sup> |bigcap<sub>j∈ J</sub> A<sub>j</sub>|</span></td>
+<td>General union (alternating signs).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$N_{\text{none}} = N - \sum\lvert A_i\rvert + \sum\lvert A_i\cap A_j\rvert - \cdots$">N<sub>none</sub> = N - ∑| A<sub>i</sub>| + ∑| A<sub>i</sub>∩ A<sub>j</sub>| - ⋯</span></td>
+<td>Elements with NONE of the properties.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{j=0}^n (-1)^j \binom nj (n-j)^m$">sum<sub>j=0</sub><sup>n</sup> (-1)<sup>j</sup> C(n,j) (n-j)<sup>m</sup></span></td>
+<td>Onto functions <span class="math math-inline" role="math" aria-label="$m\to n$">m→ n</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$D_n = \sum_{j=0}^n (-1)^j \binom nj (n-j)!$">D<sub>n</sub> = sum<sub>j=0</sub><sup>n</sup> (-1)<sup>j</sup> C(n,j) (n-j)!</span></td>
+<td>Derangements of <span class="math math-inline" role="math" aria-label="$n$">n</span> elements.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{j=1}^r (-1)^{j+1}\binom rj = 1$">sum<sub>j=1</sub><sup>r</sup> (-1)<sup>j+1</sup>C(r,j) = 1</span></td>
+<td>Check: element in <span class="math math-inline" role="math" aria-label="$r$">r</span> sets counted once.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$2^n-1$">2<sup>n</sup>-1</span></td>
+<td>Number of nonempty intersection terms for <span class="math math-inline" role="math" aria-label="$n$">n</span> sets.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Alternating sign pattern</strong>: <span class="math math-inline" role="math" aria-label="$+$">+</span> for odd-sized intersections (1, 3, 5...), <span class="math math-inline" role="math" aria-label="$-$">-</span> for even-sized (2, 4, 6...). Singletons <span class="math math-inline" role="math" aria-label="$+$">+</span>, pairs <span class="math math-inline" role="math" aria-label="$-$">-</span>, triples <span class="math math-inline" role="math" aria-label="$+$">+</span>, etc.</li><li><strong>Complement trick</strong>: &quot;None of the properties&quot; <span class="math math-inline" role="math" aria-label="$\to$">→</span> start with universe size <span class="math math-inline" role="math" aria-label="$N$">N</span>, then apply alternating sum with <strong>same signs</strong> as union formula but subtracted: <span class="math math-inline" role="math" aria-label="$N - (\text{union formula})$">N - (union formula)</span>.</li><li><strong>Symmetric data shortcut</strong>: If all <span class="math math-inline" role="math" aria-label="$\lvert A_i\rvert = a$">| A<sub>i</sub>| = a</span>, all <span class="math math-inline" role="math" aria-label="$\lvert A_i\cap A_j\rvert = b$">| A<sub>i</sub>∩ A<sub>j</sub>| = b</span>, all triples <span class="math math-inline" role="math" aria-label="$= c$">= c</span>, etc., then coefficients are binomial: <span class="math math-inline" role="math" aria-label="$\binom n1 a - \binom n2 b + \binom n3 c - \cdots$">binom n1 a - binom n2 b + binom n3 c - ⋯</span>.</li><li><strong>Onto functions setup</strong>: Universe = all <span class="math math-inline" role="math" aria-label="$n^m$">n<sup>m</sup></span> functions. Bad property <span class="math math-inline" role="math" aria-label="$A_i$">A<sub>i</sub></span> = &quot;function misses codomain element <span class="math math-inline" role="math" aria-label="$i$">i</span>&quot;. <span class="math math-inline" role="math" aria-label="$\lvert A_{i_1}\cap\cdots\cap A_{i_j}\rvert = (n-j)^m$">| A<sub>i<sub>1</sub></sub>∩⋯∩ A<sub>i<sub>j</sub></sub>| = (n-j)<sup>m</sup></span>. Formula: <span class="math math-inline" role="math" aria-label="$n^m - \binom n1(n-1)^m + \binom n2(n-2)^m - \cdots$">n<sup>m</sup> - binom n1(n-1)<sup>m</sup> + binom n2(n-2)<sup>m</sup> - ⋯</span>.</li><li><strong>Derangements setup</strong>: Universe = all <span class="math math-inline" role="math" aria-label="$n!$">n!</span> permutations. Bad property <span class="math math-inline" role="math" aria-label="$A_i$">A<sub>i</sub></span> = &quot;element <span class="math math-inline" role="math" aria-label="$i$">i</span> is fixed&quot;. <span class="math math-inline" role="math" aria-label="$\lvert A_{i_1}\cap\cdots\cap A_{i_j}\rvert = (n-j)!$">| A<sub>i<sub>1</sub></sub>∩⋯∩ A<sub>i<sub>j</sub></sub>| = (n-j)!</span>. Formula: <span class="math math-inline" role="math" aria-label="$n! - \binom n1(n-1)! + \binom n2(n-2)! - \cdots$">n! - binom n1(n-1)! + binom n2(n-2)! - ⋯</span>.</li><li><strong>Table for 3 sets</strong>: Create Venn regions: singles (only <span class="math math-inline" role="math" aria-label="$A$">A</span>, only <span class="math math-inline" role="math" aria-label="$B$">B</span>, only <span class="math math-inline" role="math" aria-label="$C$">C</span>), pairwise only (<span class="math math-inline" role="math" aria-label="$A\cap B$">A∩ B</span> not <span class="math math-inline" role="math" aria-label="$C$">C</span>, etc.), triple (<span class="math math-inline" role="math" aria-label="$A\cap B\cap C$">A∩ B∩ C</span>). Fill from given data.</li><li><strong>Table for 4 sets</strong>: 15 regions. Use symmetric shortcut if data symmetric; otherwise build from given intersections.</li><li><strong>Re-expressing inclusion–exclusion</strong>: Sometimes easier to compute complement: <span class="math math-inline" role="math" aria-label="$\lvert\bigcup A_i\rvert = N - \lvert\overline{A_1}\cap\cdots\cap\overline{A_n}\rvert$">|∪ A<sub>i</sub>| = N - lvertA<sub>1</sub>∩⋯capA<sub>n</sub>|</span>.</li><li><strong>Calculator</strong>: <code>inclusion_exclusion_count([A, B, C])</code> returns union size for sequence of sets. <code>derangements_count(5)</code> returns 44.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Forgetting triple intersection in three-set formula. Subtracting all pairs over-subtracts triple; must ADD it back once.</li><li>Wrong sign for highest-order intersection. For <span class="math math-inline" role="math" aria-label="$n$">n</span> sets, final sign is <span class="math math-inline" role="math" aria-label="$(-1)^{n+1}$">(-1)<sup>n+1</sup></span>.</li><li>Confusing &quot;exactly one property&quot; with &quot;at least one property&quot;. Inclusion–exclusion counts union (at least one).</li><li>Counting &quot;none&quot; by inclusion–exclusion without first taking complement from universe.</li><li>Treating pair/triple/quadruple intersections as disjoint. They overlap; alternating signs fix this.</li><li>Using <span class="math math-inline" role="math" aria-label="$n^j$">n<sup>j</sup></span> instead of <span class="math math-inline" role="math" aria-label="$\binom nj$">C(n,j)</span> in symmetric calculation.</li><li>In onto formula, using <span class="math math-inline" role="math" aria-label="$n^m$">n<sup>m</sup></span> instead of <span class="math math-inline" role="math" aria-label="$(n-j)^m$">(n-j)<sup>m</sup></span> after excluding <span class="math math-inline" role="math" aria-label="$j$">j</span> codomain values.</li><li>Forgetting empty intersection term <span class="math math-inline" role="math" aria-label="$0^m=0$">0<sup>m</sup>=0</span> when <span class="math math-inline" role="math" aria-label="$m&gt;0$">m&gt;0</span>.</li><li>Reporting functions missing at least one value when question asks for onto functions.</li><li>Assuming two sets with known intersections determine all higher intersections. They don&#x27;t.</li><li>Counting terms instead of elements: formula has <span class="math math-inline" role="math" aria-label="$2^n-1$">2<sup>n</sup>-1</span> terms, but each term has a cardinality.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Union of 3 sets</strong>: <span class="math math-inline" role="math" aria-label="$\lvert A\rvert=10,\lvert B\rvert=12,\lvert C\rvert=8$">| A|=10,| B|=12,| C|=8</span>, pairs <span class="math math-inline" role="math" aria-label="$4,3,2$">4,3,2</span>, triple <span class="math math-inline" role="math" aria-label="$1$">1</span>. Find <span class="math math-inline" role="math" aria-label="$\lvert A\cup B\cup C\rvert$">| A∪ B∪ C|</span>.   Answer: <span class="math math-inline" role="math" aria-label="$10+12+8-4-3-2+1 = 22$">10+12+8-4-3-2+1 = 22</span>.</li><li><strong>Onto functions</strong>: <span class="math math-inline" role="math" aria-label="$5\to3$">5to3</span>.   Answer: <span class="math math-inline" role="math" aria-label="$3^5 - \binom31 2^5 + \binom32 1^5 = 243 - 96 + 3 = 150$">3<sup>5</sup> - C(31,2)<sup>5</sup> + C(32,1)<sup>5</sup> = 243 - 96 + 3 = 150</span>.</li><li><strong>Derangements</strong>: <span class="math math-inline" role="math" aria-label="$D_5$">D<sub>5</sub></span>.   Answer: <span class="math math-inline" role="math" aria-label="$5! - \binom51 4! + \binom52 3! - \binom53 2! + \binom54 1! - \binom55 0! = 44$">5! - C(51,4)! + C(52,3)! - C(53,2)! + C(54,1)! - C(55,0)! = 44</span>.</li><li><strong>Four symmetric sets</strong>: Each <span class="math math-inline" role="math" aria-label="$200$">200</span>, pairs <span class="math math-inline" role="math" aria-label="$50$">50</span>, triples <span class="math math-inline" role="math" aria-label="$25$">25</span>, quadruple <span class="math math-inline" role="math" aria-label="$5$">5</span>. Union?   Answer: <span class="math math-inline" role="math" aria-label="$4\cdot200 - 6\cdot50 + 4\cdot25 - 1\cdot5 = 800-300+100-5 = 595$">4cdot200 - 6cdot50 + 4cdot25 - 1cdot5 = 800-300+100-5 = 595</span>.</li><li><strong>Calculator</strong>: <code>inclusion_exclusion_count([{1,2,3},{3,4},{4,5}])</code> returns 5. <code>derangements_count(5)</code> returns 44.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-inclusion-exclusion.html">&lt;code&gt;/topics/inclusion-exclusion/&lt;/code&gt;</a></li><li>Guide: <a href="guide-inclusion-exclusion-applications.html">&lt;code&gt;/guides/inclusion-exclusion-applications/&lt;/code&gt;</a></li><li>Topic: <a href="topic-counting.html">&lt;code&gt;/topics/counting/&lt;/code&gt;</a></li><li>Topic: <a href="topic-binomial-theorem.html">&lt;code&gt;/topics/binomial-theorem/&lt;/code&gt;</a></li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

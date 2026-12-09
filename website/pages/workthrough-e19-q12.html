@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 12 (Q12).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 12 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 12</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 12</h1>
+    <p class="question-ref no-print">Guides Q12 — <a href="exam-e19.html#e19-q12">E19 · Q12</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e19-exam-question-12">Guided workthrough: 01017 Discrete Mathematics E19 Exam - question 12</h1>
+<p><strong>Question id:</strong> e19-q12 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics E19 Exam <strong>Worked solution in one line:</strong> True</p>
+<h2 id="the-question">The question</h2>
+<p>Paul siger: &quot;Enten er vi begge sandsigere eller også vi begge løgnere.&quot; Det følger heraf at Susan er sandsiger.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for propositional and predicate-logic symbols: connectives (<span class="math math-inline" role="math" aria-label="\(\land, \lor, \to, \leftrightarrow, \neg\)">∧, ∨, →, ↔, ¬</span>) and quantifiers (<span class="math math-inline" role="math" aria-label="\(\forall, \exists\)">∀, ∃</span>). Phrases such as &quot;logical consequence&quot;, &quot;valid&quot;, &quot;tautology&quot;, &quot;counterexample&quot;, &quot;tableau&quot;, &quot;equivalent&quot;, or &quot;interpretation&quot; signal this question type. You may be asked to judge a formula as true/false, complete a tableau, or decide whether one formula entails another.</p>
+<p>This is a <strong>knights-and-knaves</strong> (truth-teller/liar) question in propositional logic. Each person is either a truth-teller (all their statements are true) or a liar (all their statements are false), and a person&#x27;s statement is true iff they are a truth-teller.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li>Characters make statements about themselves and others (&quot;we are both ...&quot;, &quot;Susan is ...&quot;).</li><li>&quot;Enten ... eller også ...&quot; (&quot;either ... or ...&quot;) with &quot;både ... eller&quot; flavor signals a biconditional / equivalence here (&quot;both truth-tellers or both liars&quot; = same type).</li><li>The question asks whether a conclusion (&quot;Susan is a truth-teller&quot;) follows.</li></ul>
+<p>Formula family: propositional connectives (<span class="math math-inline" role="math" aria-label="$\leftrightarrow, \land, \lor, \lnot$">↔, ∧, ∨, ¬</span>); core identity: a person <span class="math math-inline" role="math" aria-label="$X$">X</span>&#x27;s statement <span class="math math-inline" role="math" aria-label="$S$">S</span> is true iff <span class="math math-inline" role="math" aria-label="$X$">X</span> is a truth-teller, i.e. <span class="math math-inline" role="math" aria-label="$X \leftrightarrow S$">X ↔ S</span>.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Translate the statement into symbolic logic.</li><li>Identify the main connective and the order of quantifiers.</li><li>For implication/equivalence questions, rewrite using <span class="math math-inline" role="math" aria-label="\(p \to q \equiv \neg p \lor q\)">p → q ≡ ¬ p ∨ q</span> and <span class="math math-inline" role="math" aria-label="\(p \leftrightarrow q \equiv (p\to q)\land(q\to p)\)">p ↔ q ≡ (p→ q)∧(q→ p)</span>.</li><li>For truth/falsity, either prove validity (all models) or exhibit a counterexample (one model where it fails).</li><li>Check quantifier order carefully: <span class="math math-inline" role="math" aria-label="\(\forall x\exists y\)">∀ x∃ y</span> is NOT the same as <span class="math math-inline" role="math" aria-label="\(\exists y\forall x\)">∃ y∀ x</span>.</li><li>Conclude True/False and justify with the governing rule.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Define proposition letters.</strong> Let <span class="math math-inline" role="math" aria-label="$P$">P</span> = &quot;Paul is a truth-teller (sandsiger)&quot; and <span class="math math-inline" role="math" aria-label="$S$">S</span> = &quot;Susan is a truth-teller (sandsiger)&quot;.</li><li><strong>Translate Paul&#x27;s statement.</strong> &quot;Enten er vi begge sandsigere eller også vi begge løgnere&quot; means Paul and Susan are of the same type: either both truth-tellers or both liars. That is <span class="math math-inline" role="math" aria-label="$P\leftrightarrow S$">P↔ S</span>.</li><li><strong>Apply the truth-teller rule.</strong> A person&#x27;s statement is true iff the person is a truth-teller. So Paul&#x27;s statement has truth value <span class="math math-inline" role="math" aria-label="$P$">P</span>. Hence <span class="math math-inline" role="math" aria-label="$P \equiv (P\leftrightarrow S)$">P ≡ (P↔ S)</span>, i.e. <span class="math math-inline" role="math" aria-label="$P\leftrightarrow(P\leftrightarrow S)$">P↔(P↔ S)</span> holds.</li><li><strong>Case split on <span class="math math-inline" role="math" aria-label="$P$">P</span>.</strong><ul><li>Case <span class="math math-inline" role="math" aria-label="$P=\top$">P=⊤</span>: the statement must be true, so <span class="math math-inline" role="math" aria-label="$\top\leftrightarrow S$">⊤↔ S</span> is true, which forces <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span>.</li><li>Case <span class="math math-inline" role="math" aria-label="$P=\bot$">P=⊥</span>: the statement must be false, so <span class="math math-inline" role="math" aria-label="$\bot\leftrightarrow S$">⊥↔ S</span> is false, which means <span class="math math-inline" role="math" aria-label="$S\ne\bot$">S≠⊥</span>, hence <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span>.</li></ul></li><li><strong>Conclusion.</strong> In every consistent case <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span>, so Susan is a truth-teller. The claim follows.</li></ol>
+<p>Final answer: True.</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>Propositional logic is truth-functional: the truth of a compound formula depends only on the truth values of its parts. Quantifier order matters because <span class="math math-inline" role="math" aria-label="\(\forall x\exists y\)">∀ x∃ y</span> lets y depend on x, while <span class="math math-inline" role="math" aria-label="\(\exists y\forall x\)">∃ y∀ x</span> requires one y to work for every x. A tableau closes when a branch contains a contradiction, proving the original set unsatisfiable.</p>
+<p>Let <span class="math math-inline" role="math" aria-label="$P$">P</span> = &quot;Paul is a truth-teller&quot; and <span class="math math-inline" role="math" aria-label="$S$">S</span> = &quot;Susan is a truth-teller&quot;. Paul&#x27;s statement &quot;we are both truth-tellers or both liars&quot; says <span class="math math-inline" role="math" aria-label="$P$">P</span> and <span class="math math-inline" role="math" aria-label="$S$">S</span> have the same truth value, i.e. <span class="math math-inline" role="math" aria-label="$P\leftrightarrow S$">P↔ S</span>. Since Paul&#x27;s statement is true exactly when Paul is a truth-teller, we get the equation <span class="math math-inline" role="math" aria-label="$P \leftrightarrow (P\leftrightarrow S)$">P ↔ (P↔ S)</span>. Checking the two possibilities for <span class="math math-inline" role="math" aria-label="$P$">P</span>:</p>
+<ul><li>If <span class="math math-inline" role="math" aria-label="$P=\top$">P=⊤</span>: then the statement must be true, so <span class="math math-inline" role="math" aria-label="$P\leftrightarrow S$">P↔ S</span> is true, so <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span>.</li><li>If <span class="math math-inline" role="math" aria-label="$P=\bot$">P=⊥</span>: then the statement is false, so <span class="math math-inline" role="math" aria-label="$P\leftrightarrow S$">P↔ S</span> is false, so <span class="math math-inline" role="math" aria-label="$S\ne P=\bot$">S≠ P=⊥</span>, hence <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span>.</li></ul>
+<p>In both consistent cases <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span>, so Susan is a truth-teller. The conclusion follows.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$P \leftrightarrow S$">P ↔ S</span></td>
+<td>Biconditional (same type)</td>
+<td>propositions <span class="math math-inline" role="math" aria-label="$P, S$">P, S</span></td>
+<td>True iff <span class="math math-inline" role="math" aria-label="$P$">P</span> and <span class="math math-inline" role="math" aria-label="$S$">S</span> have the same truth value.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$X \leftrightarrow S_X$">X ↔ S<sub>X</sub></span></td>
+<td>Truth-teller rule</td>
+<td>person <span class="math math-inline" role="math" aria-label="$X$">X</span>, their statement <span class="math math-inline" role="math" aria-label="$S_X$">S<sub>X</sub></span></td>
+<td>A person&#x27;s statement is true iff they are a truth-teller.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$P \leftrightarrow (P \leftrightarrow S) \equiv S$">P ↔ (P ↔ S) ≡ S</span></td>
+<td>Knights-and-knaves collapse</td>
+<td>propositions <span class="math math-inline" role="math" aria-label="$P, S$">P, S</span></td>
+<td>The equation forces <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span> regardless of <span class="math math-inline" role="math" aria-label="$P$">P</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Translating &quot;both ... or both ...&quot; as exclusive-or.</strong> &quot;Both truth-tellers or both liars&quot; means same truth value, i.e. biconditional <span class="math math-inline" role="math" aria-label="$\leftrightarrow$">↔</span>, not XOR.</li><li><strong>Forgetting the liar&#x27;s statement is false.</strong> A liar&#x27;s utterance has truth value equal to &quot;the person is a liar&quot; (<span class="math math-inline" role="math" aria-label="$\neg P$">¬ P</span>), which is what creates the equation <span class="math math-inline" role="math" aria-label="$P\equiv(\text{statement})$">P≡(statement)</span>.</li><li><strong>Only checking one case.</strong> You must check both <span class="math math-inline" role="math" aria-label="$P=\top$">P=⊤</span> and <span class="math math-inline" role="math" aria-label="$P=\bot$">P=⊥</span>; the conclusion must hold in all consistent cases.</li><li><strong>Confusing &quot;sandsiger&quot; (truth-teller) with the statement being true.</strong> They coincide by the rule, but you must set up the equation explicitly.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If Paul said &quot;we are of different types&quot; (<span class="math math-inline" role="math" aria-label="$P\leftrightarrow\neg S$">P↔¬ S</span>):</strong> then <span class="math math-inline" role="math" aria-label="$P\leftrightarrow(P\leftrightarrow\neg S)$">P↔(P↔¬ S)</span>. Case <span class="math math-inline" role="math" aria-label="$P=\top$">P=⊤</span>: statement true → <span class="math math-inline" role="math" aria-label="$\top\leftrightarrow\neg S$">⊤↔¬ S</span> true → <span class="math math-inline" role="math" aria-label="$\neg S=\top$">¬ S=⊤</span> → <span class="math math-inline" role="math" aria-label="$S=\bot$">S=⊥</span>. Case <span class="math math-inline" role="math" aria-label="$P=\bot$">P=⊥</span>: statement false → <span class="math math-inline" role="math" aria-label="$\bot\leftrightarrow\neg S$">⊥↔¬ S</span> false → <span class="math math-inline" role="math" aria-label="$\neg S=\bot$">¬ S=⊥</span> → <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span>. So Susan&#x27;s type would depend on Paul&#x27;s — the conclusion &quot;Susan is a truth-teller&quot; would not follow.</li><li><strong>If the conclusion were &quot;Paul is a liar&quot;:</strong> not forced; <span class="math math-inline" role="math" aria-label="$P=\top$">P=⊤</span> and <span class="math math-inline" role="math" aria-label="$P=\bot$">P=⊥</span> are both consistent (with <span class="math math-inline" role="math" aria-label="$S=\top$">S=⊤</span> either way), so that conclusion would be False.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>knights and knaves, truth-teller, liar, biconditional, self-reference, propositional logic, truth table</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Question on the site: 01017 Discrete Mathematics E19 Exam, question 12</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

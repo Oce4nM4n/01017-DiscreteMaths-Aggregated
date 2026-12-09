@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 20 (Q20).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 20 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 20</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 20</h1>
+    <p class="question-ref no-print">Guides Q20 — <a href="exam-e24.html#e24-q20">E24 · Q20</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e24-exam-question-20">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 20</h1>
+<p><strong>Question id:</strong> e24-q20 <strong>Topic:</strong> binomial-theorem <strong>Exam:</strong> 01017 Discrete Mathematics E24 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$\sum_{k=2}^{n} \binom{n}{k}\binom{m}{m+2-k}$">sum<sub>k=2</sub><sup>n</sup> C(n,k)C(m,m+2-k)</span></p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>binomial theorem, expansion, coefficient, general term, pascal, binomial coefficient, monomial, index, Vandermonde</p>
+<h2 id="the-question">The question</h2>
+<p>For <span class="math math-inline" role="math" aria-label="$2\le n\le m$">2≤ n≤ m</span>, <span class="math math-inline" role="math" aria-label="$\binom{n+m}{m+2}$">C(n+m,m+2)</span> equals</p>
+<h3 id="options">Options</h3>
+<ul><li><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n} \binom{n}{k}\binom{m}{m-k}$">sum<sub>k=0</sub><sup>n</sup> C(n,k)C(m,m-k)</span></li><li><span class="math math-inline" role="math" aria-label="$\sum_{k=2}^{n} \binom{n}{k}\binom{m}{m+2-k}$">sum<sub>k=2</sub><sup>n</sup> C(n,k)C(m,m+2-k)</span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n+2} \binom{n}{k}\binom{m}{n-k}$">sum<sub>k=0</sub><sup>n+2</sup> C(n,k)C(m,n-k)</span></li><li>None of these</li><li><span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{n} \binom{n}{k}\binom{m}{m+1-k}$">sum<sub>k=1</sub><sup>n</sup> C(n,k)C(m,m+1-k)</span></li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>binomial-theorem / Vandermonde&#x27;s identity</strong> question. You are given <span class="math math-inline" role="math" aria-label="$\binom{n+m}{m+2}$">C(n+m,m+2)</span> and asked which sum equals it. The giveaway keywords are &quot;binomial&quot;, &quot;Vandermonde&quot;, &quot;sum of products of binomial coefficients&quot;, &quot;coefficient of&quot;. The key tool is Vandermonde&#x27;s identity: <span class="math math-inline" role="math" aria-label="$\binom{m+n}{r}=\sum_k\binom mk\binom n{r-k}$">C(m+n,r)=sum<sub>k</sub>C(m,k)binom nr-k</span>, which counts choosing <span class="math math-inline" role="math" aria-label="$r$">r</span> items from two groups of sizes <span class="math math-inline" role="math" aria-label="$m$">m</span> and <span class="math math-inline" role="math" aria-label="$n$">n</span> by splitting how many come from each group.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>The method works because <span class="math math-inline" role="math" aria-label="$\binom{n+m}{m+2}$">C(n+m,m+2)</span> counts the number of ways to choose <span class="math math-inline" role="math" aria-label="$m+2$">m+2</span> items from a combined set of <span class="math math-inline" role="math" aria-label="$n+m$">n+m</span> items. Split the combined set into a group of <span class="math math-inline" role="math" aria-label="$n$">n</span> and a group of <span class="math math-inline" role="math" aria-label="$m$">m</span>. If we choose <span class="math math-inline" role="math" aria-label="$k$">k</span> from the <span class="math math-inline" role="math" aria-label="$n$">n</span>-group, we must choose <span class="math math-inline" role="math" aria-label="$m+2-k$">m+2-k</span> from the <span class="math math-inline" role="math" aria-label="$m$">m</span>-group, giving <span class="math math-inline" role="math" aria-label="$\binom nk\binom m{m+2-k}$">C(n,k)binom mm+2-k</span>. Summing over all feasible <span class="math math-inline" role="math" aria-label="$k$">k</span> gives Vandermonde. The limits on <span class="math math-inline" role="math" aria-label="$k$">k</span>: <span class="math math-inline" role="math" aria-label="$\binom nk=0$">C(n,k)=0</span> for <span class="math math-inline" role="math" aria-label="$k&gt;n$">k&gt;n</span> (so <span class="math math-inline" role="math" aria-label="$k\le n$">k≤ n</span>), and <span class="math math-inline" role="math" aria-label="$\binom m{m+2-k}=0$">binom mm+2-k=0</span> when <span class="math math-inline" role="math" aria-label="$m+2-k&lt;0$">m+2-k&lt;0</span> i.e. <span class="math math-inline" role="math" aria-label="$k&gt;m+2$">k&gt;m+2</span> (automatic since <span class="math math-inline" role="math" aria-label="$k\le n\le m$">k≤ n≤ m</span>) or when <span class="math math-inline" role="math" aria-label="$m+2-k&gt;m$">m+2-k&gt;m</span> i.e. <span class="math math-inline" role="math" aria-label="$k&lt;2$">k&lt;2</span>. So the effective lower limit is <span class="math math-inline" role="math" aria-label="$k=2$">k=2</span>, giving <span class="math math-inline" role="math" aria-label="$\sum_{k=2}^{n}\binom nk\binom m{m+2-k}$">sum<sub>k=2</sub><sup>n</sup>C(n,k)binom mm+2-k</span>.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><span class="math math-inline" role="math" aria-label="$\binom{n+m}{m+2}$">C(n+m,m+2)</span> counts ways to choose <span class="math math-inline" role="math" aria-label="$m+2$">m+2</span> items from <span class="math math-inline" role="math" aria-label="$n+m$">n+m</span> items.</li><li>Split the <span class="math math-inline" role="math" aria-label="$n+m$">n+m</span> items into a group <span class="math math-inline" role="math" aria-label="$A$">A</span> of size <span class="math math-inline" role="math" aria-label="$n$">n</span> and a group <span class="math math-inline" role="math" aria-label="$B$">B</span> of size <span class="math math-inline" role="math" aria-label="$m$">m</span>.</li><li>By Vandermonde&#x27;s identity: <span class="math math-display" role="math" aria-label="$$\binom{n+m}{m+2}=\sum_k \binom nk\binom m{m+2-k},$$">C(n+m,m+2)=sum<sub>k</sub> C(n,k)binom mm+2-k,</span> where <span class="math math-inline" role="math" aria-label="$k$">k</span> is the number chosen from group <span class="math math-inline" role="math" aria-label="$A$">A</span> and <span class="math math-inline" role="math" aria-label="$m+2-k$">m+2-k</span> from group <span class="math math-inline" role="math" aria-label="$B$">B</span>.</li><li>Determine the effective range of <span class="math math-inline" role="math" aria-label="$k$">k</span>:<ul><li><span class="math math-inline" role="math" aria-label="$\binom nk=0$">C(n,k)=0</span> for <span class="math math-inline" role="math" aria-label="$k&gt;n$">k&gt;n</span>, so <span class="math math-inline" role="math" aria-label="$k\le n$">k≤ n</span>.</li><li><span class="math math-inline" role="math" aria-label="$\binom m{m+2-k}$">binom mm+2-k</span> is nonzero only when <span class="math math-inline" role="math" aria-label="$0\le m+2-k\le m$">0≤ m+2-k≤ m</span>. The upper bound <span class="math math-inline" role="math" aria-label="$m+2-k\le m$">m+2-k≤ m</span> means <span class="math math-inline" role="math" aria-label="$k\ge2$">kge2</span>. The lower bound <span class="math math-inline" role="math" aria-label="$m+2-k\ge0$">m+2-kge0</span> means <span class="math math-inline" role="math" aria-label="$k\le m+2$">k≤ m+2</span>, automatic since <span class="math math-inline" role="math" aria-label="$k\le n\le m&lt;m+2$">k≤ n≤ m&lt;m+2</span>.</li><li>So feasible <span class="math math-inline" role="math" aria-label="$k$">k</span> ranges from <span class="math math-inline" role="math" aria-label="$2$">2</span> to <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li></ul></li><li>Therefore <span class="math math-inline" role="math" aria-label="$\binom{n+m}{m+2}=\sum_{k=2}^{n}\binom nk\binom m{m+2-k}$">C(n+m,m+2)=sum<sub>k=2</sub><sup>n</sup>C(n,k)binom mm+2-k</span>.</li><li>Final answer: <span class="math math-inline" role="math" aria-label="$\sum_{k=2}^{n} \binom{n}{k}\binom{m}{m+2-k}$">sum<sub>k=2</sub><sup>n</sup> C(n,k)C(m,m+2-k)</span>.</li></ol>
+<h2 id="formula-sheet">Formula sheet</h2>
+<p>Every formula used in this workthrough:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$(x + y)^n = \displaystyle \sum_{k=0}^n \binom nk x^{n-k} y^k$">(x + y)<sup>n</sup> =  sum<sub>k=0</sub><sup>n</sup> C(n,k) x<sup>n-k</sup> y<sup>k</sup></span> — <strong>binomial theorem</strong>: general term <span class="math math-inline" role="math" aria-label="$\binom nk x^{n-k}y^k$">C(n,k) x<sup>n-k</sup>y<sup>k</sup></span>.</li><li><span class="math math-inline" role="math" aria-label="$\binom nk = \dfrac{n!}{k!(n-k)!}$">C(n,k) = (n!)/(k!(n-k)!)</span> — binomial coefficient value.</li><li><span class="math math-inline" role="math" aria-label="$\binom nk = \binom n{n-k}$">C(n,k) = binom nn-k</span> — symmetry; used to rewrite <span class="math math-inline" role="math" aria-label="$\binom m{m+2-k}=\binom m{k-2}$">binom mm+2-k=binom mk-2</span> optionally.</li><li><span class="math math-inline" role="math" aria-label="$\binom{n+1}{k} = \binom n{k-1} + \binom nk$">C(n+1,k) = binom nk-1 + C(n,k)</span> — Pascal&#x27;s rule.</li><li><span class="math math-inline" role="math" aria-label="$\displaystyle \binom{m+n}{r} = \sum_{k=0}^r \binom mk \binom n{r-k}$"> C(m+n,r) = sum<sub>k=0</sub><sup>r</sup> C(m,k) binom nr-k</span> — <strong>Vandermonde&#x27;s identity</strong>: the core formula. Here <span class="math math-inline" role="math" aria-label="$r=m+2$">r=m+2</span>.</li><li>Convention <span class="math math-inline" role="math" aria-label="$\binom nk=0$">C(n,k)=0</span> when <span class="math math-inline" role="math" aria-label="$k&lt;0$">k&lt;0</span> or <span class="math math-inline" role="math" aria-label="$k&gt;n$">k&gt;n</span> — used to determine the effective summation limits.</li></ul>
+<h3 id="formulae-used">Formulae used</h3>
+<p>Vandermonde&#x27;s identity <span class="math math-inline" role="math" aria-label="$\binom{m+n}{r}=\sum_k\binom mk\binom n{r-k}$">C(m+n,r)=sum<sub>k</sub>C(m,k)binom nr-k</span> with <span class="math math-inline" role="math" aria-label="$r=m+2$">r=m+2</span>; binomial coefficient convention for out-of-range <span class="math math-inline" role="math" aria-label="$k$">k</span>.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Wrong lower limit.</strong> The sum starts at <span class="math math-inline" role="math" aria-label="$k=2$">k=2</span>, not <span class="math math-inline" role="math" aria-label="$k=0$">k=0</span> or <span class="math math-inline" role="math" aria-label="$k=1$">k=1</span>, because choosing <span class="math math-inline" role="math" aria-label="$k&lt;2$">k&lt;2</span> from the <span class="math math-inline" role="math" aria-label="$n$">n</span>-group would require choosing more than <span class="math math-inline" role="math" aria-label="$m$">m</span> from the <span class="math math-inline" role="math" aria-label="$m$">m</span>-group (impossible).</li><li><strong>Wrong upper limit.</strong> The sum ends at <span class="math math-inline" role="math" aria-label="$k=n$">k=n</span> (not <span class="math math-inline" role="math" aria-label="$n+2$">n+2</span>), since <span class="math math-inline" role="math" aria-label="$\binom nk=0$">C(n,k)=0</span> beyond <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li><li><strong>Mixing up which group contributes what.</strong> <span class="math math-inline" role="math" aria-label="$\binom nk$">C(n,k)</span> chooses from the <span class="math math-inline" role="math" aria-label="$n$">n</span>-group; <span class="math math-inline" role="math" aria-label="$\binom m{m+2-k}$">binom mm+2-k</span> chooses from the <span class="math math-inline" role="math" aria-label="$m$">m</span>-group. Swapping them gives a different (incorrect) sum.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>For <span class="math math-inline" role="math" aria-label="$\binom{n+m}{m+r}$">C(n+m,m+r)</span> (general <span class="math math-inline" role="math" aria-label="$r$">r</span>):</strong> <span class="math math-inline" role="math" aria-label="$\sum_{k=\max(0,r-m)}^{\min(n,r)}\binom nk\binom m{m+r-k}$">sum<sub>k=max(0,r-m)</sub><sup>min(n,r)</sup>C(n,k)binom mm+r-k</span>. The lower limit is <span class="math math-inline" role="math" aria-label="$\max(0,r-m)$">max(0,r-m)</span>? Actually lower limit from <span class="math math-inline" role="math" aria-label="$\binom m{m+r-k}\ne0$">binom mm+r-kne0</span> needs <span class="math math-inline" role="math" aria-label="$m+r-k\le m$">m+r-k≤ m</span> i.e. <span class="math math-inline" role="math" aria-label="$k\ge r$">k≥ r</span>. So lower limit <span class="math math-inline" role="math" aria-label="$k=r$">k=r</span> (if <span class="math math-inline" role="math" aria-label="$r\le n$">r≤ n</span>). Here <span class="math math-inline" role="math" aria-label="$r=2$">r=2</span>, giving <span class="math math-inline" role="math" aria-label="$k\ge2$">kge2</span>.</li><li><strong>For <span class="math math-inline" role="math" aria-label="$\binom{n+m}{n}$">C(n+m,n)</span>:</strong> <span class="math math-inline" role="math" aria-label="$=\sum_k\binom nk\binom m{n-k}$">=sum<sub>k</sub>C(n,k)binom mn-k</span>, <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$0$">0</span> to <span class="math math-inline" role="math" aria-label="$n$">n</span>.</li><li><strong>If <span class="math math-inline" role="math" aria-label="$n&gt;m$">n&gt;m</span>:</strong> then <span class="math math-inline" role="math" aria-label="$\binom nk=0$">C(n,k)=0</span> for <span class="math math-inline" role="math" aria-label="$k&gt;n$">k&gt;n</span> still, but <span class="math math-inline" role="math" aria-label="$\binom m{m+2-k}$">binom mm+2-k</span> needs <span class="math math-inline" role="math" aria-label="$k\ge2$">kge2</span> and <span class="math math-inline" role="math" aria-label="$k\le n$">k≤ n</span>; upper limit still <span class="math math-inline" role="math" aria-label="$n$">n</span> but some terms <span class="math math-inline" role="math" aria-label="$\binom m{m+2-k}$">binom mm+2-k</span> vanish when <span class="math math-inline" role="math" aria-label="$m+2-k&gt;m$">m+2-k&gt;m</span> i.e. <span class="math math-inline" role="math" aria-label="$k&lt;2$">k&lt;2</span> (already handled) — the formula still holds with limits <span class="math math-inline" role="math" aria-label="$2$">2</span> to <span class="math math-inline" role="math" aria-label="$n$">n</span>, provided <span class="math math-inline" role="math" aria-label="$n\le m+2$">n≤ m+2</span> for nonzero terms. The given condition <span class="math math-inline" role="math" aria-label="$n\le m$">n≤ m</span> keeps it clean.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-binomial-theorem.html">Binomial Theorem</a></li><li>Cheatsheet: <a href="cheatsheet-binomial-theorem.html">Binomial Theorem</a></li><li>Notebook: <a href="../notebooks/binomial_theorem.ipynb">binomial_theorem.ipynb</a></li><li>Calculator: coefficient_of_monomial</li><li>Question on the site: 01017 Discrete Mathematics E24 Exam, question 20</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

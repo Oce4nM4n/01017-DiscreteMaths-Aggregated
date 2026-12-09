@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cheatsheet for Relations cheatsheet — 01017 Discrete Mathematics.">
+  <meta name="color-scheme" content="dark light">
+  <title>Relations cheatsheet · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="cheatsheet-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html" aria-current="page">Cheatsheets</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li aria-current="page">Relations cheatsheet</li></ol></nav>
+<article class="cheatsheet-content">
+  <header class="page-header">
+    <p class="eyebrow">Cheatsheet</p>
+    <h1>Relations cheatsheet</h1>
+  </header>
+  <h1 id="relations-cheatsheet">Relations cheatsheet</h1>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Relation</td>
+<td>en relation</td>
+<td><span class="math math-inline" role="math" aria-label="$R \subseteq A \times A$">R ⊆ A × A</span>; set of ordered pairs.</td>
+</tr>
+<tr>
+<td>Reflexive</td>
+<td>refleksiv</td>
+<td><span class="math math-inline" role="math" aria-label="$\forall x\in A:\ (x,x)\in R$">∀ x∈ A: (x,x)∈ R</span>.</td>
+</tr>
+<tr>
+<td>Irreflexive</td>
+<td>irrefleksiv</td>
+<td><span class="math math-inline" role="math" aria-label="$\forall x\in A:\ (x,x)\notin R$">∀ x∈ A: (x,x)∉ R</span>.</td>
+</tr>
+<tr>
+<td>Symmetric</td>
+<td>symmetrisk</td>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R \Rightarrow (y,x)\in R$">(x,y)∈ R ⇒ (y,x)∈ R</span>.</td>
+</tr>
+<tr>
+<td>Antisymmetric</td>
+<td>antisymmetrisk</td>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R \land (y,x)\in R \Rightarrow x=y$">(x,y)∈ R ∧ (y,x)∈ R ⇒ x=y</span>.</td>
+</tr>
+<tr>
+<td>Transitive</td>
+<td>transitiv</td>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R \land (y,z)\in R \Rightarrow (x,z)\in R$">(x,y)∈ R ∧ (y,z)∈ R ⇒ (x,z)∈ R</span>.</td>
+</tr>
+<tr>
+<td>Equivalence relation</td>
+<td>en ækvivalensrelation</td>
+<td>Reflexive, symmetric, and transitive.</td>
+</tr>
+<tr>
+<td>Equivalence class</td>
+<td>en ækvivalensklasse</td>
+<td><span class="math math-inline" role="math" aria-label="$[a]_R = \{x\in A: (a,x)\in R\}$">[a]<sub>R</sub> = {x∈ A: (a,x)∈ R}</span>.</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>en opdeling</td>
+<td>Equivalence classes partition <span class="math math-inline" role="math" aria-label="$A$">A</span> into disjoint subsets covering <span class="math math-inline" role="math" aria-label="$A$">A</span>.</td>
+</tr>
+<tr>
+<td>Partial order</td>
+<td>en delvis ordning</td>
+<td>Reflexive, antisymmetric, transitive.</td>
+</tr>
+<tr>
+<td>Total order</td>
+<td>en total ordning</td>
+<td>Partial order where <span class="math math-inline" role="math" aria-label="$\forall x\ne y:\ (x,y)\in R \lor (y,x)\in R$">∀ x≠ y: (x,y)∈ R ∨ (y,x)∈ R</span>.</td>
+</tr>
+<tr>
+<td>Well order</td>
+<td>en velordning</td>
+<td>Total order where every nonempty subset has a least element.</td>
+</tr>
+<tr>
+<td>Hasse diagram</td>
+<td>et Hasse-diagram</td>
+<td>Directed graph of covering relations; omits loops and transitive edges.</td>
+</tr>
+<tr>
+<td>Covering relation</td>
+<td>en dækningsrelation</td>
+<td><span class="math math-inline" role="math" aria-label="$x\prec y$">x≺ y</span>: <span class="math math-inline" role="math" aria-label="$xRy$">xRy</span>, <span class="math math-inline" role="math" aria-label="$x\ne y$">x≠ y</span>, and no <span class="math math-inline" role="math" aria-label="$z$">z</span> with <span class="math math-inline" role="math" aria-label="$xRzRy$">xRzRy</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Equivalence relation</td>
+<td><span class="math math-inline" role="math" aria-label="$R$">R</span> is equivalence <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> reflexive <span class="math math-inline" role="math" aria-label="$\land$">∧</span> symmetric <span class="math math-inline" role="math" aria-label="$\land$">∧</span> transitive</td>
+<td>Classify relation as equivalence.</td>
+</tr>
+<tr>
+<td>Partial order</td>
+<td><span class="math math-inline" role="math" aria-label="$R$">R</span> is partial order <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> reflexive <span class="math math-inline" role="math" aria-label="$\land$">∧</span> antisymmetric <span class="math math-inline" role="math" aria-label="$\land$">∧</span> transitive</td>
+<td>Classify as poset.</td>
+</tr>
+<tr>
+<td>Total order</td>
+<td>Partial order <span class="math math-inline" role="math" aria-label="$\land$">∧</span> <span class="math math-inline" role="math" aria-label="$\forall x\ne y,\ (x,y)\in R\lor(y,x)\in R$">∀ x≠ y, (x,y)∈ R∨(y,x)∈ R</span></td>
+<td>Every pair comparable.</td>
+</tr>
+<tr>
+<td>Equivalence classes partition</td>
+<td><span class="math math-inline" role="math" aria-label="$[a]_R \cap [b]_R \ne\varnothing \iff [a]_R = [b]_R$">[a]<sub>R</sub> ∩ [b]<sub>R</sub> ≠∅ ⟺ [a]<sub>R</sub> = [b]<sub>R</sub></span>; <span class="math math-inline" role="math" aria-label="$\bigcup_{a\in A}[a]_R = A$">bigcup<sub>a∈ A</sub>[a]<sub>R</sub> = A</span></td>
+<td>Classes are disjoint and cover <span class="math math-inline" role="math" aria-label="$A$">A</span>.</td>
+</tr>
+<tr>
+<td>Divisibility is poset</td>
+<td><span class="math math-inline" role="math" aria-label="$a\mid b$">a∣ b</span> on <span class="math math-inline" role="math" aria-label="$\mathbb Z_{&gt;0}$">mathbb Z<sub>&gt;0</sub></span> is reflexive, antisymmetric, transitive</td>
+<td>Standard example of partial order.</td>
+</tr>
+<tr>
+<td>Inclusion is poset</td>
+<td><span class="math math-inline" role="math" aria-label="$A\subseteq B$">A⊆ B</span> on <span class="math math-inline" role="math" aria-label="$\mathcal P(A)$">mathcal P(A)</span> is a partial order</td>
+<td>Another standard poset.</td>
+</tr>
+<tr>
+<td>Hasse = transitive reduction</td>
+<td>Hasse diagram contains exactly covering relations</td>
+<td>Draw minimal edges for poset.</td>
+</tr>
+</tbody></table></div>
+<h2 id="formula-table">Formula table</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Meaning / when to use</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x\in A:\ (x,x)\in R$">∀ x∈ A: (x,x)∈ R</span></td>
+<td>Test reflexivity.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x\in A:\ (x,x)\notin R$">∀ x∈ A: (x,x)∉ R</span></td>
+<td>Test irreflexivity.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R \Rightarrow (y,x)\in R$">(x,y)∈ R ⇒ (y,x)∈ R</span></td>
+<td>Test symmetry.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R \land (y,x)\in R \Rightarrow x=y$">(x,y)∈ R ∧ (y,x)∈ R ⇒ x=y</span></td>
+<td>Test antisymmetry.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(x,y)\in R \land (y,z)\in R \Rightarrow (x,z)\in R$">(x,y)∈ R ∧ (y,z)∈ R ⇒ (x,z)∈ R</span></td>
+<td>Test transitivity.</td>
+</tr>
+<tr>
+<td>Reflexive <span class="math math-inline" role="math" aria-label="$\land$">∧</span> symmetric <span class="math math-inline" role="math" aria-label="$\land$">∧</span> transitive</td>
+<td>Conclude equivalence relation.</td>
+</tr>
+<tr>
+<td>Reflexive <span class="math math-inline" role="math" aria-label="$\land$">∧</span> antisymmetric <span class="math math-inline" role="math" aria-label="$\land$">∧</span> transitive</td>
+<td>Conclude partial order.</td>
+</tr>
+<tr>
+<td>Partial order <span class="math math-inline" role="math" aria-label="$\land\ \forall x\ne y,\ (x,y)\in R\lor(y,x)\in R$">∧ ∀ x≠ y, (x,y)∈ R∨(y,x)∈ R</span></td>
+<td>Conclude total order.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$[a]_R = \{x\in A: (a,x)\in R\}$">[a]<sub>R</sub> = {x∈ A: (a,x)∈ R}</span></td>
+<td>Compute equivalence class of <span class="math math-inline" role="math" aria-label="$a$">a</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$xRy \land yRz \Rightarrow xRz$">xRy ∧ yRz ⇒ xRz</span></td>
+<td>Check only composable pairs for transitivity.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$a\mid b$">a∣ b</span> on <span class="math math-inline" role="math" aria-label="$\mathbb Z_{&gt;0}$">mathbb Z<sub>&gt;0</sub></span></td>
+<td>Standard partial order (divisibility).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$A\subseteq B$">A⊆ B</span> on <span class="math math-inline" role="math" aria-label="$\mathcal P(A)$">mathcal P(A)</span></td>
+<td>Standard partial order (inclusion).</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Property test order</strong>: Check reflexivity first (fast: all <span class="math math-inline" role="math" aria-label="$(x,x)$">(x,x)</span> present?). Then symmetry (check if every <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span> has <span class="math math-inline" role="math" aria-label="$(y,x)$">(y,x)</span>). Then antisymmetry (check no distinct <span class="math math-inline" role="math" aria-label="$x,y$">x,y</span> have both directions). Then transitivity (only on <strong>composable</strong> pairs <span class="math math-inline" role="math" aria-label="$(x,y),(y,z)$">(x,y),(y,z)</span>).</li><li><strong>Transitivity mechanical test</strong>: For each <span class="math math-inline" role="math" aria-label="$(x,y)\in R$">(x,y)∈ R</span>, for each <span class="math math-inline" role="math" aria-label="$(y,z)\in R$">(y,z)∈ R</span>, verify <span class="math math-inline" role="math" aria-label="$(x,z)\in R$">(x,z)∈ R</span>. Do NOT test all triples; only chains where middle matches.</li><li><strong>Antisymmetry vs symmetry</strong>: Symmetric = &quot;if <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span> then <span class="math math-inline" role="math" aria-label="$(y,x)$">(y,x)</span>&quot;. Antisymmetric = &quot;if BOTH <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span> and <span class="math math-inline" role="math" aria-label="$(y,x)$">(y,x)</span> then <span class="math math-inline" role="math" aria-label="$x=y$">x=y</span>&quot;. A relation can be both (only diagonal pairs) or neither.</li><li><strong>Equivalence relation <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> partition</strong>: Classes <span class="math math-inline" role="math" aria-label="$[a]_R$">[a]<sub>R</sub></span> are disjoint, nonempty, cover <span class="math math-inline" role="math" aria-label="$A$">A</span>. Count classes = number of equivalence classes.</li><li><strong>Hasse diagram recipe</strong>:<ol><li>Draw all vertices.</li><li>Add edge <span class="math math-inline" role="math" aria-label="$x\to y$">x→ y</span> (or upward line) if <span class="math math-inline" role="math" aria-label="$x\prec y$">x≺ y</span> (covering: <span class="math math-inline" role="math" aria-label="$xRy$">xRy</span>, <span class="math math-inline" role="math" aria-label="$x\ne y$">x≠ y</span>, no <span class="math math-inline" role="math" aria-label="$z$">z</span> with <span class="math math-inline" role="math" aria-label="$xRzRy$">xRzRy</span>).</li><li>Omit loops <span class="math math-inline" role="math" aria-label="$(x,x)$">(x,x)</span>.</li><li>Omit edges implied by transitivity (e.g., if <span class="math math-inline" role="math" aria-label="$1\prec2$">1prec2</span> and <span class="math math-inline" role="math" aria-label="$2\prec3$">2prec3</span>, omit <span class="math math-inline" role="math" aria-label="$1\prec3$">1prec3</span>).</li></ol></li><li><strong>Divisibility poset</strong>: <span class="math math-inline" role="math" aria-label="$a\mid b$">a∣ b</span> on positive integers. Reflexive (<span class="math math-inline" role="math" aria-label="$a\mid a$">a∣ a</span>), antisymmetric (<span class="math math-inline" role="math" aria-label="$a\mid b\land b\mid a\Rightarrow a=b$">a∣ b∧ b∣ a⇒ a=b</span>), transitive (<span class="math math-inline" role="math" aria-label="$a\mid b\land b\mid c\Rightarrow a\mid c$">a∣ b∧ b∣ c⇒ a∣ c</span>).</li><li><strong>Total order check</strong>: After confirming partial order, verify every distinct pair is comparable.</li><li><strong>Calculator</strong>: <code>classify_relation({1,2,3,4}, {(1,1),(2,2),(3,3),(4,4),(1,2),(2,3),(1,3),(2,4),(1,4)})</code> returns <code>{&#x27;reflexive&#x27;: True, &#x27;symmetric&#x27;: False, &#x27;antisymmetric&#x27;: True, &#x27;transitive&#x27;: True, &#x27;classification&#x27;: [&#x27;Partial order&#x27;]}</code>.</li></ul>
+<h2 id="common-exam-traps">Common exam traps</h2>
+<ul><li>Treating antisymmetric as &quot;if <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span> then <span class="math math-inline" role="math" aria-label="$(y,x)$">(y,x)</span>&quot;. That&#x27;s symmetry; antisymmetric forbids both directions unless <span class="math math-inline" role="math" aria-label="$x=y$">x=y</span>.</li><li>Claiming every relation is reflexive or irreflexive. A relation may be neither.</li><li>Testing transitivity on ALL pairs rather than only composable pairs <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span> and <span class="math math-inline" role="math" aria-label="$(y,z)$">(y,z)</span>.</li><li>Missing a transitive consequence and declaring relation not transitive.</li><li>Concluding &quot;equivalence&quot; from symmetry and transitivity alone; reflexivity also required.</li><li>Concluding &quot;partial order&quot; from reflexivity and antisymmetry alone; transitivity also required.</li><li>Calling a partial order total without checking every pair of distinct elements.</li><li>Forgetting divisibility on positive integers is reflexive, antisymmetric, transitive, but NOT symmetric.</li><li>Including every transitive edge in Hasse diagram. Draw only covering relations.</li><li>Assuming Hasse diagram direction is fixed by convention; check which endpoint is larger in stated order.</li><li>Confusing an equivalence class with a single representative of that class.</li><li>Thinking equivalence classes may overlap. They are pairwise disjoint and cover the whole set.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li><strong>Classify</strong> <span class="math math-inline" role="math" aria-label="$R=\{(1,1),(2,2),(3,3),(4,4),(1,2),(2,3),(1,3),(2,4),(1,4)\}$">R={(1,1),(2,2),(3,3),(4,4),(1,2),(2,3),(1,3),(2,4),(1,4)}</span> on <span class="math math-inline" role="math" aria-label="$\{1,2,3,4\}$">{1,2,3,4}</span>.   Answer: Reflexive (all loops), not symmetric (<span class="math math-inline" role="math" aria-label="$(1,2)\in R$">(1,2)∈ R</span> but <span class="math math-inline" role="math" aria-label="$(2,1)\notin$">(2,1)∉</span>), antisymmetric (no distinct bidirectional), transitive (chains: <span class="math math-inline" role="math" aria-label="$1R2R3\Rightarrow1R3$">1R2R3Rightarrow1R3</span>, <span class="math math-inline" role="math" aria-label="$1R2R4\Rightarrow1R4$">1R2R4Rightarrow1R4</span>). Partial order, not equivalence.</li><li><strong>Equivalence classes</strong> of <span class="math math-inline" role="math" aria-label="$R$">R</span> on <span class="math math-inline" role="math" aria-label="$\{1,2,3,4,5,6\}$">{1,2,3,4,5,6}</span> where <span class="math math-inline" role="math" aria-label="$xRy \iff x\equiv y\pmod3$">xRy ⟺ x≡ y mod 3</span>.   Answer: <span class="math math-inline" role="math" aria-label="$[1]=\{1,4\}$">[1]={1,4}</span>, <span class="math math-inline" role="math" aria-label="$[2]=\{2,5\}$">[2]={2,5}</span>, <span class="math math-inline" role="math" aria-label="$[3]=\{3,6\}$">[3]={3,6}</span>. Partition: <span class="math math-inline" role="math" aria-label="$\{\{1,4\},\{2,5\},\{3,6\}\}$">{{1,4},{2,5},{3,6}}</span>.</li><li><strong>Hasse diagram</strong> of divisibility on <span class="math math-inline" role="math" aria-label="$\{1,2,3,4,6,12\}$">{1,2,3,4,6,12}</span>.   Answer: Edges: <span class="math math-inline" role="math" aria-label="$1\prec2$">1prec2</span>, <span class="math math-inline" role="math" aria-label="$1\prec3$">1prec3</span>, <span class="math math-inline" role="math" aria-label="$2\prec4$">2prec4</span>, <span class="math math-inline" role="math" aria-label="$2\prec6$">2prec6</span>, <span class="math math-inline" role="math" aria-label="$3\prec6$">3prec6</span>, <span class="math math-inline" role="math" aria-label="$4\prec12$">4prec12</span>, <span class="math math-inline" role="math" aria-label="$6\prec12$">6prec12</span>. Omit <span class="math math-inline" role="math" aria-label="$1\prec4$">1prec4</span>, <span class="math math-inline" role="math" aria-label="$1\prec6$">1prec6</span>, <span class="math math-inline" role="math" aria-label="$1\prec12$">1prec12</span>, <span class="math math-inline" role="math" aria-label="$2\prec12$">2prec12</span>, <span class="math math-inline" role="math" aria-label="$3\prec12$">3prec12</span>.</li><li><strong>True/False</strong>: A relation that is symmetric and transitive must be reflexive.   Answer: False. Empty relation on nonempty set is symmetric and transitive but not reflexive.</li><li><strong>Calculator</strong>: Run <code>classify_relation</code> from guide example. Returns <code>[&#x27;Partial order&#x27;]</code>.</li></ol>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-relations.html">&lt;code&gt;/topics/relations/&lt;/code&gt;</a></li><li>Topic: <a href="topic-graphs.html">&lt;code&gt;/topics/graphs/&lt;/code&gt;</a> (Hasse diagrams are directed acyclic graphs)</li><li>Topic: <a href="topic-counting.html">&lt;code&gt;/topics/counting/&lt;/code&gt;</a> (equivalence classes = partitions)</li><li>Exam index: <a href="../exams.html">&lt;code&gt;/exams/&lt;/code&gt;</a></li><li>Calculator: <a href="../calculators.html">&lt;code&gt;/calculators/&lt;/code&gt;</a></li></ul>
+  <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

@@ -65,3 +65,5 @@ This page collects the induction principles and summation identities used across
 ## Related
 
 - Notebook: [induction_recursion.ipynb](../notebooks/induction_recursion.ipynb)
+- Topic guide: [Induction and recursion](../topics/induction-and-recursion.md)
+- Cheatsheet: [Induction and recursion](../cheatsheets/induction-and-recursion.md)

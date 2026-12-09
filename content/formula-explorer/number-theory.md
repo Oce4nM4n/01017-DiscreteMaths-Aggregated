@@ -81,3 +81,5 @@ This page collects the number-theoretic formulas used across the number-theory w
 
 - Notebook: [number_theory.ipynb](../notebooks/number_theory.ipynb)
 - Calculator: extended_euclidean_table
+- Topic guide: [Number theory](../topics/number-theory.md)
+- Cheatsheet: [Number theory](../cheatsheets/number-theory.md)

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 11 (Q11).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 11 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 11</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 11</h1>
+    <p class="question-ref no-print">Guides Q11 — <a href="exam-e16.html#e16-q11">E16 · Q11</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e16-exam-question-11">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 11</h1>
+<p><strong>Question id:</strong> e16-q11 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics E16 Exam <strong>Worked solution in one line:</strong> True</p>
+<h2 id="the-question">The question</h2>
+<ol><li>Formlen <span class="math math-inline" role="math" aria-label="$\forall x \forall y P(x, y)$">∀ x ∀ y P(x, y)</span> er logisk ækvivalent med formlen <span class="math math-inline" role="math" aria-label="$\forall y \forall x P(x, y)$">∀ y ∀ x P(x, y)</span>.</li></ol>
+<h2 id="strategy">Strategy</h2>
+<p>This is same-type universal quantifier commutativity phrased in Danish. Both sides assert <span class="math math-inline" role="math" aria-label="$P(x,y)$">P(x,y)</span> on all pairs in <span class="math math-inline" role="math" aria-label="$D \times D$">D × D</span>; only the bound-variable names differ, which does not affect meaning. Show that renaming bound variables preserves truth, so the formulas are logically equivalent.</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for propositional and predicate-logic symbols: connectives (<span class="math math-inline" role="math" aria-label="\(\land, \lor, \to, \leftrightarrow, \neg\)">∧, ∨, →, ↔, ¬</span>) and quantifiers (<span class="math math-inline" role="math" aria-label="\(\forall, \exists\)">∀, ∃</span>). Phrases such as &quot;logical consequence&quot;, &quot;valid&quot;, &quot;tautology&quot;, &quot;counterexample&quot;, &quot;tableau&quot;, &quot;equivalent&quot;, or &quot;interpretation&quot; signal this question type. You may be asked to judge a formula as true/false, complete a tableau, or decide whether one formula entails another.</p>
+<p>This is a <strong>predicate-logic logical-equivalence</strong> question stated as a Danish sentence: &quot;The formula <span class="math math-inline" role="math" aria-label="$\forall x \forall y\, P(x,y)$">∀ x ∀ y  P(x,y)</span> is logically equivalent to the formula <span class="math math-inline" role="math" aria-label="$\forall y \forall x\, P(x,y)$">∀ y ∀ x  P(x,y)</span>.&quot; It is the same claim as e16-q5, phrased in words. You must decide whether the two formulas are true in exactly the same interpretations.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li><strong>&quot;logisk ækvivalent&quot;</strong>: logical equivalence — identical truth values in every interpretation.</li><li><strong>Two universal quantifiers in a row</strong>, <span class="math math-inline" role="math" aria-label="$\forall x \forall y$">∀ x ∀ y</span> versus <span class="math math-inline" role="math" aria-label="$\forall y \forall x$">∀ y ∀ x</span>, on the same predicate.</li><li>Same-type quantifiers commute, so the expected answer is true.</li></ul>
+<p>Formula family: predicate logic, quantifiers (<span class="math math-inline" role="math" aria-label="$\forall$">∀</span>). The property tested is logical equivalence.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Translate the statement into symbolic logic using propositional variables and quantifiers.</li><li>Identify the main connective and the order of quantifiers.</li><li>Rewrite implications/equivalences using <span class="math math-inline" role="math" aria-label="\(p \to q \equiv \neg p \lor q\)">p → q ≡ ¬ p ∨ q</span> and <span class="math math-inline" role="math" aria-label="\(p \leftrightarrow q \equiv (p\to q)\land(q\to p)\)">p ↔ q ≡ (p→ q)∧(q→ p)</span>.</li><li>Apply De Morgan&#x27;s laws and the quantifier-negation rules to simplify.</li><li>For validity, check all valuations/models; to disprove, exhibit a single counterexample.</li><li>Conclude True/False (or valid/invalid) and justify with the governing rule.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Translate the Danish claim.</strong> &quot;Formlen ... er logisk ækvivalent med formlen ...&quot; asks whether <span class="math math-inline" role="math" aria-label="$\forall x \forall y\, P(x,y) \Leftrightarrow \forall y \forall x\, P(x,y)$">∀ x ∀ y  P(x,y) ⇔ ∀ y ∀ x  P(x,y)</span>.</li><li><strong>Read the left-hand side.</strong> For every <span class="math math-inline" role="math" aria-label="$x$">x</span> and every <span class="math math-inline" role="math" aria-label="$y$">y</span> in the domain, <span class="math math-inline" role="math" aria-label="$P(x,y)$">P(x,y)</span> holds — i.e. <span class="math math-inline" role="math" aria-label="$P$">P</span> holds on all of <span class="math math-inline" role="math" aria-label="$D \times D$">D × D</span>.</li><li><strong>Read the right-hand side.</strong> For every <span class="math math-inline" role="math" aria-label="$y$">y</span> and every <span class="math math-inline" role="math" aria-label="$x$">x</span> in the domain, <span class="math math-inline" role="math" aria-label="$P(x,y)$">P(x,y)</span> holds — again all of <span class="math math-inline" role="math" aria-label="$D \times D$">D × D</span>.</li><li><strong>Compare.</strong> Both assert <span class="math math-inline" role="math" aria-label="$P$">P</span> on the same set of ordered pairs; only the names of the bound variables differ, which does not affect truth.</li><li><strong>Conclude.</strong> The two formulas have the same truth value in every interpretation, so they are logically equivalent.</li></ol>
+<p>Final answer: True</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>Propositional logic is truth-functional: the truth of a compound formula depends only on the truth values of its parts. Quantifier order matters because <span class="math math-inline" role="math" aria-label="\(\forall x\exists y\)">∀ x∃ y</span> lets y depend on x, while <span class="math math-inline" role="math" aria-label="\(\exists y\forall x\)">∃ y∀ x</span> requires one y to work for every x. A tableau closes when a branch contains a contradiction, proving the original set unsatisfiable.</p>
+<p><span class="math math-inline" role="math" aria-label="$\forall x \forall y\, P(x,y)$">∀ x ∀ y  P(x,y)</span> says <span class="math math-inline" role="math" aria-label="$P(x,y)$">P(x,y)</span> holds for every ordered pair <span class="math math-inline" role="math" aria-label="$(x,y)$">(x,y)</span> in <span class="math math-inline" role="math" aria-label="$D \times D$">D × D</span>. <span class="math math-inline" role="math" aria-label="$\forall y \forall x\, P(x,y)$">∀ y ∀ x  P(x,y)</span> says the same for every pair <span class="math math-inline" role="math" aria-label="$(y,x)$">(y,x)</span> — which is exactly the same set of pairs, just with the bound variables renamed. Renaming bound variables does not change meaning, and the Cartesian product <span class="math math-inline" role="math" aria-label="$D \times D$">D × D</span> is the same either way. So both formulas are true in exactly the same interpretations and are logically equivalent. This relies on both quantifiers being universal; mixed quantifiers (<span class="math math-inline" role="math" aria-label="$\forall\exists$">∀∃</span> vs <span class="math math-inline" role="math" aria-label="$\exists\forall$">∃∀</span>) would not commute (see e16-q7).</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x \forall y\, P(x,y) \;\equiv\; \forall y \forall x\, P(x,y)$">∀ x ∀ y  P(x,y)  ≡  ∀ y ∀ x  P(x,y)</span></td>
+<td>Universal quantifiers commute</td>
+<td>predicate <span class="math math-inline" role="math" aria-label="$P$">P</span>, domain <span class="math math-inline" role="math" aria-label="$D$">D</span></td>
+<td>Always; both range over all pairs in <span class="math math-inline" role="math" aria-label="$D \times D$">D × D</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\exists x \exists y\, P(x,y) \;\equiv\; \exists y \exists x\, P(x,y)$">∃ x ∃ y  P(x,y)  ≡  ∃ y ∃ x  P(x,y)</span></td>
+<td>Existential quantifiers commute</td>
+<td>predicate <span class="math math-inline" role="math" aria-label="$P$">P</span>, domain <span class="math math-inline" role="math" aria-label="$D$">D</span></td>
+<td>Always; both assert that some pair satisfies <span class="math math-inline" role="math" aria-label="$P$">P</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\forall x \exists y\, P \;\not\equiv\; \exists y \forall x\, P$">∀ x ∃ y  P  ≢  ∃ y ∀ x  P</span></td>
+<td>Mixed quantifiers do not commute</td>
+<td>predicate <span class="math math-inline" role="math" aria-label="$P$">P</span>, domain <span class="math math-inline" role="math" aria-label="$D$">D</span></td>
+<td>Not equivalent in general; order matters (e16-q3/e16-q7).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$P \Leftrightarrow Q$">P ⇔ Q</span></td>
+<td>Logical equivalence</td>
+<td>formulas <span class="math math-inline" role="math" aria-label="$P, Q$">P, Q</span></td>
+<td>True exactly when <span class="math math-inline" role="math" aria-label="$P$">P</span> and <span class="math math-inline" role="math" aria-label="$Q$">Q</span> have the same truth value in every interpretation.</td>
+</tr>
+</tbody></table></div>
+<p>Only same-type quantifier commutativity is actively used here.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Assuming all quantifiers commute.</strong> Only same-type quantifiers (<span class="math math-inline" role="math" aria-label="$\forall\forall$">∀∀</span> or <span class="math math-inline" role="math" aria-label="$\exists\exists$">∃∃</span>) commute; mixed ones (<span class="math math-inline" role="math" aria-label="$\forall\exists$">∀∃</span> vs <span class="math math-inline" role="math" aria-label="$\exists\forall$">∃∀</span>) do not.</li><li><strong>Confusing bound-variable renaming with a real change.</strong> Swapping the names of two bound variables of the same type does not change the formula&#x27;s meaning.</li><li><strong>Treating equivalence as truth in one interpretation.</strong> Logical equivalence requires identical truth values in every interpretation, not just one.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Replacing one universal with an existential</strong> (<span class="math math-inline" role="math" aria-label="$\forall x \exists y\, P \Leftrightarrow \exists y \forall x\, P$">∀ x ∃ y  P ⇔ ∃ y ∀ x  P</span>): the equivalence becomes false — counterexample domain <span class="math math-inline" role="math" aria-label="$\mathbb{N}$">ℕ</span>, <span class="math math-inline" role="math" aria-label="$P(x,y) \equiv x&lt;y$">P(x,y) ≡ x&lt;y</span> (e16-q7).</li><li><strong>Over a singleton domain:</strong> all quantified formulas collapse to the same truth value, so the equivalence holds there — but logical equivalence requires all domains.</li><li><strong>Adding a connective inside the scope</strong> (e.g. <span class="math math-inline" role="math" aria-label="$\forall x\forall y\,(P(x,y)\to Q(x,y))$">∀ x∀ y (P(x,y)→ Q(x,y))</span>): still commutes, since the order of the two universals remains immaterial.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>predicate logic, universal quantifier, commutativity, logical equivalence, same-type quantifiers</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Question on the site: 01017 Discrete Mathematics E16 Exam, question 11</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

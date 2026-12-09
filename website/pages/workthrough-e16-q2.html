@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 2 (Q2).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 2 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 2</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 2</h1>
+    <p class="question-ref no-print">Guides Q2 — <a href="exam-e16.html#e16-q2">E16 · Q2</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e16-exam-question-2">Guided workthrough: 01017 Discrete Mathematics E16 Exam - question 2</h1>
+<p><strong>Question id:</strong> e16-q2 <strong>Topic:</strong> logic-and-proofs <strong>Exam:</strong> 01017 Discrete Mathematics E16 Exam <strong>Worked solution in one line:</strong> Gyldig (formlen er en tautologi).</p>
+<h2 id="the-question">The question</h2>
+<ol><li>Brug en sandhedstabel til at afgøre om formlen fra foregående spørgsmål er gyldig.</li></ol>
+<h2 id="strategy">Strategy</h2>
+<p>This is a truth-table validity question. List every valuation of the proposition letters, evaluate the formula on each row working from the inside out, and check whether the final column is true on every row. A single false row is a counterexample proving invalidity; if all rows are true, the formula is valid (a tautology).</p>
+<h2 id="how-to-recognize-this-question">How to recognize this question</h2>
+<p>Look for propositional and predicate-logic symbols: connectives (<span class="math math-inline" role="math" aria-label="\(\land, \lor, \to, \leftrightarrow, \neg\)">∧, ∨, →, ↔, ¬</span>) and quantifiers (<span class="math math-inline" role="math" aria-label="\(\forall, \exists\)">∀, ∃</span>). Phrases such as &quot;logical consequence&quot;, &quot;valid&quot;, &quot;tautology&quot;, &quot;counterexample&quot;, &quot;tableau&quot;, &quot;equivalent&quot;, or &quot;interpretation&quot; signal this question type. You may be asked to judge a formula as true/false, complete a tableau, or decide whether one formula entails another.</p>
+<p>This is a <strong>propositional-logic validity</strong> question. You are given a compound formula — here the one from the previous question — and asked to decide whether it is valid, i.e. true under every possible valuation (truth assignment) of its proposition letters, using a truth table.</p>
+<p>Keywords and structure that give it away:</p>
+<ul><li><strong>&quot;Brug en sandhedstabel&quot;</strong> (&quot;use a truth table&quot;): list every valuation and compute the formula&#x27;s truth value on each row.</li><li><strong>&quot;afgøre om ... er gyldig&quot;</strong> (&quot;decide whether ... is valid&quot;): validity means the final column is true on every row (a tautology); a single false row is a counterexample proving invalidity.</li><li>The formula is built from propositions with truth-functional connectives (<span class="math math-inline" role="math" aria-label="$\land, \to, \leftrightarrow$">∧, →, ↔</span>); there are no quantifiers, so this is propositional logic rather than predicate logic.</li></ul>
+<p>Formula family: propositional connectives (<span class="math math-inline" role="math" aria-label="$\land, \lor, \to, \leftrightarrow, \neg$">∧, ∨, →, ↔, ¬</span>). The property being tested is validity / tautology.</p>
+<h2 id="generalizable-procedure">Generalizable procedure</h2>
+<ol><li>Translate the statement into symbolic logic using propositional variables and quantifiers.</li><li>Identify the main connective and the order of quantifiers.</li><li>Rewrite implications/equivalences using <span class="math math-inline" role="math" aria-label="\(p \to q \equiv \neg p \lor q\)">p → q ≡ ¬ p ∨ q</span> and <span class="math math-inline" role="math" aria-label="\(p \leftrightarrow q \equiv (p\to q)\land(q\to p)\)">p ↔ q ≡ (p→ q)∧(q→ p)</span>.</li><li>Apply De Morgan&#x27;s laws and the quantifier-negation rules to simplify.</li><li>For validity, check all valuations/models; to disprove, exhibit a single counterexample.</li><li>Conclude True/False (or valid/invalid) and justify with the governing rule.</li></ol>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><strong>Identify the formula.</strong> &quot;Formlen fra foregående spørgsmål&quot; is the formula from E16 question 1: <span class="math math-display" role="math" aria-label="$$(s \land r) \to (s \leftrightarrow r),$$">(s ∧ r) → (s ↔ r),</span> where <span class="math math-inline" role="math" aria-label="$s$">s</span> = &quot;Peter er sur&quot; and <span class="math math-inline" role="math" aria-label="$r$">r</span> = &quot;Peter har en rød sweater på&quot;.</li><li><strong>List all valuations.</strong> With two proposition letters there are <span class="math math-inline" role="math" aria-label="$2^2 = 4$">2<sup>2</sup> = 4</span> rows: <span class="math math-inline" role="math" aria-label="$(s, r) = (T,T), (T,F), (F,T), (F,F)$">(s, r) = (T,T), (T,F), (F,T), (F,F)</span>.</li><li><strong>Evaluate the antecedent</strong> <span class="math math-inline" role="math" aria-label="$s \land r$">s ∧ r</span>: true exactly when both <span class="math math-inline" role="math" aria-label="$s$">s</span> and <span class="math math-inline" role="math" aria-label="$r$">r</span> are true.</li><li><strong>Evaluate the consequent</strong> <span class="math math-inline" role="math" aria-label="$s \leftrightarrow r$">s ↔ r</span>: true exactly when <span class="math math-inline" role="math" aria-label="$s$">s</span> and <span class="math math-inline" role="math" aria-label="$r$">r</span> have the same truth value.</li><li><strong>Evaluate the implication</strong> <span class="math math-inline" role="math" aria-label="$(s \land r) \to (s \leftrightarrow r)$">(s ∧ r) → (s ↔ r)</span>: false only when the antecedent is true and the consequent is false; true otherwise.</li></ol>
+<div class="math math-display" role="math" aria-label="Mathematical array table"><div class="table-wrap"><table class="latex-array"><thead><tr><th>s</th><th>r</th><th>s ∧ r</th><th>s ↔ r</th><th>(s ∧ r) → (s ↔ r)</th></tr></thead><tbody><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>F</td><td>T</td></tr><tr><td>F</td><td>T</td><td>F</td><td>F</td><td>T</td></tr><tr><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></tbody></table></div></div>
+<ol><li><strong>Read the final column.</strong> It is <span class="math math-inline" role="math" aria-label="$T$">T</span> on every row, so there is no valuation making the formula false.</li><li><strong>Conclusion.</strong> The formula is valid — it is a tautology.</li></ol>
+<p>Final answer: Gyldig (formlen er en tautologi).</p>
+<h2 id="why-this-works">Why this works</h2>
+<p>Propositional logic is truth-functional: the truth of a compound formula depends only on the truth values of its parts. Quantifier order matters because <span class="math math-inline" role="math" aria-label="\(\forall x\exists y\)">∀ x∃ y</span> lets y depend on x, while <span class="math math-inline" role="math" aria-label="\(\exists y\forall x\)">∃ y∀ x</span> requires one y to work for every x. A tableau closes when a branch contains a contradiction, proving the original set unsatisfiable.</p>
+<p>A compound proposition&#x27;s truth value is fixed entirely by the truth values of its parts — propositional logic is truth-functional. To show a formula is valid we must rule out every valuation that could make it false, and a truth table does exactly that by exhausting all possibilities. With two letters <span class="math math-inline" role="math" aria-label="$s$">s</span> and <span class="math math-inline" role="math" aria-label="$r$">r</span> there are <span class="math math-inline" role="math" aria-label="$2^2 = 4$">2<sup>2</sup> = 4</span> valuations. We work from the inside out: first the antecedent <span class="math math-inline" role="math" aria-label="$s \land r$">s ∧ r</span>, then the consequent <span class="math math-inline" role="math" aria-label="$s \leftrightarrow r$">s ↔ r</span>, then the outer implication. Recall that <span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span> is false only when <span class="math math-inline" role="math" aria-label="$p$">p</span> is true and <span class="math math-inline" role="math" aria-label="$q$">q</span> is false (equivalently <span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q$">p → q ≡ ¬ p ∨ q</span>), and <span class="math math-inline" role="math" aria-label="$p \leftrightarrow q$">p ↔ q</span> is true exactly when <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span> agree.</p>
+<h2 id="formulae-used">Formulae used</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Formula</th>
+<th>Name</th>
+<th>Variables</th>
+<th>Conditions / when it applies</th>
+</tr></thead><tbody>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \to q \equiv \neg p \lor q$">p → q ≡ ¬ p ∨ q</span></td>
+<td>Implication rewrite</td>
+<td>propositions <span class="math math-inline" role="math" aria-label="$p, q$">p, q</span></td>
+<td>Always; defines the conditional as &quot;not <span class="math math-inline" role="math" aria-label="$p$">p</span> or <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot;, false only for <span class="math math-inline" role="math" aria-label="$T \to F$">T → F</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \leftrightarrow q \equiv (p \to q) \land (q \to p)$">p ↔ q ≡ (p → q) ∧ (q → p)</span></td>
+<td>Biconditional expansion</td>
+<td>propositions <span class="math math-inline" role="math" aria-label="$p, q$">p, q</span></td>
+<td>Always; &quot;<span class="math math-inline" role="math" aria-label="$p$">p</span> iff <span class="math math-inline" role="math" aria-label="$q$">q</span>&quot; means both directions hold.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \land q$">p ∧ q</span></td>
+<td>Conjunction</td>
+<td>propositions <span class="math math-inline" role="math" aria-label="$p, q$">p, q</span></td>
+<td>True exactly when both <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span> are true.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$p \to q$">p → q</span> is false only for <span class="math math-inline" role="math" aria-label="$p = T, q = F$">p = T, q = F</span></td>
+<td>Semantics of implication</td>
+<td>propositions <span class="math math-inline" role="math" aria-label="$p, q$">p, q</span></td>
+<td>Applied row-by-row when filling the truth table; all other cases are true.</td>
+</tr>
+</tbody></table></div>
+<p>Only the implication rewrite, biconditional expansion and conjunction are actively used here; the implication&#x27;s truth-table semantics is applied directly when filling the final column.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Confusing implication with biconditional.</strong> <span class="math math-inline" role="math" aria-label="$\to$">→</span> is one-way (false only for <span class="math math-inline" role="math" aria-label="$T \to F$">T → F</span>), while <span class="math math-inline" role="math" aria-label="$\leftrightarrow$">↔</span> requires both sides to match. The outer connective here is <span class="math math-inline" role="math" aria-label="$\to$">→</span>.</li><li><strong>Forgetting vacuous truth.</strong> When the antecedent <span class="math math-inline" role="math" aria-label="$s \land r$">s ∧ r</span> is false, the implication is true regardless of the consequent — these rows still count as <span class="math math-inline" role="math" aria-label="$T$">T</span>.</li><li><strong>Missing a valuation.</strong> With two letters there are exactly four rows; skipping one could hide a counterexample.</li><li><strong>Reading &quot;gyldig&quot; as true in one situation.</strong> Validity means true under <em>every</em> valuation; one false row would make the formula invalid.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If the outer connective were biconditional:</strong> <span class="math math-inline" role="math" aria-label="$(s \land r) \leftrightarrow (s \leftrightarrow r)$">(s ∧ r) ↔ (s ↔ r)</span> is not a tautology — on <span class="math math-inline" role="math" aria-label="$(F,F)$">(F,F)</span> the antecedent is <span class="math math-inline" role="math" aria-label="$F$">F</span> and the consequent is <span class="math math-inline" role="math" aria-label="$T$">T</span>, so the biconditional is <span class="math math-inline" role="math" aria-label="$F$">F</span> (see the note in e16-q1).</li><li><strong>If &quot;og&quot; were replaced by &quot;eller&quot;:</strong> the antecedent becomes <span class="math math-inline" role="math" aria-label="$s \lor r$">s ∨ r</span>, giving <span class="math math-inline" role="math" aria-label="$(s \lor r) \to (s \leftrightarrow r)$">(s ∨ r) → (s ↔ r)</span>, which fails on <span class="math math-inline" role="math" aria-label="$(T,F)$">(T,F)</span> (<span class="math math-inline" role="math" aria-label="$T \to F = F$">T → F = F</span>), so it would not be valid.</li><li><strong>With a third proposition letter:</strong> you would need <span class="math math-inline" role="math" aria-label="$2^3 = 8$">2<sup>3</sup> = 8</span> rows instead of four.</li></ul>
+<h2 id="search-terms-keywords">Search terms / keywords</h2>
+<p>propositional logic, truth table, validity, tautology, implication, biconditional, connective, valuation, model, counterexample</p>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-logic-and-proofs.html">Logic and Proofs</a></li><li>Cheatsheet: <a href="cheatsheet-logic-and-proofs.html">Logic and Proofs</a></li><li>Question on the site: 01017 Discrete Mathematics E16 Exam, question 2</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

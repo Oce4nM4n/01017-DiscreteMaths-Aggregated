@@ -1033,6 +1033,7 @@ def _rewrite_content_links(
     content_dir: Path | None = None,
     warnings: list[str] | None = None,
     page_title: str = "",
+    page_dir: str = "pages",
 ) -> str:
     """Rewrite content Relative links to real site pages.
 
@@ -1044,19 +1045,32 @@ def _rewrite_content_links(
     to the generated pages.
 
     Cheatsheet/workthrough/guide pages live in ``pages/`` (depth 1), so topic and
-    guide targets are siblings (plain ``topic-<slug>.html``), while ``exams`` and
-    ``calculators`` live at the site root (``../exams.html``).
+    cheatsheet targets are siblings (plain ``topic-<slug>.html``), while ``exams``
+    and ``calculators`` live at the site root (``../exams.html``). Pages rendered
+    into another site-root subdirectory (for example ``formula-explorer/``) must
+    reach topic and cheatsheet targets as ``../pages/topic-<slug>.html`` instead.
 
     Any ``../…md`` target that does not correspond to a real content file is
     reported through *warnings* and left unrewritten (it will surface as a broken
     link in ``validate_site``) rather than silently linked.
     """
 
+    # Topic and cheatsheet pages live at website/pages/. Pages rendered into
+    # website/pages/ itself link to them as siblings (topic-<slug>.html); pages
+    # rendered into another site-root subdirectory (for example
+    # website/formula-explorer/) must reach them as ../pages/topic-<slug>.html.
+    if page_dir == "pages":
+        topic_prefix = "topic-"
+        cheatsheet_prefix = "cheatsheet-"
+    else:
+        topic_prefix = f"../pages/topic-"
+        cheatsheet_prefix = f"../pages/cheatsheet-"
+
     def repl(match: re.Match[str]) -> str:
         whole, inner = match.group(0), match.group(1)
         if inner.startswith("/topics/") and inner.endswith("/"):
             slug = inner[len("/topics/"):-1]
-            return f'<a href="topic-{html.escape(slug, quote=True)}.html">{html.escape(whole)}</a>'
+            return f'<a href="{topic_prefix}{html.escape(slug, quote=True)}.html">{html.escape(whole)}</a>'
         if inner.startswith("/guides/") and inner.endswith("/"):
             slug = inner[len("/guides/"):-1]
             return f'<a href="guide-{html.escape(slug, quote=True)}.html">{html.escape(whole)}</a>'
@@ -1075,8 +1089,8 @@ def _rewrite_content_links(
     # <a href="../topics/<slug>.md">…</a> tags (not [text](url) markdown).
     # (pattern, output filename prefix, content subdirectory used to verify the target)
     link_patterns = (
-        (r'<a href="\.\./topics/([^./]+)\.md">(.+?)</a>', "topic-", "topics"),
-        (r'<a href="\.\./cheatsheets/([^./]+)\.md">(.+?)</a>', "cheatsheet-", "cheatsheets"),
+        (r'<a href="\.\./topics/([^./]+)\.md">(.+?)</a>', topic_prefix, "topics"),
+        (r'<a href="\.\./cheatsheets/([^./]+)\.md">(.+?)</a>', cheatsheet_prefix, "cheatsheets"),
         (r'<a href="\.\./workthroughs/([^./]+)\.md">(.+?)</a>', "workthrough-", "workthroughs"),
         (r'<a href="\.\./guides/([^./]+)\.md">(.+?)</a>', "guide-", "guides"),
         # Derivations and formula explorer live in subdirectories at the site
@@ -2624,6 +2638,11 @@ def render_base_page(
   <meta name="color-scheme" content="dark light">
   <title>{html.escape(_page_title(title))}</title>
   <link rel="stylesheet" href="{css_href}">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <script>{theme_init}</script>
   {extra_head}
 </head>
@@ -4721,6 +4740,7 @@ def build_site(root: Path | str = REPO_ROOT) -> BuildSummary:
             content_dir,
             warnings,
             page_title="formula-explorer",
+            page_dir="formula-explorer",
         )
     for workthrough in workthroughs:
         workthrough.html = _rewrite_content_links(

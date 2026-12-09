@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 14 (Q14).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 14 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 14</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 14</h1>
+    <p class="question-ref no-print">Guides Q14 — <a href="exam-e25.html#e25-q14">E25 · Q14</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-14">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 14</h1>
+<p><strong>Question id:</strong> e25-q14 <strong>Topic:</strong> counting <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span></p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>counting, permutations, combinations, odd/even sized subcollections, 2^(n-1), subset parity, product rule, sum rule, binomial coefficient</p>
+<h2 id="the-question">The question</h2>
+<p>Consider the set of all 99 positive integers not exceeding 99.</p>
+<h3 id="options">Options</h3>
+<ul><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span></li><li><span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span></li><li>None of these</li><li><span class="math math-inline" role="math" aria-label="$2^{50}$">2<sup>50</sup></span></li></ul>
+<h3 id="parts">Parts</h3>
+<h4 id="part-1-how-many-subsets-have-an-odd-number-of-odd-numbers">Part 1: How many subsets have an odd number of odd numbers?</h4>
+<p>Options:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span></li><li><span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span></li><li>None of these</li><li><span class="math math-inline" role="math" aria-label="$2^{50}$">2<sup>50</sup></span></li></ul>
+<h4 id="part-2-how-many-subsets-have-49-elements">Part 2: How many subsets have 49 elements?</h4>
+<p>Options:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span></li><li><span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span></li><li><span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span></li><li>None of these</li><li><span class="math math-inline" role="math" aria-label="$2^{50}$">2<sup>50</sup></span></li></ul>
+<h4 id="part-3-how-many-subsets-have-an-odd-number-of-odd-numbers-and-an-even-number-of-even-numbers">Part 3: How many subsets have an odd number of odd numbers and an even number of even numbers?</h4>
+<p>Options:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span></li><li><span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span></li><li>None of these</li><li><span class="math math-inline" role="math" aria-label="$2^{50}$">2<sup>50</sup></span></li></ul>
+<h4 id="part-4-how-many-subsets-have-an-odd-number-of-even-numbers-and-an-even-number-of-odd-numbers">Part 4: How many subsets have an odd number of even numbers and an even number of odd numbers?</h4>
+<p>Options:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{50}$">C(99,50)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span> <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span></li><li><span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span></li><li><span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span></li><li>None of these</li><li><span class="math math-inline" role="math" aria-label="$2^{50}$">2<sup>50</sup></span></li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>subset parity counting</strong> question. The giveaways are the set <span class="math math-inline" role="math" aria-label="$\{1,\dots,99\}$">{1,dots,99}</span> and conditions about the parity (odd/even count) of odd and even elements in subsets. You split the ground set into odds and evens, count odd-sized and even-sized subcollections of each (each equal to <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> for a nonempty set), and multiply by the product rule.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>The key fact: an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set has exactly <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> subsets of odd size and <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> subsets of even size (for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>). This follows from the binomial theorem: <span class="math math-inline" role="math" aria-label="$(1+1)^n=\sum_k\binom nk=2^n$">(1+1)<sup>n</sup>=sum<sub>k</sub>C(n,k)=2<sup>n</sup></span> (total subsets) and <span class="math math-inline" role="math" aria-label="$(1-1)^n=\sum_k(-1)^k\binom nk=0$">(1-1)<sup>n</sup>=sum<sub>k</sub>(-1)<sup>k</sup>C(n,k)=0</span> (even-sized minus odd-sized), so even-sized = odd-sized = <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span>. Choices of odd-elements and even-elements are independent, so multiply. The sum rule handles &quot;odd number&quot; versus &quot;even number&quot; as separate cases, but the <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> shortcut already aggregates them.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<p>The set <span class="math math-inline" role="math" aria-label="$\{1,\dots,99\}$">{1,dots,99}</span> contains 50 odd numbers and 49 even numbers.</p>
+<h3 id="part-1-how-many-subsets-have-an-odd-number-of-odd-numbers-2">Part 1: How many subsets have an odd number of odd numbers?</h3>
+<p>Choose an odd-sized subcollection of the 50 odd numbers: <span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span> ways. Choose any subcollection of the 49 even numbers (no parity restriction): <span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span> ways. By the product rule:</p>
+<span class="math math-display" role="math" aria-label="$$2^{49}\cdot 2^{49} = 2^{98}.$$">2<sup>49</sup>· 2<sup>49</sup> = 2<sup>98</sup>.</span>
+<p>Correct option: <span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span>.</p>
+<h3 id="part-2-how-many-subsets-have-49-elements-2">Part 2: How many subsets have 49 elements?</h3>
+<p>Choose any 49 of the 99 elements:</p>
+<span class="math math-display" role="math" aria-label="$$\binom{99}{49}.$$">C(99,49).</span>
+<p>(By symmetry <span class="math math-inline" role="math" aria-label="$\binom{99}{49}=\binom{99}{50}$">C(99,49)=C(99,50)</span>, but the direct answer is <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span>.)</p>
+<p>Correct option: <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span>.</p>
+<h3 id="part-3-how-many-subsets-have-an-odd-number-of-odd-numbers-and-an-even-number-of-even-numbers-2">Part 3: How many subsets have an odd number of odd numbers and an even number of even numbers?</h3>
+<p>Odd-sized subcollection of 50 odds: <span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span>. Even-sized subcollection of 49 evens: <span class="math math-inline" role="math" aria-label="$2^{48}$">2<sup>48</sup></span>. Product:</p>
+<span class="math math-display" role="math" aria-label="$$2^{49}\cdot2^{48}=2^{97}.$$">2<sup>49</sup>cdot2<sup>48</sup>=2<sup>97</sup>.</span>
+<p>Correct option: <span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span>.</p>
+<h3 id="part-4-how-many-subsets-have-an-odd-number-of-even-numbers-and-an-even-number-of-odd-numbers-2">Part 4: How many subsets have an odd number of even numbers and an even number of odd numbers?</h3>
+<p>Odd-sized subcollection of 49 evens: <span class="math math-inline" role="math" aria-label="$2^{48}$">2<sup>48</sup></span>. Even-sized subcollection of 50 odds: <span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span>. Product:</p>
+<span class="math math-display" role="math" aria-label="$$2^{48}\cdot2^{49}=2^{97}.$$">2<sup>48</sup>cdot2<sup>49</sup>=2<sup>97</sup>.</span>
+<p>Correct option: <span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span>.</p>
+<p><strong>Final answer:</strong> <span class="math math-inline" role="math" aria-label="$2^{98}$">2<sup>98</sup></span> (Part 1 headline); Parts 3 and 4 are <span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span>.</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$n_1n_2\cdots n_m$">n<sub>1</sub>n<sub>2</sub>⋯ n<sub>m</sub></span> — product rule: independent choices multiply. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$N_1+N_2+\cdots+N_t$">N<sub>1</sub>+N<sub>2</sub>+⋯+N<sub>t</sub></span> — sum rule: mutually exclusive alternatives add. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$P(n,k)=\dfrac{n!}{(n-k)!}$">P(n,k)=(n!)/((n-k)!)</span> — permutations. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\binom{n}{k}=\dfrac{n!}{k!(n-k)!}$">C(n,k)=(n!)/(k!(n-k)!)</span> — combinations. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> — total subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> — number of odd-sized (or even-sized) subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set, for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>. Derivation: <code>../topics/counting.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> — functions from <span class="math math-inline" role="math" aria-label="$n$">n</span>-element domain to <span class="math math-inline" role="math" aria-label="$m$">m</span>-element codomain. Derivation: <code>../topics/counting.md</code>.</li></ul>
+<p><strong>Formulae used:</strong> product rule, sum rule, combinations, total subsets, odd/even sized subcollections <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span>.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Forgetting the even numbers are unconstrained:</strong> in Part 1, the even numbers can be chosen arbitrarily (<span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span>), not just oddly/evenly.</li><li><strong>Using <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span> for a parity question:</strong> that counts subsets of size 49, not subsets with an odd number of odd elements.</li><li><strong>Miscounting odd/even subcollections:</strong> an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set has <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> odd-sized and <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> even-sized subsets (for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>), not <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span>.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Ground set <span class="math math-inline" role="math" aria-label="$\{1,\dots,100\}$">{1,dots,100}</span>:</strong> 50 odds and 50 evens. Odd-sized subcollection of odds: <span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span>; arbitrary evens: <span class="math math-inline" role="math" aria-label="$2^{50}$">2<sup>50</sup></span>; product <span class="math math-inline" role="math" aria-label="$2^{99}$">2<sup>99</sup></span>. The count changes because the numbers of odds/evens change.</li><li><strong>Require both odd counts odd:</strong> odd-sized subcollection of 50 odds (<span class="math math-inline" role="math" aria-label="$2^{49}$">2<sup>49</sup></span>) times odd-sized subcollection of 49 evens (<span class="math math-inline" role="math" aria-label="$2^{48}$">2<sup>48</sup></span>) = <span class="math math-inline" role="math" aria-label="$2^{97}$">2<sup>97</sup></span>.</li><li><strong>Require a specific total size:</strong> e.g. subsets of size <span class="math math-inline" role="math" aria-label="$k$">k</span> with an odd number of odds would need <span class="math math-inline" role="math" aria-label="$\sum_j\binom{50}{j}\binom{49}{k-j}$">sum<sub>j</sub>C(50,j)C(49,k-j)</span> over odd <span class="math math-inline" role="math" aria-label="$j$">j</span> — a Vandermonde-style sum with parity restriction.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-counting.html">Counting</a></li><li>Cheatsheet: <a href="cheatsheet-counting.html">Counting</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 14</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

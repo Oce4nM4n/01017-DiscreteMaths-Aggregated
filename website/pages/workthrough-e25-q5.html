@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 5 (Q5).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 5 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 5</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 5</h1>
+    <p class="question-ref no-print">Guides Q5 — <a href="exam-e25.html#e25-q5">E25 · Q5</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e25-exam-question-5">Guided workthrough: 01017 Discrete Mathematics E25 Exam - question 5</h1>
+<p><strong>Question id:</strong> e25-q5 <strong>Topic:</strong> number-theory <strong>Exam:</strong> 01017 Discrete Mathematics E25 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$pq - p - q + 1$">pq - p - q + 1</span></p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>gcd, lcm, bezout, euclidean algorithm, prime, divides, coprime, euclid&#x27;s lemma, number theory, divisibility, totient, phi, relatively prime</p>
+<h2 id="the-question">The question</h2>
+<p>If <span class="math math-inline" role="math" aria-label="$p, q$">p, q</span> are prime numbers such that <span class="math math-inline" role="math" aria-label="$100 &lt; p &lt; q$">100 &lt; p &lt; q</span>, then the number of positive integers less than <span class="math math-inline" role="math" aria-label="$pq$">pq</span> which are relatively prime to <span class="math math-inline" role="math" aria-label="$pq$">pq</span> is</p>
+<h3 id="options">Options</h3>
+<ul><li><span class="math math-inline" role="math" aria-label="$pq - q + 1$">pq - q + 1</span></li><li><span class="math math-inline" role="math" aria-label="$pq - p - q + 1$">pq - p - q + 1</span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$pq - p - q - 1$">pq - p - q - 1</span></li><li><span class="math math-inline" role="math" aria-label="$pq - p - q$">pq - p - q</span></li><li><span class="math math-inline" role="math" aria-label="$pq - p - 1$">pq - p - 1</span></li><li><span class="math math-inline" role="math" aria-label="$pq - 1$">pq - 1</span></li><li>none of these</li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>number-theory totient</strong> question. The giveaways are &quot;prime&quot;, &quot;relatively prime&quot;, &quot;less than pq&quot;, and &quot;number of positive integers&quot;. You are asked for <span class="math math-inline" role="math" aria-label="$\phi(pq)$">φ(pq)</span>, Euler&#x27;s totient of a product of two distinct primes. The formula family is prime factorization and the totient product rule.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>Two distinct primes <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span> are coprime, so <span class="math math-inline" role="math" aria-label="$\gcd(p,q)=1$">gcd(p,q)=1</span>. A positive integer less than <span class="math math-inline" role="math" aria-label="$pq$">pq</span> fails to be relatively prime to <span class="math math-inline" role="math" aria-label="$pq$">pq</span> exactly when it shares a factor with <span class="math math-inline" role="math" aria-label="$pq$">pq</span>, i.e. it is a multiple of <span class="math math-inline" role="math" aria-label="$p$">p</span> or a multiple of <span class="math math-inline" role="math" aria-label="$q$">q</span> (since <span class="math math-inline" role="math" aria-label="$p,q$">p,q</span> are the only prime factors of <span class="math math-inline" role="math" aria-label="$pq$">pq</span>). Counting these multiples and subtracting from the total gives the answer, equivalently <span class="math math-inline" role="math" aria-label="$\phi(pq) = (p-1)(q-1)$">φ(pq) = (p-1)(q-1)</span> by multiplicativity of <span class="math math-inline" role="math" aria-label="$\phi$">φ</span> for coprime arguments. Euclid&#x27;s lemma (if prime <span class="math math-inline" role="math" aria-label="$p\mid ab$">p∣ ab</span> then <span class="math math-inline" role="math" aria-label="$p\mid a$">p∣ a</span> or <span class="math math-inline" role="math" aria-label="$p\mid b$">p∣ b</span>) underlies why the prime factors of <span class="math math-inline" role="math" aria-label="$pq$">pq</span> are exactly <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span>.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<p>The number of positive integers less than <span class="math math-inline" role="math" aria-label="$pq$">pq</span> relatively prime to <span class="math math-inline" role="math" aria-label="$pq$">pq</span> is Euler&#x27;s totient <span class="math math-inline" role="math" aria-label="$\phi(pq)$">φ(pq)</span>.</p>
+<p>Since <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span> are distinct primes, <span class="math math-inline" role="math" aria-label="$\gcd(p,q)=1$">gcd(p,q)=1</span>, and <span class="math math-inline" role="math" aria-label="$\phi$">φ</span> is multiplicative for coprime arguments:</p>
+<span class="math math-display" role="math" aria-label="$$\phi(pq) = \phi(p)\phi(q) = (p-1)(q-1) = pq - p - q + 1.$$">φ(pq) = φ(p)φ(q) = (p-1)(q-1) = pq - p - q + 1.</span>
+<p>Equivalently, count directly. There are <span class="math math-inline" role="math" aria-label="$pq-1$">pq-1</span> positive integers below <span class="math math-inline" role="math" aria-label="$pq$">pq</span>. The positive multiples of <span class="math math-inline" role="math" aria-label="$p$">p</span> below <span class="math math-inline" role="math" aria-label="$pq$">pq</span> are <span class="math math-inline" role="math" aria-label="$p, 2p, \dots, (q-1)p$">p, 2p, dots, (q-1)p</span> — that&#x27;s <span class="math math-inline" role="math" aria-label="$q-1$">q-1</span> of them (since <span class="math math-inline" role="math" aria-label="$qp=pq$">qp=pq</span> is not below <span class="math math-inline" role="math" aria-label="$pq$">pq</span>). The positive multiples of <span class="math math-inline" role="math" aria-label="$q$">q</span> below <span class="math math-inline" role="math" aria-label="$pq$">pq</span> are <span class="math math-inline" role="math" aria-label="$q, 2q, \dots, (p-1)q$">q, 2q, dots, (p-1)q</span> — that&#x27;s <span class="math math-inline" role="math" aria-label="$p-1$">p-1</span> of them. There is no overlap below <span class="math math-inline" role="math" aria-label="$pq$">pq</span> because a common multiple of <span class="math math-inline" role="math" aria-label="$p$">p</span> and <span class="math math-inline" role="math" aria-label="$q$">q</span> is a multiple of <span class="math math-inline" role="math" aria-label="$pq$">pq</span>, and the smallest positive one is <span class="math math-inline" role="math" aria-label="$pq$">pq</span> itself, which is excluded. So</p>
+<span class="math math-display" role="math" aria-label="$$(pq-1) - (q-1) - (p-1) = pq - p - q + 1.$$">(pq-1) - (q-1) - (p-1) = pq - p - q + 1.</span>
+<p>Final answer: <span class="math math-inline" role="math" aria-label="$pq - p - q + 1$">pq - p - q + 1</span>.</p>
+<h2 id="formula-sheet">Formula sheet</h2>
+<ul><li><span class="math math-inline" role="math" aria-label="$a = bq + r,\quad 0\le r &lt; |b|$">a = bq + r,  0≤ r &lt; |b|</span> — division algorithm. <span class="math math-inline" role="math" aria-label="$q$">q</span> is the quotient, <span class="math math-inline" role="math" aria-label="$r$">r</span> the remainder. Derivation: <code>../topics/number-theory.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$a \mid b \iff \exists q\in\mathbb{Z},\ b = aq$">a ∣ b ⟺ ∃ qinℤ, b = aq</span> — divisibility definition. Derivation: <code>../topics/number-theory.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\gcd(a,b) = sa + tb,\quad s,t\in\mathbb{Z}$">gcd(a,b) = sa + tb,  s,tinℤ</span> — Bézout&#x27;s identity. Derivation: <code>../topics/number-theory.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\operatorname{lcm}(a,b) = \dfrac{|ab|}{\gcd(a,b)}$">lcm(a,b) = (|ab|)/(gcd(a,b))</span> — gcd-lcm product rule. Derivation: <code>../topics/number-theory.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$p\mid ab \Rightarrow p\mid a \text{ or } p\mid b$">p∣ ab ⇒ p∣ a  or  p∣ b</span> for prime <span class="math math-inline" role="math" aria-label="$p$">p</span> — Euclid&#x27;s lemma. Applies only to primes. Derivation: <code>../topics/number-theory.md</code>.</li><li><span class="math math-inline" role="math" aria-label="$\phi(pq) = (p-1)(q-1)$">φ(pq) = (p-1)(q-1)</span> for distinct primes <span class="math math-inline" role="math" aria-label="$p,q$">p,q</span> — totient of a product of two primes (multiplicativity of <span class="math math-inline" role="math" aria-label="$\phi$">φ</span>). Derivation: <code>../topics/number-theory.md</code>.</li></ul>
+<p><strong>Formulae used:</strong> division algorithm, divisibility, Bézout&#x27;s identity, gcd-lcm product, Euclid&#x27;s lemma, totient of prime product.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Applying Euclid&#x27;s lemma to composites:</strong> Euclid&#x27;s lemma (<span class="math math-inline" role="math" aria-label="$p\mid ab\Rightarrow p\mid a$">p∣ ab⇒ p∣ a</span> or <span class="math math-inline" role="math" aria-label="$p\mid b$">p∣ b</span>) applies only when <span class="math math-inline" role="math" aria-label="$p$">p</span> is prime. For composite <span class="math math-inline" role="math" aria-label="$d$">d</span>, <span class="math math-inline" role="math" aria-label="$d\mid ab$">d∣ ab</span> does not imply <span class="math math-inline" role="math" aria-label="$d\mid a$">d∣ a</span> or <span class="math math-inline" role="math" aria-label="$d\mid b$">d∣ b</span>.</li><li><strong>Forgetting distinctness:</strong> <span class="math math-inline" role="math" aria-label="$\phi(pq)=(p-1)(q-1)$">φ(pq)=(p-1)(q-1)</span> requires <span class="math math-inline" role="math" aria-label="$p\ne q$">p≠ q</span>. If <span class="math math-inline" role="math" aria-label="$p=q$">p=q</span>, then <span class="math math-inline" role="math" aria-label="$\phi(p^2)=p^2-p=p(p-1)$">φ(p<sup>2</sup>)=p<sup>2</sup>-p=p(p-1)</span>.</li><li><strong>Miscounting multiples:</strong> the multiples of <span class="math math-inline" role="math" aria-label="$p$">p</span> below <span class="math math-inline" role="math" aria-label="$pq$">pq</span> are <span class="math math-inline" role="math" aria-label="$p,2p,\dots,(q-1)p$">p,2p,dots,(q-1)p</span> — there are <span class="math math-inline" role="math" aria-label="$q-1$">q-1</span>, not <span class="math math-inline" role="math" aria-label="$q$">q</span>, because <span class="math math-inline" role="math" aria-label="$qp=pq$">qp=pq</span> is not strictly below <span class="math math-inline" role="math" aria-label="$pq$">pq</span>.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>Three distinct primes:</strong> For <span class="math math-inline" role="math" aria-label="$\phi(pqr)$">φ(pqr)</span> with distinct primes <span class="math math-inline" role="math" aria-label="$p,q,r$">p,q,r</span>, multiplicativity gives <span class="math math-inline" role="math" aria-label="$(p-1)(q-1)(r-1)$">(p-1)(q-1)(r-1)</span>.</li><li><strong>Prime power:</strong> For <span class="math math-inline" role="math" aria-label="$\phi(p^2) = p^2 - p = p(p-1)$">φ(p<sup>2</sup>) = p<sup>2</sup> - p = p(p-1)</span>, since the non-coprime numbers below <span class="math math-inline" role="math" aria-label="$p^2$">p<sup>2</sup></span> are exactly the <span class="math math-inline" role="math" aria-label="$p$">p</span> multiples of <span class="math math-inline" role="math" aria-label="$p$">p</span>.</li><li><strong>Different bound:</strong> &quot;less than or equal to <span class="math math-inline" role="math" aria-label="$pq$">pq</span>&quot; would add 1 if <span class="math math-inline" role="math" aria-label="$pq$">pq</span> were coprime to itself, but <span class="math math-inline" role="math" aria-label="$\gcd(pq,pq)=pq\ne1$">gcd(pq,pq)=pqne1</span>, so the count is unchanged.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-number-theory.html">Number Theory</a></li><li>Cheatsheet: <a href="cheatsheet-number-theory.html">Number Theory</a></li><li>Question on the site: 01017 Discrete Mathematics E25 Exam, question 5</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>

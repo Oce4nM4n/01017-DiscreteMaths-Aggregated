@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided workthrough of Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 7 (Q7).">
+  <meta name="color-scheme" content="dark light">
+  <title>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 7 · 01017 Discrete Mathematics</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <!-- KaTeX math rendering (CDN). Styles block first so math never flashes
+       unstyled; the JS below is deferred and auto-renders math on load. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script>(()=>{try{const saved=localStorage.getItem('dm-theme');if(saved==='light'||saved==='dark')document.documentElement.dataset.theme=saved;}catch(e){}})();</script>
+  
+</head>
+<body class="workthrough-page" data-root-prefix="../">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="01017 Discrete Mathematics home">
+        <span class="brand-mark">01017</span>
+        <span>Discrete Mathematics</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary"><ul><li><a href="../index.html">Home</a></li><li><a href="../exams.html">Exams</a></li><li><a href="../topics.html">Topics</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../simulations.html">Simulations</a></li><li><a href="../calculators.html">Calculators</a></li><li><a href="../solvers.html">Interactive solvers</a></li><li><a href="../exam-practice.html">Exam practice</a></li><li><a href="../cheatsheets.html">Cheatsheets</a></li><li><a href="../workthroughs.html" aria-current="page">Workthroughs</a></li><li><a href="../notebooks.html">Notebooks</a></li><li><a href="../pages/key-points.html">Key points</a></li><li><a href="../pages/exam-cross-reference.html">Exam cross-reference</a></li><li><a href="../pages/curriculum-map.html">Curriculum map</a></li><li><a href="../pages/problem-types.html">Problem types</a></li><li><a href="../pages/notes.html">Notes</a></li><li><a href="../search.html">Search</a></li><li><a href="../derivations.html">Derivations</a></li><li><a href="../formula-explorer.html">Formula explorer</a></li></ul></nav>
+      <div class="header-tools">
+        <div class="search-box" role="search">
+          <label class="visually-hidden" for="site-search">Search exams and topics</label>
+          <input id="site-search" type="search" placeholder="Search exams and topics…"
+            autocomplete="off" spellcheck="false" aria-controls="search-results"
+            aria-expanded="false" aria-describedby="search-help"
+            role="combobox" aria-autocomplete="list" aria-haspopup="listbox">
+          <span id="search-help" class="visually-hidden">
+            Results update as you type. Press slash to focus this box.
+          </span>
+          <ul id="search-results" class="search-results" role="listbox"
+            aria-label="Search results" hidden></ul>
+        </div>
+        <button id="theme-toggle" class="theme-toggle" type="button"
+          aria-label="Switch color theme" aria-pressed="false">
+          <span aria-hidden="true">◐</span><span class="theme-label">Theme</span>
+        </button>
+        <span id="theme-status" class="visually-hidden" role="status"
+          aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    
+<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../workthroughs.html">Workthroughs</a></li><li aria-current="page">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 7</li></ol></nav>
+<article class="workthrough-content">
+  <header class="page-header">
+    <p class="eyebrow">Guided workthrough</p>
+    <h1>Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 7</h1>
+    <p class="question-ref no-print">Guides Q7 — <a href="exam-e24.html#e24-q7">E24 · Q7</a></p>
+  </header>
+  <h1 id="guided-workthrough-01017-discrete-mathematics-e24-exam-question-7">Guided workthrough: 01017 Discrete Mathematics E24 Exam - question 7</h1>
+<p><strong>Question id:</strong> e24-q7 <strong>Topic:</strong> congruences <strong>Exam:</strong> 01017 Discrete Mathematics E24 Exam <strong>Worked solution in one line:</strong> <span class="math math-inline" role="math" aria-label="$a - b \in \{km : k \in \mathbb Z\}$">a - b ∈ {km : k ∈ mathbb Z}</span> if <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span></p>
+<h2 id="search-keywords">Search keywords</h2>
+<p>congruence, modular arithmetic, gcd, multiplicative inverse, extended euclidean algorithm, linear congruence, chinese remainder theorem, solvability, modulus, cancel, coprime</p>
+<h2 id="the-question">The question</h2>
+<p>Suppose <span class="math math-inline" role="math" aria-label="$a,b,c,m$">a,b,c,m</span> are positive integers such that <span class="math math-inline" role="math" aria-label="$ac \equiv bc \pmod m$">ac ≡ bc  mod m</span>. Which must be true?</p>
+<h3 id="options">Options</h3>
+<ul><li><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m$">a ≡ b  mod m</span></li><li><span class="math math-inline" role="math" aria-label="$a - b \in \{km : k \in \mathbb Z\}$">a - b ∈ {km : k ∈ mathbb Z}</span> if <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span> <strong>(correct)</strong></li><li><span class="math math-inline" role="math" aria-label="$c \mid m(a-b)$">c ∣ m(a-b)</span></li><li><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod{cm}$">a ≡ b  mod cm</span></li><li>None of these</li></ul>
+<h2 id="recognise-this-type">Recognise this type</h2>
+<p>This is a <strong>congruences / cancellation</strong> question. You are given a congruence with a common factor <span class="math math-inline" role="math" aria-label="$c$">c</span> on both sides (<span class="math math-inline" role="math" aria-label="$ac\equiv bc\pmod m$">ac≡ bc mod m</span>) and asked when you can cancel <span class="math math-inline" role="math" aria-label="$c$">c</span> to conclude <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m$">a≡ b mod m</span>. The giveaway keywords are &quot;mod&quot;, &quot;congruence&quot;, &quot;gcd&quot;, &quot;coprime&quot;, &quot;cancel&quot;, &quot;multiplicative inverse&quot;, and &quot;solvability&quot;. The deciding fact is that you can cancel <span class="math math-inline" role="math" aria-label="$c$">c</span> from <span class="math math-inline" role="math" aria-label="$ac\equiv bc\pmod m$">ac≡ bc mod m</span> exactly when <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span>.</p>
+<h2 id="why-this-method">Why this method</h2>
+<p>The method works because <span class="math math-inline" role="math" aria-label="$ac\equiv bc\pmod m$">ac≡ bc mod m</span> means <span class="math math-inline" role="math" aria-label="$m\mid c(a-b)$">m∣ c(a-b)</span>. To conclude <span class="math math-inline" role="math" aria-label="$m\mid(a-b)$">m∣(a-b)</span> (i.e. <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m$">a≡ b mod m</span>), we need to remove the factor <span class="math math-inline" role="math" aria-label="$c$">c</span> from the divisibility statement. This is valid exactly when <span class="math math-inline" role="math" aria-label="$c$">c</span> shares no factor with <span class="math math-inline" role="math" aria-label="$m$">m</span>, i.e. <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span> — then <span class="math math-inline" role="math" aria-label="$c$">c</span> is invertible modulo <span class="math math-inline" role="math" aria-label="$m$">m</span> and multiplying both sides by <span class="math math-inline" role="math" aria-label="$c^{-1}$">c<sup>-1</sup></span> gives <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m$">a≡ b mod m</span>. If <span class="math math-inline" role="math" aria-label="$\gcd(c,m)\ne1$">gcd(c,m)ne1</span>, the factor <span class="math math-inline" role="math" aria-label="$c$">c</span> may &quot;absorb&quot; part of <span class="math math-inline" role="math" aria-label="$m$">m</span>, so <span class="math math-inline" role="math" aria-label="$c(a-b)$">c(a-b)</span> can be a multiple of <span class="math math-inline" role="math" aria-label="$m$">m</span> without <span class="math math-inline" role="math" aria-label="$a-b$">a-b</span> being one.</p>
+<h2 id="step-by-step-solution">Step-by-step solution</h2>
+<ol><li><span class="math math-inline" role="math" aria-label="$ac\equiv bc\pmod m$">ac≡ bc mod m</span> means <span class="math math-inline" role="math" aria-label="$m \mid (ac-bc)$">m ∣ (ac-bc)</span>, i.e. <span class="math math-inline" role="math" aria-label="$m \mid c(a-b)$">m ∣ c(a-b)</span>, so <span class="math math-inline" role="math" aria-label="$c(a-b) = mk$">c(a-b) = mk</span> for some integer <span class="math math-inline" role="math" aria-label="$k$">k</span>.</li><li>If <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span>: since <span class="math math-inline" role="math" aria-label="$m\mid c(a-b)$">m∣ c(a-b)</span> and <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span>, Euclid&#x27;s lemma (general form: if <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span> and <span class="math math-inline" role="math" aria-label="$c\mid m(a-b)$">c∣ m(a-b)</span>... here <span class="math math-inline" role="math" aria-label="$m\mid c(a-b)$">m∣ c(a-b)</span> with <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span> implies <span class="math math-inline" role="math" aria-label="$m\mid(a-b)$">m∣(a-b)</span>). Equivalently, <span class="math math-inline" role="math" aria-label="$c$">c</span> has a multiplicative inverse modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>; multiply both sides of <span class="math math-inline" role="math" aria-label="$ac\equiv bc$">ac≡ bc</span> by <span class="math math-inline" role="math" aria-label="$c^{-1}$">c<sup>-1</sup></span> to get <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m$">a≡ b mod m</span>. So <span class="math math-inline" role="math" aria-label="$a-b\in\{km:k\in\mathbb Z\}$">a-b∈{km:k∈mathbb Z}</span>.</li><li>Without <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span> we cannot cancel <span class="math math-inline" role="math" aria-label="$c$">c</span>. Example: <span class="math math-inline" role="math" aria-label="$a=1,b=3,c=2,m=4$">a=1,b=3,c=2,m=4</span>. Then <span class="math math-inline" role="math" aria-label="$ac=2$">ac=2</span>, <span class="math math-inline" role="math" aria-label="$bc=6$">bc=6</span>, <span class="math math-inline" role="math" aria-label="$2\equiv6\pmod4$">2equiv6 mod 4</span> (both are <span class="math math-inline" role="math" aria-label="$2\bmod4$">2bmod4</span>), but <span class="math math-inline" role="math" aria-label="$a\not\equiv b\pmod4$">a≢ b mod 4</span> (<span class="math math-inline" role="math" aria-label="$1\not\equiv3$">1≢3</span>). Here <span class="math math-inline" role="math" aria-label="$\gcd(2,4)=2\ne1$">gcd(2,4)=2ne1</span>.</li><li>Final answer: <span class="math math-inline" role="math" aria-label="$a - b \in \{km : k \in \mathbb Z\}$">a - b ∈ {km : k ∈ mathbb Z}</span> if <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span>.</li></ol>
+<h2 id="formula-sheet">Formula sheet</h2>
+<p>Every formula used in this workthrough:</p>
+<ul><li><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m \iff m \mid (a - b)$">a ≡ b  mod m ⟺ m ∣ (a - b)</span> — definition of congruence: <span class="math math-inline" role="math" aria-label="$a$">a</span> and <span class="math math-inline" role="math" aria-label="$b$">b</span> are congruent mod <span class="math math-inline" role="math" aria-label="$m$">m</span> iff <span class="math math-inline" role="math" aria-label="$m$">m</span> divides their difference. Used to convert the congruence into a divisibility statement.</li><li><span class="math math-inline" role="math" aria-label="$a \equiv b \pmod m \iff a \bmod m = b \bmod m$">a ≡ b  mod m ⟺ a  mod  m = b  mod  m</span> — congruence means equal remainders upon division by <span class="math math-inline" role="math" aria-label="$m$">m</span>.</li><li><span class="math math-inline" role="math" aria-label="$ac \equiv bc \pmod m,\ \gcd(c, m) = 1 \Rightarrow a \equiv b \pmod m$">ac ≡ bc  mod m, gcd(c, m) = 1 ⇒ a ≡ b  mod m</span> — <strong>cancellation law</strong>: you may cancel <span class="math math-inline" role="math" aria-label="$c$">c</span> from both sides of a congruence iff <span class="math math-inline" role="math" aria-label="$c$">c</span> is coprime to the modulus. This is the core result.</li><li><span class="math math-inline" role="math" aria-label="$a^{-1} \pmod m$">a<sup>-1</sup>  mod m</span> exists <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> <span class="math math-inline" role="math" aria-label="$\gcd(a, m) = 1$">gcd(a, m) = 1</span> — an inverse exists exactly when coprime; then multiplying by the inverse performs the cancellation.</li><li><span class="math math-inline" role="math" aria-label="$sa + tm = 1 \Rightarrow a^{-1} \equiv s \pmod m$">sa + tm = 1 ⇒ a<sup>-1</sup> ≡ s  mod m</span> — Bézout gives the inverse: if <span class="math math-inline" role="math" aria-label="$sa+tm=1$">sa+tm=1</span>, then <span class="math math-inline" role="math" aria-label="$sa\equiv1\pmod m$">saequiv1 mod m</span>, so <span class="math math-inline" role="math" aria-label="$s$">s</span> is the inverse of <span class="math math-inline" role="math" aria-label="$a$">a</span> mod <span class="math math-inline" role="math" aria-label="$m$">m</span>.</li><li><span class="math math-inline" role="math" aria-label="$ax \equiv b \pmod m$">ax ≡ b  mod m</span> solvable <span class="math math-inline" role="math" aria-label="$\iff d \mid b$">⟺ d ∣ b</span>, <span class="math math-inline" role="math" aria-label="$d = \gcd(a, m)$">d = gcd(a, m)</span> — linear congruence solvability condition.</li><li><span class="math math-inline" role="math" aria-label="$a^{p-1} \equiv 1 \pmod p$">a<sup>p-1</sup> ≡ 1  mod p</span> for prime <span class="math math-inline" role="math" aria-label="$p$">p</span>, <span class="math math-inline" role="math" aria-label="$p\nmid a$">p∤ a</span> — Fermat&#x27;s little theorem (context, not directly used).</li></ul>
+<h3 id="formulae-used">Formulae used</h3>
+<p>Congruence/divisibility equivalence, cancellation law (<span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1\Rightarrow ac\equiv bc\Rightarrow a\equiv b$">gcd(c,m)=1⇒ ac≡ bc⇒ a≡ b</span>), inverse exists iff <span class="math math-inline" role="math" aria-label="$\gcd=1$">gcd=1</span>.</p>
+<h2 id="common-traps">Common traps</h2>
+<ul><li><strong>Cancelling a factor from a congruence without checking it is coprime to the modulus.</strong> This is the central error; cancellation is valid only when <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span>.</li><li><strong>Assuming an inverse exists when <span class="math math-inline" role="math" aria-label="$\gcd(a,m)\ne1$">gcd(a,m)ne1</span>.</strong> If they share a factor, no inverse exists modulo <span class="math math-inline" role="math" aria-label="$m$">m</span>.</li><li><strong>Forgetting that a linear congruence <span class="math math-inline" role="math" aria-label="$ax\equiv b\pmod m$">ax≡ b mod m</span> has solutions only when <span class="math math-inline" role="math" aria-label="$\gcd(a,m)\mid b$">gcd(a,m)∣ b</span>.</strong> Related solvability condition.</li></ul>
+<h2 id="if-the-condition-changed">If the condition changed</h2>
+<ul><li><strong>If <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=d&gt;1$">gcd(c,m)=d&gt;1</span>:</strong> then <span class="math math-inline" role="math" aria-label="$ac\equiv bc\pmod m$">ac≡ bc mod m</span> implies <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod{m/d}$">a≡ b mod m/d</span> (the modulus reduces by the gcd), not <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m$">a≡ b mod m</span>. Example above: <span class="math math-inline" role="math" aria-label="$m=4,c=2$">m=4,c=2</span>, conclude <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod2$">a≡ b mod 2</span> (<span class="math math-inline" role="math" aria-label="$1\equiv3\pmod2$">1equiv3 mod 2</span> holds).</li><li><strong>If <span class="math math-inline" role="math" aria-label="$c$">c</span> were prime and <span class="math math-inline" role="math" aria-label="$c\nmid m$">c∤ m</span>:</strong> then <span class="math math-inline" role="math" aria-label="$\gcd(c,m)=1$">gcd(c,m)=1</span> automatically, so cancellation is always valid.</li><li><strong>If the congruence were <span class="math math-inline" role="math" aria-label="$ac\equiv bc\pmod m$">ac≡ bc mod m</span> with <span class="math math-inline" role="math" aria-label="$c=1$">c=1</span>:</strong> trivial, <span class="math math-inline" role="math" aria-label="$\gcd(1,m)=1$">gcd(1,m)=1</span>, so <span class="math math-inline" role="math" aria-label="$a\equiv b\pmod m$">a≡ b mod m</span> directly.</li></ul>
+<h2 id="related">Related</h2>
+<ul><li>Topic guide: <a href="topic-congruences.html">Congruences</a></li><li>Cheatsheet: <a href="cheatsheet-congruences.html">Congruences</a></li><li>Notebook: <a href="../notebooks/congruences.ipynb">congruences.ipynb</a></li><li>Question on the site: 01017 Discrete Mathematics E24 Exam, question 7</li></ul>
+  <p class="back-link no-print"><a href="../workthroughs.html">← All workthroughs</a></p>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div>
+      <strong>01017 Discrete Mathematics</strong>
+      <p>Offline-first study notes, worked exam solutions, and calculator guidance.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../exams.html">Exam archive</a>
+      <a href="../topics.html">Topic guides</a>
+      <a href="../calculators.html">Calculators</a>
+      <a href="../notebooks.html">Notebooks</a>
+    </nav>
+  </footer>
+  <script src="../assets/js/search-index.js"></script>
+  <script src="../assets/js/site.js"></script>
+  
+</body>
+</html>
