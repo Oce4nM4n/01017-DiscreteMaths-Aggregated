@@ -292,6 +292,10 @@ print(len(get_r_permutations("ABCDE", 3)))  # 60 = P(5,3)
 - Forgetting the zero or one special case. For example, “at most one” means zero or one, and both cases must be added.
 - Computing $2^n-1$ when the empty subset is allowed. $2^n$ includes it; subtract $1$ only when the problem excludes the empty choice.
 - Confusing $m^n$ with $n^m$: the exponent is the number of independent choosers (usually the domain/balls), not the number of options.
+- Treating $\binom nk$ as nonzero when $k>n$; by convention $\binom nk=0$ outside $0\le k\le n$.
+- Confusing distinguishable and identical balls: distinct balls into distinct boxes give $m^n$, while identical balls use stars and bars, $\binom{n+m-1}{m-1}$.
+- Forgetting $0!=1$: the empty product and the single empty arrangement both count as $1$.
+- Applying stars and bars $\binom{n+m-1}{m-1}$ when boxes must be nonempty; then use $\binom{n-1}{m-1}$ after placing one ball per box.
 
 ## Worked examples
 
@@ -369,3 +373,55 @@ print(len(get_r_permutations("ABCDE", 3)))  # 60 = P(5,3)
 - Cheatsheet: `../cheatsheets/counting.md`
 - Exams: `../exams/e21.md`, `../exams/e23.md`, `../exams/e24.md`
 - Guides: `../guides/partitions-in-combinatorics.md`, `../guides/odd-even-subsets.md`
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Counting | tælling | The enumeration of finite sets; $|S|$ denotes the number of elements in a finite set $S$. |
+| Sum rule | sumreglen | If disjoint sets $A_1,\dots,A_t$ have sizes $N_1,\dots,N_t$, then $|A_1\cup\cdots\cup A_t|=N_1+\cdots+N_t$. |
+| Product rule | produktreglen | For independent choices with $n_1,\dots,n_m$ options, total outcomes $=n_1\cdots n_m$; equivalently $|A_1\times\cdots\times A_m|=\prod_i|A_i|$. |
+| Combination | kombination | An unordered choice of $k$ objects from $n$: $\binom nk=\frac{n!}{k!(n-k)!}$, defined as $0$ when $k<0$ or $k>n$. |
+| Permutation | permutation | An ordered arrangement of objects; $n!$ orders $n$ distinct objects, and $P(n,k)=\frac{n!}{(n-k)!}$ orders $k$ of $n$. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Sum rule | $|A\cup B|=|A|+|B|$ for disjoint finite sets $A,B$. | Counting a total by splitting into mutually exclusive cases. |
+| Product rule | $|A\times B|=|A|\cdot|B|$ for finite sets $A,B$. | Counting outcomes of sequential independent choices. |
+| Inclusion-exclusion (two sets) | $|A\cup B|=|A|+|B|-|A\cap B|$. | Counting a union when the sets overlap. |
+| Stars and bars | $\binom{n+m-1}{m-1}$ nonnegative solutions to $x_1+\cdots+x_m=n$. | Distributing $n$ identical items into $m$ distinct bins. |
+| Binomial theorem | $(x+y)^n=\sum_{k=0}^{n}\binom nk x^{n-k}y^k$. | Expanding powers and reading off coefficients. |
+
+## Identities & manipulation techniques
+
+| Technique | Worked example |
+|---|---|
+| Complement: count “at least one” as total minus none. | Committees of 3 from 7 students with at least one math student (4 math, 3 other): $\binom73-\binom33=35-1=34$. |
+| Committee with a chair: $k\binom nk=n\binom{n-1}{k-1}$. | Choose 3 from 8 and a chair: $3\binom83=3\cdot56=168$, or $8\binom72=8\cdot21=168$. |
+| Round table adjacency block: treat adjacent pair as one block. | Seat 6 people at a round table with two specified adjacent: $2(6-2)!=2\cdot24=48$. |
+| Surjections via inclusion-exclusion: $\sum_{j=0}^{m}(-1)^j\binom mj(m-j)^n$. | Onto functions from 4 elements to 3: $3^4-\binom31 2^4+\binom32 1^4=81-48+3=36$. |
+| Absorption: $\binom nk=\frac nk\binom{n-1}{k-1}$ for $k\ge1$. | $\binom{10}{3}=\frac{10}{3}\binom92=\frac{10}{3}\cdot36=120$. |
+
+## Quick self-check
+
+**Q1.** How many functions are there from a 3-element set to a 5-element set?
+
+**Answer.** Each of 3 inputs has 5 choices: $5^3=125$.
+
+**Q2.** How many 4-person committees from 10 people include a specific person?
+
+**Answer.** Fix that person, choose 3 of the remaining 9: $\binom93=84$.
+
+**Q3.** How many derangements of 4 objects are there?
+
+**Answer.** $D_4=9$ (shown in Example 3 above).
+
+**Q4.** How many ways to distribute 7 identical candies among 4 distinct children if each child gets at least one?
+
+**Answer.** Place one candy per child first, then distribute 3 identical among 4: $\binom{3+4-1}{4-1}=\binom63=20$.
+
+**Q5.** Expand $(x+y)^4$ and give the coefficient of $x^2y^2$.
+
+**Answer.** $(x+y)^4=x^4+4x^3y+6x^2y^2+4xy^3+y^4$; the coefficient is $\binom42=6$.

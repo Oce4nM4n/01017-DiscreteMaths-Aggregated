@@ -17,6 +17,32 @@
 - Cayley’s formula: the number of labelled trees on $n$ vertices is $n^{n-2}$.
 - Euler’s formula for connected planar graphs: $\lvert V\rvert-\lvert E\rvert+\lvert F\rvert=2$; a simple planar graph on $n\ge3$ vertices has at most $3n-6$ edges.
 
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Graph | Graf | $G=(V,E)$ with vertices (toppe) $V$ and edges (kanter) $E$ joining endpoints. |
+| Simple graph | Enkel graf | No loops or parallel edges; on $n$ vertices at most $\binom n2$ edges. |
+| Degree | Grad | $\deg(v)$ counts incident edges; a loop contributes $2$ to its vertex's degree. |
+| Path | Sti | A walk visiting distinct vertices — no repeated vertex. |
+| Cycle | Cykel | A closed path: start and end vertex coincide, no other repetition. |
+| Connected | Sammenhængende | Every pair of vertices is joined by a path. |
+| Tree | Træ | Connected and acyclic; on $n$ vertices exactly $n-1$ edges. |
+| Bipartite | Bipartit | Vertices split into parts $V_1,V_2$ so every edge crosses the parts. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Handshaking lemma | $\sum_{v\in V}\deg(v)=2\lvert E\rvert$; the number of odd-degree vertices is even. | To get the edge count from degrees or reject impossible degree sequences. |
+| Tree edge count | A tree on $n$ vertices has exactly $n-1$ edges. | To check whether a connected acyclic graph is a tree. |
+| Euler circuit | Connected and all degrees even $\iff$ an Euler circuit exists. | To decide a closed trail using every edge exactly once. |
+| Euler path | Connected and exactly $0$ or $2$ odd degrees $\iff$ an Euler path exists. | To decide a trail using every edge once; endpoints are the odd vertices. |
+| Dirac's theorem | $\deg(v)\ge n/2$ for every $v$ ($n\ge3$) $\Rightarrow$ a Hamilton circuit exists. | A sufficient (not necessary) condition for a Hamilton circuit. |
+| Cayley's formula | $n^{n-2}$ labelled trees on $n$ vertices. | To count labelled trees. |
+| Euler's formula | Connected planar: $\lvert V\rvert-\lvert E\rvert+\lvert F\rvert=2$. | To relate vertices, edges, and faces in a planar embedding. |
+| Planar edge bound | Simple planar $n\ge3$: $\lvert E\rvert\le3n-6$. | To prove non-planarity, e.g. $K_5$ since $10>3\cdot5-6=9$. |
+
 ## Formulae & identities
 
 ### Degrees and handshaking
@@ -182,6 +208,41 @@
 1. A tree on 8 vertices has how many edges? - $8-1=7$. **Answer:** 7.
 2. Is every acyclic graph with $n-1$ edges a tree? - No: it must also be connected (a forest with $n-1$ edges is a tree only if connected). **Answer:** No — exam trap: connectivity is required.
 
+### Handshaking and degree parity
+
+$\sum_v\deg(v)=2\lvert E\rvert$: every edge contributes 2 to the degree sum; hence the number of odd-degree vertices is even, and a loop contributes 2.
+
+1. Degrees $2,2,3,3,3,3,3$ possible? - Sum is 19 (odd) and there are five odd degrees: impossible. **Answer:** Impossible — do not report $\lfloor19/2\rfloor=9$.
+2. Edges from degree sum 30? - $\lvert E\rvert=30/2=15$. **Answer:** 15 — divide by 2 exactly once.
+
+### Maximum edges in simple and bipartite graphs
+
+Simple graph: $\lvert E\rvert\le\binom n2$. Bipartite on $n$ vertices: max $\lfloor n^2/4\rfloor$, attained by $K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$.
+
+1. Max edges in a simple graph on 6 vertices? - $\binom62=15$. **Answer:** 15.
+2. Max edges in a bipartite graph on 5 vertices? - $\lfloor25/4\rfloor=6$, attained by $K_{2,3}$. **Answer:** 6.
+
+### Euler and Hamilton criteria
+
+Euler circuit: connected and all degrees even. Euler path: connected and exactly 0 or 2 odd degrees. Hamilton: Dirac is sufficient, not necessary.
+
+1. Connected, all degrees even — Euler circuit? - Yes. **Answer:** Yes — connectivity is required.
+2. Degrees $4,4,4,3,3$, connected — Euler path or circuit? - Two odd degrees: an Euler path (not a circuit), with endpoints at the two degree-3 vertices. **Answer:** Euler path.
+
+### Isomorphism invariants
+
+$G\cong H$ via an adjacency-preserving bijection; equal vertex counts, edge counts, and degree sequences are necessary but not sufficient.
+
+1. Same counts and degree sequence: isomorphic? - Not necessarily; matching invariants never proves isomorphism. **Answer:** Not necessarily — an explicit bijection is required.
+2. Isomorphism preserves degrees: $\deg(v)=\deg(\phi(v))$? - Yes, since adjacency is preserved. **Answer:** Yes — a useful necessary condition.
+
+### Complement and components
+
+$\overline G$ has the same vertices with $uv\in E(\overline G)\iff uv\notin E(G)$, so $\lvert E(\overline G)\rvert=\binom n2-\lvert E(G)\rvert$; $k$ components require at least $n-k$ edges.
+
+1. Complement of $K_n$? - The empty graph on $n$ vertices (0 edges). **Answer:** Empty graph.
+2. 10 vertices, 3 components: at least how many edges? - $10-3=7$. **Answer:** 7.
+
 ## Formulas
 
 | Formula | When to use |
@@ -315,6 +376,20 @@ print(result["classification"])  # Exists without multiple edges
 - Using the undirected handshaking lemma for a directed graph. Directed graphs satisfy separate incoming- and outgoing-degree sums.
 - Allowing parallel edges when the question explicitly says “simple graph.”
 - Forgetting that $F$ in Euler’s formula includes the outer face.
+- A loop contributes 2 to its vertex’s degree, not 1.
+- A tree needs exactly $n-1$ edges AND connectedness; $n-1$ edges alone is not enough.
+- Dirac’s condition is sufficient, not necessary: $C_5$ has a Hamilton circuit but fails Dirac’s bound.
+- Equal degree sequences do not prove isomorphism; non-isomorphic graphs can share all invariants.
+- $K_n$ is not bipartite for $n\ge3$ (it contains triangles).
+- The undirected handshaking lemma has a factor 2; digraphs use separate in- and out-degree sums equal to $\lvert E\rvert$.
+
+## Quick self-check
+
+1. The sum of degrees must be what? - Even, since it equals $2\lvert E\rvert$. **Answer:** Even.
+2. Tree on 8 vertices: how many edges? - $8-1=7$. **Answer:** 7.
+3. Max edges in a simple graph on 5 vertices? - $\binom52=10$. **Answer:** 10.
+4. Connected, all degrees even: Euler circuit? - Yes. **Answer:** Yes.
+5. $Q_3$ edges? - $3\cdot2^{2}=12$. **Answer:** 12.
 
 ## Worked examples
 

@@ -12,6 +12,11 @@
 | Pair-sum pigeonhole | par-sum hulprincippe | Partition values into complementary pairs $\{x,T-x\}$ and unpaired values. |
 | Without replacement | uden tilbagelægning | Selection removes chosen element; standard for pigeonhole. |
 | Midpoint value | midtpunkt-værdi | $T/2$; unpaired unless two copies available. |
+| Injection | en injektion | A function where distinct inputs give distinct outputs. |
+| Surjection | en surjektion | Every output is hit by at least one input. |
+| Bijection | en bijektion | Both injective and surjective; a perfect pairing. |
+| Worst case | værste tilfælde | Maximum number of selections possible without triggering the desired property. |
+| Sharpness / tightness | skarphed | Showing $N_{\min}-1$ objects can avoid the property, proving the bound cannot be lowered. |
 
 ## Key theorems
 
@@ -24,6 +29,11 @@
 | Function non-injectivity | $\lvert X\rvert>\lvert Y\rvert \Rightarrow f:X\to Y$ not injective | Prove two inputs share an output. |
 | Pair-sum guarantee | $p$ complementary pairs, $u$ unpaired $\Rightarrow$ $p+u+1$ selections forces target-sum pair | Guarantee two numbers sum to $T$. |
 | Equivalence | $\lceil N/k\rceil\ge r \iff N > k(r-1)$ | Convert between ceiling and strict inequality. |
+| Pigeonhole for functions | $\lvert X\rvert>\lvert Y\rvert \Rightarrow$ no injection $X\to Y$ | Equivalent form of simple principle. |
+| Contrapositive of injection | $\lvert X\rvert\le\lvert Y\rvert$ allows an injection; not guaranteed but possible. | Boundary for injectivity. |
+| Iterated pigeonhole | Apply principle inside a box that already has $\ge\lceil N/k\rceil$ objects. | Multi-level guarantees. |
+| Average argument | Average per box $=N/k$; some box has $\ge$ average, some has $\le$ average. | Lower/upper bound on box loads. |
+| Dirichlet's approximation | For real $\alpha$ and $Q\ge1$, exists $q\le Q$ with $\|q\alpha\|<1/(Q+1)$. | Classic pigeonhole application to approximation. |
 
 ## Formula table
 
@@ -36,6 +46,10 @@
 | $\lvert X\rvert>\lvert Y\rvert \Rightarrow$ not injective | Function corollary. |
 | $p+u+1$ | Guarantee pair summing to $T$ ($p$ pairs, $u$ unpaired). |
 | $\lceil N/k\rceil\ge r \iff N > k(r-1)$ | Convert generalized bound to minimum. |
+| Average load per box | $N/k$; some box has $\ge N/k$, some has $\le N/k$. | Bounds on individual box occupancy. |
+| Injection boundary | $\lvert X\rvert\le\lvert Y\rvert$ permits injection; $\lvert X\rvert>\lvert Y\rvert$ forbids it. | Non-injectivity criterion. |
+| Worst case without $r$ in a box | $k(r-1)$ objects can avoid $r$ in any of $k$ boxes. | Demonstrates sharpness of $k(r-1)+1$. |
+| Dirichlet approximation | $\exists q\le Q:\ \|q\alpha\|<1/(Q+1)$. | Pigeonhole applied to fractional parts. |
 
 ## Identities & manipulation techniques
 
@@ -54,6 +68,11 @@
 - **Second-level / iterated pigeonhole**: Apply principle recursively. E.g., if $N$ objects in $k$ boxes, some box has $\ge\lceil N/k\rceil$; apply again inside that box.
 - **Sharpness proof**: Always exhibit a construction achieving $N_{\min}-1$ without the desired property to prove minimality.
 - **Calculator**: `minimum_selections_for_sum(list(range(1,10)), target_sum=10)` returns 6 (from guide example). `pigeonhole_minimum_draws(pigeons, holes)` computes $N_{\min}$ for simple case.
+- **Average split**: Some box has at least the average $\lceil N/k\rceil$ and some box has at most $\lfloor N/k\rfloor$. Gives both lower and upper guarantees.
+- **Contrapositive for injectivity**: If you can construct an injection $X\to Y$, then $\lvert X\rvert\le\lvert Y\rvert$ must hold; contrapositive gives the pigeonhole non-injectivity result.
+- **Iterated application**: If $N$ objects in $k$ boxes, some box has $\ge\lceil N/k\rceil$; treat that box's contents as a new set of objects and apply again.
+- **Worst-case construction**: To prove $N_{\min}$ is minimal, explicitly place $N_{\min}-1$ objects with at most $r-1$ per box (e.g., exactly $r-1$ in each of $k$ boxes = $k(r-1)$).
+- **Fractional-part pigeonhole**: The $Q+1$ values $\{0\},\{\alpha\},\{2\alpha\},\dots,\{Q\alpha\}$ in $[0,1)$; two fall in same subinterval of width $1/(Q+1)$, yielding Dirichlet's approximation.
 
 ## Common exam traps
 
@@ -70,6 +89,14 @@
 - Saying pair guaranteed when no complementary pair exists in available set.
 - Counting grades/categories incorrectly (e.g., 6 boxes when only 5 grade values).
 - Confusing "at least $r$" with "exactly $r$". Pigeonhole guarantees lower bound, not exact multiplicity.
+- Forgetting to demonstrate sharpness: show $N_{\min}-1$ objects can avoid the property to prove minimality.
+- Overlooking unpaired values in pair-sum problems (e.g., midpoint $T/2$).
+- Counting both members of a complementary pair in the safe worst case — safe selection takes at most one from each pair.
+- Treating every pigeonhole problem as $N>k$ without first identifying what the boxes are.
+- Confusing "not injective" with "not surjective" for the function corollary.
+- Applying pair-sum formula when replacement is allowed or the same value chosen twice.
+- Saying a pair is guaranteed when no complementary pair exists in the available set.
+- Using $\lfloor N/k\rfloor$ instead of $\lceil N/k\rceil$ for the generalized guarantee.
 
 ## Quick self-check
 
@@ -86,6 +113,21 @@
    Answer: False. Guarantees $\ge r$, not exactly $r$.
 
 5. **Calculator**: `minimum_selections_for_sum(list(range(1,10)), 10)` returns 6.
+
+6. **Socks**: 10 red, 10 blue, 10 green socks in a drawer. Minimum to guarantee a matching pair?  
+   Answer: 3 colors = 3 boxes; draw 4 socks $\Rightarrow$ two same color. $k+1=4$.
+
+7. **Hairs**: London has ~9M people; max ~150k hairs on a head. Guaranteed two people with same hair count?  
+   Answer: More people than possible hair counts (0..150k = 150001 values) $\Rightarrow$ yes, by pigeonhole.
+
+8. **Remainders mod 7**: 8 integers given. Guarantee?  
+   Answer: 8 integers, 7 residue classes mod 7 $\Rightarrow$ two congruent mod 7.
+
+9. **True/False**: With 5 boxes and 5 objects, pigeonhole guarantees a box has 2 objects.  
+   Answer: False. Need $N>k$; with $5=5$ you can place one per box.
+
+10. **Worst case**: 3 boxes, want 4 in one box. Max objects without 4 in any box?  
+    Answer: $3\cdot(4-1)=9$ (3 per box); so $N_{\min}=10$.
 
 ## Related
 

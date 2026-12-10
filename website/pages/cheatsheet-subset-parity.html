@@ -81,6 +81,31 @@
 <td>binomialsumsidentitet</td>
 <td><span class="math math-inline" role="math" aria-label="$\sum_{k\text{ even}}\binom nk = \sum_{k\text{ odd}}\binom nk = 2^{n-1}$">sum<sub>k even</sub>C(n,k) = sum<sub>k odd</sub>C(n,k) = 2<sup>n-1</sup></span> for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>.</td>
 </tr>
+<tr>
+<td>Symmetric difference</td>
+<td>symmetrisk differens</td>
+<td><span class="math math-inline" role="math" aria-label="$A\triangle B = (A\setminus B)\cup(B\setminus A)$">A△ B = (A∖ B)∪(B∖ A)</span>; parity satisfies <span class="math math-inline" role="math" aria-label="$|A\triangle B|\equiv |A|+|B|\pmod 2$">|A△ B|≡ |A|+|B| mod 2</span>.</td>
+</tr>
+<tr>
+<td>Characteristic vector</td>
+<td>karakteristisk vektor</td>
+<td><span class="math math-inline" role="math" aria-label="$\mathbf 1_A\in\{0,1\}^n$">mathbf 1<sub>A</sub>∈{0,1}<sup>n</sup></span>; the parity of <span class="math math-inline" role="math" aria-label="$|A|$">|A|</span> is <span class="math math-inline" role="math" aria-label="$\mathbf 1_A\cdot\mathbf 1\pmod 2$">mathbf 1<sub>A</sub>·mathbf 1 mod 2</span>.</td>
+</tr>
+<tr>
+<td>Even-weight subsets</td>
+<td>jævnvægtige delmængder</td>
+<td>Even-sized subsets of <span class="math math-inline" role="math" aria-label="$[n]$">[n]</span> form a subspace of <span class="math math-inline" role="math" aria-label="$\mathbb F_2^n$">mathbb F<sub>2</sub><sup>n</sup></span> of dimension <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> (<span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>).</td>
+</tr>
+<tr>
+<td>Complement mapping</td>
+<td>komplementafbildning</td>
+<td><span class="math math-inline" role="math" aria-label="$A\mapsto [n]\setminus A$">A↦ [n]∖ A</span> flips the size parity exactly when <span class="math math-inline" role="math" aria-label="$n$">n</span> is odd.</td>
+</tr>
+<tr>
+<td>Fixed-point-free involution</td>
+<td>fastpunktfri involution</td>
+<td><span class="math math-inline" role="math" aria-label="$S\mapsto S\triangle\{1\}$">S↦ S△{1}</span> pairs every even-sized subset with an odd-sized one, proving the <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> split.</td>
+</tr>
 </tbody></table></div>
 <h2 id="key-theorems">Key theorems</h2>
 <div class="table-wrap"><table><thead><tr>
@@ -113,6 +138,31 @@
 <td><span class="math math-inline" role="math" aria-label="$2^O\cdot 2^{E-1} = 2^{O+E-1}$">2<sup>O</sup>· 2<sup>E-1</sup> = 2<sup>O+E-1</sup></span> (<span class="math math-inline" role="math" aria-label="$E\ge1$">Ege1</span>)</td>
 <td>Subsets with an odd number of even elements.</td>
 </tr>
+<tr>
+<td>Symmetric difference parity</td>
+<td><span class="math math-inline" role="math" aria-label="$|A\triangle B| = |A|+|B|-2|A\cap B| \equiv |A|+|B|\pmod 2$">|A△ B| = |A|+|B|-2|A∩ B| ≡ |A|+|B| mod 2</span></td>
+<td>Parity of the symmetric difference of two sets.</td>
+</tr>
+<tr>
+<td>Even/odd split</td>
+<td><span class="math math-inline" role="math" aria-label="$\#\{\text{even-sized}\} = \#\{\text{odd-sized}\} = 2^{n-1}$">#{even-sized} = #{odd-sized} = 2<sup>n-1</sup></span> for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span></td>
+<td>Equal split of subsets by size parity; toggle one fixed element.</td>
+</tr>
+<tr>
+<td>Edge case <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span></td>
+<td>Only <span class="math math-inline" role="math" aria-label="$\emptyset$">∅</span>: 1 even-sized, 0 odd-sized</td>
+<td>The <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> formula fails at <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span>.</td>
+</tr>
+<tr>
+<td>Complement flips parity iff <span class="math math-inline" role="math" aria-label="$n$">n</span> odd</td>
+<td><span class="math math-inline" role="math" aria-label="$|[n]\setminus A| = n-|A|$">|[n]∖ A| = n-|A|</span></td>
+<td>Complementation flips size parity exactly when <span class="math math-inline" role="math" aria-label="$n$">n</span> is odd.</td>
+</tr>
+<tr>
+<td>Root-of-unity filter (mod 2)</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k\text{ even}}\binom nk = \frac{(1+1)^n+(1-1)^n}{2}$">sum<sub>k even</sub>C(n,k) = ((1+1)<sup>n</sup>+(1-1)<sup>n</sup>)/(2)</span></td>
+<td>Extract the even-sized terms from <span class="math math-inline" role="math" aria-label="$(1+x)^n$">(1+x)<sup>n</sup></span>.</td>
+</tr>
 </tbody></table></div>
 <h2 id="formula-table">Formula table</h2>
 <div class="table-wrap"><table><thead><tr>
@@ -138,6 +188,26 @@
 <tr>
 <td><span class="math math-inline" role="math" aria-label="$2^{O+E-1}$">2<sup>O+E-1</sup></span></td>
 <td>Subsets with odd # of odd elements (or odd # of even elements), when <span class="math math-inline" role="math" aria-label="$O,E\ge1$">O,Ege1</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$|A\triangle B|\equiv |A|+|B|\pmod 2$">|A△ B|≡ |A|+|B| mod 2</span></td>
+<td>Parity of the symmetric difference.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k\text{ even}}\binom nk = \sum_{k\text{ odd}}\binom nk = 2^{n-1}\ (n\ge1)$">sum<sub>k even</sub>C(n,k) = sum<sub>k odd</sub>C(n,k) = 2<sup>n-1</sup> (nge1)</span></td>
+<td>Equal split of subsets by size parity.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$|[n]\setminus A| = n-|A|$">|[n]∖ A| = n-|A|</span></td>
+<td>Complement flips parity iff <span class="math math-inline" role="math" aria-label="$n$">n</span> is odd.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\mathbf 1_A\cdot\mathbf 1_B = |A\cap B|\pmod 2$">mathbf 1<sub>A</sub>·mathbf 1<sub>B</sub> = |A∩ B| mod 2</span></td>
+<td>Dot product of characteristic vectors modulo 2.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\frac{(1+1)^n+(1-1)^n}{2} = \sum_{k\text{ even}}\binom nk$">((1+1)<sup>n</sup>+(1-1)<sup>n</sup>)/(2) = sum<sub>k even</sub>C(n,k)</span></td>
+<td>Root-of-unity filter for even <span class="math math-inline" role="math" aria-label="$k$">k</span>.</td>
 </tr>
 </tbody></table></div>
 <h2 id="the-99-integers-problem">The 99-integers problem</h2>
@@ -176,10 +246,12 @@
 </tbody></table></div>
 <p><strong>Proof of <span class="math math-inline" role="math" aria-label="$\sum_{k\text{ even}}\binom nk = \sum_{k\text{ odd}}\binom nk = 2^{n-1}$">sum<sub>k even</sub>C(n,k) = sum<sub>k odd</sub>C(n,k) = 2<sup>n-1</sup></span></strong>:</p>
 <ul><li><span class="math math-inline" role="math" aria-label="$(1+1)^n = \sum_k \binom nk = 2^n$">(1+1)<sup>n</sup> = sum<sub>k</sub> C(n,k) = 2<sup>n</sup></span> (total).</li><li><span class="math math-inline" role="math" aria-label="$(1-1)^n = \sum_k (-1)^k \binom nk = 0$">(1-1)<sup>n</sup> = sum<sub>k</sub> (-1)<sup>k</sup> C(n,k) = 0</span> (alternating).</li><li>Adding: <span class="math math-inline" role="math" aria-label="$2\sum_{k\text{ even}}\binom nk = 2^n \Rightarrow \sum_{k\text{ even}}\binom nk = 2^{n-1}$">2sum<sub>k even</sub>C(n,k) = 2<sup>n</sup> ⇒ sum<sub>k even</sub>C(n,k) = 2<sup>n-1</sup></span>.</li><li>Subtracting: <span class="math math-inline" role="math" aria-label="$2\sum_{k\text{ odd}}\binom nk = 2^n \Rightarrow \sum_{k\text{ odd}}\binom nk = 2^{n-1}$">2sum<sub>k odd</sub>C(n,k) = 2<sup>n</sup> ⇒ sum<sub>k odd</sub>C(n,k) = 2<sup>n-1</sup></span>.</li></ul>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Toggle argument</strong>: Fix element 1 and map <span class="math math-inline" role="math" aria-label="$S\mapsto S\triangle\{1\}$">S↦ S△{1}</span>. This is a bijection between even- and odd-sized subsets, so there are exactly <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> of each for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>.</li><li><strong>Symmetric difference example</strong>: <span class="math math-inline" role="math" aria-label="$\{1,2,3\}\triangle\{2,3,4\} = \{1,4\}$">{1,2,3}△{2,3,4} = {1,4}</span>, of size 2; check <span class="math math-inline" role="math" aria-label="$|A|+|B| = 3+3 = 6 \equiv 0 \equiv 2\pmod2$">|A|+|B| = 3+3 = 6 ≡ 0 ≡ 2 mod 2</span>.</li><li><strong>Characteristic vectors</strong>: <span class="math math-inline" role="math" aria-label="$|A|\bmod 2$">|A| mod  2</span> is the dot product <span class="math math-inline" role="math" aria-label="$\mathbf 1_A\cdot\mathbf 1$">mathbf 1<sub>A</sub>·mathbf 1</span> over <span class="math math-inline" role="math" aria-label="$\mathbb F_2$">mathbb F<sub>2</sub></span>; <span class="math math-inline" role="math" aria-label="$|A\triangle B|\bmod 2$">|A△ B| mod  2</span> is <span class="math math-inline" role="math" aria-label="$(\mathbf 1_A+\mathbf 1_B)\cdot\mathbf 1$">(mathbf 1<sub>A</sub>+mathbf 1<sub>B</sub>)·mathbf 1</span>.</li><li><strong>Complement pairing for odd <span class="math math-inline" role="math" aria-label="$n$">n</span></strong>: For <span class="math math-inline" role="math" aria-label="$n=5$">n=5</span>, complement maps even-sized subsets to odd-sized ones — another proof of the even/odd split.</li><li><strong>Even-weight subspace</strong>: The symmetric difference of two even-sized sets is even-sized, so even-weight subsets form a subspace of <span class="math math-inline" role="math" aria-label="$\mathbb F_2^n$">mathbb F<sub>2</sub><sup>n</sup></span> of dimension <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span>.</li></ul>
 <h2 id="common-exam-traps">Common exam traps</h2>
-<ul><li>Forgetting that the choice of odd elements and even elements are INDEPENDENT — multiply the counts.</li><li>Using <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> instead of <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> when restricting by parity — exactly half are even-sized, half odd-sized (for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>).</li><li>Confusing &quot;odd number of odd elements&quot; with &quot;odd-sized subset&quot; — these are different conditions.</li><li>Not handling edge cases: if <span class="math math-inline" role="math" aria-label="$O=0$">O=0</span> or <span class="math math-inline" role="math" aria-label="$E=0$">E=0</span>, the corresponding count is <span class="math math-inline" role="math" aria-label="$0$">0</span> or <span class="math math-inline" role="math" aria-label="$1$">1</span> (not <span class="math math-inline" role="math" aria-label="$2^{-1}$">2<sup>-1</sup></span>).</li><li>Computing <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span> when the question asks about parity — completely different answer.</li></ul>
+<ul><li>Forgetting that the choice of odd elements and even elements are INDEPENDENT — multiply the counts.</li><li>Using <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> instead of <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> when restricting by parity — exactly half are even-sized, half odd-sized (for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>).</li><li>Confusing &quot;odd number of odd elements&quot; with &quot;odd-sized subset&quot; — these are different conditions.</li><li>Not handling edge cases: if <span class="math math-inline" role="math" aria-label="$O=0$">O=0</span> or <span class="math math-inline" role="math" aria-label="$E=0$">E=0</span>, the corresponding count is <span class="math math-inline" role="math" aria-label="$0$">0</span> or <span class="math math-inline" role="math" aria-label="$1$">1</span> (not <span class="math math-inline" role="math" aria-label="$2^{-1}$">2<sup>-1</sup></span>).</li><li>Computing <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span> when the question asks about parity — completely different answer.</li><li>The equal split <span class="math math-inline" role="math" aria-label="$2^{n-1}$">2<sup>n-1</sup></span> fails for <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span>: only <span class="math math-inline" role="math" aria-label="$\emptyset$">∅</span> exists, so 1 even-sized and 0 odd-sized subset.</li><li>&quot;Odd number of odd elements&quot; <span class="math math-inline" role="math" aria-label="$\ne$">≠</span> &quot;odd-sized subset&quot; — different conditions; use the <span class="math math-inline" role="math" aria-label="$2^{O-1}2^E$">2<sup>O-1</sup>2<sup>E</sup></span> formulas.</li><li>Choices of odd and even elements are independent — multiply the counts, do not add them.</li><li>If <span class="math math-inline" role="math" aria-label="$O=0$">O=0</span> or <span class="math math-inline" role="math" aria-label="$E=0$">E=0</span>, the corresponding count degenerates (0 or 1), never <span class="math math-inline" role="math" aria-label="$2^{-1}$">2<sup>-1</sup></span>.</li><li><span class="math math-inline" role="math" aria-label="$|A\triangle B|\ne|A|+|B|$">|A△ B|≠|A|+|B|</span> in general; subtract <span class="math math-inline" role="math" aria-label="$2|A\cap B|$">2|A∩ B|</span>.</li></ul>
 <h2 id="quick-self-check">Quick self-check</h2>
-<ol><li><strong>Set {1..99}</strong>: Subsets with odd # of odd elements? Answer: <span class="math math-inline" role="math" aria-label="$2^{49} \times 2^{49} = 2^{98}$">2<sup>49</sup> × 2<sup>49</sup> = 2<sup>98</sup></span>.</li><li><strong>Set {1..99}</strong>: Subsets with 49 elements? Answer: <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span>.</li><li><strong>Set {1..99}</strong>: Odd # of odd AND even # of even? Answer: <span class="math math-inline" role="math" aria-label="$2^{49} \times 2^{48} = 2^{97}$">2<sup>49</sup> × 2<sup>48</sup> = 2<sup>97</sup></span>.</li><li><strong>General</strong>: <span class="math math-inline" role="math" aria-label="$O=3$">O=3</span> odds, <span class="math math-inline" role="math" aria-label="$E=5$">E=5</span> evens. Odd # of odd elements? Answer: <span class="math math-inline" role="math" aria-label="$2^{2}\cdot 2^{5} = 2^{7} = 128$">2<sup>2</sup>· 2<sup>5</sup> = 2<sup>7</sup> = 128</span>.</li></ol>
+<ol><li><strong>Set {1..99}</strong>: Subsets with odd # of odd elements? Answer: <span class="math math-inline" role="math" aria-label="$2^{49} \times 2^{49} = 2^{98}$">2<sup>49</sup> × 2<sup>49</sup> = 2<sup>98</sup></span>.</li><li><strong>Set {1..99}</strong>: Subsets with 49 elements? Answer: <span class="math math-inline" role="math" aria-label="$\binom{99}{49}$">C(99,49)</span>.</li><li><strong>Set {1..99}</strong>: Odd # of odd AND even # of even? Answer: <span class="math math-inline" role="math" aria-label="$2^{49} \times 2^{48} = 2^{97}$">2<sup>49</sup> × 2<sup>48</sup> = 2<sup>97</sup></span>.</li><li><strong>General</strong>: <span class="math math-inline" role="math" aria-label="$O=3$">O=3</span> odds, <span class="math math-inline" role="math" aria-label="$E=5$">E=5</span> evens. Odd # of odd elements? Answer: <span class="math math-inline" role="math" aria-label="$2^{2}\cdot 2^{5} = 2^{7} = 128$">2<sup>2</sup>· 2<sup>5</sup> = 2<sup>7</sup> = 128</span>.</li><li><strong>Even subsets of {1,2,3}</strong>: <span class="math math-inline" role="math" aria-label="$\emptyset,\{1,2\},\{1,3\},\{2,3\}$">∅,{1,2},{1,3},{2,3}</span>.   Answer: 4 <span class="math math-inline" role="math" aria-label="$= 2^{2}$">= 2<sup>2</sup></span>.</li><li><strong>Symmetric difference</strong>: <span class="math math-inline" role="math" aria-label="$\{1,3,5\}\triangle\{3,4,5\} = \{1,4\}$">{1,3,5}△{3,4,5} = {1,4}</span>, size 2; <span class="math math-inline" role="math" aria-label="$3+3 = 6 \equiv 0 \equiv 2\pmod2$">3+3 = 6 ≡ 0 ≡ 2 mod 2</span>.   Answer: Check holds.</li><li><strong>Odd subsets of {1..5}</strong>:   Answer: <span class="math math-inline" role="math" aria-label="$2^{4} = 16$">2<sup>4</sup> = 16</span>.</li><li><strong>Edge case <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span></strong>: Even-sized and odd-sized subsets of <span class="math math-inline" role="math" aria-label="$\emptyset$">∅</span>.   Answer: 1 even-sized (<span class="math math-inline" role="math" aria-label="$\emptyset$">∅</span>), 0 odd-sized.</li><li><strong>O=4, E=2</strong>: Subsets with odd # of odd elements and odd # of even elements.   Answer: <span class="math math-inline" role="math" aria-label="$2^{3}\cdot2^{1} = 16$">2<sup>3</sup>cdot2<sup>1</sup> = 16</span>.</li></ol>
 <h2 id="related">Related</h2>
 <ul><li>Topic guide: <a href="../pages/topic-counting.html">&lt;code&gt;/topics/counting/&lt;/code&gt;</a></li><li>Guide: <a href="../pages/guide-odd-even-subsets.html">&lt;code&gt;/guides/odd-even-subsets/&lt;/code&gt;</a></li><li>Topic: <a href="../pages/topic-binomial-theorem.html">&lt;code&gt;/topics/binomial-theorem/&lt;/code&gt;</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li></ul>
   <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>

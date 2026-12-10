@@ -17,6 +17,11 @@
 | Bézout identity | Bézout-identiteten | $D = sN + tM$ for some polynomials $s,t$. |
 | Extended Euclidean algorithm (EEA) | udvidede Euclid-algoritme | Computes gcd and Bézout coefficients $s_i,t_i$ with $r_i = s_iN + t_iM$. |
 | Rational root theorem | rationel-rod-sætningen | Reduced $a/b$ root of integer polynomial $\Rightarrow a\mid c_0$, $b\mid c_n$. |
+| Polynomial modulo $M$ | polynomium modulo $M$ | Remainder class $[P]_M$ under division by $M$; arithmetic mod $M$. |
+| Polynomial inverse modulo $M$ | polynomisk invers modulo $M$ | $Q$ with $PQ\equiv1\pmod M$; exists iff $\gcd(P,M)=1$. |
+| Resultant | resultant | Determinant of Sylvester matrix; zero iff $N,M$ have a common root. |
+| Polynomial composition | sammensætning | $(P\circ Q)(x)=P(Q(x))$; degree multiplies: $\deg(P\circ Q)=\deg P\cdot\deg Q$. |
+| Formal derivative | formel afledt | $P'(x)=na_nx^{n-1}+\cdots+a_1$; used for multiple-root detection. |
 
 ## Key theorems
 
@@ -31,6 +36,11 @@
 | Rational root theorem | $a/b$ reduced root of $c_nx^n+\cdots+c_0 \in\mathbb Z[x] \Rightarrow a\mid c_0,\ b\mid c_n$ | List candidate rational roots. |
 | Field gcd uniqueness | Over a field, gcds unique up to nonzero constant; monic normalizes | Compare gcds from different computations. |
 | Degree of product | $\deg(PQ) = \deg P + \deg Q$ for nonzero $P,Q$ | Compute degree without expanding. |
+| Fundamental Theorem of Algebra | Every nonconstant complex polynomial has a complex root; degree $n$ has $n$ roots counted with multiplicity. | Guarantees roots over $\mathbb C$. |
+| Multiple root criterion | $x_0$ is a multiple root of $P$ iff $P(x_0)=0$ and $P'(x_0)=0$. | Detect repeated roots via derivative. |
+| Root-factor correspondence | $P$ degree $n$ over $\mathbb C$ factors as $a_n\prod_{i=1}^n(x-r_i)$ counting multiplicity. | Write polynomial from its roots. |
+| Vieta's formulas | Sum of roots $=-a_{n-1}/a_n$; product $=(-1)^n a_0/a_n$. | Relate roots to coefficients. |
+| Polynomial modulo field | $\mathbb F[x]/(M)$ is a field iff $M$ irreducible over $\mathbb F$. | Construct finite field extensions. |
 
 ## Formula table
 
@@ -50,6 +60,11 @@
 | $D(x_0)=0 \iff N(x_0)=M(x_0)=0$ | Common root test via gcd. |
 | $a/b$ reduced root $\Rightarrow a\mid c_0,\ b\mid c_n$ | Rational root candidates. |
 | Integer EEA: $r_i=r_{i-2}-q_i r_{i-1}$ with $q_i\in\mathbb Z$ | Compare structure with polynomial EEA. |
+| $(P\circ Q)(x)=P(Q(x))$ | Polynomial composition; $\deg(P\circ Q)=\deg P\cdot\deg Q$. |
+| $P'(x)=na_nx^{n-1}+\cdots+a_1$ | Formal derivative; multiple root iff $P(x_0)=P'(x_0)=0$. |
+| Sum of roots $=-a_{n-1}/a_n$ | Vieta: roots relate to coefficients. |
+| Product of roots $=(-1)^n a_0/a_n$ | Vieta: product of roots. |
+| Multiple root: $\gcd(P,P')$ nonconstant | $P$ has a repeated root iff $\gcd(P,P')$ has degree $\ge1$. |
 
 ## Identities & manipulation techniques
 
@@ -72,6 +87,12 @@
   - Integer: remainders decrease numerically; gcd positive.
   - Polynomial: remainders decrease in degree; gcd monic; coefficients in field.
 - **Calculator**: `polynomial_extended_gcd(x**3+x+1, x**2+x+1)` returns $g=1$, $s=-x/3+1/3$, $t=x^2/3-2x/3+2/3$ (monic gcd). `polynomial_gcd(N, M)` returns monic gcd.
+- **Multiple-root detection**: Compute $g=\gcd(P,P')$. If $\deg g\ge1$, $P$ has a repeated root; the roots of $g$ are precisely the multiple roots of $P$.
+- **Squarefree part**: $P/\gcd(P,P')$ removes all repeated factors, leaving a squarefree polynomial with the same distinct roots.
+- **Composition degree**: $\deg(P\circ Q)=\deg(P)\cdot\deg(Q)$; useful when checking whether a composed polynomial can match a target degree.
+- **Root reconstruction**: Given roots $r_1,\dots,r_n$ and leading coefficient $a_n$, rebuild $P(x)=a_n\prod_{i=1}^n(x-r_i)$.
+- **Modular inverse of polynomial**: If $\gcd(P,M)=1$, polynomial EEA gives $sP+tM=1$, so $P^{-1}\equiv s\pmod M$.
+- **Rational root narrowing**: Test candidates $a/b$ where $a\mid c_0$, $b\mid c_n$; only reduced fractions, include both signs.
 
 ## Common exam traps
 
@@ -89,6 +110,15 @@
 - Listing non-reduced fractions as separate candidates or omitting negative candidates.
 - Treating polynomial EEA as if integer remainders must decrease numerically. Polynomial remainders decrease by degree.
 - Applying field gcd rules without checking coefficient domain; this course works over $\mathbb R$, $\mathbb C$, $\mathbb Q$.
+- Believing constant gcd means common root. Constant gcd has no root; nonconstant gcd does.
+- Forgetting gcds over a field are unique only up to nonzero constant; monic normalizes.
+- Using $x+x_0$ instead of $x-x_0$ in factor theorem.
+- Reading gcd from zero row. Gcd is the **last nonzero** remainder.
+- Reporting $3$ as monic gcd when literal table gcd is $3$; monic is $1$.
+- Stopping division when remainder "looks small" instead of checking $\deg R<\deg M$.
+- Reversing rational root theorem: numerator divides **constant** term, denominator divides **leading** coefficient.
+- Listing non-reduced fractions as separate candidates or omitting negative candidates.
+- Treating polynomial EEA remainders as if they must decrease numerically — they decrease by degree.
 
 ## Quick self-check
 
@@ -105,6 +135,21 @@
    Answer: Candidates $\pm1,\pm1/2$. Roots: $-1$ and $1/2$. Factors: $(2x-1)(x+1)$.
 
 5. **Calculator**: `polynomial_extended_gcd(x**3+x+1, x**2+x+1)` returns monic gcd $1$ and coefficients.
+
+6. **Multiple root?** $P(x)=x^3-3x+2$.  
+   Answer: $P(1)=0$, $P'(x)=3x^2-3$, $P'(1)=0$ $\Rightarrow$ $1$ is a multiple root. Indeed $P=(x-1)^2(x+2)$.
+
+7. **Squarefree part**: $P=x^3-3x+2=(x-1)^2(x+2)$. Squarefree part?  
+   Answer: $P/\gcd(P,P') = (x-1)(x+2)=x^2+x-2$.
+
+8. **Degree of composition**: $P$ degree 3, $Q$ degree 2. Degree of $P\circ Q$?  
+   Answer: $3\cdot2=6$.
+
+9. **Vieta**: Roots of $x^2-5x+6$ sum and product?  
+   Answer: Sum $=5$, product $=6$ (roots 2,3).
+
+10. **Rational roots** of $3x^2-7x+2$.  
+    Answer: $a\mid2$ ($\pm1,\pm2$), $b\mid3$ ($\pm1,\pm3$); candidates $\pm1,\pm2,\pm1/3,\pm2/3$. Roots: $2,\ 1/3$.
 
 ## Related
 

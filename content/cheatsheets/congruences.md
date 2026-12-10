@@ -14,6 +14,11 @@
 | Euler's totient | Eulers $\varphi$-funktion | $\varphi(m)$ = number of $1\le a\le m$ with $\gcd(a,m)=1$. |
 | Fermat's little theorem | Fermats lille sætning | Prime $p$, $p\nmid a \Rightarrow a^{p-1} \equiv 1 \pmod p$; also $a^p \equiv a \pmod p$ for all $a$. |
 | Euler's theorem | Eulers sætning | $\gcd(a,m)=1 \Rightarrow a^{\varphi(m)} \equiv 1 \pmod m$. |
+| Quadratic residue | en kvadratisk rest | $a$ is a quadratic residue mod an odd prime $p$ if $x^2\equiv a\pmod p$ is solvable with $p\nmid a$. |
+| Legendre symbol | Legendre-symbolet | $\left(\frac ap\right)\in\{0,1,-1\}$: $0$ if $p\mid a$, $1$ if $a$ is a non-zero square mod $p$, $-1$ otherwise. |
+| Multiplicative group | den multiplikative gruppe | $(\mathbb Z/p\mathbb Z)^\times$ is cyclic of order $p-1$ when $p$ is prime. |
+| Polynomial congruence | en polynomiekongruens | $P(x)\equiv0\pmod p$; modulo a prime, degree $d$ implies at most $d$ roots. |
+| Order modulo p | orden modulo p | $\operatorname{ord}_p(a)\mid p-1$; $a^k\equiv1\pmod p \iff \operatorname{ord}_p(a)\mid k$. |
 
 ## Key theorems
 
@@ -29,6 +34,11 @@
 | General CRT | Consistent system $\Rightarrow$ unique sol mod $\operatorname{lcm}(m_1,\dots,m_k)$ | Handle non-coprime moduli. |
 | Fermat's little theorem | Prime $p$, $p\nmid a \Rightarrow a^{p-1}\equiv1\pmod p$; $a^p\equiv a\pmod p$ always | Reduce large exponents modulo prime. |
 | Euler's theorem | $\gcd(a,m)=1 \Rightarrow a^{\varphi(m)}\equiv1\pmod m$ | Reduce exponents modulo composite $m$. |
+| Euler's criterion | $\left(\frac ap\right)\equiv a^{(p-1)/2}\pmod p$ for odd prime $p$, $p\nmid a$ | Decide quadratic residuosity with a single modular powering. |
+| Quadratic reciprocity | $\left(\frac pq\right)\left(\frac qp\right) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}$ for distinct odd primes $p,q$ | Swap numerator and denominator of a Legendre symbol, with a sign when both are $\equiv3\pmod4$. |
+| Square roots mod $p$ | $x^2\equiv a\pmod p$ has $1+\left(\frac ap\right)$ solutions ($p$ odd prime) | Count square roots modulo a prime. |
+| Lagrange root bound | A degree-$d$ polynomial mod prime $p$ has at most $d$ roots unless identically zero | Bound roots of polynomial congruences. |
+| Primitive root mod $p$ | $(\mathbb Z/p\mathbb Z)^\times$ is cyclic: a generator $g$ exists with $\operatorname{ord}_p(g)=p-1$ | List all units as powers of one generator. |
 
 ## Formula table
 
@@ -46,6 +56,11 @@
 | $x=\sum a_k M_k y_k \pmod M$, $M=\prod m_k$, $M_k=M/m_k$, $M_k y_k\equiv1\pmod{m_k}$ | Explicit CRT computation. |
 | $M=\operatorname{lcm}(m_1,\dots,m_r)$ | Period when moduli not coprime. |
 | $a^{p-1}\equiv1\pmod p$ ($p$ prime, $p\nmid a$) | Exponent reduction (Fermat). |
+| $\left(\frac ap\right)\equiv a^{(p-1)/2}\pmod p$ | Euler's criterion for the Legendre symbol. |
+| $\left(\frac pq\right)\left(\frac qp\right) = (-1)^{\frac{p-1}{2}\frac{q-1}{2}}$ | Quadratic reciprocity for odd primes $p\ne q$. |
+| $1+\left(\frac ap\right)$ | Number of solutions of $x^2\equiv a\pmod p$. |
+| $a^k\equiv1\pmod p \iff \operatorname{ord}_p(a)\mid k$ | Exponents giving 1 are exactly the multiples of the order. |
+| $\operatorname{ord}_p(a)\mid p-1$ | The order divides $p-1$ for prime modulus. |
 
 ## Identities & manipulation techniques
 
@@ -66,6 +81,11 @@
 - **Consistency of non-coprime CRT**: $x\equiv a\pmod m,\ x\equiv b\pmod n$ consistent $\iff a\equiv b\pmod{\gcd(m,n)}$.
 - **Computing $\gcd$**: $\gcd(a,b)=\gcd(b,a\bmod b)$ — repeat until zero.
 - **Calculator**: `solve_linear_congruence(6, 3, 27)` returns `(5, 9)` meaning $x\equiv5\pmod9$. `congruences_system_solver([[1,2],[4,5],[3,7]])` returns `(59, 70)`.
+- **Euler criterion example**: Is $3$ a square mod $7$? $3^{(7-1)/2} = 3^3 = 27 \equiv 6 \equiv -1\pmod7$ → non-residue; the squares mod 7 are $1,2,4$.
+- **Reciprocity example**: $\left(\frac{3}{11}\right)$: both $3\equiv11\equiv3\pmod4$, so the sign is $-1$: $\left(\frac{3}{11}\right) = -\left(\frac{11}{3}\right) = -\left(\frac{2}{3}\right) = -(-1) = 1$ → residue, and indeed $5^2 = 25 \equiv 3\pmod{11}$.
+- **Square roots mod a prime**: $x^2\equiv4\pmod7$ has exactly two roots, $x\equiv2$ and $x\equiv5\pmod7$.
+- **Composite modulus anomaly**: $x^2\equiv1\pmod8$ has four roots $1,3,5,7$ — more than degree 2 allows over a field, since 8 is composite.
+- **Order example**: $\operatorname{ord}_7(3) = 6$ since $3^6\equiv1$ and no smaller positive exponent works; 3 is a primitive root mod 7.
 
 ## Manipulating $\frac{a}{b}$ and $ab \equiv cd$ modulo $m$
 
@@ -171,6 +191,11 @@ never need to be handled unreduced.
 - Using product of moduli as CRT period when moduli not pairwise coprime. Use $\operatorname{lcm}$.
 - Assuming inconsistent CRT system has no answer because moduli not coprime. Non-coprime moduli can be consistent; compare residues mod $\gcd$.
 - Applying $a^{p-1}\equiv1\pmod p$ when $p\mid a$. Then $a^{p-1}\equiv0\pmod p$; always-valid version: $a^p\equiv a\pmod p$.
+- Euler's criterion needs an odd prime modulus with $p\nmid a$; if $p\mid a$ the symbol is $0$, not $\pm1$.
+- Quadratic reciprocity carries the sign $(-1)^{\frac{p-1}{2}\frac{q-1}{2}}$; dropping it when both primes are $\equiv3\pmod4$ flips the answer.
+- Mod an odd prime, $x^2\equiv a\pmod p$ has 0, 1, or 2 roots — never more.
+- A composite modulus can give more roots than the degree suggests ($x^2\equiv1\pmod8$ has four roots).
+- $\left(\frac ap\right) = -1$ means "no square root exists", not "the root is negative".
 
 ## Quick self-check
 
@@ -188,6 +213,21 @@ never need to be handled unreduced.
 
 5. **Calculator**: `solve_linear_congruence(18, 12, 30)` returns `(4, 5)` meaning $x\equiv4\pmod5$.  
    Answer: Matches guide example 3.
+
+6. **Quadratic residue**: Is $3$ a square mod $7$?  
+   Answer: $3^3\equiv-1\pmod7$ → no; the squares mod 7 are $1,2,4$.
+
+7. **Legendre symbol**: $\left(\frac{5}{11}\right)$?  
+   Answer: $5^5\equiv1\pmod{11}$ → residue; indeed $4^2=16\equiv5\pmod{11}$.
+
+8. **Square roots**: Solve $x^2\equiv2\pmod7$.  
+   Answer: $x\equiv3,4\pmod7$ ($3^2=2$, $4^2=2$).
+
+9. **Composite anomaly**: Roots of $x^2\equiv1\pmod8$.  
+   Answer: $1,3,5,7$ — four roots because 8 is composite.
+
+10. **Order**: $\operatorname{ord}_7(3)$?  
+    Answer: Powers of 3 mod 7 are $3,2,6,4,5,1$ → order 6, so 3 is a primitive root mod 7.
 
 ## Related
 

@@ -18,6 +18,11 @@
 | Well order | en velordning | Total order where every nonempty subset has a least element. |
 | Hasse diagram | et Hasse-diagram | Directed graph of covering relations; omits loops and transitive edges. |
 | Covering relation | en dækningsrelation | $x\prec y$: $xRy$, $x\ne y$, and no $z$ with $xRzRy$. |
+| Inverse relation | den inverse relation | $R^{-1} = \{(y,x):(x,y)\in R\}$. |
+| Composite relation | den sammensatte relation | $S\circ R = \{(x,z):\exists y,\ (x,y)\in R\land(y,z)\in S\}$. |
+| Reflexive closure | den refleksive lukning | $R\cup\{(x,x):x\in A\}$; smallest reflexive relation containing $R$. |
+| Symmetric closure | den symmetriske lukning | $R\cup R^{-1}$; smallest symmetric relation containing $R$. |
+| Transitive closure | den transitive lukning | Smallest transitive relation containing $R$; reachability relation. |
 
 ## Key theorems
 
@@ -30,6 +35,11 @@
 | Divisibility is poset | $a\mid b$ on $\mathbb Z_{>0}$ is reflexive, antisymmetric, transitive | Standard example of partial order. |
 | Inclusion is poset | $A\subseteq B$ on $\mathcal P(A)$ is a partial order | Another standard poset. |
 | Hasse = transitive reduction | Hasse diagram contains exactly covering relations | Draw minimal edges for poset. |
+| Equivalence classes partition | $[a]_R\cap[b]_R\ne\varnothing\iff[a]_R=[b]_R$; $\bigcup_{a\in A}[a]_R=A$ | Classes are disjoint and cover $A$. |
+| Quotient set | $A/R = \{[a]_R:a\in A\}$ | The set of all equivalence classes. |
+| Closure properties | Reflexive closure adds loops; symmetric closure adds inverses; transitive closure adds reachability. | Build minimal relations with desired properties. |
+| Total order on finite set | Every finite total order has a least and greatest element. | Useful for extremal arguments in posets. |
+| Lattice | Poset where every pair has a least upper bound and greatest lower bound. | Structure for combining elements (meet/join). |
 
 ## Formula table
 
@@ -47,6 +57,12 @@
 | $xRy \land yRz \Rightarrow xRz$ | Check only composable pairs for transitivity. |
 | $a\mid b$ on $\mathbb Z_{>0}$ | Standard partial order (divisibility). |
 | $A\subseteq B$ on $\mathcal P(A)$ | Standard partial order (inclusion). |
+| $R^{-1} = \{(y,x):(x,y)\in R\}$ | Inverse relation. |
+| $S\circ R = \{(x,z):\exists y,\ (x,y)\in R\land(y,z)\in S\}$ | Composite relation (reachability by two steps). |
+| Reflexive closure $= R\cup\Delta_A$ where $\Delta_A=\{(x,x):x\in A\}$ | Add all loops. |
+| Symmetric closure $= R\cup R^{-1}$ | Add reverse of every pair. |
+| Transitive closure $= R\cup R^2\cup R^3\cup\cdots$ | Reachability via any positive number of steps. |
+| Quotient set size $|A/R|$ | Number of equivalence classes. |
 
 ## Identities & manipulation techniques
 
@@ -62,6 +78,12 @@
 - **Divisibility poset**: $a\mid b$ on positive integers. Reflexive ($a\mid a$), antisymmetric ($a\mid b\land b\mid a\Rightarrow a=b$), transitive ($a\mid b\land b\mid c\Rightarrow a\mid c$).
 - **Total order check**: After confirming partial order, verify every distinct pair is comparable.
 - **Calculator**: `classify_relation({1,2,3,4}, {(1,1),(2,2),(3,3),(4,4),(1,2),(2,3),(1,3),(2,4),(1,4)})` returns `{'reflexive': True, 'symmetric': False, 'antisymmetric': True, 'transitive': True, 'classification': ['Partial order']}`.
+- **Transitive closure via composition**: $R^+ = R\cup R^2\cup R^3\cup\cdots\cup R^{|A|}$ (stop at $|A|$ since longer paths repeat vertices). Computes reachability.
+- **Closure order matters**: To get the smallest relation that is both reflexive and transitive, take transitive closure then reflexive closure (or compute reflexive-transitive closure directly as $R^*=\Delta_A\cup R^+$).
+- **Equivalence relation from partition**: Any partition of $A$ into disjoint blocks defines an equivalence relation: $xRy$ iff $x,y$ in same block.
+- **Poset to total order (topological sort)**: Every finite poset can be extended to a total order; repeatedly remove minimal elements.
+- **Inverse of equivalence**: If $R$ is an equivalence relation, $R^{-1}=R$ (symmetric).
+- **Composite of relations**: $(S\circ R)^{-1} = R^{-1}\circ S^{-1}$; useful for reversing reachability.
 
 ## Common exam traps
 
@@ -77,6 +99,13 @@
 - Assuming Hasse diagram direction is fixed by convention; check which endpoint is larger in stated order.
 - Confusing an equivalence class with a single representative of that class.
 - Thinking equivalence classes may overlap. They are pairwise disjoint and cover the whole set.
+- Confusing an equivalence class with a single representative of that class.
+- Assuming Hasse diagram direction is fixed by convention; check which endpoint is larger in stated order.
+- Including every transitive edge in Hasse diagram. Draw only covering relations.
+- Forgetting that transitive closure must include all reachable pairs, not just length-2.
+- Assuming symmetric closure alone makes a relation an equivalence; need reflexive and transitive too.
+- Confusing inverse relation $R^{-1}$ with complement of $R$.
+- Treating antisymmetric as "not symmetric" — they are independent properties.
 
 ## Quick self-check
 
@@ -93,6 +122,21 @@
    Answer: False. Empty relation on nonempty set is symmetric and transitive but not reflexive.
 
 5. **Calculator**: Run `classify_relation` from guide example. Returns `['Partial order']`.
+
+6. **Equivalence classes** of parity relation $xRy\iff x\equiv y\pmod2$ on $\{1,2,3,4,5\}$.  
+   Answer: $[\text{even}]=\{2,4\}$, $[\text{odd}]=\{1,3,5\}$. Quotient set has 2 classes.
+
+7. **Transitive closure** of $R=\{(1,2),(2,3)\}$ on $\{1,2,3\}$.  
+   Answer: Add $(1,3)$. Closure $=\{(1,2),(2,3),(1,3)\}$.
+
+8. **Symmetric closure** of $R=\{(1,2),(2,3)\}$.  
+   Answer: Add $(2,1),(3,2)$. Closure $=\{(1,2),(2,1),(2,3),(3,2)\}$.
+
+9. **Is** "divides" on $\mathbb Z$ (including negatives and 0) antisymmetric?  
+   Answer: No. $2\mid-2$ and $-2\mid2$ but $2\ne-2$. On $\mathbb Z_{>0}$ it is antisymmetric.
+
+10. **Quotient set size**: Equivalence relation with classes $\{1,4\},\{2,5\},\{3,6\}$ on $\{1,\dots,6\}$. $|A/R|$?  
+    Answer: 3 classes, so $|A/R|=3$.
 
 ## Related
 

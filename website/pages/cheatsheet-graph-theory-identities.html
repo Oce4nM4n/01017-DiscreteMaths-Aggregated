@@ -101,6 +101,36 @@
 <td>uligegrads hjørne</td>
 <td>Vertex with odd degree; their count is always even.</td>
 </tr>
+<tr>
+<td>Path</td>
+<td>en sti</td>
+<td>A sequence of distinct vertices <span class="math math-inline" role="math" aria-label="$v_0,\dots,v_k$">v<sub>0</sub>,dots,v<sub>k</sub></span> with each consecutive pair adjacent; length = number of edges <span class="math math-inline" role="math" aria-label="$k$">k</span>.</td>
+</tr>
+<tr>
+<td>Cycle</td>
+<td>en cyklus</td>
+<td>A closed path with <span class="math math-inline" role="math" aria-label="$k\ge3$">kge3</span> where only the first and last vertex coincide.</td>
+</tr>
+<tr>
+<td>Connected</td>
+<td>forbundet</td>
+<td>A graph is connected if there is a path between every pair of vertices.</td>
+</tr>
+<tr>
+<td>Component</td>
+<td>en komponent</td>
+<td>A maximal connected subgraph; every vertex belongs to exactly one component.</td>
+</tr>
+<tr>
+<td>Adjacency matrix</td>
+<td>en nabo-matrix</td>
+<td><span class="math math-inline" role="math" aria-label="$A_{ij} = 1$">A<sub>ij</sub> = 1</span> if vertices <span class="math math-inline" role="math" aria-label="$i,j$">i,j</span> are adjacent, else <span class="math math-inline" role="math" aria-label="$0$">0</span>; <span class="math math-inline" role="math" aria-label="$(A^k)_{ij}$">(A<sup>k</sup>)<sub>ij</sub></span> counts walks of length <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$i$">i</span> to <span class="math math-inline" role="math" aria-label="$j$">j</span>.</td>
+</tr>
+<tr>
+<td>Chromatic number</td>
+<td>kromatisk tal</td>
+<td><span class="math math-inline" role="math" aria-label="$\chi(G)$">chi(G)</span>: the minimum number of colors in a proper vertex-coloring (adjacent vertices get different colors).</td>
+</tr>
 </tbody></table></div>
 <h2 id="key-theorems">Key theorems</h2>
 <div class="table-wrap"><table><thead><tr>
@@ -148,6 +178,36 @@
 <td>Number of odd-degree vertices is even</td>
 <td>Parity arguments on degree sequences.</td>
 </tr>
+<tr>
+<td>Euler circuit</td>
+<td>Connected graph has an Euler circuit iff every vertex has even degree</td>
+<td>Decide whether a route uses every edge once and returns to the start.</td>
+</tr>
+<tr>
+<td>Dirac&#x27;s theorem</td>
+<td>Simple graph on <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> vertices with <span class="math math-inline" role="math" aria-label="$\delta(G)\ge n/2$">delta(G)≥ n/2</span> is Hamiltonian</td>
+<td>Sufficient condition for the existence of a Hamiltonian cycle.</td>
+</tr>
+<tr>
+<td>Tree characterization</td>
+<td>Connected + <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> acyclic + <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> tree</td>
+<td>Recognize a tree from any two of: connected, acyclic, <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges.</td>
+</tr>
+<tr>
+<td>Tree leaves</td>
+<td>Every tree with <span class="math math-inline" role="math" aria-label="$n\ge2$">nge2</span> has at least two leaves (degree-1 vertices)</td>
+<td>Structural argument used in inductions on trees.</td>
+</tr>
+<tr>
+<td>Planar edge bound</td>
+<td>Simple planar graph with <span class="math math-inline" role="math" aria-label="$V\ge3$">Vge3</span>: <span class="math math-inline" role="math" aria-label="$E\le 3V-6$">E≤ 3V-6</span> (bipartite: <span class="math math-inline" role="math" aria-label="$E\le 2V-4$">E≤ 2V-4</span>)</td>
+<td>Quick non-planarity test by edge count alone.</td>
+</tr>
+<tr>
+<td>Cayley&#x27;s formula</td>
+<td><span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> has <span class="math math-inline" role="math" aria-label="$n^{n-2}$">n<sup>n-2</sup></span> spanning trees</td>
+<td>Count spanning trees of a complete graph.</td>
+</tr>
 </tbody></table></div>
 <h2 id="formula-table">Formula table</h2>
 <div class="table-wrap"><table><thead><tr>
@@ -182,16 +242,38 @@
 <td><span class="math math-inline" role="math" aria-label="$a\cdot b$">a· b</span></td>
 <td>Max edges in bipartite graph with parts <span class="math math-inline" role="math" aria-label="$a,b$">a,b</span>.</td>
 </tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$(A^k)_{ij}$">(A<sup>k</sup>)<sub>ij</sub></span></td>
+<td>Number of walks of length <span class="math math-inline" role="math" aria-label="$k$">k</span> from vertex <span class="math math-inline" role="math" aria-label="$i$">i</span> to vertex <span class="math math-inline" role="math" aria-label="$j$">j</span> in the adjacency matrix <span class="math math-inline" role="math" aria-label="$A$">A</span>.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$E\le 3V-6$">E≤ 3V-6</span></td>
+<td>Edge bound for simple planar graphs (<span class="math math-inline" role="math" aria-label="$V\ge3$">Vge3</span>); <span class="math math-inline" role="math" aria-label="$E\le 2V-4$">E≤ 2V-4</span> if the graph is bipartite.</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$n^{n-2}$">n<sup>n-2</sup></span></td>
+<td>Number of spanning trees of <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> (Cayley&#x27;s formula).</td>
+</tr>
+<tr>
+<td><span class="math math-inline" role="math" aria-label="$\chi(G)\le\Delta(G)+1$">chi(G)≤Delta(G)+1</span></td>
+<td>Greedy coloring bound; Brooks&#x27; theorem sharpens this unless <span class="math math-inline" role="math" aria-label="$G$">G</span> is complete or an odd cycle.</td>
+</tr>
+<tr>
+<td>Leaves <span class="math math-inline" role="math" aria-label="$\ge2$">ge2</span></td>
+<td>Every tree on <span class="math math-inline" role="math" aria-label="$n\ge2$">nge2</span> vertices has at least two degree-1 vertices.</td>
+</tr>
 </tbody></table></div>
 <h2 id="derivations-why-they-work">Derivations &amp; why they work</h2>
 <p><strong>Handshaking Lemma</strong>: Each edge <span class="math math-inline" role="math" aria-label="$\{u,v\}$">{u,v}</span> contributes exactly 1 to <span class="math math-inline" role="math" aria-label="$\deg(u)$">°(u)</span> and 1 to <span class="math math-inline" role="math" aria-label="$\deg(v)$">°(v)</span>. So summing degrees over all vertices counts each edge exactly twice. Hence <span class="math math-inline" role="math" aria-label="$\sum\deg = 2|E|$">∑° = 2|E|</span>.</p>
 <p><strong>Consequence — even number of odd-degree vertices</strong>: Since <span class="math math-inline" role="math" aria-label="$2|E|$">2|E|</span> is even, the sum of degrees is even. Even-degree vertices contribute even amounts, so the sum of odd degrees must be even — meaning there&#x27;s an even number of odd-degree vertices.</p>
 <p><strong>Tree edges</strong>: A tree is minimally connected — removing any edge disconnects it. Adding vertices one at a time, each new vertex needs exactly one new edge to stay connected without cycles. <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices <span class="math math-inline" role="math" aria-label="$\Rightarrow n-1$">⇒ n-1</span> edges.</p>
 <p><strong>Euler&#x27;s formula</strong>: Build the planar graph by adding edges one at a time. Each edge either splits a face (increasing <span class="math math-inline" role="math" aria-label="$F$">F</span> by 1, increasing <span class="math math-inline" role="math" aria-label="$E$">E</span> by 1, net change 0 to <span class="math math-inline" role="math" aria-label="$V-E+F$">V-E+F</span>) or connects two components. Starting from a single vertex (<span class="math math-inline" role="math" aria-label="$V=1,E=0,F=1$">V=1,E=0,F=1</span>), <span class="math math-inline" role="math" aria-label="$V-E+F$">V-E+F</span> stays 2 throughout.</p>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<ul><li><strong>Adjacency matrix powers</strong>: To count walks of length <span class="math math-inline" role="math" aria-label="$k$">k</span> from <span class="math math-inline" role="math" aria-label="$i$">i</span> to <span class="math math-inline" role="math" aria-label="$j$">j</span>, compute <span class="math math-inline" role="math" aria-label="$(A^k)_{ij}$">(A<sup>k</sup>)<sub>ij</sub></span>. Example: in a triangle graph, <span class="math math-inline" role="math" aria-label="$(A^2)_{11} = 2$">(A<sup>2</sup>)<sub>11</sub> = 2</span> — the two length-2 walks out-and-back via either neighbor, which equals <span class="math math-inline" role="math" aria-label="$\deg(1)$">°(1)</span>.</li><li><strong>Euler circuit test</strong>: Count odd-degree vertices: 0 ⇒ Euler circuit; 2 ⇒ Euler trail between them; more than 2 ⇒ neither exists.</li><li><strong>Spanning trees of <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span></strong>: Cayley&#x27;s formula <span class="math math-inline" role="math" aria-label="$n^{n-2}$">n<sup>n-2</sup></span>. Example: <span class="math math-inline" role="math" aria-label="$K_4$">K<sub>4</sub></span> has <span class="math math-inline" role="math" aria-label="$4^2 = 16$">4<sup>2</sup> = 16</span> spanning trees.</li><li><strong>Planarity quick check</strong>: If <span class="math math-inline" role="math" aria-label="$E &gt; 3V-6$">E &gt; 3V-6</span> (<span class="math math-inline" role="math" aria-label="$V\ge3$">Vge3</span>), the graph is non-planar. Example: <span class="math math-inline" role="math" aria-label="$K_5$">K<sub>5</sub></span> has <span class="math math-inline" role="math" aria-label="$V=5, E=10 &gt; 9 = 3\cdot5-6$">V=5, E=10 &gt; 9 = 3cdot5-6</span>, so <span class="math math-inline" role="math" aria-label="$K_5$">K<sub>5</sub></span> is non-planar.</li><li><strong>Tree leaves from degrees</strong>: For a tree, <span class="math math-inline" role="math" aria-label="$\sum\deg(v) = 2(n-1)$">∑°(v) = 2(n-1)</span>; if <span class="math math-inline" role="math" aria-label="$n\ge2$">nge2</span> and there were fewer than two leaves, the degree sum would be at least <span class="math math-inline" role="math" aria-label="$2n$">2n</span>, a contradiction.</li><li><strong>Greedy coloring</strong>: Order the vertices and give each the smallest available color; this uses at most <span class="math math-inline" role="math" aria-label="$\Delta(G)+1$">Delta(G)+1</span> colors.</li></ul>
 <h2 id="common-exam-traps">Common exam traps</h2>
-<ul><li>Forgetting loops count as degree 2 in the Handshaking Lemma.</li><li>Applying <span class="math math-inline" role="math" aria-label="$|E| \le \binom n2$">|E| ≤ binom n2</span> to multigraphs — it only holds for simple graphs.</li><li>Confusing <span class="math math-inline" role="math" aria-label="$V-E+F=2$">V-E+F=2</span> (planar, connected) with other Euler characteristics.</li><li>Assuming a graph with <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges is a tree — it could be disconnected with cycles.</li><li>Forgetting that bipartite graphs have no odd cycles.</li><li>Counting each edge only once in the degree sum — it&#x27;s counted twice.</li></ul>
+<ul><li>Forgetting loops count as degree 2 in the Handshaking Lemma.</li><li>Applying <span class="math math-inline" role="math" aria-label="$|E| \le \binom n2$">|E| ≤ binom n2</span> to multigraphs — it only holds for simple graphs.</li><li>Confusing <span class="math math-inline" role="math" aria-label="$V-E+F=2$">V-E+F=2</span> (planar, connected) with other Euler characteristics.</li><li>Assuming a graph with <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges is a tree — it could be disconnected with cycles.</li><li>Forgetting that bipartite graphs have no odd cycles.</li><li>Counting each edge only once in the degree sum — it&#x27;s counted twice.</li><li>Confusing Eulerian (every edge exactly once) with Hamiltonian (every vertex exactly once).</li><li><span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges does not imply a tree unless the graph is also connected (disconnected graphs with cycles exist).</li><li>The planar bound <span class="math math-inline" role="math" aria-label="$E\le 3V-6$">E≤ 3V-6</span> assumes a simple graph; multigraphs can violate it.</li><li>Dirac&#x27;s and Ore&#x27;s conditions are sufficient, not necessary: a graph can be Hamiltonian without meeting them.</li><li>A walk may repeat vertices and edges; a trail may repeat vertices but not edges; a path repeats neither.</li></ul>
 <h2 id="quick-self-check">Quick self-check</h2>
-<ol><li><strong>Handshaking</strong>: A graph has 10 edges. What is <span class="math math-inline" role="math" aria-label="$\sum\deg(v)$">∑°(v)</span>? Answer: <span class="math math-inline" role="math" aria-label="$2\cdot 10 = 20$">2· 10 = 20</span>.</li><li><strong>Complete graph</strong>: <span class="math math-inline" role="math" aria-label="$K_7$">K<sub>7</sub></span> has how many edges? Answer: <span class="math math-inline" role="math" aria-label="$\binom72 = 21$">C(7,2) = 21</span>.</li><li><strong>Tree</strong>: A tree with 15 vertices has how many edges? Answer: <span class="math math-inline" role="math" aria-label="$14$">14</span>.</li><li><strong>Planar</strong>: Connected planar graph with <span class="math math-inline" role="math" aria-label="$V=8, E=12$">V=8, E=12</span>. How many faces? Answer: <span class="math math-inline" role="math" aria-label="$F = 2 - V + E = 2 - 8 + 12 = 6$">F = 2 - V + E = 2 - 8 + 12 = 6</span>.</li></ol>
+<ol><li><strong>Handshaking</strong>: A graph has 10 edges. What is <span class="math math-inline" role="math" aria-label="$\sum\deg(v)$">∑°(v)</span>? Answer: <span class="math math-inline" role="math" aria-label="$2\cdot 10 = 20$">2· 10 = 20</span>.</li><li><strong>Complete graph</strong>: <span class="math math-inline" role="math" aria-label="$K_7$">K<sub>7</sub></span> has how many edges? Answer: <span class="math math-inline" role="math" aria-label="$\binom72 = 21$">C(7,2) = 21</span>.</li><li><strong>Tree</strong>: A tree with 15 vertices has how many edges? Answer: <span class="math math-inline" role="math" aria-label="$14$">14</span>.</li><li><strong>Planar</strong>: Connected planar graph with <span class="math math-inline" role="math" aria-label="$V=8, E=12$">V=8, E=12</span>. How many faces? Answer: <span class="math math-inline" role="math" aria-label="$F = 2 - V + E = 2 - 8 + 12 = 6$">F = 2 - V + E = 2 - 8 + 12 = 6</span>.</li><li><strong>Euler circuit</strong>: Connected graph with degrees 3, 3, 2, 2, 2.   Answer: Sum of degrees is 12, so 6 edges; exactly two odd vertices → an Euler trail exists, but no Euler circuit.</li><li><strong>Spanning trees</strong>: How many spanning trees does <span class="math math-inline" role="math" aria-label="$K_4$">K<sub>4</sub></span> have?   Answer: <span class="math math-inline" role="math" aria-label="$4^{4-2} = 16$">4<sup>4-2</sup> = 16</span>.</li><li><strong>Planarity</strong>: Simple graph with <span class="math math-inline" role="math" aria-label="$V=7, E=16$">V=7, E=16</span>.   Answer: <span class="math math-inline" role="math" aria-label="$3V-6 = 15 &lt; 16$">3V-6 = 15 &lt; 16</span>, so the graph is non-planar.</li><li><strong>Walks</strong>: Triangle graph — how many walks of length 2 from a vertex to itself?   Answer: 2 (out-and-back via either of the two neighbors).</li><li><strong>Tree leaves</strong>: A tree on 12 vertices — how many edges, and how many leaves at minimum?   Answer: 11 edges; at least 2 leaves.</li></ol>
 <h2 id="related">Related</h2>
 <ul><li>Topic guide: <a href="../pages/topic-graphs.html">&lt;code&gt;/topics/graphs/&lt;/code&gt;</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-number-theory.html">Number theory</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-modular-arithmetic.html">Modular arithmetic</a></li></ul>
   <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>

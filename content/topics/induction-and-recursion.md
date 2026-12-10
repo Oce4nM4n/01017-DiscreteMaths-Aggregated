@@ -365,3 +365,55 @@ print(a5)  # 37
 - Cheatsheet: `../cheatsheets/induction-and-recursion.md`
 - Exams: `../exams/e21.md`, `../exams/e22.md`, `../exams/e24.md`
 - Guides: `../guides/strong-induction.md`, `../guides/recurrences.md`
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Induction | induktion | A proof method: prove base case $P(b)$ and step $P(k)\Rightarrow P(k+1)$ to conclude $\forall n\ge b\,P(n)$. |
+| Induction hypothesis | induktionsantagelsen | The assumption $P(k)$ (ordinary) or $P(b),\dots,P(k)$ (strong) used in the inductive step. |
+| Strong induction | stærk induktion | Assume all earlier cases $P(b),\dots,P(k)$ to prove $P(k+1)$; useful when a step reaches back several indices. |
+| Recurrence relation | rekursionsrelation | An equation defining $a_n$ from earlier terms, e.g. $a_n=2a_{n-1}+1$ with base $a_0=0$. |
+| Base case | basistilfælde | The starting value(s) verified directly; must match the domain of the claim. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Ordinary induction | If $P(b)$ holds and $P(k)\Rightarrow P(k+1)$ for all $k\ge b$, then $\forall n\ge b\,P(n)$. | Standard claims indexed by natural numbers. |
+| Strong induction | If $P(b)$ holds and $[P(b)\land\cdots\land P(k)]\Rightarrow P(k+1)$, then $\forall n\ge b\,P(n)$. | Recurrences depending on several earlier terms. |
+| Well-ordering | Every nonempty subset of $\mathbb N$ has a least element. | Equivalent to induction; powers minimal-counterexample proofs. |
+| Sum of first $n$ integers | $\sum_{k=1}^{n}k=\frac{n(n+1)}2$. | Classic induction base example; arithmetic series. |
+| Geometric sum | $\sum_{k=0}^{n}r^k=\frac{r^{n+1}-1}{r-1}$ ($r\ne1$). | Induction proof of closed forms for sums. |
+
+## Identities & manipulation techniques
+
+| Technique | Worked example |
+|---|---|
+| Telescoping the inductive step: write $f(k+1)-f(k)$. | Prove $3\mid(2^{2k}-1)$: base $2^0-1=0$; step $2^{2(k+1)}-1=4\cdot2^{2k}-1=4(2^{2k}-1)+3$, divisible by 3. |
+| Unrolling a linear recurrence. | $a_n=a_{n-1}+c,\ a_0=A$ unrolls to $a_n=A+cn$. |
+| Strong induction base cases. | If a step uses $a_{n-2}$, verify two consecutive bases $a_0,a_1$ before the step. |
+| Sum of cubes. | $\sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}2\right)^2$; for $n=3$: $1+8+27=36=6^2$. |
+| Bernoulli’s inequality. | $(1+x)^n\ge1+nx$ for $x\ge-1$; induction step multiplies by $(1+x)$. |
+
+## Quick self-check
+
+**Q1.** What must be verified before the inductive step in ordinary induction?
+
+**Answer.** The base case $P(b)$ for the starting value $b$ of the domain.
+
+**Q2.** Prove by induction $\sum_{k=1}^{n}k=\frac{n(n+1)}2$ for $n\ge1$.
+
+**Answer.** Base $n=1$: $1=\frac{1\cdot2}{2}=1$. Step: assume for $k$, then $\sum_{i=1}^{k+1}i=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$. ✓
+
+**Q3.** Solve $T(0)=0,\ T(n)=2T(n-1)+1$.
+
+**Answer.** $T(n)=2^n-1$ (Tower of Hanoi; unroll: $T(n)=2^nT(0)+(2^n-1)=2^n-1$).
+
+**Q4.** In strong induction, how many earlier cases may be assumed?
+
+**Answer.** All earlier cases $P(b),\dots,P(k)$ (not just $P(k)$).
+
+**Q5.** Prove $2^n>n$ for all $n\ge0$ by induction.
+
+**Answer.** Base $n=0$: $1>0$. Step: $2^{k+1}=2\cdot2^k>2k\ge k+1$ for $k\ge1$; check $k=0\to1$ separately ($2>1$). ✓

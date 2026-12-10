@@ -24,6 +24,12 @@
 | Hamilton circuit | en Hamiltonkredsløb | Visits every vertex exactly once; returns to start. |
 | Isomorphic | isomorfe | Bijection $V(G)\to V(H)$ preserving adjacency. |
 | Planar graph | en plan graf | Drawable without edge crossings. |
+| Adjacency matrix | tilstødende matrix | $n\times n$ matrix $A$ with $A_{ij}=1$ if edge $(i,j)\in E$, else $0$; symmetric for undirected graphs. |
+| Adjacency list | tilstødende liste | For each vertex, a list of its neighbors; space $O(\lvert V\rvert+\lvert E\rvert)$. |
+| Cut vertex | afskæringspunkt | Vertex whose removal increases the number of connected components. |
+| Bridge | bro | Edge whose removal increases the number of connected components. |
+| Connected components | forbundne komponenter | Maximal connected subgraphs; they partition $V$. |
+| Distance / diameter | afstand / diameter | $d(u,v)$ = length of shortest path between $u,v$; diameter = $\max_{u,v} d(u,v)$. |
 
 ## Key theorems
 
@@ -40,6 +46,12 @@
 | Euler path | Connected + exactly 0 or 2 odd-degree vertices | Trail using all edges (not necessarily closed). |
 | Dirac's theorem | $\deg(v)\ge n/2\ \forall v \Rightarrow$ Hamilton circuit exists | Sufficient (not necessary) for Hamilton cycle. |
 | Gale–Ryser (bipartite) | $\sum d_1 = \sum d_2$, and for all $k$: $\sum_{i=1}^k d_1^{(i)} \le \sum_{j=1}^{n_2} \min(d_2^{(j)}, k)$ | Realize bipartite degree sequences. |
+| Euler's formula (planar) | For connected planar graph: $\lvert V\rvert - \lvert E\rvert + \lvert F\rvert = 2$ | Relate vertices, edges, faces in a planar embedding. |
+| Kuratowski's theorem | A graph is planar iff it contains no subdivision of $K_5$ or $K_{3,3}$. | Test whether a graph is planar. |
+| Five color theorem | Every planar graph is 5-colorable: $\chi(G) \le 5$. | Upper bound on chromatic number for planar graphs. |
+| Cayley's formula | Number of labeled trees on $n$ vertices = $n^{n-2}$. | Count labeled trees on a fixed vertex set. |
+| Matrix-tree theorem | Number of spanning trees = any cofactor of the Laplacian matrix $L = D - A$. | Count spanning trees of a graph. |
+| König's theorem | In a bipartite graph, size of maximum matching = size of minimum vertex cover. | Relate matching and covering in bipartite graphs. |
 
 ## Formula table
 
@@ -58,6 +70,12 @@
 | Dirac: $\deg(v)\ge n/2\ \forall v \Rightarrow$ Hamilton circuit | Sufficient condition for Hamilton cycle. |
 | $G\cong H \iff \exists\phi:V(G)\to V(H)$ bijection preserving adjacency | Isomorphism definition. |
 | Digraph: $\sum\deg^-(v)=\sum\deg^+(v)=\lvert E\rvert$ | Directed handshaking. |
+| $\chi(G) \le \Delta(G)+1$ | Greedy coloring bound using max degree $\Delta(G)$. |
+| $V-E+F=2$ | Euler's formula for connected planar graphs. |
+| $n^{n-2}$ | Number of labeled trees on $n$ vertices (Cayley's formula). |
+| $(A^k)_{ij}$ counts walks of length $k$ from $i$ to $j$ | Powers of adjacency matrix count walks. |
+| Spanning trees = any cofactor of Laplacian $L=D-A$ | Matrix-tree theorem. |
+| $\lvert E\rvert \le 3\lvert V\rvert-6$ for $\lvert V\rvert\ge3$ | Necessary planar edge bound (not sufficient). |
 
 ## Identities & manipulation techniques
 
@@ -75,6 +93,11 @@
 - **Tree properties**: $|E|=|V|-1$. Exactly one path between any two vertices. Removing any edge disconnects.
 - **Planar bounds**: For $|V|\ge3$, $|E|\le 3|V|-6$. Bipartite planar: $|E|\le 2|V|-4$.
 - **Calculator**: `degree_sequence_is_graphical([2,2,3,3,3,3,3])` returns False (sum 19 odd). `hypercube_info(4)` returns vertices=16, edges=32, degree=4. `bipartite_degree_check([5,5,5,5], [4,4,4,4,4])` returns "Exists without multiple edges".
+- **Adjacency matrix powers**: $(A^k)_{ij}$ = number of walks of length $k$ from vertex $i$ to vertex $j$. Use $A^2$ to find length-2 walks / common neighbors.
+- **Digraph handshaking**: $\sum_{v}\deg^+(v) = \sum_{v}\deg^-(v) = \lvert E\rvert$; useful for consistency checks on directed degree sequences.
+- **Bipartite iff no odd cycles**: A graph is bipartite exactly when it contains no cycle of odd length. Check cycles to test bipartiteness.
+- **Tree characterizations**: Connected + $\lvert E\rvert = \lvert V\rvert-1$ $\Rightarrow$ tree; acyclic + $\lvert E\rvert = \lvert V\rvert-1$ $\Rightarrow$ tree.
+- **Components via Laplacian**: Number of connected components = multiplicity of eigenvalue $0$ of the Laplacian $L=D-A$.
 
 ## Common exam traps
 
@@ -93,6 +116,12 @@
 - Treating equal degree sequences as proof of isomorphism. Non-isomorphic graphs can share degree sequence.
 - Using undirected handshaking for directed graph. Directed has separate in/out sums.
 - Allowing parallel edges when question says "simple graph".
+- Confusing Euler path/trail (uses every **edge**) with Hamilton path/cycle (visits every **vertex**).
+- Treating $\lvert E\rvert \le 3\lvert V\rvert-6$ as sufficient for planarity — it is only necessary; some graphs satisfy it yet are non-planar.
+- Counting $K_n$ edges as $n(n-1)$ instead of $\binom n2 = n(n-1)/2$.
+- Confusing cut vertex (removing a **vertex** disconnects) with bridge (removing an **edge** disconnects).
+- Using Dirac's theorem to prove a graph has NO Hamilton cycle — Dirac is sufficient only, never necessary.
+- Assuming adjacency matrix powers count paths; they count **walks** (vertices/edges may repeat).
 
 ## Quick self-check
 
@@ -109,6 +138,21 @@
    Answer: Sums: $20=20$. Max degree 5 $\le \lvert V_2\rvert=5$; max 4 $\le \lvert V_1\rvert=4$. Gale–Ryser passes $\to$ Yes, simple bipartite exists.
 
 5. **Calculator**: `bipartite_degree_check([5,5,5,5], [4,4,4,4,4])` returns "Exists without multiple edges".
+
+6. **Adjacency matrix**: For graph with edges $\{(1,2),(2,3),(1,3)\}$ on vertices $\{1,2,3\}$, what is $(A^2)_{13}$?  
+   Answer: Walks of length 2 from 1 to 3: $1\to2\to3$ only $\to$ $(A^2)_{13}=1$.
+
+7. **Planar bound**: Can a simple planar graph on 5 vertices have 12 edges?  
+   Answer: Bound $\lvert E\rvert \le 3\lvert V\rvert-6 = 15-6=9$. Since $12>9$, NO — not planar.
+
+8. **Tree characterization**: Connected graph on 7 vertices with 6 edges — is it a tree?  
+   Answer: Yes. Connected + $\lvert E\rvert=\lvert V\rvert-1$ $\Rightarrow$ tree.
+
+9. **Cayley**: Number of labeled trees on 4 vertices?  
+   Answer: $4^{4-2}=4^2=16$.
+
+10. **Bipartite test**: Triangle graph $K_3$ — bipartite?  
+    Answer: No. Contains odd cycle (3-cycle); bipartite iff no odd cycles.
 
 ## Related
 

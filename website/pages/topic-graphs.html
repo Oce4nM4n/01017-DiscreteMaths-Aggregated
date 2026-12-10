@@ -54,6 +54,100 @@
     <h1 id="graphs-grafte">Graphs (Grafte)</h1>
 <h2 id="key-facts">Key facts</h2>
 <ul><li>A graph (graf) is <span class="math math-inline" role="math" aria-label="$G=(V,E)$">G=(V,E)</span>: vertices (toppe) <span class="math math-inline" role="math" aria-label="$V$">V</span> and edges (kanter) <span class="math math-inline" role="math" aria-label="$E$">E</span> joining endpoints. A simple graph (enkel graf) has no loops or parallel edges; a multigraph (multigraf) allows parallel edges; a pseudograph (pseudograf) also allows loops; a directed graph (orienteret graf) has directed edges.</li><li>The degree (grad) <span class="math math-inline" role="math" aria-label="$\deg(v)$">°(v)</span> counts incident edges; a loop contributes <span class="math math-inline" role="math" aria-label="$2$">2</span> to its vertex’s degree.</li><li>The handshaking lemma (håndtrykslemma) is <span class="math math-inline" role="math" aria-label="$\sum_{v\in V}\deg(v)=2\lvert E\rvert$">sum<sub>v∈ V</sub>°(v)=2| E|</span>. Consequently, the number of odd-degree vertices is even.</li><li>A simple graph on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices has at most <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span> edges. The complete graph (fuldstændig graf) <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> attains this bound and has degree <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> at every vertex.</li><li>A path (sti) visits distinct vertices; a cycle (cykel/kredsløb) is a closed path. A graph is connected (sammenhængende) when every pair of vertices is joined by a path.</li><li>A bipartite graph (bipartit graf) has a bipartition <span class="math math-inline" role="math" aria-label="$(V_1,V_2)$">(V<sub>1</sub>,V<sub>2</sub>)</span> such that every edge joins the two parts. Thus <span class="math math-inline" role="math" aria-label="$\sum_{v\in V_1}\deg(v)=\sum_{v\in V_2}\deg(v)=\lvert E\rvert$">sum<sub>v∈ V<sub>1</sub></sub>°(v)=sum<sub>v∈ V<sub>2</sub></sub>°(v)=| E|</span>.</li><li>The complete bipartite graph <span class="math math-inline" role="math" aria-label="$K_{m,n}$">K<sub>m,n</sub></span> has <span class="math math-inline" role="math" aria-label="$mn$">mn</span> edges; vertices in the two parts have degrees <span class="math math-inline" role="math" aria-label="$n$">n</span> and <span class="math math-inline" role="math" aria-label="$m$">m</span>, respectively.</li><li>The hypercube (hypercube) <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span> has <span class="math math-inline" role="math" aria-label="$2^n$">2<sup>n</sup></span> vertices, each of degree <span class="math math-inline" role="math" aria-label="$n$">n</span>, and <span class="math math-inline" role="math" aria-label="$n2^{n-1}$">n2<sup>n-1</sup></span> edges.</li><li>A tree (træ) is a connected acyclic graph. A tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices has exactly <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges.</li><li>An Euler circuit (Eulerkredsløb) uses every edge exactly once and returns to its start. An Euler path (Eulersti) uses every edge exactly once.</li><li>A Hamilton circuit (Hamiltonkredsløb) visits every vertex exactly once and returns to its start. Dirac’s theorem is sufficient, not necessary: <span class="math math-inline" role="math" aria-label="$\deg(v)\ge n/2$">°(v)≥ n/2</span> for every vertex implies a Hamilton circuit.</li><li>Two graphs are isomorphic (isomorfe) when a bijection of the vertex sets preserves adjacency. Equal vertex counts, edge counts, and degree sequences are necessary but not sufficient.</li><li>Cayley’s formula: the number of labelled trees on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices is <span class="math math-inline" role="math" aria-label="$n^{n-2}$">n<sup>n-2</sup></span>.</li><li>Euler’s formula for connected planar graphs: <span class="math math-inline" role="math" aria-label="$\lvert V\rvert-\lvert E\rvert+\lvert F\rvert=2$">| V|-| E|+| F|=2</span>; a simple planar graph on <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> vertices has at most <span class="math math-inline" role="math" aria-label="$3n-6$">3n-6</span> edges.</li></ul>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Graph</td>
+<td>Graf</td>
+<td><span class="math math-inline" role="math" aria-label="$G=(V,E)$">G=(V,E)</span> with vertices (toppe) <span class="math math-inline" role="math" aria-label="$V$">V</span> and edges (kanter) <span class="math math-inline" role="math" aria-label="$E$">E</span> joining endpoints.</td>
+</tr>
+<tr>
+<td>Simple graph</td>
+<td>Enkel graf</td>
+<td>No loops or parallel edges; on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices at most <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span> edges.</td>
+</tr>
+<tr>
+<td>Degree</td>
+<td>Grad</td>
+<td><span class="math math-inline" role="math" aria-label="$\deg(v)$">°(v)</span> counts incident edges; a loop contributes <span class="math math-inline" role="math" aria-label="$2$">2</span> to its vertex&#x27;s degree.</td>
+</tr>
+<tr>
+<td>Path</td>
+<td>Sti</td>
+<td>A walk visiting distinct vertices — no repeated vertex.</td>
+</tr>
+<tr>
+<td>Cycle</td>
+<td>Cykel</td>
+<td>A closed path: start and end vertex coincide, no other repetition.</td>
+</tr>
+<tr>
+<td>Connected</td>
+<td>Sammenhængende</td>
+<td>Every pair of vertices is joined by a path.</td>
+</tr>
+<tr>
+<td>Tree</td>
+<td>Træ</td>
+<td>Connected and acyclic; on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices exactly <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges.</td>
+</tr>
+<tr>
+<td>Bipartite</td>
+<td>Bipartit</td>
+<td>Vertices split into parts <span class="math math-inline" role="math" aria-label="$V_1,V_2$">V<sub>1</sub>,V<sub>2</sub></span> so every edge crosses the parts.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Handshaking lemma</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{v\in V}\deg(v)=2\lvert E\rvert$">sum<sub>v∈ V</sub>°(v)=2| E|</span>; the number of odd-degree vertices is even.</td>
+<td>To get the edge count from degrees or reject impossible degree sequences.</td>
+</tr>
+<tr>
+<td>Tree edge count</td>
+<td>A tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices has exactly <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges.</td>
+<td>To check whether a connected acyclic graph is a tree.</td>
+</tr>
+<tr>
+<td>Euler circuit</td>
+<td>Connected and all degrees even <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> an Euler circuit exists.</td>
+<td>To decide a closed trail using every edge exactly once.</td>
+</tr>
+<tr>
+<td>Euler path</td>
+<td>Connected and exactly <span class="math math-inline" role="math" aria-label="$0$">0</span> or <span class="math math-inline" role="math" aria-label="$2$">2</span> odd degrees <span class="math math-inline" role="math" aria-label="$\iff$">⟺</span> an Euler path exists.</td>
+<td>To decide a trail using every edge once; endpoints are the odd vertices.</td>
+</tr>
+<tr>
+<td>Dirac&#x27;s theorem</td>
+<td><span class="math math-inline" role="math" aria-label="$\deg(v)\ge n/2$">°(v)≥ n/2</span> for every <span class="math math-inline" role="math" aria-label="$v$">v</span> (<span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>) <span class="math math-inline" role="math" aria-label="$\Rightarrow$">⇒</span> a Hamilton circuit exists.</td>
+<td>A sufficient (not necessary) condition for a Hamilton circuit.</td>
+</tr>
+<tr>
+<td>Cayley&#x27;s formula</td>
+<td><span class="math math-inline" role="math" aria-label="$n^{n-2}$">n<sup>n-2</sup></span> labelled trees on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices.</td>
+<td>To count labelled trees.</td>
+</tr>
+<tr>
+<td>Euler&#x27;s formula</td>
+<td>Connected planar: <span class="math math-inline" role="math" aria-label="$\lvert V\rvert-\lvert E\rvert+\lvert F\rvert=2$">| V|-| E|+| F|=2</span>.</td>
+<td>To relate vertices, edges, and faces in a planar embedding.</td>
+</tr>
+<tr>
+<td>Planar edge bound</td>
+<td>Simple planar <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>: <span class="math math-inline" role="math" aria-label="$\lvert E\rvert\le3n-6$">| E|le3n-6</span>.</td>
+<td>To prove non-planarity, e.g. <span class="math math-inline" role="math" aria-label="$K_5$">K<sub>5</sub></span> since <span class="math math-inline" role="math" aria-label="$10&gt;3\cdot5-6=9$">10&gt;3cdot5-6=9</span>.</td>
+</tr>
+</tbody></table></div>
 <h2 id="formulae-identities">Formulae &amp; identities</h2>
 <h3 id="degrees-and-handshaking">Degrees and handshaking</h3>
 <h3 id="handshaking-lemma-v-v-v-2-e-every-edge-contributes-2-to-the-degree-sum-one-at-each-endpoint-a-loop-contributes-2-at-its-single-endpoint">Handshaking lemma. <span class="math math-inline" role="math" aria-label="$\displaystyle\sum_{v\in V}\deg(v)=2\lvert E\rvert$">sum<sub>v∈ V</sub>°(v)=2| E|</span>: every edge contributes <span class="math math-inline" role="math" aria-label="$2$">2</span> to the degree sum (one at each endpoint); a loop contributes <span class="math math-inline" role="math" aria-label="$2$">2</span> at its single endpoint.</h3>
@@ -124,6 +218,21 @@
 <ol><li><span class="math math-inline" role="math" aria-label="$|E(K_5)|$">|E(K<sub>5</sub>)|</span>? - <span class="math math-inline" role="math" aria-label="$\binom52=10$">C(5,2)=10</span>. <strong>Answer:</strong> 10.</li><li>Is <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> bipartite for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>? - No: <span class="math math-inline" role="math" aria-label="$K_3$">K<sub>3</sub></span> contains a triangle, not bipartite. <strong>Answer:</strong> No — exam trap: <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> is not bipartite for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span>.</li></ol>
 <h3 id="trees-a-tree-on-n-vertices-is-connected-and-acyclic-and-has-exactly-n-1-edges-conversely-a-connected-graph-with-n-1-edges-is-a-tree">Trees. A tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices is connected and acyclic, and has exactly <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges; conversely a connected graph with <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges is a tree.</h3>
 <ol><li>A tree on 8 vertices has how many edges? - <span class="math math-inline" role="math" aria-label="$8-1=7$">8-1=7</span>. <strong>Answer:</strong> 7.</li><li>Is every acyclic graph with <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges a tree? - No: it must also be connected (a forest with <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges is a tree only if connected). <strong>Answer:</strong> No — exam trap: connectivity is required.</li></ol>
+<h3 id="handshaking-and-degree-parity">Handshaking and degree parity</h3>
+<p><span class="math math-inline" role="math" aria-label="$\sum_v\deg(v)=2\lvert E\rvert$">sum<sub>v</sub>°(v)=2| E|</span>: every edge contributes 2 to the degree sum; hence the number of odd-degree vertices is even, and a loop contributes 2.</p>
+<ol><li>Degrees <span class="math math-inline" role="math" aria-label="$2,2,3,3,3,3,3$">2,2,3,3,3,3,3</span> possible? - Sum is 19 (odd) and there are five odd degrees: impossible. <strong>Answer:</strong> Impossible — do not report <span class="math math-inline" role="math" aria-label="$\lfloor19/2\rfloor=9$">lfloor19/2⌋=9</span>.</li><li>Edges from degree sum 30? - <span class="math math-inline" role="math" aria-label="$\lvert E\rvert=30/2=15$">| E|=30/2=15</span>. <strong>Answer:</strong> 15 — divide by 2 exactly once.</li></ol>
+<h3 id="maximum-edges-in-simple-and-bipartite-graphs">Maximum edges in simple and bipartite graphs</h3>
+<p>Simple graph: <span class="math math-inline" role="math" aria-label="$\lvert E\rvert\le\binom n2$">| E|≤binom n2</span>. Bipartite on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices: max <span class="math math-inline" role="math" aria-label="$\lfloor n^2/4\rfloor$">⌊ n<sup>2</sup>/4⌋</span>, attained by <span class="math math-inline" role="math" aria-label="$K_{\lfloor n/2\rfloor,\lceil n/2\rceil}$">K<sub>⌊ n/2⌋,⌈ n/2⌉</sub></span>.</p>
+<ol><li>Max edges in a simple graph on 6 vertices? - <span class="math math-inline" role="math" aria-label="$\binom62=15$">C(6,2)=15</span>. <strong>Answer:</strong> 15.</li><li>Max edges in a bipartite graph on 5 vertices? - <span class="math math-inline" role="math" aria-label="$\lfloor25/4\rfloor=6$">lfloor25/4⌋=6</span>, attained by <span class="math math-inline" role="math" aria-label="$K_{2,3}$">K<sub>2,3</sub></span>. <strong>Answer:</strong> 6.</li></ol>
+<h3 id="euler-and-hamilton-criteria">Euler and Hamilton criteria</h3>
+<p>Euler circuit: connected and all degrees even. Euler path: connected and exactly 0 or 2 odd degrees. Hamilton: Dirac is sufficient, not necessary.</p>
+<ol><li>Connected, all degrees even — Euler circuit? - Yes. <strong>Answer:</strong> Yes — connectivity is required.</li><li>Degrees <span class="math math-inline" role="math" aria-label="$4,4,4,3,3$">4,4,4,3,3</span>, connected — Euler path or circuit? - Two odd degrees: an Euler path (not a circuit), with endpoints at the two degree-3 vertices. <strong>Answer:</strong> Euler path.</li></ol>
+<h3 id="isomorphism-invariants">Isomorphism invariants</h3>
+<p><span class="math math-inline" role="math" aria-label="$G\cong H$">G≅ H</span> via an adjacency-preserving bijection; equal vertex counts, edge counts, and degree sequences are necessary but not sufficient.</p>
+<ol><li>Same counts and degree sequence: isomorphic? - Not necessarily; matching invariants never proves isomorphism. <strong>Answer:</strong> Not necessarily — an explicit bijection is required.</li><li>Isomorphism preserves degrees: <span class="math math-inline" role="math" aria-label="$\deg(v)=\deg(\phi(v))$">°(v)=°(φ(v))</span>? - Yes, since adjacency is preserved. <strong>Answer:</strong> Yes — a useful necessary condition.</li></ol>
+<h3 id="complement-and-components">Complement and components</h3>
+<p><span class="math math-inline" role="math" aria-label="$\overline G$">overline G</span> has the same vertices with <span class="math math-inline" role="math" aria-label="$uv\in E(\overline G)\iff uv\notin E(G)$">uv∈ E(overline G)⟺ uv∉ E(G)</span>, so <span class="math math-inline" role="math" aria-label="$\lvert E(\overline G)\rvert=\binom n2-\lvert E(G)\rvert$">| E(overline G)|=binom n2-| E(G)|</span>; <span class="math math-inline" role="math" aria-label="$k$">k</span> components require at least <span class="math math-inline" role="math" aria-label="$n-k$">n-k</span> edges.</p>
+<ol><li>Complement of <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span>? - The empty graph on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices (0 edges). <strong>Answer:</strong> Empty graph.</li><li>10 vertices, 3 components: at least how many edges? - <span class="math math-inline" role="math" aria-label="$10-3=7$">10-3=7</span>. <strong>Answer:</strong> 7.</li></ol>
 <h2 id="formulas">Formulas</h2>
 <div class="table-wrap"><table><thead><tr>
 <th>Formula</th>
@@ -242,7 +351,9 @@ print(info[&quot;vertices&quot;], info[&quot;edges&quot;], info[&quot;degree&quo
 result = bipartite_degree_check([5, 5, 5, 5], [4, 4, 4, 4, 4])
 print(result[&quot;classification&quot;])  # Exists without multiple edges</code></pre>
 <h2 id="common-exam-traps">Common exam traps</h2>
-<ul><li>Forgetting that a loop contributes <span class="math math-inline" role="math" aria-label="$2$">2</span> to its vertex’s degree.</li><li>Dividing the degree sum by <span class="math math-inline" role="math" aria-label="$2$">2</span> twice, or failing to divide it by <span class="math math-inline" role="math" aria-label="$2$">2</span> at all.</li><li>Checking only that the degree sum is even; a sequence can still be non-graphical. The handshaking lemma is necessary, not sufficient.</li><li>Counting <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span> as the number of vertices in <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> instead of its number of edges.</li><li>Using <span class="math math-inline" role="math" aria-label="$n^2$">n<sup>2</sup></span> for <span class="math math-inline" role="math" aria-label="$K_{m,n}$">K<sub>m,n</sub></span> when <span class="math math-inline" role="math" aria-label="$m\ne n$">m≠ n</span>; the edge count is <span class="math math-inline" role="math" aria-label="$mn$">mn</span>.</li><li>Applying the bipartite handshaking equality to the two vertex classes of a non-bipartite graph.</li><li>Counting <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span>’s edges as <span class="math math-inline" role="math" aria-label="$n2^n$">n2<sup>n</sup></span> instead of <span class="math math-inline" role="math" aria-label="$n2^{n-1}$">n2<sup>n-1</sup></span>; every edge is counted at both endpoints.</li><li>Claiming a tree has <span class="math math-inline" role="math" aria-label="$n$">n</span> edges. A tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices has <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges.</li><li>Forgetting connectivity when applying the Euler criterion.</li><li>Saying exactly two odd degrees are required for any Euler path. Zero odd degrees gives an Euler circuit, which is also an Euler path.</li><li>Treating an Euler path as a closed route; a non-circuit Euler path has different endpoints, namely the two odd-degree vertices.</li><li>Claiming Dirac’s condition is necessary. It is sufficient only; for example, <span class="math math-inline" role="math" aria-label="$C_5$">C<sub>5</sub></span> has a Hamilton circuit but does not satisfy Dirac’s bound.</li><li>Treating equal degree sequences as proof of isomorphism. Non-isomorphic graphs can have the same degree sequence.</li><li>Using the undirected handshaking lemma for a directed graph. Directed graphs satisfy separate incoming- and outgoing-degree sums.</li><li>Allowing parallel edges when the question explicitly says “simple graph.”</li><li>Forgetting that <span class="math math-inline" role="math" aria-label="$F$">F</span> in Euler’s formula includes the outer face.</li></ul>
+<ul><li>Forgetting that a loop contributes <span class="math math-inline" role="math" aria-label="$2$">2</span> to its vertex’s degree.</li><li>Dividing the degree sum by <span class="math math-inline" role="math" aria-label="$2$">2</span> twice, or failing to divide it by <span class="math math-inline" role="math" aria-label="$2$">2</span> at all.</li><li>Checking only that the degree sum is even; a sequence can still be non-graphical. The handshaking lemma is necessary, not sufficient.</li><li>Counting <span class="math math-inline" role="math" aria-label="$\binom n2$">binom n2</span> as the number of vertices in <span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> instead of its number of edges.</li><li>Using <span class="math math-inline" role="math" aria-label="$n^2$">n<sup>2</sup></span> for <span class="math math-inline" role="math" aria-label="$K_{m,n}$">K<sub>m,n</sub></span> when <span class="math math-inline" role="math" aria-label="$m\ne n$">m≠ n</span>; the edge count is <span class="math math-inline" role="math" aria-label="$mn$">mn</span>.</li><li>Applying the bipartite handshaking equality to the two vertex classes of a non-bipartite graph.</li><li>Counting <span class="math math-inline" role="math" aria-label="$Q_n$">Q<sub>n</sub></span>’s edges as <span class="math math-inline" role="math" aria-label="$n2^n$">n2<sup>n</sup></span> instead of <span class="math math-inline" role="math" aria-label="$n2^{n-1}$">n2<sup>n-1</sup></span>; every edge is counted at both endpoints.</li><li>Claiming a tree has <span class="math math-inline" role="math" aria-label="$n$">n</span> edges. A tree on <span class="math math-inline" role="math" aria-label="$n$">n</span> vertices has <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges.</li><li>Forgetting connectivity when applying the Euler criterion.</li><li>Saying exactly two odd degrees are required for any Euler path. Zero odd degrees gives an Euler circuit, which is also an Euler path.</li><li>Treating an Euler path as a closed route; a non-circuit Euler path has different endpoints, namely the two odd-degree vertices.</li><li>Claiming Dirac’s condition is necessary. It is sufficient only; for example, <span class="math math-inline" role="math" aria-label="$C_5$">C<sub>5</sub></span> has a Hamilton circuit but does not satisfy Dirac’s bound.</li><li>Treating equal degree sequences as proof of isomorphism. Non-isomorphic graphs can have the same degree sequence.</li><li>Using the undirected handshaking lemma for a directed graph. Directed graphs satisfy separate incoming- and outgoing-degree sums.</li><li>Allowing parallel edges when the question explicitly says “simple graph.”</li><li>Forgetting that <span class="math math-inline" role="math" aria-label="$F$">F</span> in Euler’s formula includes the outer face.</li><li>A loop contributes 2 to its vertex’s degree, not 1.</li><li>A tree needs exactly <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges AND connectedness; <span class="math math-inline" role="math" aria-label="$n-1$">n-1</span> edges alone is not enough.</li><li>Dirac’s condition is sufficient, not necessary: <span class="math math-inline" role="math" aria-label="$C_5$">C<sub>5</sub></span> has a Hamilton circuit but fails Dirac’s bound.</li><li>Equal degree sequences do not prove isomorphism; non-isomorphic graphs can share all invariants.</li><li><span class="math math-inline" role="math" aria-label="$K_n$">K<sub>n</sub></span> is not bipartite for <span class="math math-inline" role="math" aria-label="$n\ge3$">nge3</span> (it contains triangles).</li><li>The undirected handshaking lemma has a factor 2; digraphs use separate in- and out-degree sums equal to <span class="math math-inline" role="math" aria-label="$\lvert E\rvert$">| E|</span>.</li></ul>
+<h2 id="quick-self-check">Quick self-check</h2>
+<ol><li>The sum of degrees must be what? - Even, since it equals <span class="math math-inline" role="math" aria-label="$2\lvert E\rvert$">2| E|</span>. <strong>Answer:</strong> Even.</li><li>Tree on 8 vertices: how many edges? - <span class="math math-inline" role="math" aria-label="$8-1=7$">8-1=7</span>. <strong>Answer:</strong> 7.</li><li>Max edges in a simple graph on 5 vertices? - <span class="math math-inline" role="math" aria-label="$\binom52=10$">C(5,2)=10</span>. <strong>Answer:</strong> 10.</li><li>Connected, all degrees even: Euler circuit? - Yes. <strong>Answer:</strong> Yes.</li><li><span class="math math-inline" role="math" aria-label="$Q_3$">Q<sub>3</sub></span> edges? - <span class="math math-inline" role="math" aria-label="$3\cdot2^{2}=12$">3cdot2<sup>2</sup>=12</span>. <strong>Answer:</strong> 12.</li></ol>
 <h2 id="worked-examples">Worked examples</h2>
 <p><strong>Example 4 — complete bipartite edges.</strong> <span class="math math-inline" role="math" aria-label="$K_{3,4}$">K<sub>3,4</sub></span>: edges and degrees.</p>
 <p><strong>Statement.</strong> Count edges and vertex degrees of <span class="math math-inline" role="math" aria-label="$K_{3,4}$">K<sub>3,4</sub></span>.</p>

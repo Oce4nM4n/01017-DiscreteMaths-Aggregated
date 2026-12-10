@@ -10,6 +10,11 @@
 | Unoriented seating | uorienteret siddeplads | Left and right neighbors are NOT distinguished (mirror images are the same). |
 | Two-table seating | to-bords siddeplads | People split between two tables, each table arranged circularly. |
 | Fixing argument | fikseringsargument | Fix one object to break rotational symmetry, then arrange remaining $n-1$ linearly. |
+| Numbered seats | nummererede siddepladser | Seats are distinguishable (e.g. seat numbers around a round table); then rotations differ and the count is linear: $n!$, not $(n-1)!$. |
+| Alternating seating | alternerende siddeplads | Two groups (e.g. men/women) must alternate around the circle; possible only when the two groups have equal size. |
+| Gap method | mellemrumsmetoden | Arrange the unrestricted objects first, then place restricted objects into the gaps between them, at most one per gap unless stated otherwise. |
+| Burnside's lemma | Burnsides lemma | Number of orbits under a group $G$: $|X/G| = \frac{1}{|G|}\sum_{g\in G}|X^g|$, the average number of fixed arrangements. |
+| Block method | blokmetoden | Objects that must stay together are glued into one block; arrange the blocks, then multiply by the internal orders of the blocks. |
 
 ## Key theorems
 
@@ -20,6 +25,11 @@
 | Choose-then-arrange | $\binom nk (k-1)!$ | Choose $k$ from $n$, then seat them circularly. |
 | Two-table (oriented) | $\binom{3n}{n} (n-1)! (2n-1)!$ | $3n$ people, tables of $n$ and $2n$, left/right matters. |
 | Two-table (unoriented) | $\binom{3n}{n} \frac{(n-1)!}{2} \frac{(2n-1)!}{2}$ | $3n$ people, tables of $n$ and $2n$, reflections identified ($n\ge3$). |
+| Alternating men/women | $n$ men and $n$ women around a circle, alternating: $(n-1)!\,n!$ | Seat the men first ($(n-1)!$), then place the women in the $n$ gaps ($n!$). |
+| Non-adjacent pair | $(n-1)! - 2(n-2)!$ | Circular arrangements of $n$ people where two specific ones are not adjacent. |
+| $k$ couples together | $(k-1)!\,2^k$ | Each couple is a block; arrange $k$ blocks circularly, then choose the internal order $2$ per couple. |
+| Burnside orbit count | $|X/G| = \frac{1}{|G|}\sum_{g\in G}|X^g|$ | Count arrangements up to rotations/reflections as a group action. |
+| Reflections degenerate case | $(n-1)!/2$ valid for $n\ge3$; for $n=2$ the count is $1$ | The necklace count collapses when a reflection coincides with a rotation. |
 
 ## Formula table
 
@@ -30,6 +40,11 @@
 | $\binom{3n}{n}(n-1)!(2n-1)!$ | Two-table seating, oriented: pick who sits at table $n$, arrange both circles. |
 | $\binom{3n}{n}\frac{(n-1)!}{2}\frac{(2n-1)!}{2}$ | Two-table seating, unoriented: reflections identified within each table. |
 | $n!$ | Linear arrangements of $n$ distinct objects (baseline for comparison). |
+| $(n-1)!\,n!$ | Alternating $n$ men and $n$ women around a circle. |
+| $(n-1)! - 2(n-2)!$ | $n$ people at a circle, two specific ones not adjacent. |
+| $(k-1)!\,2^k$ | $k$ couples at a round table, spouses seated together. |
+| $n!$ | Round table with $n$ numbered seats (rotations are distinct). |
+| $\frac{1}{|G|}\sum_{g\in G}|X^g|$ | Burnside: orbits equal the average number of fixed arrangements. |
 
 ## Identities & manipulation techniques
 
@@ -42,6 +57,11 @@
   3. Arrange the remaining $2n$ people around table 2 circularly: $(2n-1)!$.
   4. Multiply: $\binom{3n}{n}(n-1)!(2n-1)!$.
 - **Two-table unoriented**: Same as above, but divide each circular arrangement by 2 (reflections identified): $\binom{3n}{n}\frac{(n-1)!}{2}\frac{(2n-1)!}{2}$.
+- **Gap method example**: 5 people at a round table, A and B not adjacent. Total $(5-1)! = 24$; adjacent: glue the block → $(4-1)!\cdot2 = 12$; not adjacent: $24-12 = 12$.
+- **Alternating example**: 4 men and 4 women around a circle, alternating: seat men $(4-1)! = 6$, place women in the gaps $4! = 24$, total $6\cdot24 = 144$.
+- **Couples block example**: 3 couples at a round table, spouses adjacent: treat each couple as a block → $(3-1)! = 2$ block arrangements, internal order $2^3 = 8$, total $16$.
+- **Numbered seats**: If seats are numbered $1..n$, rotations differ → count $n!$ instead of $(n-1)!$. Example: 5 numbered seats → $5! = 120$.
+- **Reflections degenerate case**: For a 2-bead bracelet the two orientations coincide, so the count is $(2-1)! = 1$, not $(2-1)!/2 = 1/2$.
 
 ## The two-table problem in detail
 
@@ -85,6 +105,11 @@
 - In two-table problems, forgetting to choose WHICH people go to which table (the $\binom{3n}{n}$ factor).
 - Dividing by 2 for reflections when the problem says left/right neighbor matters (oriented) — don't divide.
 - Confusing "share left AND right neighbor" with "share at least one neighbor" — these are different conditions.
+- Using $n!$ for an unnumbered round table: rotations are identical, so fix one person and count $(n-1)!$.
+- Dividing by 2 for reflections when left/right neighbor matters (oriented seating): do not divide.
+- Necklace formula $(n-1)!/2$ is invalid for $n=2$ (it gives $1/2$); a 2-bead bracelet has exactly 1 arrangement.
+- Alternating seating around a circle requires equal group sizes; with $m\ne n$ groups it is impossible.
+- Forgetting internal orders in the block method: each couple block contributes a factor of 2.
 
 ## Quick self-check
 
@@ -99,6 +124,21 @@
 
 4. **Two-table, unoriented**: 9 people ($n=3$), tables of 3 and 6.
    Answer: $\binom93 \cdot \frac{2!}{2} \cdot \frac{5!}{2} = 84 \cdot 1 \cdot 60 = 5040$.
+
+5. **Alternating**: 4 men and 4 women around a circle, alternating.  
+   Answer: $(4-1)!\,4! = 6\cdot24 = 144$.
+
+6. **Not adjacent**: 6 people at a round table, two specific people not adjacent.  
+   Answer: $(6-1)! - 2(6-2)! = 120 - 48 = 72$.
+
+7. **Couples together**: 3 couples at a round table, spouses adjacent.  
+   Answer: $(3-1)!\,2^3 = 2\cdot8 = 16$.
+
+8. **Numbered seats**: 5 people at a round table with numbered seats.  
+   Answer: $5! = 120$.
+
+9. **Necklace degenerate case**: 2 beads, reflections identified.  
+   Answer: 1 (the $(n-1)!/2$ formula does not apply for $n=2$).
 
 ## Related
 

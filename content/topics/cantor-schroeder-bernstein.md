@@ -397,3 +397,55 @@ print(len(h) == len(set(h.values())))  # True
 - Cheatsheet: `../cheatsheets/cantor-schroeder-bernstein.md`
 - Exams: `../exams/e21.md`, `../exams/e24.md`
 - Guides: `../guides/cardinality.md`, `../guides/countable-vs-uncountable.md`
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Cantor–Schröder–Bernstein | Cantor-Schröder-Bernstein | If injections $f:A\to B$ and $g:B\to A$ exist, then a bijection $h:A\to B$ exists; equivalently $|A|\le|B|$ and $|B|\le|A|$ imply $|A|=|B|$. |
+| Injection | injektion | $f(x)=f(y)\Rightarrow x=y$; distinct inputs give distinct outputs; $|A|\le|B|$ if an injection $A\to B$ exists. |
+| Bijection | bijektion | Both injective and surjective; a one-to-one correspondence proving equal cardinality. |
+| Cardinality | kardinalitet | $|A|$ measures set size; $|A|=|B|$ iff a bijection $A\to B$ exists. |
+| Countable | tællemængde | Finite or in bijection with $\mathbb N$; $|A|=\aleph_0$ for countably infinite $A$. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Cantor–Schröder–Bernstein | Injections $f:A\to B$ and $g:B\to A$ imply a bijection $h:A\to B$. | Proving equal cardinality without building a bijection directly. |
+| Cardinality order | $|A|\le|B|$ iff an injection $A\to B$ exists; antisymmetric by CSB. | Comparing sizes of infinite sets. |
+| Countable product | $|\mathbb N\times\mathbb N|=\aleph_0$. | Showing pairs of naturals are countable via injections both ways. |
+| Countable rationals | $|\mathbb Q|=\aleph_0$. | $\mathbb Q$ embeds in $\mathbb N^2$ and $\mathbb N$ embeds in $\mathbb Q$; CSB finishes. |
+| Reals uncountable | $|\mathbb R|>|\mathbb N|$ by diagonal argument. | Contrast case where CSB does not apply; no bijection $\mathbb N\to\mathbb R$. |
+
+## Identities & manipulation techniques
+
+| Technique | Worked example |
+|---|---|
+| Build the CSB layers. | $A_0=A\setminus g(B)$, $A_{n+1}=g(f(A_n))$, $C=\bigcup A_n$; define $h(a)=f(a)$ on $C$, $h(a)=g^{-1}(a)$ off $C$. |
+| Check $g^{-1}$ off $C$. | If $a\notin C$ then $a\notin A_0=A\setminus g(B)$, so $a\in g(B)$ uniquely by injectivity of $g$. |
+| Countable via CSB. | $\mathbb N$ and $2\mathbb N$: $n\mapsto2n$ injects $\mathbb N\to2\mathbb N$; inclusion injects back; CSB gives $\mathbb N\cong2\mathbb N$. |
+| Rationals countable. | Reduced $p/q\mapsto(p,q)$ injects $\mathbb Q\to\mathbb N^2$; $n\mapsto n/1$ injects $\mathbb N\to\mathbb Q$; so $|\mathbb Q|=\aleph_0$. |
+| Finite shortcut. | Finite $A,B$ with injections both ways already have $|A|=|B|$, so a bijection exists directly. |
+
+## Quick self-check
+
+**Q1.** What two injections does CSB require to conclude $|A|=|B|$?
+
+**Answer.** An injection $f:A\to B$ and an injection $g:B\to A$.
+
+**Q2.** Is $f:\mathbb N\to\mathbb N,\ f(n)=2n$ by itself a bijection $\mathbb N\to\mathbb N$?
+
+**Answer.** No; it misses odd numbers, but CSB builds a different bijection from $f$ and a reverse injection.
+
+**Q3.** Show $|\mathbb N|=|2\mathbb N|$ using CSB.
+
+**Answer.** $n\mapsto2n$ injects $\mathbb N$ into $2\mathbb N$; the inclusion $2\mathbb N\hookrightarrow\mathbb N$ injects back; CSB gives a bijection.
+
+**Q4.** Is $\mathbb Q$ countable?
+
+**Answer.** Yes: $\mathbb Q$ injects into $\mathbb N\times\mathbb N$ via reduced fractions, $\mathbb N$ injects into $\mathbb Q$, so $|\mathbb Q|=\aleph_0$.
+
+**Q5.** Can CSB prove $|\mathbb R|=|\mathbb N|$?
+
+**Answer.** No; $\mathbb R$ is uncountable ($|\mathbb R|>|\mathbb N|$), so no injections both ways exist.

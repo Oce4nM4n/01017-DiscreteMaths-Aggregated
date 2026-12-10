@@ -160,10 +160,67 @@
 1. Reflexive relations on $\{1,2\}$? - $2^{4-2}=4$. **Answer:** 4.
 2. Equivalence relations on a 3-element set? - $B_3=5$ (equals number of partitions). **Answer:** 5 — exam trap: equals Bell number.
 
+### Composition applies rightmost first
+
+$S\circ R=\{(x,z):\exists y,\ xRy\land ySz\}$: apply $R$ first, then $S$; this matches function composition order.
+
+1. $R=\{(1,2)\},\ S=\{(2,3)\}$: $S\circ R$? - $(1,3)$ via $y=2$. **Answer:** $\{(1,3)\}$ — exam trap: $R\circ S$ is empty here, so order matters.
+2. Is relation composition commutative? - No: $S\circ R\ne R\circ S$ generally. **Answer:** No.
+
+### Transitive closure
+
+Add every pair forced by a chain; a closure adds pairs, never removes them.
+
+1. Transitive closure of $\{(1,2),(2,3)\}$? - Add $(1,3)$ because $1R2$ and $2R3$. **Answer:** $\{(1,2),(2,3),(1,3)\}$.
+2. Transitive closure of $\{(1,2),(2,1)\}$? - Add $(1,1),(2,2)$ from the two-cycles $1R2R1$ and $2R1R2$. **Answer:** $\{(1,2),(2,1),(1,1),(2,2)\}$ — exam trap: two-cycles force diagonal pairs.
+
+### Hasse diagram cover relations
+
+Draw $x\prec y$ only when $xRy$, $x\ne y$, and no $z$ lies strictly between ($xRz\land zRy$); omit transitively implied edges.
+
+1. Hasse diagram of $(\{1,2,3\},\le)$? - Chain $1\prec2\prec3$; the edge $1\prec3$ is omitted. **Answer:** Two edges — exam trap: draw only covers, not every comparable pair.
+2. Hasse diagram of divisibility on $\{1,2,3,6\}$? - $1\prec2,\ 1\prec3,\ 2\prec6,\ 3\prec6$ (a diamond); $1\prec6$ is omitted. **Answer:** Four edges — exam trap: $1\mid6$ directly but $6$ is not a cover of $1$.
+
+### Equivalence classes partition
+
+Distinct equivalence classes are disjoint, every element lies in exactly one class, and the classes cover $A$.
+
+1. Classes of congruence mod 3 on $\{0,\dots,5\}$? - $\{0,3\},\{1,4\},\{2,5\}$. **Answer:** Three disjoint classes covering the set.
+2. Can two distinct equivalence classes overlap? - No: they are either equal or disjoint. **Answer:** No — exam trap: classes never partially overlap.
+
+### Function test via the relation matrix
+
+$R\subseteq A\times B$ is a function iff every row has exactly one entry: $\forall x\in A\ \exists!y\in B:\ xRy$.
+
+1. $R=\{(1,a),(2,b),(2,c)\}$ a function? - No: input 2 has two outputs. **Answer:** No — exam trap: exactly one output per input.
+2. $R=\{(1,a),(2,b)\}$ on $A=\{1,2\}$? - Yes: every row has exactly one entry. **Answer:** Yes.
+
 ### Composition of relations is associative but not commutative. $(R\circ S)\circ Q=R\circ(S\circ Q)$; apply the rightmost relation first; generally $R\circ S\ne S\circ R$.
 
 1. Composition order: which relation applies first in $R\circ S$? - $S$ (rightmost) applies first. **Answer:** $S$ first — exam trap: rightmost first.
 2. Is relation composition commutative? - No: $R\circ S\ne S\circ R$ generally. **Answer:** No.
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Relation | Relation | Any subset $R\subseteq A\times A$ of ordered pairs; there are $2^{|A|^2}$ relations on an $|A|$-element set. |
+| Reflexive | Refleksiv | $\forall x\in A:\ (x,x)\in R$; all diagonal pairs are present. |
+| Irreflexive | Irrefleksiv | $\forall x\in A:\ (x,x)\notin R$; no diagonal pairs are present. |
+| Symmetric | Symmetrisk | $(x,y)\in R\Rightarrow(y,x)\in R$; the matrix is symmetric across the diagonal. |
+| Antisymmetric | Antisymmetrisk | $(x,y),(y,x)\in R\Rightarrow x=y$; no two-way street between distinct elements. |
+| Transitive | Transitiv | $(x,y),(y,z)\in R\Rightarrow(x,z)\in R$; only composable pairs need checking. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Equivalence relation | Reflexive $\land$ symmetric $\land$ transitive; its classes form a partition of $A$. | To recognize relations that split a set into disjoint classes. |
+| Class equality | $aRb\iff[a]_R=[b]_R$. | To test whether two elements lie in the same equivalence class. |
+| Number of relations | $2^{|A|^2}$ on an $|A|$-element set: each ordered pair is independently in or out. | To count all possible relations on a finite set. |
+| Number of reflexive | $2^{|A|^2-|A|}$: the $|A|$ diagonal pairs are forced, the rest free. | To count reflexive relations. |
+| Number of symmetric | $2^{|A|(|A|+1)/2}$: diagonal pairs free, each off-diagonal pair chosen with its reverse. | To count symmetric relations. |
+| Partial vs total order | Partial: reflexive, antisymmetric, transitive. Total: in addition every pair is comparable. | To classify order relations such as $\le$ or divisibility. |
 
 ## Formulas
 
@@ -265,6 +322,11 @@ print(result)
 - Assuming the direction of a Hasse diagram is fixed by convention; check which endpoint is larger in the stated order.
 - Confusing an equivalence class with a single representative of that class.
 - Thinking equivalence classes may overlap. Equivalence classes are pairwise disjoint and cover the whole set.
+- Antisymmetric does not mean "not symmetric": the properties are independent, and a diagonal-only relation is both.
+- Symmetry plus transitivity does not imply reflexivity: the empty relation is symmetric and transitive but not reflexive on a nonempty set.
+- Reflexivity is relative to the chosen set $A$: $\{(1,1),(2,2)\}$ is reflexive on $\{1,2\}$ but not on $\{1,2,3\}$.
+- A partial order need not compare every pair: under divisibility on $\{1,2,3\}$, the elements 2 and 3 are incomparable.
+- In a Hasse diagram draw only covering relations, not every transitively implied edge.
 
 ## Worked examples
 
@@ -338,6 +400,14 @@ print(result)
 5. $3\mid6$: $3\prec6$ ✓.
 
 **Answer.** Covers: $1\prec2,\ 1\prec3,\ 2\prec6,\ 3\prec6$ (a diamond) — exam trap: $1\prec6$ is not drawn even though $1\mid6$.
+
+## Quick self-check
+
+1. Is $R=\{(1,2),(2,1)\}$ on $\{1,2\}$ symmetric? - Yes: both directions are present. **Answer:** Yes.
+2. Is it antisymmetric? - No: both directions hold with $1\ne2$. **Answer:** No.
+3. Is $\le$ on $\mathbb R$ a total order? - Yes: every pair of distinct reals is comparable. **Answer:** Yes.
+4. Classes of congruence mod 3 on $\{0,\dots,5\}$? - Group by remainder: $\{0,3\},\{1,4\},\{2,5\}$. **Answer:** $\{0,3\},\{1,4\},\{2,5\}$.
+5. In $S\circ R$, which relation applies first? - $R$ (the rightmost relation applies first). **Answer:** $R$ first.
 
 ## Related
 

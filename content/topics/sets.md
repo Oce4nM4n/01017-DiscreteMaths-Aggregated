@@ -13,6 +13,26 @@
 - A set with $n$ elements has $2^n$ subsets, including $\varnothing$ and itself.
 - The Cartesian product (det cartesiske produkt) contains ordered pairs: $|A\times B|=|A||B|$.
 
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Power set | Potensmængden | $\mathcal P(A)=\{S:S\subseteq A\}$ is the set of all subsets of $A$; for finite $A$, $|\mathcal P(A)|=2^{|A|}$. |
+| Cartesian product | Det cartesiske produkt | $A\times B=\{(a,b):a\in A,\ b\in B\}$ is the set of ordered pairs with $(a,b)=(c,d)\iff a=c\land b=d$. |
+| Disjoint sets | Disjunkte mængder | Sets $A,B$ are disjoint if $A\cap B=\varnothing$; a family is pairwise disjoint when every distinct pair has empty intersection. |
+| Partition | En opdeling | A partition of $A$ is a collection of nonempty, pairwise disjoint subsets whose union is $A$; equivalence classes form a partition. |
+| Symmetric difference | Den symmetriske differens | $A\triangle B=(A\setminus B)\cup(B\setminus A)=\{x:(x\in A)\oplus(x\in B)\}$ holds the elements in exactly one of $A,B$. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| De Morgan's laws for sets | $\overline{A\cup B}=\overline A\cap\overline B$ and $\overline{A\cap B}=\overline A\cup\overline B$. | To move a complement across a union or intersection; negation flips $\cup$ to $\cap$ and vice versa. |
+| Inclusion–exclusion (3 sets) | $|A\cup B\cup C|=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|+|A\cap B\cap C|$. | To count the union of three sets: add singles, subtract pairs, add back the triple. |
+| Distributivity | $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$ and $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$. | To expand or factor set expressions mixing $\cup$ and $\cap$. |
+| Power-set size | $|\mathcal P(A)|=2^{|A|}$ for finite $A$. | To count all subsets of a finite set. |
+| Cartesian-product size | $|A\times B|=|A|\,|B|$. | To count ordered pairs or combinations from two finite sets. |
+
 ## Formulae & identities
 
 ### Sets and their basic notation
@@ -155,6 +175,41 @@
 1. $|U|=50,|A|=18$: $|\overline A|$? - $50-18=32$. **Answer:** 32.
 2. Count numbers in $\{1,\ldots,100\}$ not divisible by 5. - $100-\lfloor100/5\rfloor=100-20=80$. **Answer:** 80.
 
+### Proving set equality by mutual inclusion
+
+To prove $A=B$, show mutual inclusion: $A\subseteq B$ via $x\in A\Rightarrow x\in B$ and $B\subseteq A$ via $x\in B\Rightarrow x\in A$.
+
+1. Show $A\cup\varnothing=A$. - $\varnothing$ adds nothing so $A\cup\varnothing\subseteq A$; every element of $A$ is in the union so $A\subseteq A\cup\varnothing$. **Answer:** $A\cup\varnothing=A$.
+2. Show $A\cap U=A$ for a universal set $U$. - Every element of $A$ lies in $U$, so $A\cap U=A$; also $A\cap U\subseteq A$. **Answer:** $A\cap U=A$.
+
+### Absorption law
+
+$A\cup(A\cap B)=A$ and $A\cap(A\cup B)=A$: the larger expression absorbs the smaller one.
+
+1. Simplify $(A\cup B)\cap A$. - Commutativity gives $A\cap(A\cup B)$, then absorption gives $A$. **Answer:** $A$.
+2. Simplify $A\cup(A\cap B)$. - Directly absorption: the result is $A$. **Answer:** $A$.
+
+### Double complement
+
+$\overline{\overline A}=A$ relative to the same universal set $U$: complementing twice restores the original set.
+
+1. $\overline{\overline{\{1,2\}}}$ with $U=\{1,2,3\}$? - First complement is $\{3\}$, complementing again gives $\{1,2\}$. **Answer:** $\{1,2\}$ — exam trap: always relative to the same $U$.
+2. $\overline{\overline U}$? - $\overline U=\varnothing$ and $\overline{\varnothing}=U$. **Answer:** $U$.
+
+### Counting by complement
+
+$|\overline A|=|U|-|A|$: count what lies outside $A$ by subtracting from the universe.
+
+1. $|U|=40,\ |A|=15$: $|\overline A|$? - $40-15=25$. **Answer:** 25.
+2. Numbers in $\{1,\dots,60\}$ not divisible by 6? - $60-\lfloor60/6\rfloor=60-10=50$. **Answer:** 50.
+
+### Set difference as intersection with complement
+
+$A\setminus B=A\cap\overline B$: rewrite a difference so De Morgan and distributivity apply.
+
+1. Rewrite $A\setminus(B\cup C)$. - $A\cap\overline{B\cup C}=A\cap(\overline B\cap\overline C)$ by De Morgan. **Answer:** $A\cap\overline B\cap\overline C$.
+2. $(A\setminus B)\cap C$? - $(A\cap\overline B)\cap C=A\cap C\cap\overline B$. **Answer:** $A\cap C\cap\overline B$.
+
 ## Formulas
 
 | Formula | When to use |
@@ -263,6 +318,19 @@ print(result)  # {0, 4, 6, 8}
 - Adding set sizes and forgetting the overlap in $|A\cup B|$.
 - Counting the Cartesian product as $|A|+|B|$. The factors in a Cartesian product are ordered.
 - Saying a finite set has $2^{|A|-1}$ subsets. The number of subsets is $2^{|A|}$; $2^{n-1}$ counts subsets of a specified parity when $n\ge1$.
+- $\varnothing\subseteq A$ is true for every set $A$ by vacuous truth — do not answer "no" just because the empty set has no elements.
+- $\{\varnothing\}\ne\varnothing$: the former has one element (the empty set itself), the latter has none.
+- A complement $\overline A$ is only defined relative to a stated universal set $U$; always use the $U$ given in the question.
+- $A\setminus B\ne B\setminus A$ in general: set difference is not commutative.
+- A set with $n$ elements has $2^n$ subsets including $\varnothing$, not $2^n-1$.
+
+## Quick self-check
+
+1. Is $\{1,2,2,3\}=\{3,2,1\}$? - Repetition and order do not matter. **Answer:** Yes, both are $\{1,2,3\}$.
+2. List $\mathcal P(\{a,b\})$. - All subsets: $\varnothing,\{a\},\{b\},\{a,b\}$. **Answer:** $\{\varnothing,\{a\},\{b\},\{a,b\}\}$.
+3. $|\{1,2,3\}\times\{x,y\}|$? - $3\cdot2=6$. **Answer:** 6.
+4. Is $\varnothing\subseteq\varnothing$? - The condition is vacuously true. **Answer:** Yes.
+5. Is $\{\varnothing\}=\varnothing$? - No: their sizes are $1$ and $0$. **Answer:** No.
 
 ## Worked examples
 

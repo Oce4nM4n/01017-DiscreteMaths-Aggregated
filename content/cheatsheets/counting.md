@@ -16,6 +16,12 @@
 | Bell number | Bells tal | $B_n = \sum_{k=0}^n S(n,k)$: all set partitions of $n$ elements. |
 | Integer partition | en heltalspartition | Writing $n$ as sum of positive integers, order ignored. |
 | Bijection principle | bijectionsprincippet | Two finite sets have same size iff there is a bijection between them. |
+| Multiset | en mængde med gentagelser | A set-like collection where elements may repeat; size counts multiplicities. |
+| Multichoose | multivalg | $\left(\!\binom nk\!\right)=\binom{n+k-1}{k}$: choose $k$ from $n$ types with repetition, order irrelevant. |
+| Weak composition | svag komposition | $x_1+\cdots+x_k=n,\ x_i\ge0$: $\binom{n+k-1}{k-1}$ solutions. |
+| Strong composition | stærk komposition | $x_i\ge1$: $\binom{n-1}{k-1}$ solutions. |
+| Pigeonhole principle | duveprincippet | $n$ items into $m<n$ boxes ⇒ some box has at least 2 items. |
+| Complementary counting | komplementær tælling | Count "at least one" as total − none. |
 
 ## Key theorems
 
@@ -30,6 +36,12 @@
 | Functions $A\to B$ | $\lvert B\rvert^{\lvert A\rvert}$ | Each domain element chooses any codomain element. |
 | Injective functions $A\to B$ | $P(\lvert B\rvert,\lvert A\rvert)$ for $\lvert A\rvert\le\lvert B\rvert$ | Ordered choices without repetition. |
 | Choose-then-arrange | $\binom nk (k-1)!$ | Choose $k$ from $n$, then seat circularly. |
+| Pigeonhole | $n$ items into $m<n$ boxes ⇒ some box holds at least 2 | Existence of a collision. |
+| Generalized pigeonhole | $n$ items into $m$ boxes ⇒ some box holds at least $\lceil n/m\rceil$ | Stronger collision guarantee. |
+| Inclusion–exclusion (2 sets) | $|A\cup B| = |A|+|B|-|A\cap B|$ | Union of overlapping cases. |
+| Inclusion–exclusion (3 sets) | $|A\cup B\cup C| = \sum|A| - \sum|A\cap B| + |A\cap B\cap C|$ | Three overlapping properties. |
+| Surjections by IE | Onto $n\to m$: $\sum_{j=0}^m(-1)^j\binom mj(m-j)^n$ | Every slot nonempty. |
+| Complement rule | $N(\text{at least one}) = N(\text{total}) - N(\text{none})$ | "At least one" problems via the complement. |
 
 ## Formula table
 
@@ -47,6 +59,12 @@
 | $\frac{n!}{m_1! m_2! \cdots m_k!}$ | Arrangements with $k$ types of indistinguishable objects. |
 | $D_n = n!\sum_{k=0}^n (-1)^k/k!$ | Derangements (no fixed points). |
 | $\binom{n+k-1}{k}$ | Multiset coefficient (stars and bars): $k$ items from $n$ types with repetition. |
+| $\left(\!\binom nk\!\right)=\binom{n+k-1}{k}$ | Multichoose: choose $k$ from $n$ types with repetition, order irrelevant. |
+| $\lceil n/m\rceil$ | Generalized pigeonhole: the fullest box has at least this many items. |
+| $|A\cup B| = |A|+|B|-|A\cap B|$ | Inclusion–exclusion for two sets. |
+| $\sum_{j=0}^m(-1)^j\binom mj(m-j)^n$ | Surjections from $n$ elements onto $m$ slots. |
+| $\text{total} - \text{none}$ | Complementary counting for "at least one". |
+| $2^n-1$ | Nonempty subsets of an $n$-element set. |
 
 ## Identities & manipulation techniques
 
@@ -60,6 +78,12 @@
 - **Surjections by inclusion–exclusion**: Onto functions $m\to n$: $\sum_{j=0}^n (-1)^j \binom nj (n-j)^m$.
 - **Parity of subsets**: For $n\ge1$, exactly $2^{n-1}$ even-sized and $2^{n-1}$ odd-sized subsets. Proof: toggle one fixed element.
 - **Calculator**: `get_r_combinations("ABCD", 2)` for $\binom42$; `get_r_permutations("ABCDE", 3)` for $P(5,3)$; `circular_permutations(5)` returns 24; `circular_permutations_with_reflections(6)` returns 60.
+- **Pigeonhole example**: 13 people, 12 months ⇒ two share a birth month (13 pigeons, 12 holes).
+- **Generalized pigeonhole**: 100 students, 7 weekdays ⇒ some weekday has $\lceil100/7\rceil = 15$ birthdays.
+- **Complementary counting**: Bitstrings of length 8 with at least one 1: $2^8 - 1 = 255$ (exclude the all-zero string).
+- **Inclusion–exclusion example**: Numbers in $\{1,\dots,100\}$ divisible by 2 or 3: $50+33-16 = 67$ (multiples of 6 were counted twice, subtract once).
+- **Double counting**: Count edges by degrees — $\sum_v\deg(v) = 2|E|$ counts the same quantity per vertex and per edge.
+- **Multichoose example**: 4 scoops from 6 ice-cream flavors, repetition allowed: $\left(\!\binom64\!\right) = \binom94 = 126$.
 
 ## Common exam traps
 
@@ -73,6 +97,11 @@
 - Assuming "or" is exclusive. In counting, "or" normally includes both.
 - Forgetting zero/one special case. Committee with exactly one chair needs separate counting.
 - Computing $2^n-1$ when empty subset is allowed. $2^n$ includes it; subtract 1 only when empty excluded.
+- Pigeonhole guarantees existence, not which box or a count beyond the bound.
+- "At least one" ⇒ use the complement (total − none), not direct counting.
+- IE signs alternate; don't forget to add back the triple intersection in the 3-set formula.
+- Multichoose $\ne$ choose: repetition allowed changes $\binom nk$ into $\binom{n+k-1}{k}$.
+- Generalized pigeonhole uses the ceiling $\lceil n/m\rceil$, not the floor.
 
 ## Quick self-check
 
@@ -89,6 +118,21 @@
    Answer: $5!(1 - 1 + 1/2 - 1/6 + 1/24 - 1/120) = 120 - 120 + 60 - 20 + 5 - 1 = 44$.
 
 5. **Calculator**: `circular_permutations(5)` returns 24; `derangements_count(5)` returns 44.
+
+6. **Pigeonhole**: 20 individual socks from 10 pairs; pick 11 — matching pair?  
+   Answer: Yes — 11 socks into 10 pairs ⇒ two socks from the same pair.
+
+7. **Complement**: Bitstrings of length 6 with at least one 0.  
+   Answer: $2^6-1 = 63$.
+
+8. **Inclusion–exclusion**: Numbers in $\{1,\dots,50\}$ divisible by 3 or 5.  
+   Answer: $\lfloor50/3\rfloor+\lfloor50/5\rfloor-\lfloor50/15\rfloor = 16+10-3 = 23$.
+
+9. **Multichoose**: 7 identical candies, 5 flavors.  
+   Answer: $\left(\!\binom{5}{7}\!\right) = \binom{11}{4} = 330$.
+
+10. **Generalized pigeonhole**: 25 students, 7 weekdays.  
+    Answer: $\lceil25/7\rceil = 4$ students share a birthday weekday.
 
 ## Related
 

@@ -17,6 +17,12 @@
 | Inverse image | inversbilledet | $f^{-1}(T) = \{x \in A: f(x) \in T\}$ for $T \subseteq B$. |
 | Restriction | en restriktion | $f\vert_S: S \to B$ for $S \subseteq A$. |
 | Finite set bijection test | | For finite $A,B$ with $\lvert A\rvert = \lvert B\rvert$: injective $\iff$ surjective $\iff$ bijective. |
+| Identity function | identitetsfunktionen | $\mathrm{id}_A(x) = x$ for all $x\in A$; the identity is always bijective. |
+| Constant function | konstantfunktion | $f(x) = c$ for all $x$; surjective only if $|B|=1$, injective only if $|A|\le1$. |
+| Strictly increasing | strengt stigende | $x<y \Rightarrow f(x)<f(y)$; implies injective, but not surjective. |
+| Fiber | fiber | $f^{-1}(\{y\}) = \{x\in A:f(x)=y\}$, all inputs mapping to one output $y$. |
+| Graph of a function | grafen af en funktion | $\{(x,f(x)):x\in A\}\subseteq A\times B$; the vertical line test. |
+| Floor and ceiling | gulvfunktion og loftfunktion | $\lfloor x\rfloor = \max\{n\in\mathbb Z:n\le x\}$, $\lceil x\rceil = \min\{n\in\mathbb Z:n\ge x\}$. |
 
 ## Key theorems
 
@@ -29,6 +35,11 @@
 | Inverse of composition | $(f \circ g)^{-1} = g^{-1} \circ f^{-1}$ | Reverse order when inverting composition. |
 | Image/inverse image | $f(S \cup T) = f(S) \cup f(T)$; $f^{-1}(U \cup V) = f^{-1}(U) \cup f^{-1}(V)$ | Distributivity over unions. |
 | Image intersection | $f(S \cap T) \subseteq f(S) \cap f(T)$ (equality iff injective) | Check injectivity via image of intersection. |
+| Composition preserves injectivity | $f,g$ injective ⇒ $f\circ g$ injective | Build injective maps from components. |
+| Composition preserves surjectivity | $f,g$ surjective ⇒ $f\circ g$ surjective | Build surjective maps from components. |
+| Bijective composition | $f\circ g$ bijective ⇒ $g$ injective and $f$ surjective | Split the necessary conditions on the factors. |
+| Inverse image over intersection | $f^{-1}(U\cap V) = f^{-1}(U)\cap f^{-1}(V)$ | Exact distributivity — unlike images. |
+| Image size bound | $|f(S)|\le|S|$, equality iff $f$ is injective on $S$ | Detect collisions via shrinking images. |
 
 ## Formula table
 
@@ -45,6 +56,12 @@
 | $f^{-1}(T) = \{x\in A: f(x)\in T\}$ | Compute inverse image of subset. |
 | $f^{-1}(f(x)) = x$ (if $f$ injective) | Left inverse property. |
 | $f(f^{-1}(y)) = y$ (if $f$ surjective) | Right inverse property. |
+| $f^{-1}(U\cup V) = f^{-1}(U)\cup f^{-1}(V)$ | Inverse image distributes over unions. |
+| $f^{-1}(U\cap V) = f^{-1}(U)\cap f^{-1}(V)$ | Inverse image distributes over intersections — exactly. |
+| $|f(S)|\le|S|$ | Image cannot grow; equality iff $f$ is injective on $S$. |
+| $(f\circ g)^{-1} = g^{-1}\circ f^{-1}$ | Inverse of composition reverses the order. |
+| $\mathrm{id}_A(x) = x$ | Identity function on $A$. |
+| Constant map $f(x)=c$ | Injective iff $|A|\le1$; surjective iff $|B|=1$. |
 
 ## Identities & manipulation techniques
 
@@ -58,6 +75,12 @@
 - **Codomain change**: Surjectivity depends on codomain. $x\mapsto x^2: \mathbb R \to [0,\infty)$ is surjective; same rule into $\mathbb R$ is not.
 - **Strictly increasing $\Rightarrow$ injective**: But NOT surjective. E.g. $f(x)=e^x: \mathbb R \to \mathbb R$ is injective, not surjective.
 - **Calculator**: `classify_function_finite(domain, codomain, func)` returns `{"well_defined", "injective", "surjective", "classification"}`.
+- **Injectivity counterexample**: $f(x)=x^2$ on $\mathbb R$: $f(2)=f(-2)=4$ but $2\ne-2$ → not injective.
+- **Surjectivity counterexample**: $f(x)=x^2:\mathbb R\to\mathbb R$: $y=-1$ is never hit → not surjective; onto $[0,\infty)$ it is surjective.
+- **Composition order**: $(f\circ g)(x)=f(g(x))$: $g$ is applied first. With $f(x)=2x+1,\ g(x)=x+3$: $(f\circ g)(x)=2x+7$ but $(g\circ f)(x)=2x+4$.
+- **Inverse image**: $f(x)=x^2$, $f^{-1}(\{4\})=\{-2,2\}$ — set-valued and different from the inverse function (which does not exist here).
+- **Floor function**: $\lfloor\cdot\rfloor:\mathbb R\to\mathbb Z$ is well-defined and surjective (every integer $n$ equals $\lfloor n\rfloor$), not injective ($\lfloor0.5\rfloor=\lfloor0.9\rfloor=0$).
+- **Horizontal line test**: A function is injective iff every horizontal line meets its graph at most once; bijective iff exactly once.
 
 ## Common exam traps
 
@@ -70,6 +93,11 @@
 - Assuming every function has an inverse. Two-sided inverse exists exactly for bijections.
 - Forgetting that changing codomain changes surjectivity question.
 - Inferring surjectivity merely because function has many outputs. Every codomain element must occur.
+- Confusing $f^{-1}(T)$ (inverse image, a set of inputs) with the inverse function $f^{-1}$ (exists only for bijections).
+- Image does not distribute over intersection unless $f$ is injective: $f(S\cap T)\subsetneq f(S)\cap f(T)$ is possible.
+- The finite shortcut inj⇔surj⇔bij fails for infinite sets.
+- Composition order: apply $g$ first in $f\circ g$; inverting a composition reverses the order.
+- Strictly increasing proves injectivity only — not surjectivity.
 
 ## Quick self-check
 
@@ -87,6 +115,21 @@
 
 5. **Calculator**: Run `classify_function_finite(range(1,9), range(4), lambda x: floor(log2(x)))`.  
    Answer: `{"classification": "Surjective but not injective", ...}`.
+
+6. **Classify**: $f(x)=x^2:\mathbb R\to\mathbb R$.  
+   Answer: Neither injective ($2,-2$) nor surjective ($-1$ not hit).
+
+7. **Same rule, different codomain**: $f(x)=x^2:\mathbb R\to[0,\infty)$.  
+   Answer: Surjective, not injective.
+
+8. **Inverse image**: $f(x)=x^2$, find $f^{-1}(\{9\})$.  
+   Answer: $\{-3,3\}$.
+
+9. **Composition**: $f(x)=2x+1,\ g(x)=x+3$.  
+   Answer: $(f\circ g)(x)=2x+7$; $(g\circ f)(x)=2x+4$.
+
+10. **Floor**: $\lfloor\cdot\rfloor:\mathbb R\to\mathbb Z$.  
+    Answer: Surjective, not injective.
 
 ## Related
 

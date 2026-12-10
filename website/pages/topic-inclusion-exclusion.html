@@ -225,6 +225,107 @@ print(by_calculator)  # 5</code></pre>
 <p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$15$">15</span> — exam trap: “at least one” is almost always easiest as total minus “none”.</p>
 <h2 id="related">Related</h2>
 <ul><li>Cheatsheet: <code>../cheatsheets/inclusion-exclusion.md</code></li><li>Exams: <code>../exams/e21.md</code>, <code>../exams/e23.md</code>, <code>../exams/e24.md</code></li><li>Guides: <code>../guides/onto-functions.md</code>, <code>../guides/derangements.md</code></li></ul>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Inclusion–exclusion</td>
+<td>inklusion-eksklusion</td>
+<td>Counting a union by alternating sums of intersection sizes: <span class="math math-inline" role="math" aria-label="$|\cup A_i|=\sum|A_i|-\sum|A_i\cap A_j|+\sum|A_i\cap A_j\cap A_k|-\cdots$">|∪ A<sub>i</sub>|=∑|A<sub>i</sub>|-∑|A<sub>i</sub>∩ A<sub>j</sub>|+∑|A<sub>i</sub>∩ A<sub>j</sub>∩ A<sub>k</sub>|-⋯</span>.</td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td>skæring</td>
+<td>Elements common to all involved sets; <span class="math math-inline" role="math" aria-label="$A\cap B=\{x:x\in A\text{ and }x\in B\}$">A∩ B={x:x∈ A and x∈ B}</span>.</td>
+</tr>
+<tr>
+<td>Union</td>
+<td>forening</td>
+<td>Elements in at least one of the sets; <span class="math math-inline" role="math" aria-label="$A\cup B=\{x:x\in A\text{ or }x\in B\}$">A∪ B={x:x∈ A or x∈ B}</span>.</td>
+</tr>
+<tr>
+<td>Surjection / onto</td>
+<td>surjektion / påtilfældig</td>
+<td>A function where every codomain value is hit: <span class="math math-inline" role="math" aria-label="$\forall y\in\exists x:f(x)=y$">∀ y∈∃ x:f(x)=y</span>.</td>
+</tr>
+<tr>
+<td>Derangement</td>
+<td>derangement</td>
+<td>A permutation with no fixed points; counted by <span class="math math-inline" role="math" aria-label="$D_n=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}$">D<sub>n</sub>=n!sum<sub>k=0</sub><sup>n</sup>((-1)<sup>k</sup>)/(k!)</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Two-set rule</td>
+<td><span class="math math-inline" role="math" aria-label="$|A\cup B|=|A|+|B|-|A\cap B|$">|A∪ B|=|A|+|B|-|A∩ B|</span>.</td>
+<td>Basic union counting; corrects double-counting of the overlap.</td>
+</tr>
+<tr>
+<td>Three-set rule</td>
+<td><span class="math math-inline" role="math" aria-label="$|A\cup B\cup C|=\sum|A|-\sum|A_i\cap A_j|+|A\cap B\cap C|$">|A∪ B∪ C|=∑|A|-∑|A<sub>i</sub>∩ A<sub>j</sub>|+|A∩ B∩ C|</span>.</td>
+<td>Three overlapping categories; the triple intersection is added back.</td>
+</tr>
+<tr>
+<td>General IE</td>
+<td><span class="math math-inline" role="math" aria-label="$|\cup_{i=1}^n A_i|=\sum_{\emptyset\ne S\subseteq[n]}(-1)^{|S|+1}|\cap_{i\in S}A_i|$">|cup<sub>i=1</sub><sup>n</sup> A<sub>i</sub>|=sum<sub>∅≠ S⊆[n]</sub>(-1)<sup>|S|+1</sup>|cap<sub>i∈ S</sub>A<sub>i</sub>|</span>.</td>
+<td>Any number of sets; <span class="math math-inline" role="math" aria-label="$2^n-1$">2<sup>n</sup>-1</span> terms.</td>
+</tr>
+<tr>
+<td>Complement / none</td>
+<td><span class="math math-inline" role="math" aria-label="$N(\text{none})=\sum_{S\subseteq[n]}(-1)^{|S|}|\cap_{i\in S}A_i|$">N(none)=sum<sub>S⊆[n]</sub>(-1)<sup>|S|</sup>|cap<sub>i∈ S</sub>A<sub>i</sub>|</span>.</td>
+<td>Counting elements satisfying none of several properties.</td>
+</tr>
+<tr>
+<td>Surjections</td>
+<td><span class="math math-inline" role="math" aria-label="$k!\,S(n,k)=\sum_{j=0}^{k}(-1)^j\binom kj(k-j)^n$">k! S(n,k)=sum<sub>j=0</sub><sup>k</sup>(-1)<sup>j</sup>C(k,j)(k-j)<sup>n</sup></span> from an <span class="math math-inline" role="math" aria-label="$n$">n</span>-set onto a <span class="math math-inline" role="math" aria-label="$k$">k</span>-set.</td>
+<td>Onto functions; the <span class="math math-inline" role="math" aria-label="$j$">j</span> term excludes <span class="math math-inline" role="math" aria-label="$j$">j</span> codomain values.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Technique</th>
+<th>Worked example</th>
+</tr></thead><tbody>
+<tr>
+<td>Onto functions via IE.</td>
+<td>Surjections from 4 elements onto 3: <span class="math math-inline" role="math" aria-label="$\sum_{j=0}^{3}(-1)^j\binom3j(3-j)^4=3^4-3\cdot2^4+3\cdot1^4=81-48+3=36$">sum<sub>j=0</sub><sup>3</sup>(-1)<sup>j</sup>binom3j(3-j)<sup>4</sup>=3<sup>4</sup>-3cdot2<sup>4</sup>+3cdot1<sup>4</sup>=81-48+3=36</span>.</td>
+</tr>
+<tr>
+<td>Derangements via complement.</td>
+<td><span class="math math-inline" role="math" aria-label="$D_4=4!-\binom41 3!+\binom42 2!-\binom43 1!+\binom44 0!=24-24+12-4+1=9$">D<sub>4</sub>=4!-C(41,3)!+C(42,2)!-C(43,1)!+C(44,0)!=24-24+12-4+1=9</span>.</td>
+</tr>
+<tr>
+<td>At least one via total minus none.</td>
+<td>Bitstrings length 4 with at least one 1: <span class="math math-inline" role="math" aria-label="$2^4-1=15$">2<sup>4</sup>-1=15</span>.</td>
+</tr>
+<tr>
+<td>Exactly one of three sets.</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum|A_i|-2\sum|A_i\cap A_j|+3|A_1\cap A_2\cap A_3|$">∑|A<sub>i</sub>|-2∑|A<sub>i</sub>∩ A<sub>j</sub>|+3|A<sub>1</sub>∩ A<sub>2</sub>∩ A<sub>3</sub>|</span>.</td>
+</tr>
+<tr>
+<td>Number of IE terms.</td>
+<td>For <span class="math math-inline" role="math" aria-label="$n$">n</span> sets there are <span class="math math-inline" role="math" aria-label="$2^n-1$">2<sup>n</sup>-1</span> nonempty intersection terms; <span class="math math-inline" role="math" aria-label="$n=4$">n=4</span> gives 15 terms.</td>
+</tr>
+</tbody></table></div>
+<h2 id="quick-self-check">Quick self-check</h2>
+<p><strong>Q1.</strong> For <span class="math math-inline" role="math" aria-label="$|A|=8$">|A|=8</span>, <span class="math math-inline" role="math" aria-label="$|B|=6$">|B|=6</span>, <span class="math math-inline" role="math" aria-label="$|A\cap B|=3$">|A∩ B|=3</span>, find <span class="math math-inline" role="math" aria-label="$|A\cup B|$">|A∪ B|</span>.</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$8+6-3=11$">8+6-3=11</span>.</p>
+<p><strong>Q2.</strong> How many functions from a 5-element set onto a 2-element set?</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$2^5-2=30$">2<sup>5</sup>-2=30</span> (total minus the two constant functions).</p>
+<p><strong>Q3.</strong> How many derangements of 5 objects?</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$D_5=44$">D<sub>5</sub>=44</span> (via <span class="math math-inline" role="math" aria-label="$D_5=4(D_4+D_3)=4(9+2)=44$">D<sub>5</sub>=4(D<sub>4</sub>+D<sub>3</sub>)=4(9+2)=44</span>).</p>
+<p><strong>Q4.</strong> For three sets with <span class="math math-inline" role="math" aria-label="$|A|=|B|=|C|=10$">|A|=|B|=|C|=10</span>, each pairwise intersection 4, triple intersection 2, find <span class="math math-inline" role="math" aria-label="$|A\cup B\cup C|$">|A∪ B∪ C|</span>.</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$30-3\cdot4+2=30-12+2=20$">30-3cdot4+2=30-12+2=20</span>.</p>
+<p><strong>Q5.</strong> How many bitstrings of length 5 contain at least one 0 and at least one 1?</p>
+<p><strong>Answer.</strong> Total <span class="math math-inline" role="math" aria-label="$2^5=32$">2<sup>5</sup>=32</span>, minus all-0 and all-1: <span class="math math-inline" role="math" aria-label="$32-2=30$">32-2=30</span>.</p>
     <section class="related-cheatsheet"><h2>Topic cheatsheet</h2><p><a href="cheatsheet-inclusion-exclusion.html">Open the Inclusion–Exclusion cheatsheet</a></p></section>
     <section class="related-guides"><h2>Guided walkthroughs</h2><ul><li><a href="guide-inclusion-exclusion-applications.html"><strong>Inclusion–exclusion — guided walkthrough</strong></a><span>How do you count the size of a union of overlapping sets without double-counting — and the related problems of counting onto functions, derangements…</span></li></ul></section>
     <section class="practice-list"><h2>Practice questions</h2><ul><li><a href="exam-e23.html#e23-q21">E23 · Q21</a><span>Consider all permutations of abcde (5! = 120 total). How many do not contain abc?</span></li><li><a href="exam-e23.html#e23-q22">E23 · Q22</a><span>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc?</span></li><li><a href="exam-e23.html#e23-q23">E23 · Q23</a><span>Consider all permutations of abcde (5! = 120 total). How many contain ab or bc but not abc?</span></li><li><a href="exam-e23.html#e23-q25">E23 · Q25</a><span>The number D 6 of derangements of 6 elements is</span></li><li><a href="exam-e24.html#e24-q6">E24 · Q6</a><span>How many elements are in the union of four sets if each set has 200 elements, each pair shares 50, each three share 25, and all four share 5?</span></li></ul></section>

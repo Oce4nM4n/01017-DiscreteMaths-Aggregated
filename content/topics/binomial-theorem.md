@@ -334,3 +334,55 @@ print(coefficient)  # -8064
 - Cheatsheet: `../cheatsheets/binomial-theorem.md`
 - Exams: `../exams/e21.md`, `../exams/e23.md`, `../exams/e25.md`
 - Guides: `../guides/pascal-triangle.md`
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Binomial theorem | binomialsætning | $(x+y)^n=\sum_{k=0}^{n}\binom nk x^{n-k}y^k$ for nonnegative integer $n$. |
+| Binomial coefficient | binomialkoefficient | $\binom nk=\frac{n!}{k!(n-k)!}$, the number of $k$-subsets of an $n$-set; $0$ if $k<0$ or $k>n$. |
+| General term | generelt led | In $(ax^p+by^q)^n$, the term choosing $k$ factors of the second summand is $\binom nk a^{n-k}b^k x^{p(n-k)}y^{qk}$. |
+| Pascal’s identity | Pascals identitet | $\binom{n+1}{k}=\binom n{k-1}+\binom nk$; builds Pascal’s triangle row by row. |
+| Symmetry | symmetri | $\binom nk=\binom n{n-k}$; choosing $k$ to include equals choosing $n-k$ to exclude. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Binomial theorem | $(x+y)^n=\sum_{k=0}^{n}\binom nk x^{n-k}y^k$. | Expanding a binomial power or reading off a single coefficient. |
+| Pascal’s identity | $\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}$. | Relating coefficients across adjacent rows; proving recurrence-based results. |
+| Vandermonde’s identity | $\binom{m+n}{r}=\sum_k\binom mk\binom n{r-k}$. | Counting selections from two combined groups; equals $\sum\binom nk^2=\binom{2n}{n}$ when $m=n=r=n$. |
+| Row sum | $\sum_{k=0}^{n}\binom nk=2^n$. | Total number of subsets of an $n$-element set. |
+| Alternating sum | $\sum_{k=0}^{n}(-1)^k\binom nk=0$ for $n>0$; equals $1$ at $n=0$. | Proving a signed binomial sum vanishes; checking edge case $n=0$. |
+
+## Identities & manipulation techniques
+
+| Technique | Worked example |
+|---|---|
+| Weighted general term: track constants $a^{n-k}b^k$. | Coefficient of $x^5y^3$ in $(2x+3y)^8$: take $k=3$ ($y$-factors): $\binom83 2^5 3^3=56\cdot32\cdot27=48384$. |
+| Match both exponents. | In $(x^2+y^3)^{10}$, term $x^4y^9$ needs $2(10-k)=4$ and $3k=9$; both give $k=8$, coefficient $\binom{10}{8}=45$. |
+| Hockey stick: $\sum_{i=r}^{n}\binom ir=\binom{n+1}{r+1}$. | $\binom22+\binom32+\binom42+\binom52=1+3+6+10=20=\binom63$. |
+| Alternating sum edge case. | $\sum_{k=0}^{0}(-1)^k\binom0k=1$, not $0$; the $0$ result needs $n>0$. |
+| Non-existent coefficient via parity. | Coefficient of $x^7$ in $(x^2+1)^5$: all exponents even, so coefficient is $0$. |
+
+## Quick self-check
+
+**Q1.** What is the coefficient of $x^3$ in $(1+x)^7$?
+
+**Answer.** $\binom73=35$.
+
+**Q2.** Use symmetry to find $\binom{12}{9}$ without recomputing.
+
+**Answer.** $\binom{12}{9}=\binom{12}{3}=220$.
+
+**Q3.** Evaluate $\sum_{k=0}^{5}(-1)^k\binom5k$.
+
+**Answer.** $0$ (alternating sum, $n=5>0$).
+
+**Q4.** Coefficient of $x^6$ in $(2x^2+3)^5$?
+
+**Answer.** General term $\binom5k(2x^2)^k3^{5-k}=\binom5k2^k3^{5-k}x^{2k}$; need $2k=6\Rightarrow k=3$: $\binom53 2^3 3^2=10\cdot8\cdot9=720$.
+
+**Q5.** Prove $\sum_{k=0}^{n}k\binom nk=n2^{n-1}$ using differentiation of the binomial theorem.
+
+**Answer.** Differentiate $(1+x)^n=\sum\binom nk x^k$: $n(1+x)^{n-1}=\sum k\binom nk x^{k-1}$; set $x=1$: $n2^{n-1}=\sum k\binom nk$.

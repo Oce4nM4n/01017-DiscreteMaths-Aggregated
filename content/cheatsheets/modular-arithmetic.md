@@ -19,6 +19,11 @@
 | Primitive root | en primitiv rod | A class $g$ mod prime $p$ whose powers run through all nonzero classes; $\operatorname{ord}_p(g)=p-1$. |
 | Pairwise coprime | parvis indbyrdes primiske | $\gcd(m_i,m_j)=1$ for every $i\ne j$. |
 | Fast exponentiation | hurtig eksponentiering | Square-and-multiply: compute $a^k\bmod m$ in $O(\log k)$ multiplications by scanning the binary digits of $k$. |
+| Quadratic residue | en kvadratisk rest | $a$ is a quadratic residue mod an odd prime $p$ if $x^2\equiv a\pmod p$ is solvable with $p\nmid a$. |
+| Legendre symbol | Legendre-symbolet | $\left(\frac ap\right)\in\{0,1,-1\}$: $0$ if $p\mid a$, $1$ if $a$ is a non-zero square mod $p$, $-1$ otherwise. |
+| Multiplicative group | den multiplikative gruppe | $(\mathbb Z/m\mathbb Z)^\times = \{[a]:\gcd(a,m)=1\}$, the units under multiplication modulo $m$. |
+| Polynomial congruence | en polynomiekongruens | $P(x)\equiv0\pmod m$; modulo a prime, a degree-$d$ polynomial has at most $d$ roots (Lagrange's bound). |
+| Order property | ordenens delelighed | When $\gcd(a,m)=1$: $a^k\equiv1\pmod m \iff \operatorname{ord}_m(a)\mid k$. |
 
 ## Key theorems
 
@@ -40,6 +45,11 @@
 | Order divides $\varphi(m)$ | If $\gcd(a,m)=1$, then $\operatorname{ord}_m(a)\mid\varphi(m)$ | Bound the order of a unit (Lagrange for $(\mathbb Z/m\mathbb Z)^\times$). |
 | Primitive roots mod $p$ | Every prime $p$ has a primitive root of order $p-1$ | Generators of $(\mathbb Z/p\mathbb Z)^\times$. |
 | Fast exponentiation | $a^k\bmod m$ via square-and-multiply in $O(\log k)$ multiplications | Compute large powers without handling $a^k$ unreduced. |
+| Euler's criterion | $\left(\frac ap\right)\equiv a^{(p-1)/2}\pmod p$ for odd prime $p$, $p\nmid a$ | Decide quadratic residuosity with a single modular powering. |
+| Quadratic reciprocity | For distinct odd primes $p,q$: $\left(\frac pq\right)\left(\frac qp\right) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}$ | Swap the numerator and denominator of a Legendre symbol, with a sign when both are $\equiv3\pmod4$. |
+| Square roots of $x^2\equiv a$ | Mod odd prime $p$: $x^2\equiv a\pmod p$ has $1+\left(\frac ap\right)$ solutions | Count square roots modulo a prime. |
+| Primitive root powers | $g$ primitive mod $p$: $g^i$ runs through all units iff $\gcd(i,p-1)=1$ | List generators; there are $\varphi(p-1)$ primitive roots mod $p$. |
+| Lagrange root bound | A degree-$d$ polynomial mod prime $p$ has at most $d$ roots unless it is the zero polynomial | Bound the number of roots of a polynomial congruence. |
 
 ## Formula table
 
@@ -60,6 +70,11 @@
 | $(p-1)!\equiv-1\pmod p$ ($p$ prime) | Wilson's theorem. |
 | $\operatorname{ord}_m(a)\mid\varphi(m)$ | Order bound for units. |
 | $a^k\bmod m$ by square-and-multiply | Fast modular exponentiation, $O(\log k)$ multiplications. |
+| $\left(\frac ap\right)\equiv a^{(p-1)/2}\pmod p$ | Euler's criterion for the Legendre symbol. |
+| $\left(\frac pq\right)\left(\frac qp\right) = (-1)^{\frac{p-1}{2}\frac{q-1}{2}}$ | Quadratic reciprocity for odd primes $p\ne q$. |
+| $\#\{x:x^2\equiv a\pmod p\} = 1+\left(\frac ap\right)$ | Number of square roots modulo an odd prime. |
+| $a^k\equiv1\pmod m \iff \operatorname{ord}_m(a)\mid k$ | Exponents giving 1 are exactly the multiples of the order. |
+| $\#\{\text{primitive roots mod }p\} = \varphi(p-1)$ | Count of generators of $(\mathbb Z/p\mathbb Z)^\times$. |
 
 ## Identities & manipulation techniques
 
@@ -80,6 +95,11 @@
 - **Square-and-multiply.** Write $k$ in binary; starting from result 1, scan the bits: square each step, and multiply by $a$ on every 1-bit, reducing modulo $m$ after each operation.
 - **Prime vs composite impact.** Prime modulus $\Rightarrow$ field, all nonzero elements invertible, primitive roots exist. Composite modulus $\Rightarrow$ zero divisors, not all elements invertible, order still divides $\varphi(m)$ for units.
 - **Calculator:** `solve_linear_congruence(6, 3, 27)` returns `(5, 9)` ($x\equiv5\pmod9$). `mod_pow(7, 1000, 11)` returns 1. `crt([1, 4, 3], [2, 5, 7])` returns `(59, 70)`.
+- **Quadratic residuosity by Euler criterion**: Is $3$ a square mod $7$? $3^{(7-1)/2} = 3^3 = 27 \equiv 6 \equiv -1\pmod7$ → not a residue; the squares mod 7 are $1,2,4$, confirming 3 is absent.
+- **Legendre symbol via reciprocity**: $\left(\frac{3}{11}\right)$: both $3\equiv11\equiv3\pmod4$, so the sign is $-1$: $\left(\frac{3}{11}\right) = -\left(\frac{11}{3}\right) = -\left(\frac{2}{3}\right) = -(-1) = 1$ → residue, and indeed $5^2 = 25 \equiv 3\pmod{11}$.
+- **Square roots mod a prime**: $x^2\equiv4\pmod7$ has exactly two roots, $x\equiv2$ and $x\equiv5\pmod7$.
+- **Composite modulus anomaly**: $x^2\equiv1\pmod8$ has four roots $1,3,5,7$ — more than the degree 2 allows over a field, because 8 is composite.
+- **Primitive root mod 7**: Powers of 3 are $3,2,6,4,5,1$ — all nonzero classes — so 3 is primitive mod 7; there are $\varphi(6)=2$ primitive roots (3 and 5).
 
 ## Common exam traps
 
@@ -93,6 +113,11 @@
 - Applying $a^{p-1}\equiv1\pmod p$ when $p\mid a$. Then $a^{p-1}\equiv0\pmod p$; the always-valid version is $a^p\equiv a\pmod p$.
 - Confusing $1/b$ mod $m$ (the modular inverse, found by extended Euclid) with the real number $1/b$.
 - Assuming zero divisors exist modulo a prime. They do not: $\mathbb Z/p\mathbb Z$ is a field; zero divisors exist exactly for composite $m$.
+- Euler's criterion needs an odd prime modulus with $p\nmid a$; if $p\mid a$ the symbol is $0$, not $\pm1$.
+- Quadratic reciprocity carries the sign $(-1)^{\frac{p-1}{2}\frac{q-1}{2}}$; dropping it when both primes are $\equiv3\pmod4$ flips the answer.
+- Mod an odd prime, $x^2\equiv a\pmod p$ has 0, 1, or 2 roots — never more.
+- A composite modulus can give more roots than the degree suggests, and zero divisors break field intuition ($3\cdot4\equiv0\pmod{12}$).
+- $\left(\frac ap\right) = -1$ means "no square root exists", not "the root is negative".
 
 ## Quick self-check
 
@@ -121,6 +146,21 @@
    Answer: $12(1-1/2)(1-1/3)=12\cdot\frac12\cdot\frac23=4$.
 
 9. **Calculator**: `mod_pow(3, 1000, 7)` returns 4; `crt([2, 3, 2], [3, 5, 7])` returns `(23, 105)`.
+
+10. **Quadratic residue**: Is $3$ a square mod $7$?  
+    Answer: $3^3\equiv-1\pmod7$ → no; the squares mod 7 are $1,2,4$.
+
+11. **Legendre symbol**: $\left(\frac{5}{11}\right)$?  
+    Answer: $5^5\equiv1\pmod{11}$ → residue; indeed $4^2=16\equiv5\pmod{11}$.
+
+12. **Square roots**: Solve $x^2\equiv2\pmod7$.  
+    Answer: $x\equiv3,4\pmod7$ ($3^2=2$, $4^2=2$).
+
+13. **Composite anomaly**: Roots of $x^2\equiv1\pmod8$.  
+    Answer: $1,3,5,7$ — four roots because 8 is composite.
+
+14. **Primitive roots mod 7**: How many, and which?  
+    Answer: $\varphi(6)=2$; they are 3 and 5.
 
 ## Related
 

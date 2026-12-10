@@ -238,6 +238,107 @@ print(a5)  # 37</code></pre>
 <p><strong>Answer.</strong> Well-defined — exam trap: every constructor must be covered in the step; omitting one constructor leaves the proof incomplete.</p>
 <h2 id="related">Related</h2>
 <ul><li>Cheatsheet: <code>../cheatsheets/induction-and-recursion.md</code></li><li>Exams: <code>../exams/e21.md</code>, <code>../exams/e22.md</code>, <code>../exams/e24.md</code></li><li>Guides: <code>../guides/strong-induction.md</code>, <code>../guides/recurrences.md</code></li></ul>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Induction</td>
+<td>induktion</td>
+<td>A proof method: prove base case <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> and step <span class="math math-inline" role="math" aria-label="$P(k)\Rightarrow P(k+1)$">P(k)⇒ P(k+1)</span> to conclude <span class="math math-inline" role="math" aria-label="$\forall n\ge b\,P(n)$">∀ n≥ b P(n)</span>.</td>
+</tr>
+<tr>
+<td>Induction hypothesis</td>
+<td>induktionsantagelsen</td>
+<td>The assumption <span class="math math-inline" role="math" aria-label="$P(k)$">P(k)</span> (ordinary) or <span class="math math-inline" role="math" aria-label="$P(b),\dots,P(k)$">P(b),dots,P(k)</span> (strong) used in the inductive step.</td>
+</tr>
+<tr>
+<td>Strong induction</td>
+<td>stærk induktion</td>
+<td>Assume all earlier cases <span class="math math-inline" role="math" aria-label="$P(b),\dots,P(k)$">P(b),dots,P(k)</span> to prove <span class="math math-inline" role="math" aria-label="$P(k+1)$">P(k+1)</span>; useful when a step reaches back several indices.</td>
+</tr>
+<tr>
+<td>Recurrence relation</td>
+<td>rekursionsrelation</td>
+<td>An equation defining <span class="math math-inline" role="math" aria-label="$a_n$">a<sub>n</sub></span> from earlier terms, e.g. <span class="math math-inline" role="math" aria-label="$a_n=2a_{n-1}+1$">a<sub>n</sub>=2a<sub>n-1</sub>+1</span> with base <span class="math math-inline" role="math" aria-label="$a_0=0$">a<sub>0</sub>=0</span>.</td>
+</tr>
+<tr>
+<td>Base case</td>
+<td>basistilfælde</td>
+<td>The starting value(s) verified directly; must match the domain of the claim.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Ordinary induction</td>
+<td>If <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> holds and <span class="math math-inline" role="math" aria-label="$P(k)\Rightarrow P(k+1)$">P(k)⇒ P(k+1)</span> for all <span class="math math-inline" role="math" aria-label="$k\ge b$">k≥ b</span>, then <span class="math math-inline" role="math" aria-label="$\forall n\ge b\,P(n)$">∀ n≥ b P(n)</span>.</td>
+<td>Standard claims indexed by natural numbers.</td>
+</tr>
+<tr>
+<td>Strong induction</td>
+<td>If <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> holds and <span class="math math-inline" role="math" aria-label="$[P(b)\land\cdots\land P(k)]\Rightarrow P(k+1)$">[P(b)∧⋯∧ P(k)]⇒ P(k+1)</span>, then <span class="math math-inline" role="math" aria-label="$\forall n\ge b\,P(n)$">∀ n≥ b P(n)</span>.</td>
+<td>Recurrences depending on several earlier terms.</td>
+</tr>
+<tr>
+<td>Well-ordering</td>
+<td>Every nonempty subset of <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span> has a least element.</td>
+<td>Equivalent to induction; powers minimal-counterexample proofs.</td>
+</tr>
+<tr>
+<td>Sum of first <span class="math math-inline" role="math" aria-label="$n$">n</span> integers</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{n}k=\frac{n(n+1)}2$">sum<sub>k=1</sub><sup>n</sup>k=(n(n+1))/(2)</span>.</td>
+<td>Classic induction base example; arithmetic series.</td>
+</tr>
+<tr>
+<td>Geometric sum</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n}r^k=\frac{r^{n+1}-1}{r-1}$">sum<sub>k=0</sub><sup>n</sup>r<sup>k</sup>=(r<sup>n+1</sup>-1)/(r-1)</span> (<span class="math math-inline" role="math" aria-label="$r\ne1$">rne1</span>).</td>
+<td>Induction proof of closed forms for sums.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Technique</th>
+<th>Worked example</th>
+</tr></thead><tbody>
+<tr>
+<td>Telescoping the inductive step: write <span class="math math-inline" role="math" aria-label="$f(k+1)-f(k)$">f(k+1)-f(k)</span>.</td>
+<td>Prove <span class="math math-inline" role="math" aria-label="$3\mid(2^{2k}-1)$">3∣(2<sup>2k</sup>-1)</span>: base <span class="math math-inline" role="math" aria-label="$2^0-1=0$">2<sup>0</sup>-1=0</span>; step <span class="math math-inline" role="math" aria-label="$2^{2(k+1)}-1=4\cdot2^{2k}-1=4(2^{2k}-1)+3$">2<sup>2(k+1)</sup>-1=4cdot2<sup>2k</sup>-1=4(2<sup>2k</sup>-1)+3</span>, divisible by 3.</td>
+</tr>
+<tr>
+<td>Unrolling a linear recurrence.</td>
+<td><span class="math math-inline" role="math" aria-label="$a_n=a_{n-1}+c,\ a_0=A$">a<sub>n</sub>=a<sub>n-1</sub>+c, a<sub>0</sub>=A</span> unrolls to <span class="math math-inline" role="math" aria-label="$a_n=A+cn$">a<sub>n</sub>=A+cn</span>.</td>
+</tr>
+<tr>
+<td>Strong induction base cases.</td>
+<td>If a step uses <span class="math math-inline" role="math" aria-label="$a_{n-2}$">a<sub>n-2</sub></span>, verify two consecutive bases <span class="math math-inline" role="math" aria-label="$a_0,a_1$">a<sub>0</sub>,a<sub>1</sub></span> before the step.</td>
+</tr>
+<tr>
+<td>Sum of cubes.</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{n}k^3=\left(\frac{n(n+1)}2\right)^2$">sum<sub>k=1</sub><sup>n</sup>k<sup>3</sup>=((n(n+1))/(2))<sup>2</sup></span>; for <span class="math math-inline" role="math" aria-label="$n=3$">n=3</span>: <span class="math math-inline" role="math" aria-label="$1+8+27=36=6^2$">1+8+27=36=6<sup>2</sup></span>.</td>
+</tr>
+<tr>
+<td>Bernoulli’s inequality.</td>
+<td><span class="math math-inline" role="math" aria-label="$(1+x)^n\ge1+nx$">(1+x)<sup>n</sup>ge1+nx</span> for <span class="math math-inline" role="math" aria-label="$x\ge-1$">x≥-1</span>; induction step multiplies by <span class="math math-inline" role="math" aria-label="$(1+x)$">(1+x)</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="quick-self-check">Quick self-check</h2>
+<p><strong>Q1.</strong> What must be verified before the inductive step in ordinary induction?</p>
+<p><strong>Answer.</strong> The base case <span class="math math-inline" role="math" aria-label="$P(b)$">P(b)</span> for the starting value <span class="math math-inline" role="math" aria-label="$b$">b</span> of the domain.</p>
+<p><strong>Q2.</strong> Prove by induction <span class="math math-inline" role="math" aria-label="$\sum_{k=1}^{n}k=\frac{n(n+1)}2$">sum<sub>k=1</sub><sup>n</sup>k=(n(n+1))/(2)</span> for <span class="math math-inline" role="math" aria-label="$n\ge1$">nge1</span>.</p>
+<p><strong>Answer.</strong> Base <span class="math math-inline" role="math" aria-label="$n=1$">n=1</span>: <span class="math math-inline" role="math" aria-label="$1=\frac{1\cdot2}{2}=1$">1=(1cdot2)/(2)=1</span>. Step: assume for <span class="math math-inline" role="math" aria-label="$k$">k</span>, then <span class="math math-inline" role="math" aria-label="$\sum_{i=1}^{k+1}i=\frac{k(k+1)}2+(k+1)=\frac{(k+1)(k+2)}2$">sum<sub>i=1</sub><sup>k+1</sup>i=(k(k+1))/(2)+(k+1)=((k+1)(k+2))/(2)</span>. ✓</p>
+<p><strong>Q3.</strong> Solve <span class="math math-inline" role="math" aria-label="$T(0)=0,\ T(n)=2T(n-1)+1$">T(0)=0, T(n)=2T(n-1)+1</span>.</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$T(n)=2^n-1$">T(n)=2<sup>n</sup>-1</span> (Tower of Hanoi; unroll: <span class="math math-inline" role="math" aria-label="$T(n)=2^nT(0)+(2^n-1)=2^n-1$">T(n)=2<sup>n</sup>T(0)+(2<sup>n</sup>-1)=2<sup>n</sup>-1</span>).</p>
+<p><strong>Q4.</strong> In strong induction, how many earlier cases may be assumed?</p>
+<p><strong>Answer.</strong> All earlier cases <span class="math math-inline" role="math" aria-label="$P(b),\dots,P(k)$">P(b),dots,P(k)</span> (not just <span class="math math-inline" role="math" aria-label="$P(k)$">P(k)</span>).</p>
+<p><strong>Q5.</strong> Prove <span class="math math-inline" role="math" aria-label="$2^n&gt;n$">2<sup>n</sup>&gt;n</span> for all <span class="math math-inline" role="math" aria-label="$n\ge0$">nge0</span> by induction.</p>
+<p><strong>Answer.</strong> Base <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span>: <span class="math math-inline" role="math" aria-label="$1&gt;0$">1&gt;0</span>. Step: <span class="math math-inline" role="math" aria-label="$2^{k+1}=2\cdot2^k&gt;2k\ge k+1$">2<sup>k+1</sup>=2cdot2<sup>k</sup>&gt;2k≥ k+1</span> for <span class="math math-inline" role="math" aria-label="$k\ge1$">kge1</span>; check <span class="math math-inline" role="math" aria-label="$k=0\to1$">k=0to1</span> separately (<span class="math math-inline" role="math" aria-label="$2&gt;1$">2&gt;1</span>). ✓</p>
     <section class="related-cheatsheet"><h2>Topic cheatsheet</h2><p><a href="cheatsheet-induction-and-recursion.html">Open the Induction and Recursion cheatsheet</a></p></section>
     <section class="related-guides"><h2>Guided walkthroughs</h2><ul><li><a href="guide-generalized-induction.html"><strong>Generalized induction — guided walkthrough</strong></a><span>How do you prove a claim about a recursively defined quantity on pairs (m,n)∈mathbb N×mathbb N (or mathbb Z^+×mathbb Z^+), where the recursive step…</span></li></ul></section>
     <section class="practice-list"><h2>Practice questions</h2><ul><li><a href="exam-e16.html#e16-q15">E16 · Q15</a><span>Funktionen f(n) er for n {N} rekursivt defineret ved f(n) = {cases} 1 &amp; {for } n = 0, 2 {k=0}^{n-1} f(k) &amp; {for } n = 1, 2, 3, . {cases} Bestem f(4).</span></li><li><a href="exam-e16.html#e16-q16">E16 · Q16</a><span>Funktionen f(n) er for n {N} , rekursivt defineret ved f(n) = {cases} 6 &amp; {for } n = 0, 4f(n-1) - 3 &amp; {for } n = 1, 2, 3, . {cases} Bevis ved induktio</span></li><li><a href="exam-e19.html#e19-q16">E19 · Q16</a><span>f(n) = {k=1}^{n} {1}{k(k+1)} . Udregn værdierne af f(1) , f(2) og f(3) .</span></li><li><a href="exam-e19.html#e19-q17">E19 · Q17</a><span>Vis at for n = 1, 2, 3, gælder f(n+1) = {1}{(n+1)(n+2)} + f(n) .</span></li><li><a href="exam-e19.html#e19-q18">E19 · Q18</a><span>Før et induktionsbevis for at f(n) = {n}{n+1} , for n = 1, 2, 3, .</span></li><li><a href="exam-e21.html#e21-q34">E21 · Q34</a><span>(Page 9) f(n) = {k=0}^{n} (2k + 1) = (n+1)^2 . By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induc</span></li><li><a href="exam-e21.html#e21-q35">E21 · Q35</a><span>(Page 9) f(n) = {k=0}^{n} (2k + 1) = (n+1)^2 . By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induc</span></li><li><a href="exam-e21.html#e21-q36">E21 · Q36</a><span>(Page 9) f(n) = {k=0}^{n} (2k + 1) = (n+1)^2 . By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induc</span></li><li><a href="exam-e21.html#e21-q37">E21 · Q37</a><span>(Page 9) f(n) = {k=0}^{n} (2k + 1) = (n+1)^2 . By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induc</span></li><li><a href="exam-e21.html#e21-q38">E21 · Q38</a><span>(Page 9) f(n) = {k=0}^{n} (2k + 1) = (n+1)^2 . By choosing 5 of the following 8 text fragments and putting them in the correct order, a proof by induc</span></li><li><a href="exam-e23.html#e23-q1">E23 · Q1</a><span>Define f(n) = {k=0}^{n} k^2 for n 0 . It is possible to prove by induction that f(n) = {n(n+1)(2n+1)}{6} holds for all nonnegative integers n . By cho</span></li><li><a href="exam-e23.html#e23-q2">E23 · Q2</a><span>Define f(n) = {k=0}^{n} k^2 for n 0 . It is possible to prove by induction that f(n) = {n(n+1)(2n+1)}{6} holds for all nonnegative integers n . By cho</span></li><li><a href="exam-e23.html#e23-q3">E23 · Q3</a><span>Define f(n) = {k=0}^{n} k^2 for n 0 . It is possible to prove by induction that f(n) = {n(n+1)(2n+1)}{6} holds for all nonnegative integers n . By cho</span></li><li><a href="exam-e23.html#e23-q4">E23 · Q4</a><span>Define f(n) = {k=0}^{n} k^2 for n 0 . It is possible to prove by induction that f(n) = {n(n+1)(2n+1)}{6} holds for all nonnegative integers n . By cho</span></li><li><a href="exam-e24.html#e24-q23">E24 · Q23</a><span>A simple graph on n 1 vertices has at most n2 edges (proved by induction).</span></li><li><a href="exam-e25.html#e25-q7">E25 · Q7</a><span>For all n {N} , define f(n) = {k=0}^{n} k k! . It is possible to prove by induction that f(n) = (n+1)! - 1 holds for all nonnegative integers n .</span></li><li><a href="exam-e25.html#e25-q10">E25 · Q10</a><span>Which of the following is a recursively defined function for the number of ways to tile an n 2 board using 2 1 tiles.</span></li><li><a href="exam-e25.html#e25-q15">E25 · Q15</a><span>For all n {N} define a n recursively as follows: a 0 = 2, a 1 = 3 , a n = {cases} a {n-1} + n &amp; {if } n { is even} a {n-1} + 2a {n-2} &amp; {if } n { is o</span></li></ul></section>

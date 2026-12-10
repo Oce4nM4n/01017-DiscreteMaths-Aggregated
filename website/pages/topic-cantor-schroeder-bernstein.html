@@ -240,6 +240,107 @@ print(len(h) == len(set(h.values())))  # True</code></pre>
 <ol><li><span class="math math-inline" role="math" aria-label="$3\in\mathbb N$">3∈mathbb N</span> is not <span class="math math-inline" role="math" aria-label="$2n$">2n</span> for any <span class="math math-inline" role="math" aria-label="$n\in\mathbb N$">n∈mathbb N</span> (with <span class="math math-inline" role="math" aria-label="$\mathbb N=\{1,2,\ldots\}$">mathbb N={1,2,…}</span>).</li><li>So <span class="math math-inline" role="math" aria-label="$f$">f</span> is not surjective; not a bijection by itself. <strong>Answer:</strong> No — exam trap: CSB supplies a <em>different</em> bijection <span class="math math-inline" role="math" aria-label="$h$">h</span> built from both <span class="math math-inline" role="math" aria-label="$f$">f</span> and <span class="math math-inline" role="math" aria-label="$g$">g</span>; <span class="math math-inline" role="math" aria-label="$f$">f</span> alone is not it.</li></ol>
 <h2 id="related">Related</h2>
 <ul><li>Cheatsheet: <code>../cheatsheets/cantor-schroeder-bernstein.md</code></li><li>Exams: <code>../exams/e21.md</code>, <code>../exams/e24.md</code></li><li>Guides: <code>../guides/cardinality.md</code>, <code>../guides/countable-vs-uncountable.md</code></li></ul>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Cantor–Schröder–Bernstein</td>
+<td>Cantor-Schröder-Bernstein</td>
+<td>If injections <span class="math math-inline" role="math" aria-label="$f:A\to B$">f:A→ B</span> and <span class="math math-inline" role="math" aria-label="$g:B\to A$">g:B→ A</span> exist, then a bijection <span class="math math-inline" role="math" aria-label="$h:A\to B$">h:A→ B</span> exists; equivalently <span class="math math-inline" role="math" aria-label="$|A|\le|B|$">|A|≤|B|</span> and <span class="math math-inline" role="math" aria-label="$|B|\le|A|$">|B|≤|A|</span> imply <span class="math math-inline" role="math" aria-label="$|A|=|B|$">|A|=|B|</span>.</td>
+</tr>
+<tr>
+<td>Injection</td>
+<td>injektion</td>
+<td><span class="math math-inline" role="math" aria-label="$f(x)=f(y)\Rightarrow x=y$">f(x)=f(y)⇒ x=y</span>; distinct inputs give distinct outputs; <span class="math math-inline" role="math" aria-label="$|A|\le|B|$">|A|≤|B|</span> if an injection <span class="math math-inline" role="math" aria-label="$A\to B$">A→ B</span> exists.</td>
+</tr>
+<tr>
+<td>Bijection</td>
+<td>bijektion</td>
+<td>Both injective and surjective; a one-to-one correspondence proving equal cardinality.</td>
+</tr>
+<tr>
+<td>Cardinality</td>
+<td>kardinalitet</td>
+<td><span class="math math-inline" role="math" aria-label="$|A|$">|A|</span> measures set size; <span class="math math-inline" role="math" aria-label="$|A|=|B|$">|A|=|B|</span> iff a bijection <span class="math math-inline" role="math" aria-label="$A\to B$">A→ B</span> exists.</td>
+</tr>
+<tr>
+<td>Countable</td>
+<td>tællemængde</td>
+<td>Finite or in bijection with <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span>; <span class="math math-inline" role="math" aria-label="$|A|=\aleph_0$">|A|=aleph<sub>0</sub></span> for countably infinite <span class="math math-inline" role="math" aria-label="$A$">A</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Cantor–Schröder–Bernstein</td>
+<td>Injections <span class="math math-inline" role="math" aria-label="$f:A\to B$">f:A→ B</span> and <span class="math math-inline" role="math" aria-label="$g:B\to A$">g:B→ A</span> imply a bijection <span class="math math-inline" role="math" aria-label="$h:A\to B$">h:A→ B</span>.</td>
+<td>Proving equal cardinality without building a bijection directly.</td>
+</tr>
+<tr>
+<td>Cardinality order</td>
+<td><span class="math math-inline" role="math" aria-label="$|A|\le|B|$">|A|≤|B|</span> iff an injection <span class="math math-inline" role="math" aria-label="$A\to B$">A→ B</span> exists; antisymmetric by CSB.</td>
+<td>Comparing sizes of infinite sets.</td>
+</tr>
+<tr>
+<td>Countable product</td>
+<td><span class="math math-inline" role="math" aria-label="$|\mathbb N\times\mathbb N|=\aleph_0$">|mathbb N×mathbb N|=aleph<sub>0</sub></span>.</td>
+<td>Showing pairs of naturals are countable via injections both ways.</td>
+</tr>
+<tr>
+<td>Countable rationals</td>
+<td><span class="math math-inline" role="math" aria-label="$|\mathbb Q|=\aleph_0$">|mathbb Q|=aleph<sub>0</sub></span>.</td>
+<td><span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span> embeds in <span class="math math-inline" role="math" aria-label="$\mathbb N^2$">mathbb N<sup>2</sup></span> and <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span> embeds in <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>; CSB finishes.</td>
+</tr>
+<tr>
+<td>Reals uncountable</td>
+<td><span class="math math-inline" role="math" aria-label="$|\mathbb R|&gt;|\mathbb N|$">|mathbb R|&gt;|mathbb N|</span> by diagonal argument.</td>
+<td>Contrast case where CSB does not apply; no bijection <span class="math math-inline" role="math" aria-label="$\mathbb N\to\mathbb R$">mathbb N→mathbb R</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Technique</th>
+<th>Worked example</th>
+</tr></thead><tbody>
+<tr>
+<td>Build the CSB layers.</td>
+<td><span class="math math-inline" role="math" aria-label="$A_0=A\setminus g(B)$">A<sub>0</sub>=A∖ g(B)</span>, <span class="math math-inline" role="math" aria-label="$A_{n+1}=g(f(A_n))$">A<sub>n+1</sub>=g(f(A<sub>n</sub>))</span>, <span class="math math-inline" role="math" aria-label="$C=\bigcup A_n$">C=∪ A<sub>n</sub></span>; define <span class="math math-inline" role="math" aria-label="$h(a)=f(a)$">h(a)=f(a)</span> on <span class="math math-inline" role="math" aria-label="$C$">C</span>, <span class="math math-inline" role="math" aria-label="$h(a)=g^{-1}(a)$">h(a)=g<sup>-1</sup>(a)</span> off <span class="math math-inline" role="math" aria-label="$C$">C</span>.</td>
+</tr>
+<tr>
+<td>Check <span class="math math-inline" role="math" aria-label="$g^{-1}$">g<sup>-1</sup></span> off <span class="math math-inline" role="math" aria-label="$C$">C</span>.</td>
+<td>If <span class="math math-inline" role="math" aria-label="$a\notin C$">a∉ C</span> then <span class="math math-inline" role="math" aria-label="$a\notin A_0=A\setminus g(B)$">a∉ A<sub>0</sub>=A∖ g(B)</span>, so <span class="math math-inline" role="math" aria-label="$a\in g(B)$">a∈ g(B)</span> uniquely by injectivity of <span class="math math-inline" role="math" aria-label="$g$">g</span>.</td>
+</tr>
+<tr>
+<td>Countable via CSB.</td>
+<td><span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span> and <span class="math math-inline" role="math" aria-label="$2\mathbb N$">2mathbb N</span>: <span class="math math-inline" role="math" aria-label="$n\mapsto2n$">nmapsto2n</span> injects <span class="math math-inline" role="math" aria-label="$\mathbb N\to2\mathbb N$">mathbb Nto2mathbb N</span>; inclusion injects back; CSB gives <span class="math math-inline" role="math" aria-label="$\mathbb N\cong2\mathbb N$">mathbb Ncong2mathbb N</span>.</td>
+</tr>
+<tr>
+<td>Rationals countable.</td>
+<td>Reduced <span class="math math-inline" role="math" aria-label="$p/q\mapsto(p,q)$">p/q↦(p,q)</span> injects <span class="math math-inline" role="math" aria-label="$\mathbb Q\to\mathbb N^2$">mathbb Q→mathbb N<sup>2</sup></span>; <span class="math math-inline" role="math" aria-label="$n\mapsto n/1$">n↦ n/1</span> injects <span class="math math-inline" role="math" aria-label="$\mathbb N\to\mathbb Q$">mathbb N→mathbb Q</span>; so <span class="math math-inline" role="math" aria-label="$|\mathbb Q|=\aleph_0$">|mathbb Q|=aleph<sub>0</sub></span>.</td>
+</tr>
+<tr>
+<td>Finite shortcut.</td>
+<td>Finite <span class="math math-inline" role="math" aria-label="$A,B$">A,B</span> with injections both ways already have <span class="math math-inline" role="math" aria-label="$|A|=|B|$">|A|=|B|</span>, so a bijection exists directly.</td>
+</tr>
+</tbody></table></div>
+<h2 id="quick-self-check">Quick self-check</h2>
+<p><strong>Q1.</strong> What two injections does CSB require to conclude <span class="math math-inline" role="math" aria-label="$|A|=|B|$">|A|=|B|</span>?</p>
+<p><strong>Answer.</strong> An injection <span class="math math-inline" role="math" aria-label="$f:A\to B$">f:A→ B</span> and an injection <span class="math math-inline" role="math" aria-label="$g:B\to A$">g:B→ A</span>.</p>
+<p><strong>Q2.</strong> Is <span class="math math-inline" role="math" aria-label="$f:\mathbb N\to\mathbb N,\ f(n)=2n$">f:mathbb N→mathbb N, f(n)=2n</span> by itself a bijection <span class="math math-inline" role="math" aria-label="$\mathbb N\to\mathbb N$">mathbb N→mathbb N</span>?</p>
+<p><strong>Answer.</strong> No; it misses odd numbers, but CSB builds a different bijection from <span class="math math-inline" role="math" aria-label="$f$">f</span> and a reverse injection.</p>
+<p><strong>Q3.</strong> Show <span class="math math-inline" role="math" aria-label="$|\mathbb N|=|2\mathbb N|$">|mathbb N|=|2mathbb N|</span> using CSB.</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$n\mapsto2n$">nmapsto2n</span> injects <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span> into <span class="math math-inline" role="math" aria-label="$2\mathbb N$">2mathbb N</span>; the inclusion <span class="math math-inline" role="math" aria-label="$2\mathbb N\hookrightarrow\mathbb N$">2mathbb Nhookrightarrowmathbb N</span> injects back; CSB gives a bijection.</p>
+<p><strong>Q4.</strong> Is <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span> countable?</p>
+<p><strong>Answer.</strong> Yes: <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span> injects into <span class="math math-inline" role="math" aria-label="$\mathbb N\times\mathbb N$">mathbb N×mathbb N</span> via reduced fractions, <span class="math math-inline" role="math" aria-label="$\mathbb N$">mathbb N</span> injects into <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>, so <span class="math math-inline" role="math" aria-label="$|\mathbb Q|=\aleph_0$">|mathbb Q|=aleph<sub>0</sub></span>.</p>
+<p><strong>Q5.</strong> Can CSB prove <span class="math math-inline" role="math" aria-label="$|\mathbb R|=|\mathbb N|$">|mathbb R|=|mathbb N|</span>?</p>
+<p><strong>Answer.</strong> No; <span class="math math-inline" role="math" aria-label="$\mathbb R$">mathbb R</span> is uncountable (<span class="math math-inline" role="math" aria-label="$|\mathbb R|&gt;|\mathbb N|$">|mathbb R|&gt;|mathbb N|</span>), so no injections both ways exist.</p>
     <section class="related-cheatsheet"><h2>Topic cheatsheet</h2><p><a href="cheatsheet-cantor-schroeder-bernstein.html">Open the Cantor–Schröder–Bernstein cheatsheet</a></p></section>
     
     <section class="practice-list"><h2>Practice questions</h2><p>No linked exam questions are available yet.</p></section>

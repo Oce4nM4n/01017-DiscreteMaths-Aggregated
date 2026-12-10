@@ -13,6 +13,26 @@
 - Direct proof, proof by contraposition (bevis ved kontraposition), and proof by contradiction (bevis ved kontradiktion) are the main conditional-proof methods.
 - To disprove a universal statement, one counterexample (et mod eksempel) suffices. To prove an existential statement, exhibit one witness.
 
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Proposition | Et udsagn | A declarative sentence that is true or false, but not both; questions and sentences with free variables are not propositions. |
+| Tautology | En tautologi | A formula true under every valuation; example $p\lor\neg p$ (law of excluded middle). |
+| Contradiction | En kontradiktion | A formula false under every valuation; example $p\land\neg p$. |
+| Contrapositive | Kontrapositionen | Of $p\to q$, the statement $\neg q\to\neg p$; equivalent to the original implication. |
+| Converse | Den omvendte | Of $p\to q$, the statement $q\to p$; not equivalent to the original in general. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Contrapositive equivalence | $p\to q\equiv\neg q\to\neg p$. | To prove an implication by assuming the negation of the conclusion. |
+| De Morgan's laws | $\neg(p\land q)\equiv\neg p\lor\neg q$ and $\neg(p\lor q)\equiv\neg p\land\neg q$. | To negate a conjunction or disjunction; the connective flips. |
+| Modus ponens | From $p$ and $p\to q$ infer $q$. | The basic direct inference step in a proof. |
+| Modus tollens | From $p\to q$ and $\neg q$ infer $\neg p$. | To rule out the hypothesis when the conclusion fails. |
+| Law of excluded middle | $p\lor\neg p$ is a tautology. | To justify proof by cases on $p$ and $\neg p$. |
+
 ## Formulae & identities
 
 ### Propositions and truth conditions
@@ -184,6 +204,41 @@
 1. From $\exists x\,P(x):T$ on a branch already containing constant $d$, add $P(d):T$? - No: the constant for $\exists$T must be fresh; introduce a new constant $e$ and add $P(e):T$. **Answer:** Freshness condition violated — exam trap.
 2. From $\forall x\,P(x):F$ on a branch containing $d$, add $P(d):F$? - No: $\forall$F also requires a fresh constant $e$, giving $P(e):F$. By contrast, $\exists$F allows any term $t$: add $P(t):F$. **Answer:** $\forall$F fresh; $\exists$F any term — exam trap distinction.
 
+### Negating quantified statements
+
+$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)$ and $\neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$: flip the quantifier and negate the matrix.
+
+1. Negate "every student passed the exam." - $\exists s\,\neg Passed(s)$: "some student did not pass." **Answer:** $\exists s\,\neg Passed(s)$ — exam trap: do not say "every student did not pass."
+2. Negate "there is a prime greater than 100." - $\forall x\,(Prime(x)\to x\le100)$: every prime is at most 100. **Answer:** $\forall x\,(Prime(x)\to x\le100)$.
+
+### Proof by cases
+
+Split on $r\lor\neg r$ (excluded middle) or on cases of a variable; prove the claim in each branch.
+
+1. Prove $n^2+n$ is even for every integer $n$. - Case $n=2k$: $2k(2k+1)$ even. Case $n=2k+1$: $(2k+1)(2k+2)$ even. **Answer:** Even in both cases.
+2. Prove $|x|\ge x$ for every real $x$. - Case $x\ge0$: $|x|=x$. Case $x<0$: $|x|=-x>x$. **Answer:** True in both cases.
+
+### Proof by contradiction
+
+To prove $P$, assume $\neg P$ and derive $\bot$; to prove $p\to q$, assume $p\land\neg q$ and derive $\bot$.
+
+1. Prove $\sqrt2$ is irrational. - Assume $\sqrt2=a/b$ in lowest terms; derive that both $a$ and $b$ are even, a contradiction. **Answer:** $\sqrt2$ is irrational by contradiction.
+2. Prove "if $n^2$ is even then $n$ is even" by contradiction. - Assume $n$ odd and $n^2$ even; an odd square is odd, a contradiction. **Answer:** Proven by contradiction.
+
+### Direct proof
+
+To prove $p\to q$, assume $p$ and derive $q$ through logical steps.
+
+1. Prove: if $n$ is even then $n^2$ is even. - $n=2k\Rightarrow n^2=4k^2=2(2k^2)$, which is even. **Answer:** Direct proof complete.
+2. Prove: if $x>0$ and $y>0$ then $x+y>0$. - The sum of two positive numbers is positive. **Answer:** Direct proof complete.
+
+### Counterexample and witness
+
+To disprove $\forall x\,P(x)$, exhibit one counterexample; to prove $\exists x\,P(x)$, exhibit one witness.
+
+1. Disprove "every prime is odd." - 2 is prime and even. **Answer:** Counterexample $n=2$.
+2. Prove "there is an even prime." - Exhibit 2. **Answer:** Witness $n=2$.
+
 ## Formulas
 
 | Formula | When to use |
@@ -259,6 +314,19 @@ print(len(result["truth_table"]))    # 4: two variables have 2^2 rows
 - Concluding a universal statement is true after checking several cases. This proves nothing unless a valid induction or general argument is supplied.
 - Treating a statement with a free variable, such as “$x+1>0$,” as a proposition before the domain and quantifiers are specified.
 - Selecting the converse or inverse as a proof method. Reverse the implication only after checking that the converse is true.
+- The converse $q\to p$ and inverse $\neg p\to\neg q$ are not equivalent to $p\to q$; only the contrapositive is always equivalent.
+- Ordinary "or" is inclusive unless the text says "but not both"; do not read it as exclusive-or.
+- A sentence with a free variable, e.g. "$x+1>0$," is not a proposition until its domain and quantifiers are fixed.
+- Checking several cases never proves a universal statement; a general argument or induction is required.
+- Affirming the consequent ($p\to q$ and $q$, therefore $p$) is invalid — that is the converse error.
+
+## Quick self-check
+
+1. Is $p\to q$ equivalent to $q\to p$? - No: the converse need not hold. **Answer:** No.
+2. Negate "every student passed." - $\exists s\,\neg Passed(s)$: some student did not pass. **Answer:** $\exists s\,\neg Passed(s)$.
+3. Is $p\land\neg p$ a tautology? - It is false for both values of $p$. **Answer:** No, it is a contradiction.
+4. Contrapositive of "if it rains, the street is wet"? - "If the street is not wet, it did not rain." **Answer:** $\neg q\to\neg p$.
+5. Is $\forall x\in\mathbb N\,(x\ge0)$ true? - Every natural number is at least 0. **Answer:** Yes.
 
 ## Worked examples
 

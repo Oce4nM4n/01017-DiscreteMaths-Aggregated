@@ -368,3 +368,55 @@ print(subset_parity_counts_1_to_n(6)["odd_odd"])  # 32
 - Cheatsheet: `../cheatsheets/pigeonhole.md`
 - Exams: `../exams/e21.md`, `../exams/e24.md`
 - Guides: `../guides/pigeonhole-applications.md`
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Pigeonhole principle | duveprincip | $N$ objects into $k$ boxes with $N>k$ forces some box to hold at least $\lceil N/k\rceil$ objects. |
+| Generalized pigeonhole | generaliseret duveprincip | $N$ objects into $k$ boxes force some box to hold at least $\lceil N/k\rceil$ objects; equivalently $N>k(r-1)$ forces at least $r$ in some box. |
+| Box / category | kasse / kategori | The container into which objects are placed; choosing the right boxes is the whole art of the principle. |
+| Sharpness | skarphed | A bound is sharp if an example with one fewer object avoids the property, proving the threshold cannot be lowered. |
+| Infinite pigeonhole | uendelig duveprincip | Infinitely many objects into finitely many boxes force at least one box to be infinite. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Simple pigeonhole | $N>k$ objects into $k$ boxes $\Rightarrow$ some box holds $\ge2$ objects. | Proving a repeat or collision must exist. |
+| Generalized pigeonhole | $N$ objects into $k$ boxes $\Rightarrow$ some box holds $\ge\lceil N/k\rceil$ objects. | When you need a specific minimum load $r$: use $N>k(r-1)$. |
+| Function corollary | $|X|>|Y|\Rightarrow f:X\to Y$ is not injective. | Proving two inputs share an output / duplicate outputs. |
+| Infinite pigeonhole | Infinitely many objects into finitely many boxes $\Rightarrow$ some box infinite. | Infinite combinatorics and colourings of $\mathbb N$. |
+| Subset sum mod $n$ | Any $n$ integers have a nonempty subset summing to $0\bmod n$. | Divisibility / subset-sum pigeonhole via prefix sums. |
+
+## Identities & manipulation techniques
+
+| Technique | Worked example |
+|---|---|
+| Choose boxes by residue/classes. | Among 5 integers, two have a difference divisible by 4: 4 residue classes mod 4, 5 numbers $\Rightarrow$ two share a class. |
+| Pair-sum box construction. | From $\{1,\dots,10\}$ how many numbers to force a pair summing to 11? Pairs $\{1,10\},\dots,\{5,6\}$: 5 boxes, so $6$ numbers force a pair. |
+| Divisor via odd part. | Any $n+1$ numbers from $\{1,\dots,2n\}$ contain a divisor pair: write $x=2^k m$, $m$ odd; only $n$ odd parts $m$. |
+| Ramsey $R(3,3)\le6$. | Among 6 people, either 3 mutual acquaintances or 3 mutual strangers: fix person $P$; among 5 others, at least 3 stand in the same relation to $P$. |
+| Birthday guarantee. | 367 people guarantee a shared birthday (366 boxes incl. Feb 29); 23 make it likely but not guaranteed. |
+
+## Quick self-check
+
+**Q1.** Draw 5 socks from a drawer with 3 colours; what does pigeonhole guarantee?
+
+**Answer.** At least $\lceil 5/3\rceil=2$ socks of the same colour.
+
+**Q2.** How many integers from $\{1,\dots,20\}$ guarantee two whose difference is divisible by 7?
+
+**Answer.** 7 residue classes mod 7; 8 integers force two in the same class $\Rightarrow$ answer 8.
+
+**Q3.** Show any function from a 6-element set to a 4-element set is non-injective.
+
+**Answer.** $6>4$ inputs than outputs, so by the function corollary two inputs share an output.
+
+**Q4.** Boxes = parity classes; infinitely many integers distributed. What follows?
+
+**Answer.** At least one parity class (even or odd) is infinite (infinite pigeonhole).
+
+**Q5.** Minimum balls to draw from red/blue to guarantee 4 of one colour?
+
+**Answer.** Worst case 3 red + 3 blue = 6 without 4 of either; the 7th forces 4 of one colour: answer 7.

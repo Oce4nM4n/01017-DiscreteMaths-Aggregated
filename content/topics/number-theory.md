@@ -17,6 +17,31 @@
 - Euler’s theorem: if $\gcd(a,n)=1$, then $a^{\varphi(n)}\equiv1\pmod n$.
 - A perfect number equals the sum of its proper positive divisors; equivalently $\sigma(n)=2n$.
 
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Divisibility | Delelighed | $a\mid b$ means $b=aq$ for some integer $q$; $a$ is the divisor and $b$ the multiple. |
+| Prime | Primtal | An integer $>1$ whose only positive divisors are 1 and itself. |
+| Composite | Sammensat tal | An integer $>1$ that is not prime. |
+| GCD | Største fælles divisor | The greatest positive integer dividing both $a$ and $b$; $\gcd(0,0)$ is undefined. |
+| LCM | Mindste fælles multiple | The smallest positive common multiple; $\gcd(a,b)\operatorname{lcm}(a,b)=\lvert ab\rvert$. |
+| Coprime | Indbyrdes primiske | $\gcd(a,b)=1$; the numbers share no common factor besides 1. |
+| Euler's totient | Eulers phi-funktion | $\varphi(n)$ counts integers in $\{1,\dots,n\}$ coprime to $n$. |
+| Perfect number | Perfekt tal | Equals the sum of its proper positive divisors; equivalently $\sigma(n)=2n$. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Fundamental Theorem of Arithmetic | Every $n>1$ has a unique prime factorization $n=\prod p_i^{e_i}$ up to order. | To compute gcd and lcm via prime exponents. |
+| Euclid's lemma | Prime $p\mid ab\Rightarrow p\mid a$ or $p\mid b$. | To split a divisibility statement by a prime. |
+| Bézout's identity | $\gcd(a,b)=sa+tb$ for some $s,t\in\mathbb Z$. | To write a gcd as a linear combination and find inverses. |
+| GCD–LCM product | $\gcd(a,b)\operatorname{lcm}(a,b)=\lvert ab\rvert$. | To compute the lcm from the gcd. |
+| Fermat's little theorem | Prime $p$, $p\nmid a\Rightarrow a^{p-1}\equiv1\pmod p$; also $a^p\equiv a\pmod p$. | To reduce powers modulo a prime. |
+| Euler's theorem | $\gcd(a,n)=1\Rightarrow a^{\varphi(n)}\equiv1\pmod n$. | To reduce powers modulo composite $n$ when coprime. |
+| Chinese Remainder Theorem | Pairwise coprime moduli $\Rightarrow$ a unique solution modulo the product. | To solve simultaneous congruences. |
+
 ## Formulae & identities
 
 ### Divisibility and the division algorithm
@@ -162,6 +187,41 @@
 1. $x\equiv1\pmod4,\ x\equiv3\pmod6$: solvable? - $\gcd(4,6)=2$; $1\equiv3\pmod2$ holds. **Answer:** Yes; unique modulo $\operatorname{lcm}=12$: $x\equiv9\pmod{12}$.
 2. $x\equiv1\pmod4,\ x\equiv2\pmod6$: solvable? - $1\not\equiv2\pmod2$. **Answer:** No — exam trap: pairwise consistency modulo pairwise gcds is the exact criterion.
 
+### Euclidean algorithm step
+
+$\gcd(a,b)=\gcd(b,a\bmod b)$; repeat until the remainder is 0, and the gcd is the last non-zero remainder.
+
+1. $\gcd(48,18)$? - $\gcd(48,18)=\gcd(18,12)=\gcd(12,6)=\gcd(6,0)=6$. **Answer:** 6.
+2. Where to stop? - At the last non-zero remainder, not at zero. **Answer:** Last non-zero remainder.
+
+### Prime exponent formulas for gcd and lcm
+
+$a=\prod p_i^{e_i},\ b=\prod p_i^{f_i}$ gives $\gcd(a,b)=\prod p_i^{\min(e_i,f_i)}$ and $\operatorname{lcm}(a,b)=\prod p_i^{\max(e_i,f_i)}$.
+
+1. $\gcd(60,90)$ with $60=2^2\cdot3\cdot5,\ 90=2\cdot3^2\cdot5$? - $2^1\cdot3^1\cdot5^1=30$. **Answer:** 30.
+2. $\operatorname{lcm}(8,9)$? - $2^3\cdot3^2=72$ (coprime, so the product). **Answer:** 72.
+
+### Linear congruence solving
+
+$ax\equiv b\pmod m$ is solvable iff $d=\gcd(a,m)\mid b$; then there are exactly $d$ solutions modulo $m$ with period $m/d$.
+
+1. $6x\equiv3\pmod{27}$? - $d=3\mid3$: three solutions, $x\equiv5,14,23\pmod{27}$. **Answer:** $5,14,23\pmod{27}$.
+2. $2x\equiv3\pmod6$? - $d=2\nmid3$: no solutions. **Answer:** No solutions.
+
+### Exponent reduction
+
+$\gcd(a,n)=1\Rightarrow a^b\equiv a^{\,b\bmod\varphi(n)}\pmod n$: reduce the exponent modulo $\varphi(n)$, not modulo $n$.
+
+1. $3^{100}\bmod{11}$? - $\varphi(11)=10$ and $100\equiv0\pmod{10}$, so $3^{100}\equiv1\pmod{11}$. **Answer:** 1.
+2. $2^{100}\bmod7$? - $\varphi(7)=6$ and $100\equiv4\pmod6$, so $2^{100}\equiv2^4=16\equiv2\pmod7$. **Answer:** 2.
+
+### Primality cutoff and perfect numbers
+
+Test prime divisors only up to $\lfloor\sqrt n\rfloor$; even perfect numbers have the form $2^{p-1}(2^p-1)$ with $2^p-1$ a Mersenne prime.
+
+1. Is 97 prime? - Check $2,3,5,7\le\lfloor\sqrt{97}\rfloor=9$; none divide 97. **Answer:** Yes.
+2. Perfect number from $p=3$? - $2^{2}(2^3-1)=4\cdot7=28$. **Answer:** 28.
+
 ## Formulas
 
 | Formula | When to use |
@@ -283,6 +343,21 @@ print(primes_below(30))  # [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
 - Reducing the exponent modulo $n$ instead of modulo $\varphi(n)$ in Euler’s theorem. The exponent reduction works modulo $\varphi(n)$, and only when $\gcd(a,n)=1$.
 - Applying Fermat’s little theorem when the modulus is composite. Euler’s theorem is the composite-modulus analogue, again requiring coprimality.
 - Forgetting that CRT requires coprime moduli; with non-coprime moduli the system may be inconsistent, checked via congruences modulo pairwise gcds.
+- 1 is neither prime nor composite.
+- The remainder is always nonnegative, even for a negative dividend: $-17=5(-4)+3$.
+- Euclid's lemma applies only to a prime $p$, not to composite factors.
+- The gcd is the last non-zero remainder, not zero.
+- Reduce exponents modulo $\varphi(n)$, not modulo $n$, and only when $\gcd(a,n)=1$.
+- Fermat's little theorem needs a prime modulus; Euler's theorem is the composite analogue and still needs coprimality.
+- CRT with non-coprime moduli requires consistency modulo pairwise gcds; non-coprime does not automatically mean inconsistent.
+
+## Quick self-check
+
+1. $\gcd(24,36)$? - $12$. **Answer:** 12.
+2. Is 91 prime? - No: $91=7\cdot13$. **Answer:** No.
+3. $\varphi(12)$? - $4$ (1, 5, 7, 11 are coprime to 12). **Answer:** 4.
+4. $3^{10}\bmod{11}$? - $1$ by Fermat's little theorem. **Answer:** 1.
+5. $\operatorname{lcm}(5,7)$? - Coprime, so the product $35$. **Answer:** 35.
 
 ## Worked examples
 

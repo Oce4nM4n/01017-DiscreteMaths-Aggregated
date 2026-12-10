@@ -348,3 +348,55 @@ print(by_calculator)  # 5
 - Cheatsheet: `../cheatsheets/inclusion-exclusion.md`
 - Exams: `../exams/e21.md`, `../exams/e23.md`, `../exams/e24.md`
 - Guides: `../guides/onto-functions.md`, `../guides/derangements.md`
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Inclusion–exclusion | inklusion-eksklusion | Counting a union by alternating sums of intersection sizes: $|\cup A_i|=\sum|A_i|-\sum|A_i\cap A_j|+\sum|A_i\cap A_j\cap A_k|-\cdots$. |
+| Intersection | skæring | Elements common to all involved sets; $A\cap B=\{x:x\in A\text{ and }x\in B\}$. |
+| Union | forening | Elements in at least one of the sets; $A\cup B=\{x:x\in A\text{ or }x\in B\}$. |
+| Surjection / onto | surjektion / påtilfældig | A function where every codomain value is hit: $\forall y\in\exists x:f(x)=y$. |
+| Derangement | derangement | A permutation with no fixed points; counted by $D_n=n!\sum_{k=0}^{n}\frac{(-1)^k}{k!}$. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Two-set rule | $|A\cup B|=|A|+|B|-|A\cap B|$. | Basic union counting; corrects double-counting of the overlap. |
+| Three-set rule | $|A\cup B\cup C|=\sum|A|-\sum|A_i\cap A_j|+|A\cap B\cap C|$. | Three overlapping categories; the triple intersection is added back. |
+| General IE | $|\cup_{i=1}^n A_i|=\sum_{\emptyset\ne S\subseteq[n]}(-1)^{|S|+1}|\cap_{i\in S}A_i|$. | Any number of sets; $2^n-1$ terms. |
+| Complement / none | $N(\text{none})=\sum_{S\subseteq[n]}(-1)^{|S|}|\cap_{i\in S}A_i|$. | Counting elements satisfying none of several properties. |
+| Surjections | $k!\,S(n,k)=\sum_{j=0}^{k}(-1)^j\binom kj(k-j)^n$ from an $n$-set onto a $k$-set. | Onto functions; the $j$ term excludes $j$ codomain values. |
+
+## Identities & manipulation techniques
+
+| Technique | Worked example |
+|---|---|
+| Onto functions via IE. | Surjections from 4 elements onto 3: $\sum_{j=0}^{3}(-1)^j\binom3j(3-j)^4=3^4-3\cdot2^4+3\cdot1^4=81-48+3=36$. |
+| Derangements via complement. | $D_4=4!-\binom41 3!+\binom42 2!-\binom43 1!+\binom44 0!=24-24+12-4+1=9$. |
+| At least one via total minus none. | Bitstrings length 4 with at least one 1: $2^4-1=15$. |
+| Exactly one of three sets. | $\sum|A_i|-2\sum|A_i\cap A_j|+3|A_1\cap A_2\cap A_3|$. |
+| Number of IE terms. | For $n$ sets there are $2^n-1$ nonempty intersection terms; $n=4$ gives 15 terms. |
+
+## Quick self-check
+
+**Q1.** For $|A|=8$, $|B|=6$, $|A\cap B|=3$, find $|A\cup B|$.
+
+**Answer.** $8+6-3=11$.
+
+**Q2.** How many functions from a 5-element set onto a 2-element set?
+
+**Answer.** $2^5-2=30$ (total minus the two constant functions).
+
+**Q3.** How many derangements of 5 objects?
+
+**Answer.** $D_5=44$ (via $D_5=4(D_4+D_3)=4(9+2)=44$).
+
+**Q4.** For three sets with $|A|=|B|=|C|=10$, each pairwise intersection 4, triple intersection 2, find $|A\cup B\cup C|$.
+
+**Answer.** $30-3\cdot4+2=30-12+2=20$.
+
+**Q5.** How many bitstrings of length 5 contain at least one 0 and at least one 1?
+
+**Answer.** Total $2^5=32$, minus all-0 and all-1: $32-2=30$.

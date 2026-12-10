@@ -455,3 +455,55 @@ print(polynomial_gcd(N, M).as_expr())  # 1
 - Cheatsheet: `../cheatsheets/polynomials.md`
 - Exams: `../exams/e21.md`, `../exams/e23.md`, `../exams/e25.md`
 - Guides: `../guides/polynomial-gcd.md`, `../guides/rational-root-theorem.md`
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Polynomial | polynomium | $P(x)=a_nx^n+\cdots+a_1x+a_0$ over a field, $a_n\ne0$; degree is $n$, the highest power with nonzero coefficient. |
+| Rod / root | rod | A value $x_0$ with $P(x_0)=0$; equivalently $(x-x_0)\mid P(x)$ by the factor theorem. |
+| Factor theorem | faktorteoremet | $x-x_0\mid P(x)\iff P(x_0)=0$: roots are exactly the linear factors. |
+| Polynomial division | polynomiedivision | $N=QM+R$ with $\deg R<\deg M$ (or $R=0$); quotient $Q$ and remainder $R$ are unique. |
+| GCD of polynomials | polynomernes største fælles divisor | A common divisor of greatest degree, unique up to a nonzero constant; made unique by monic normalization. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Division algorithm | $N=QM+R$ with $\deg R<\deg M$; $Q,R$ unique. | Reducing polynomials modulo another, computing remainders. |
+| Factor theorem | $x-x_0\mid P(x)\iff P(x_0)=0$. | Finding linear factors from roots; checking whether $x_0$ is a root. |
+| Fundamental theorem of algebra | Every nonconstant $P\in\mathbb C[x]$ has a root; degree $n$ splits into $n$ linear factors. | Counting roots over $\mathbb C$; full factorization. |
+| Rational root theorem | A reduced root $a/b$ of $c_nx^n+\cdots+c_0\in\mathbb Z[x]$ has $a\mid c_0$ and $b\mid c_n$. | Listing all possible rational roots to test by substitution. |
+| Bézout identity | $\gcd(N,M)=sN+tM$ for some $s,t$; computed via EEA. | Expressing the gcd as a combination; finding inverses modulo a polynomial. |
+
+## Identities & manipulation techniques
+
+| Technique | Worked example |
+|---|---|
+| Synthetic/linear division by $x-x_0$. | Divide $x^3-2x+1$ by $x-1$: root $1$ since $1-2+1=0$; quotient $x^2+x-1$, remainder $0$. |
+| Reduce using $x^2\equiv-x-1$. | Modulo $x^2+x+1$: $x^3\equiv1$, so $x^4+x+1\equiv x+x+1=2x+1$. |
+| Rational root candidates. | For $3x^3-5x+2$: numerators $\mid2$ ($\pm1,\pm2$), denominators $\mid3$ ($1,3$): $\pm1,\pm2,\pm\frac13,\pm\frac23$. |
+| GCD via Euclid. | Repeated division: $\gcd(x^2-1,x-1)=x-1$ since $x^2-1=(x+1)(x-1)+0$. |
+| Splitting over $\mathbb C$. | Degree $n$ polynomial $P=a_n\prod_{i=1}^n(x-r_i)$ counts $n$ roots with multiplicity. |
+
+## Quick self-check
+
+**Q1.** Is $x-2$ a factor of $P(x)=x^3-8$?
+
+**Answer.** $P(2)=8-8=0$, so yes by the factor theorem; $x^3-8=(x-2)(x^2+2x+4)$.
+
+**Q2.** Divide $x^4+x+1$ by $x^2+x+1$ over $\mathbb Q$.
+
+**Answer.** Remainder $2x+1$: $x^4+x+1=(x^2-x)(x^2+x+1)+(2x+1)$.
+
+**Q3.** List rational root candidates of $2x^3-3x+1$.
+
+**Answer.** Numerators $\mid1$ ($\pm1$), denominators $\mid2$ ($1,2$): $\pm1,\pm\frac12$.
+
+**Q4.** What is $\deg(P\cdot Q)$ if $\deg P=3$, $\deg Q=4$?
+
+**Answer.** $\deg(PQ)=\deg P+\deg Q=7$.
+
+**Q5.** Over $\mathbb C$, how many linear factors does a degree-5 polynomial have?
+
+**Answer.** 5 linear factors (counting multiplicity), by the fundamental theorem of algebra.

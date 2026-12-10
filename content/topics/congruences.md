@@ -12,6 +12,30 @@
 - More generally, a consistent system of congruences has one solution class modulo $\operatorname{lcm}(m_1,\ldots,m_k)$.
 - Fermat’s little theorem (Fermat’s lille sætning) gives $a^{p-1}\equiv1\pmod p$ for prime $p$ when $p\nmid a$; equivalently $a^p\equiv a\pmod p$ for every integer $a$.
 
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Congruence | Kongruens | $a\equiv b\pmod m$ means $m\mid(a-b)$; $a$ and $b$ have the same remainder modulo $m$. |
+| Residue class | Restklasse | $[a]_m=\{x\in\mathbb Z:x\equiv a\pmod m\}$, the set of all integers congruent to $a$ mod $m$. |
+| Multiplicative inverse | Multiplikativ invers | $a^{-1}\pmod m$ exists iff $\gcd(a,m)=1$; satisfies $a\cdot a^{-1}\equiv1\pmod m$. |
+| Linear congruence | Lineær kongruens | An equation $ax\equiv b\pmod m$; solvable iff $\gcd(a,m)\mid b$. |
+| Chinese Remainder Theorem | Den kinesiske restders sætning | Pairwise coprime moduli give one unique solution modulo the product. |
+| Fermat's little theorem | Fermats lille sætning | Prime $p$, $p\nmid a\Rightarrow a^{p-1}\equiv1\pmod p$; also $a^p\equiv a\pmod p$. |
+| Euler's theorem | Eulers sætning | $\gcd(a,n)=1\Rightarrow a^{\varphi(n)}\equiv1\pmod n$. |
+| Wilson's theorem | Wilsons sætning | Prime $p\Rightarrow(p-1)!\equiv-1\pmod p$. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Inverse existence | $a^{-1}\pmod m$ exists iff $\gcd(a,m)=1$, unique modulo $m$. | To decide whether division by $a$ modulo $m$ is legal. |
+| Linear congruence | $ax\equiv b\pmod m$ solvable iff $d=\gcd(a,m)\mid b$; then $d$ solutions mod $m$. | To solve and count solutions of a linear congruence. |
+| Two-modulus CRT | $\gcd(m,n)=1\Rightarrow$ a unique solution modulo $mn$. | To combine two congruences with coprime moduli. |
+| General CRT consistency | Solvable iff $a_i\equiv a_j\pmod{\gcd(m_i,m_j)}$ for all pairs; unique mod $\operatorname{lcm}$. | To handle moduli that are not pairwise coprime. |
+| Fermat/Euler reduction | $\gcd(a,n)=1\Rightarrow a^b\equiv a^{\,b\bmod\varphi(n)}\pmod n$. | To reduce a large exponent before computing a power. |
+| Wilson's theorem | Prime $p\Rightarrow(p-1)!\equiv-1\pmod p$. | To evaluate factorials modulo a prime. |
+
 ## Formulae & identities
 
 ### Definition and basic properties
@@ -194,6 +218,41 @@ $ab\equiv cb\pmod m$.
 - Treating the real number $1/b$ as the modular inverse $b^{-1}$.
 
 
+### Addition, subtraction, multiplication
+
+Congruences are preserved under $+,-,\times$: reduce each operand modulo $m$ first.
+
+1. $17\equiv5\pmod6,\ 11\equiv5\pmod6$: $17-11$ mod 6? - $5-5=0$, so $6\equiv0\pmod6$. **Answer:** 0.
+2. Can you subtract congruences with different moduli directly? - No; reduce to a common modulus first. **Answer:** No — exam trap.
+
+### Cancellation and inverse
+
+$ac\equiv bc\pmod m\Rightarrow a\equiv b\pmod{m/\gcd(c,m)}$; full cancellation to modulus $m$ needs $\gcd(c,m)=1$.
+
+1. $2\cdot3\equiv2\cdot6\pmod6$: cancel 2? - $\gcd(2,6)=2\ne1$; no, and indeed $3\not\equiv6\pmod6$. **Answer:** No — exam trap.
+2. $3\cdot7\equiv3\cdot2\pmod5$: cancel 3 since $\gcd(3,5)=1$, giving $7\equiv2\pmod5$. **Answer:** $7\equiv2\pmod5$ ✓.
+
+### Inverse via extended Euclid
+
+From $sa+tm=1$, reduce modulo $m$: $sa\equiv1\pmod m$, so $a^{-1}\equiv s\pmod m$.
+
+1. Inverse of $2\pmod9$? - $2\cdot5=10\equiv1$, so $2^{-1}\equiv5\pmod9$. **Answer:** 5.
+2. Inverse of $6\pmod{15}$? - $\gcd(6,15)=3\ne1$: no inverse exists. **Answer:** Does not exist — exam trap.
+
+### Powers and exponent period
+
+$a\equiv b\pmod m\Rightarrow a^k\equiv b^k\pmod m$; if $\gcd(a,m)=1$ then $a^{k+\varphi(m)}\equiv a^k\pmod m$.
+
+1. $3\equiv-2\pmod5$: $3^3$ mod 5? - $(-2)^3=-8\equiv2\pmod5$. **Answer:** 2.
+2. Reduce exponents modulo $\varphi(m)$ when $\gcd(a,m)\ne1$? - No; Euler's theorem needs coprimality. **Answer:** No — exam trap.
+
+### Fractions modulo m
+
+$\frac ab\pmod m$ means $a\cdot b^{-1}\pmod m$, defined iff $\gcd(b,m)=1$; cross-multiplication gives $\frac ab\equiv\frac cd\pmod m\iff ad\equiv bc\pmod m$ when denominators are invertible.
+
+1. $\frac{3}{2}\pmod5$? - $2^{-1}\equiv3\pmod5$, so $3\cdot3=9\equiv4\pmod5$. **Answer:** 4.
+2. Cross-multiply $\frac ab\equiv\frac cd$ when $\gcd(bd,m)>1$? - Not valid: the fractions may be undefined modulo $m$. **Answer:** No — exam trap.
+
 ## Formulas
 
 | Formula | When to use |
@@ -315,6 +374,21 @@ print(congruences_system_solver([[1, 2], [4, 5], [3, 7]]))
 - Assuming an inconsistent CRT system has no answer because the moduli are not coprime. Non-coprime moduli can still be consistent; compare the residues modulo the common gcd.
 - Applying $a^{p-1}\equiv1\pmod p$ when $p\mid a$. In that case $a^{p-1}\equiv0\pmod p$; the always-valid version is $a^p\equiv a\pmod p$.
 - Reducing exponents modulo $n$ instead of modulo $\varphi(n)$. The reduction works modulo $\varphi(n)$ and only when $\gcd(a,n)=1$.
+- $a\equiv b\pmod m$ is not numerical equality; it means $m\mid(a-b)$.
+- Cancelling a factor needs $\gcd(c,m)=1$; otherwise the modulus shrinks to $m/\gcd(c,m)$.
+- After dividing $ax\equiv b\pmod m$ by $d$, the new modulus is $m/d$, not $m$.
+- Report all $d$ incongruent solutions, not just the least nonnegative one.
+- Euler/Fermat exponent reduction needs $\gcd(a,n)=1$.
+- Wilson's theorem needs a prime modulus; it fails for composite moduli.
+- The modular inverse $b^{-1}$ is not the real number $1/b$.
+
+## Quick self-check
+
+1. $17\equiv5\pmod6$? - $17-5=12$ and $6\mid12$. **Answer:** Yes.
+2. Inverse of $2\pmod9$? - $2\cdot5=10\equiv1\pmod9$. **Answer:** 5.
+3. $6x\equiv3\pmod{27}$ solvable? - $d=3\mid3$: yes, with 3 solutions modulo 27. **Answer:** Yes, 3 solutions.
+4. $x\equiv1\pmod2,\ x\equiv2\pmod3$? - $x=5$ works: $x\equiv5\pmod6$. **Answer:** $x\equiv5\pmod6$.
+5. $3^{100}\bmod{11}$? - $\varphi(11)=10$ and $100\equiv0\pmod{10}$, so $3^{100}\equiv1\pmod{11}$. **Answer:** 1.
 
 ## Worked examples
 

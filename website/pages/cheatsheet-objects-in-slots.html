@@ -96,6 +96,31 @@
 <td>heltalspartition</td>
 <td>Writing <span class="math math-inline" role="math" aria-label="$n$">n</span> as a sum of positive integers, order ignored.</td>
 </tr>
+<tr>
+<td>Weak composition</td>
+<td>svag komposition</td>
+<td>A solution to <span class="math math-inline" role="math" aria-label="$x_1+\cdots+x_k = n$">x<sub>1</sub>+⋯+x<sub>k</sub> = n</span> with <span class="math math-inline" role="math" aria-label="$x_i\ge0$">x<sub>i</sub>ge0</span>; counted by stars and bars: <span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k-1}$">C(n+k-1,k-1)</span>.</td>
+</tr>
+<tr>
+<td>Strong composition</td>
+<td>stærk komposition</td>
+<td>A composition with <span class="math math-inline" role="math" aria-label="$x_i\ge1$">x<sub>i</sub>ge1</span>; counted by <span class="math math-inline" role="math" aria-label="$\binom{n-1}{k-1}$">C(n-1,k-1)</span> after substituting <span class="math math-inline" role="math" aria-label="$y_i=x_i-1$">y<sub>i</sub>=x<sub>i</sub>-1</span>.</td>
+</tr>
+<tr>
+<td>Multichoose</td>
+<td>multivalg</td>
+<td>Notation <span class="math math-inline" role="math" aria-label="$\left(\!\binom{n}{k}\!\right) = \binom{n+k-1}{k}$">( C(n,k) ) = C(n+k-1,k)</span>: <span class="math math-inline" role="math" aria-label="$k$">k</span> choices from <span class="math math-inline" role="math" aria-label="$n$">n</span> types with repetition, order irrelevant.</td>
+</tr>
+<tr>
+<td>Surjective count</td>
+<td>surjektiv tælling</td>
+<td>Onto functions from <span class="math math-inline" role="math" aria-label="$n$">n</span> labeled elements to <span class="math math-inline" role="math" aria-label="$m$">m</span> labeled slots: <span class="math math-inline" role="math" aria-label="$m!\,S(n,m) = \sum_j(-1)^j\binom mj(m-j)^n$">m! S(n,m) = sum<sub>j</sub>(-1)<sup>j</sup>C(m,j)(m-j)<sup>n</sup></span>.</td>
+</tr>
+<tr>
+<td>Inclusion–exclusion</td>
+<td>inklusions-eksklusionsprincippet</td>
+<td><span class="math math-inline" role="math" aria-label="$|A_1\cup\cdots\cup A_m| = \sum|A_i| - \sum|A_i\cap A_j| + \cdots$">|A<sub>1</sub>∪⋯∪ A<sub>m</sub>| = ∑|A<sub>i</sub>| - ∑|A<sub>i</sub>∩ A<sub>j</sub>| + ⋯</span>; count the complement for &quot;none&quot; properties.</td>
+</tr>
 </tbody></table></div>
 <h2 id="key-theorems">Key theorems</h2>
 <div class="table-wrap"><table><thead><tr>
@@ -133,6 +158,31 @@
 <td><span class="math math-inline" role="math" aria-label="$\sum_{j=0}^m (-1)^j \binom mj (m-j)^n$">sum<sub>j=0</sub><sup>m</sup> (-1)<sup>j</sup> C(m,j) (m-j)<sup>n</sup></span></td>
 <td>Every slot must be nonempty.</td>
 </tr>
+<tr>
+<td>Weak compositions</td>
+<td><span class="math math-inline" role="math" aria-label="$\#\{(x_i\ge0):\sum_{i=1}^k x_i = n\} = \binom{n+k-1}{k-1}$">#{(x<sub>i</sub>ge0):sum<sub>i=1</sub><sup>k</sup> x<sub>i</sub> = n} = C(n+k-1,k-1)</span></td>
+<td>Identical items into distinct boxes, empty boxes allowed.</td>
+</tr>
+<tr>
+<td>Strong compositions</td>
+<td><span class="math math-inline" role="math" aria-label="$\#\{(x_i\ge1):\sum_{i=1}^k x_i = n\} = \binom{n-1}{k-1}$">#{(x<sub>i</sub>ge1):sum<sub>i=1</sub><sup>k</sup> x<sub>i</sub> = n} = C(n-1,k-1)</span></td>
+<td>Every box nonempty; place one item in each box first.</td>
+</tr>
+<tr>
+<td>Surjections via Stirling</td>
+<td>Onto functions <span class="math math-inline" role="math" aria-label="$n\to m$">n→ m</span>: <span class="math math-inline" role="math" aria-label="$m!\,S(n,m)$">m! S(n,m)</span></td>
+<td>Partition the domain into <span class="math math-inline" role="math" aria-label="$m$">m</span> nonempty blocks, then assign blocks to slots.</td>
+</tr>
+<tr>
+<td>Stirling explicit formula</td>
+<td><span class="math math-inline" role="math" aria-label="$S(n,k) = \frac{1}{k!}\sum_{j=0}^{k}(-1)^{k-j}\binom kj j^n$">S(n,k) = (1)/(k!)sum<sub>j=0</sub><sup>k</sup>(-1)<sup>k-j</sup>C(k,j) j<sup>n</sup></span></td>
+<td>Compute Stirling numbers by inclusion–exclusion.</td>
+</tr>
+<tr>
+<td>Balls with capacity</td>
+<td>Identical items into distinct boxes with capacity <span class="math math-inline" role="math" aria-label="$c_i$">c<sub>i</sub></span>: inclusion–exclusion over boxes exceeding <span class="math math-inline" role="math" aria-label="$c_i$">c<sub>i</sub></span></td>
+<td>Upper bounds on slot sizes.</td>
+</tr>
 </tbody></table></div>
 <h2 id="formula-table-the-4-cell-matrix">Formula table — the 4-cell matrix</h2>
 <div class="table-wrap"><table><thead><tr>
@@ -150,6 +200,31 @@
 <td><span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k}$">C(n+k-1,k)</span> (stars and bars)&lt;br&gt;<span class="math math-inline" role="math" aria-label="$\binom{n-1}{k-1}$">C(n-1,k-1)</span> (no empty slot)</td>
 <td><span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> (integer partitions)&lt;br&gt;<span class="math math-inline" role="math" aria-label="$p(n,k)$">p(n,k)</span> (exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> parts)</td>
 </tr>
+<tr>
+<td><strong>Notation</strong></td>
+<td><span class="math math-inline" role="math" aria-label="$\left(\!\binom nk\!\right) = \binom{n+k-1}{k}$">( C(n,k) ) = C(n+k-1,k)</span>: multichoose</td>
+<td>Multichoose: <span class="math math-inline" role="math" aria-label="$k$">k</span> items from <span class="math math-inline" role="math" aria-label="$n$">n</span> types with repetition, order irrelevant.</td>
+</tr>
+<tr>
+<td><strong>Weak composition</strong></td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k-1}$">C(n+k-1,k-1)</span></td>
+<td>Solutions to <span class="math math-inline" role="math" aria-label="$x_1+\cdots+x_k=n$">x<sub>1</sub>+⋯+x<sub>k</sub>=n</span> with <span class="math math-inline" role="math" aria-label="$x_i\ge0$">x<sub>i</sub>ge0</span> (empty slots allowed).</td>
+</tr>
+<tr>
+<td><strong>Strong composition</strong></td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n-1}{k-1}$">C(n-1,k-1)</span></td>
+<td>Solutions with <span class="math math-inline" role="math" aria-label="$x_i\ge1$">x<sub>i</sub>ge1</span>; give one item to each slot first.</td>
+</tr>
+<tr>
+<td><strong>Surjections</strong></td>
+<td><span class="math math-inline" role="math" aria-label="$m!\,S(n,m) = \sum_j(-1)^j\binom mj(m-j)^n$">m! S(n,m) = sum<sub>j</sub>(-1)<sup>j</sup>C(m,j)(m-j)<sup>n</sup></span></td>
+<td>Onto functions from <span class="math math-inline" role="math" aria-label="$n$">n</span> labeled elements to <span class="math math-inline" role="math" aria-label="$m$">m</span> labeled slots.</td>
+</tr>
+<tr>
+<td><strong>Stirling explicit</strong></td>
+<td><span class="math math-inline" role="math" aria-label="$S(n,k) = \frac1{k!}\sum_{j=0}^k (-1)^{k-j}\binom kj j^n$">S(n,k) = frac1k!sum<sub>j=0</sub><sup>k</sup> (-1)<sup>k-j</sup>C(k,j) j<sup>n</sup></span></td>
+<td>Stirling numbers of the second kind by inclusion–exclusion.</td>
+</tr>
 </tbody></table></div>
 <p>Where: <span class="math math-inline" role="math" aria-label="$n$">n</span> = number of objects, <span class="math math-inline" role="math" aria-label="$m$">m</span> = number of slots, <span class="math math-inline" role="math" aria-label="$k$">k</span> = number of nonempty groups.</p>
 <h2 id="cell-by-cell-detail">Cell-by-cell detail</h2>
@@ -164,11 +239,11 @@
 <ul><li><strong>Slots may be empty</strong>: <span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k-1} = \binom{n+k-1}{n}$">C(n+k-1,k-1) = C(n+k-1,n)</span> solutions to <span class="math math-inline" role="math" aria-label="$x_1+\cdots+x_k = n$">x<sub>1</sub>+⋯+x<sub>k</sub> = n</span>, <span class="math math-inline" role="math" aria-label="$x_i\ge0$">x<sub>i</sub>ge0</span>.</li><li><strong>No empty slot</strong> (<span class="math math-inline" role="math" aria-label="$x_i\ge1$">x<sub>i</sub>ge1</span>): <span class="math math-inline" role="math" aria-label="$\binom{n-1}{k-1}$">C(n-1,k-1)</span> solutions.</li><li><strong>Upper bounds</strong>: inclusion–exclusion over slots exceeding capacity.</li></ul>
 <h3 id="4-indistinguishable-objects-indistinguishable-slots-identical-balls-unlabeled-boxes">4. Indistinguishable objects, Indistinguishable slots (identical balls → unlabeled boxes)</h3>
 <p>Only the multiset of slot-occupancies matters:</p>
-<ul><li>This is <strong>integer partitions</strong>: <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> = number of ways to write <span class="math math-inline" role="math" aria-label="$n$">n</span> as a sum of positive integers, order ignored.</li><li><strong>Exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> parts</strong>: <span class="math math-inline" role="math" aria-label="$p(n,k)$">p(n,k)</span>.</li><li>No simple closed form; computed via recurrence or generating functions.</li><li><strong>Generating function</strong>: <span class="math math-inline" role="math" aria-label="$\sum_{n\ge0} p(n) x^n = \prod_{i=1}^{\infty} \frac{1}{1-x^i}$">sum<sub>nge0</sub> p(n) x<sup>n</sup> = prod<sub>i=1</sub><sup>∞</sup> (1)/(1-x<sup>i</sup>)</span>.</li></ul>
+<ul><li>This is <strong>integer partitions</strong>: <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> = number of ways to write <span class="math math-inline" role="math" aria-label="$n$">n</span> as a sum of positive integers, order ignored.</li><li><strong>Exactly <span class="math math-inline" role="math" aria-label="$k$">k</span> parts</strong>: <span class="math math-inline" role="math" aria-label="$p(n,k)$">p(n,k)</span>.</li><li>No simple closed form; computed via recurrence or generating functions.</li><li><strong>Generating function</strong>: <span class="math math-inline" role="math" aria-label="$\sum_{n\ge0} p(n) x^n = \prod_{i=1}^{\infty} \frac{1}{1-x^i}$">sum<sub>nge0</sub> p(n) x<sup>n</sup> = prod<sub>i=1</sub><sup>∞</sup> (1)/(1-x<sup>i</sup>)</span>.</li><li><strong>Stars and bars with upper bounds</strong>: <span class="math math-inline" role="math" aria-label="$x_1+x_2+x_3=7$">x<sub>1</sub>+x<sub>2</sub>+x<sub>3</sub>=7</span> with <span class="math math-inline" role="math" aria-label="$0\le x_i\le3$">0≤ x<sub>i</sub>le3</span>. Total <span class="math math-inline" role="math" aria-label="$\binom{9}{2} = 36$">C(9,2) = 36</span>. Subtract cases <span class="math math-inline" role="math" aria-label="$x_i\ge4$">x<sub>i</sub>ge4</span>: put <span class="math math-inline" role="math" aria-label="$y_i=x_i-4$">y<sub>i</sub>=x<sub>i</sub>-4</span>, giving <span class="math math-inline" role="math" aria-label="$y_1+x_2+x_3=3$">y<sub>1</sub>+x<sub>2</sub>+x<sub>3</sub>=3</span>, i.e. <span class="math math-inline" role="math" aria-label="$\binom52 = 10$">C(5,2) = 10</span> per variable, 30 total; two variables <span class="math math-inline" role="math" aria-label="$\ge4$">ge4</span> is impossible (<span class="math math-inline" role="math" aria-label="$8&gt;7$">8&gt;7</span>). Answer: <span class="math math-inline" role="math" aria-label="$36-30 = 6$">36-30 = 6</span>.</li><li><strong>Multichoose example</strong>: Choose 5 donuts from 3 flavors, repetition allowed: <span class="math math-inline" role="math" aria-label="$\left(\!\binom{3}{5}\!\right) = \binom{7}{5} = 21$">( C(3,5) ) = C(7,5) = 21</span>.</li><li><strong>Surjection example</strong>: Onto functions from 5 elements to 3 slots: <span class="math math-inline" role="math" aria-label="$3^5 - \binom31 2^5 + \binom32 1^5 = 243-96+3 = 150$">3<sup>5</sup> - C(31,2)<sup>5</sup> + C(32,1)<sup>5</sup> = 243-96+3 = 150</span> (equals <span class="math math-inline" role="math" aria-label="$3!S(5,3) = 6\cdot25$">3!S(5,3) = 6cdot25</span>).</li><li><strong>Stirling table</strong>: <span class="math math-inline" role="math" aria-label="$S(5,3) = 3S(4,3)+S(4,2) = 3\cdot6+7 = 25$">S(5,3) = 3S(4,3)+S(4,2) = 3cdot6+7 = 25</span>; then <span class="math math-inline" role="math" aria-label="$S(6,3) = 3S(5,3)+S(5,2) = 3\cdot25+15 = 90$">S(6,3) = 3S(5,3)+S(5,2) = 3cdot25+15 = 90</span>.</li><li><strong>Complementary counting</strong>: &quot;At least one empty box&quot; = total arrangements − arrangements with all boxes nonempty.</li></ul>
 <h2 id="common-exam-traps">Common exam traps</h2>
-<ul><li>Confusing &quot;distinguishable objects&quot; with &quot;distinguishable slots&quot; — they are independent choices.</li><li>Using <span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> when each slot must get exactly one object (that&#x27;s <span class="math math-inline" role="math" aria-label="$P(m,n)$">P(m,n)</span>, not <span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span>).</li><li>Forgetting that <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> requires <strong>nonempty</strong> groups — empty groups aren&#x27;t counted.</li><li>Using stars and bars when objects are distinguishable — stars and bars is ONLY for identical objects.</li><li>Assuming integer partitions have a closed formula — they don&#x27;t; use recurrence or generating functions.</li><li>Dividing by <span class="math math-inline" role="math" aria-label="$k!$">k!</span> when slots are distinguishable — don&#x27;t; <span class="math math-inline" role="math" aria-label="$k!$">k!</span> division is only for indistinguishable groups.</li></ul>
+<ul><li>Confusing &quot;distinguishable objects&quot; with &quot;distinguishable slots&quot; — they are independent choices.</li><li>Using <span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span> when each slot must get exactly one object (that&#x27;s <span class="math math-inline" role="math" aria-label="$P(m,n)$">P(m,n)</span>, not <span class="math math-inline" role="math" aria-label="$m^n$">m<sup>n</sup></span>).</li><li>Forgetting that <span class="math math-inline" role="math" aria-label="$S(n,k)$">S(n,k)</span> requires <strong>nonempty</strong> groups — empty groups aren&#x27;t counted.</li><li>Using stars and bars when objects are distinguishable — stars and bars is ONLY for identical objects.</li><li>Assuming integer partitions have a closed formula — they don&#x27;t; use recurrence or generating functions.</li><li>Dividing by <span class="math math-inline" role="math" aria-label="$k!$">k!</span> when slots are distinguishable — don&#x27;t; <span class="math math-inline" role="math" aria-label="$k!$">k!</span> division is only for indistinguishable groups.</li><li>Stars and bars is only for identical objects into distinct boxes — never for distinct objects.</li><li>Weak vs strong is off by one: weak allows zeros (<span class="math math-inline" role="math" aria-label="$\binom{n+k-1}{k-1}$">C(n+k-1,k-1)</span>), strong requires <span class="math math-inline" role="math" aria-label="$\ge1$">ge1</span> (<span class="math math-inline" role="math" aria-label="$\binom{n-1}{k-1}$">C(n-1,k-1)</span>).</li><li>Forgetting the <span class="math math-inline" role="math" aria-label="$m!$">m!</span> when assigning unlabeled blocks to labeled slots in surjections.</li><li>Divide by <span class="math math-inline" role="math" aria-label="$k!$">k!</span> for unlabeled groups only; never divide when the slots are distinct.</li><li>Integer partitions <span class="math math-inline" role="math" aria-label="$p(n)$">p(n)</span> have no closed form — use a recurrence or generating function, not a formula.</li></ul>
 <h2 id="quick-self-check">Quick self-check</h2>
-<ol><li><strong>Labeled balls, labeled boxes</strong>: 5 distinct books on 3 distinct shelves (any number per shelf). Answer: <span class="math math-inline" role="math" aria-label="$3^5 = 243$">3<sup>5</sup> = 243</span>.</li><li><strong>Stars and bars</strong>: 10 identical candies to 4 children (each may get zero). Answer: <span class="math math-inline" role="math" aria-label="$\binom{10+4-1}{4-1} = \binom{13}{3} = 286$">C(10+4-1,4-1) = C(13,3) = 286</span>.</li><li><strong>Set partitions</strong>: Partition 5 distinct people into exactly 3 nonempty unlabeled groups. Answer: <span class="math math-inline" role="math" aria-label="$S(5,3) = 25$">S(5,3) = 25</span>.</li><li><strong>Bell number</strong>: All ways to partition 4 distinct elements. Answer: <span class="math math-inline" role="math" aria-label="$B_4 = 1+7+6+1 = 15$">B<sub>4</sub> = 1+7+6+1 = 15</span>.</li></ol>
+<ol><li><strong>Labeled balls, labeled boxes</strong>: 5 distinct books on 3 distinct shelves (any number per shelf). Answer: <span class="math math-inline" role="math" aria-label="$3^5 = 243$">3<sup>5</sup> = 243</span>.</li><li><strong>Stars and bars</strong>: 10 identical candies to 4 children (each may get zero). Answer: <span class="math math-inline" role="math" aria-label="$\binom{10+4-1}{4-1} = \binom{13}{3} = 286$">C(10+4-1,4-1) = C(13,3) = 286</span>.</li><li><strong>Set partitions</strong>: Partition 5 distinct people into exactly 3 nonempty unlabeled groups. Answer: <span class="math math-inline" role="math" aria-label="$S(5,3) = 25$">S(5,3) = 25</span>.</li><li><strong>Bell number</strong>: All ways to partition 4 distinct elements. Answer: <span class="math math-inline" role="math" aria-label="$B_4 = 1+7+6+1 = 15$">B<sub>4</sub> = 1+7+6+1 = 15</span>.</li><li><strong>Stars and bars with a cap</strong>: <span class="math math-inline" role="math" aria-label="$x_1+x_2+x_3=7$">x<sub>1</sub>+x<sub>2</sub>+x<sub>3</sub>=7</span>, <span class="math math-inline" role="math" aria-label="$0\le x_i\le3$">0≤ x<sub>i</sub>le3</span>.   Answer: 6 (total <span class="math math-inline" role="math" aria-label="$\binom92=36$">C(9,2)=36</span>, minus <span class="math math-inline" role="math" aria-label="$3\cdot\binom52=30$">3cdotC(5,2)=30</span> bad cases).</li><li><strong>Multichoose</strong>: 7 identical balls into 4 distinct boxes.   Answer: <span class="math math-inline" role="math" aria-label="$\left(\!\binom{4}{7}\!\right) = \binom{10}{3} = 120$">( C(4,7) ) = C(10,3) = 120</span>.</li><li><strong>Strong composition</strong>: 10 identical candies, 4 children, each gets at least one.   Answer: <span class="math math-inline" role="math" aria-label="$\binom{10-1}{4-1} = \binom93 = 84$">C(10-1,4-1) = C(9,3) = 84</span>.</li><li><strong>Onto functions</strong>: 5 elements onto 3 slots.   Answer: <span class="math math-inline" role="math" aria-label="$3^5-3\cdot2^5+3 = 150$">3<sup>5</sup>-3cdot2<sup>5</sup>+3 = 150</span>.</li><li><strong>Stirling number</strong>: <span class="math math-inline" role="math" aria-label="$S(6,3)$">S(6,3)</span>.   Answer: 90.</li></ol>
 <h2 id="related">Related</h2>
 <ul><li>Topic guide: <a href="../pages/topic-counting.html">&lt;code&gt;/topics/counting/&lt;/code&gt;</a></li><li>Topic: <a href="../pages/topic-binomial-theorem.html">&lt;code&gt;/topics/binomial-theorem/&lt;/code&gt;</a></li><li>Topic: <a href="../pages/topic-inclusion-exclusion.html">&lt;code&gt;/topics/inclusion-exclusion/&lt;/code&gt;</a></li><li>Derivation: <a href="../derivations/stars-and-bars.html">Stars and bars</a></li><li>Derivation: <a href="../derivations/stirling-numbers.html">Stirling numbers</a></li><li>Derivation: <a href="../derivations/integer-partitions.html">Integer partitions</a></li><li>Cheatsheet: <a href="../pages/cheatsheet-counting.html">Counting</a></li></ul>
   <p class="back-link no-print"><a href="../cheatsheets.html">← All cheatsheets</a></p>

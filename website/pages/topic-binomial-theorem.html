@@ -238,6 +238,107 @@ print(coefficient)  # -8064</code></pre>
 <ol><li><span class="math math-inline" role="math" aria-label="$2k=7$">2k=7</span> has no integer solution. <strong>Answer:</strong> 0.</li><li>Also total degree of every term is even; <span class="math math-inline" role="math" aria-label="$7$">7</span> is odd. <strong>Answer:</strong> 0 — exam trap: parity of exponents can rule out a coefficient immediately.</li></ol>
 <h2 id="related">Related</h2>
 <ul><li>Cheatsheet: <code>../cheatsheets/binomial-theorem.md</code></li><li>Exams: <code>../exams/e21.md</code>, <code>../exams/e23.md</code>, <code>../exams/e25.md</code></li><li>Guides: <code>../guides/pascal-triangle.md</code></li></ul>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Binomial theorem</td>
+<td>binomialsætning</td>
+<td><span class="math math-inline" role="math" aria-label="$(x+y)^n=\sum_{k=0}^{n}\binom nk x^{n-k}y^k$">(x+y)<sup>n</sup>=sum<sub>k=0</sub><sup>n</sup>C(n,k) x<sup>n-k</sup>y<sup>k</sup></span> for nonnegative integer <span class="math math-inline" role="math" aria-label="$n$">n</span>.</td>
+</tr>
+<tr>
+<td>Binomial coefficient</td>
+<td>binomialkoefficient</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk=\frac{n!}{k!(n-k)!}$">C(n,k)=(n!)/(k!(n-k)!)</span>, the number of <span class="math math-inline" role="math" aria-label="$k$">k</span>-subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-set; <span class="math math-inline" role="math" aria-label="$0$">0</span> if <span class="math math-inline" role="math" aria-label="$k&lt;0$">k&lt;0</span> or <span class="math math-inline" role="math" aria-label="$k&gt;n$">k&gt;n</span>.</td>
+</tr>
+<tr>
+<td>General term</td>
+<td>generelt led</td>
+<td>In <span class="math math-inline" role="math" aria-label="$(ax^p+by^q)^n$">(ax<sup>p</sup>+by<sup>q</sup>)<sup>n</sup></span>, the term choosing <span class="math math-inline" role="math" aria-label="$k$">k</span> factors of the second summand is <span class="math math-inline" role="math" aria-label="$\binom nk a^{n-k}b^k x^{p(n-k)}y^{qk}$">C(n,k) a<sup>n-k</sup>b<sup>k</sup> x<sup>p(n-k)</sup>y<sup>qk</sup></span>.</td>
+</tr>
+<tr>
+<td>Pascal’s identity</td>
+<td>Pascals identitet</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{n+1}{k}=\binom n{k-1}+\binom nk$">C(n+1,k)=binom nk-1+C(n,k)</span>; builds Pascal’s triangle row by row.</td>
+</tr>
+<tr>
+<td>Symmetry</td>
+<td>symmetri</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk=\binom n{n-k}$">C(n,k)=binom nn-k</span>; choosing <span class="math math-inline" role="math" aria-label="$k$">k</span> to include equals choosing <span class="math math-inline" role="math" aria-label="$n-k$">n-k</span> to exclude.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Binomial theorem</td>
+<td><span class="math math-inline" role="math" aria-label="$(x+y)^n=\sum_{k=0}^{n}\binom nk x^{n-k}y^k$">(x+y)<sup>n</sup>=sum<sub>k=0</sub><sup>n</sup>C(n,k) x<sup>n-k</sup>y<sup>k</sup></span>.</td>
+<td>Expanding a binomial power or reading off a single coefficient.</td>
+</tr>
+<tr>
+<td>Pascal’s identity</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}$">C(n,k)=C(n-1,k-1)+C(n-1,k)</span>.</td>
+<td>Relating coefficients across adjacent rows; proving recurrence-based results.</td>
+</tr>
+<tr>
+<td>Vandermonde’s identity</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom{m+n}{r}=\sum_k\binom mk\binom n{r-k}$">C(m+n,r)=sum<sub>k</sub>C(m,k)binom nr-k</span>.</td>
+<td>Counting selections from two combined groups; equals <span class="math math-inline" role="math" aria-label="$\sum\binom nk^2=\binom{2n}{n}$">sumC(n,k)<sup>2</sup>=C(2n,n)</span> when <span class="math math-inline" role="math" aria-label="$m=n=r=n$">m=n=r=n</span>.</td>
+</tr>
+<tr>
+<td>Row sum</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n}\binom nk=2^n$">sum<sub>k=0</sub><sup>n</sup>C(n,k)=2<sup>n</sup></span>.</td>
+<td>Total number of subsets of an <span class="math math-inline" role="math" aria-label="$n$">n</span>-element set.</td>
+</tr>
+<tr>
+<td>Alternating sum</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n}(-1)^k\binom nk=0$">sum<sub>k=0</sub><sup>n</sup>(-1)<sup>k</sup>C(n,k)=0</span> for <span class="math math-inline" role="math" aria-label="$n&gt;0$">n&gt;0</span>; equals <span class="math math-inline" role="math" aria-label="$1$">1</span> at <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span>.</td>
+<td>Proving a signed binomial sum vanishes; checking edge case <span class="math math-inline" role="math" aria-label="$n=0$">n=0</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Technique</th>
+<th>Worked example</th>
+</tr></thead><tbody>
+<tr>
+<td>Weighted general term: track constants <span class="math math-inline" role="math" aria-label="$a^{n-k}b^k$">a<sup>n-k</sup>b<sup>k</sup></span>.</td>
+<td>Coefficient of <span class="math math-inline" role="math" aria-label="$x^5y^3$">x<sup>5</sup>y<sup>3</sup></span> in <span class="math math-inline" role="math" aria-label="$(2x+3y)^8$">(2x+3y)<sup>8</sup></span>: take <span class="math math-inline" role="math" aria-label="$k=3$">k=3</span> (<span class="math math-inline" role="math" aria-label="$y$">y</span>-factors): <span class="math math-inline" role="math" aria-label="$\binom83 2^5 3^3=56\cdot32\cdot27=48384$">C(83,2)<sup>5</sup> 3<sup>3</sup>=56cdot32cdot27=48384</span>.</td>
+</tr>
+<tr>
+<td>Match both exponents.</td>
+<td>In <span class="math math-inline" role="math" aria-label="$(x^2+y^3)^{10}$">(x<sup>2</sup>+y<sup>3</sup>)<sup>10</sup></span>, term <span class="math math-inline" role="math" aria-label="$x^4y^9$">x<sup>4</sup>y<sup>9</sup></span> needs <span class="math math-inline" role="math" aria-label="$2(10-k)=4$">2(10-k)=4</span> and <span class="math math-inline" role="math" aria-label="$3k=9$">3k=9</span>; both give <span class="math math-inline" role="math" aria-label="$k=8$">k=8</span>, coefficient <span class="math math-inline" role="math" aria-label="$\binom{10}{8}=45$">C(10,8)=45</span>.</td>
+</tr>
+<tr>
+<td>Hockey stick: <span class="math math-inline" role="math" aria-label="$\sum_{i=r}^{n}\binom ir=\binom{n+1}{r+1}$">sum<sub>i=r</sub><sup>n</sup>C(i,r)=C(n+1,r+1)</span>.</td>
+<td><span class="math math-inline" role="math" aria-label="$\binom22+\binom32+\binom42+\binom52=1+3+6+10=20=\binom63$">C(2,2)+C(3,2)+C(4,2)+C(5,2)=1+3+6+10=20=C(6,3)</span>.</td>
+</tr>
+<tr>
+<td>Alternating sum edge case.</td>
+<td><span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{0}(-1)^k\binom0k=1$">sum<sub>k=0</sub><sup>0</sup>(-1)<sup>k</sup>binom0k=1</span>, not <span class="math math-inline" role="math" aria-label="$0$">0</span>; the <span class="math math-inline" role="math" aria-label="$0$">0</span> result needs <span class="math math-inline" role="math" aria-label="$n&gt;0$">n&gt;0</span>.</td>
+</tr>
+<tr>
+<td>Non-existent coefficient via parity.</td>
+<td>Coefficient of <span class="math math-inline" role="math" aria-label="$x^7$">x<sup>7</sup></span> in <span class="math math-inline" role="math" aria-label="$(x^2+1)^5$">(x<sup>2</sup>+1)<sup>5</sup></span>: all exponents even, so coefficient is <span class="math math-inline" role="math" aria-label="$0$">0</span>.</td>
+</tr>
+</tbody></table></div>
+<h2 id="quick-self-check">Quick self-check</h2>
+<p><strong>Q1.</strong> What is the coefficient of <span class="math math-inline" role="math" aria-label="$x^3$">x<sup>3</sup></span> in <span class="math math-inline" role="math" aria-label="$(1+x)^7$">(1+x)<sup>7</sup></span>?</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$\binom73=35$">C(7,3)=35</span>.</p>
+<p><strong>Q2.</strong> Use symmetry to find <span class="math math-inline" role="math" aria-label="$\binom{12}{9}$">C(12,9)</span> without recomputing.</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$\binom{12}{9}=\binom{12}{3}=220$">C(12,9)=C(12,3)=220</span>.</p>
+<p><strong>Q3.</strong> Evaluate <span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{5}(-1)^k\binom5k$">sum<sub>k=0</sub><sup>5</sup>(-1)<sup>k</sup>binom5k</span>.</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$0$">0</span> (alternating sum, <span class="math math-inline" role="math" aria-label="$n=5&gt;0$">n=5&gt;0</span>).</p>
+<p><strong>Q4.</strong> Coefficient of <span class="math math-inline" role="math" aria-label="$x^6$">x<sup>6</sup></span> in <span class="math math-inline" role="math" aria-label="$(2x^2+3)^5$">(2x<sup>2</sup>+3)<sup>5</sup></span>?</p>
+<p><strong>Answer.</strong> General term <span class="math math-inline" role="math" aria-label="$\binom5k(2x^2)^k3^{5-k}=\binom5k2^k3^{5-k}x^{2k}$">binom5k(2x<sup>2</sup>)<sup>k</sup>3<sup>5-k</sup>=binom5k2<sup>k</sup>3<sup>5-k</sup>x<sup>2k</sup></span>; need <span class="math math-inline" role="math" aria-label="$2k=6\Rightarrow k=3$">2k=6⇒ k=3</span>: <span class="math math-inline" role="math" aria-label="$\binom53 2^3 3^2=10\cdot8\cdot9=720$">C(53,2)<sup>3</sup> 3<sup>2</sup>=10cdot8cdot9=720</span>.</p>
+<p><strong>Q5.</strong> Prove <span class="math math-inline" role="math" aria-label="$\sum_{k=0}^{n}k\binom nk=n2^{n-1}$">sum<sub>k=0</sub><sup>n</sup>kC(n,k)=n2<sup>n-1</sup></span> using differentiation of the binomial theorem.</p>
+<p><strong>Answer.</strong> Differentiate <span class="math math-inline" role="math" aria-label="$(1+x)^n=\sum\binom nk x^k$">(1+x)<sup>n</sup>=sumC(n,k) x<sup>k</sup></span>: <span class="math math-inline" role="math" aria-label="$n(1+x)^{n-1}=\sum k\binom nk x^{k-1}$">n(1+x)<sup>n-1</sup>=∑ kC(n,k) x<sup>k-1</sup></span>; set <span class="math math-inline" role="math" aria-label="$x=1$">x=1</span>: <span class="math math-inline" role="math" aria-label="$n2^{n-1}=\sum k\binom nk$">n2<sup>n-1</sup>=∑ kC(n,k)</span>.</p>
     <section class="related-cheatsheet"><h2>Topic cheatsheet</h2><p><a href="cheatsheet-binomial-theorem.html">Open the Binomial Theorem cheatsheet</a></p></section>
     
     <section class="practice-list"><h2>Practice questions</h2><ul><li><a href="exam-e23.html#e23-q8">E23 · Q8</a><span>Define f(3) = 1 and f(n) = {(n-1)(n-2)}{2} + f(n-1) for n 3. Which function is equal to f?</span></li><li><a href="exam-e23.html#e23-q24">E23 · Q24</a><span>The coefficient of x^7 y^2 in (2x + 3y)^9 is</span></li><li><a href="exam-e23.html#e23-q27">E23 · Q27</a><span>n 2^{n-1} equals which sum?</span></li><li><a href="exam-e24.html#e24-q11">E24 · Q11</a><span>Consider (2x^2 - 3y^3)^8 . The coefficient of x^8y^{12} and of x^6y^9 .</span></li><li><a href="exam-e24.html#e24-q20">E24 · Q20</a><span>For 2 n m , {n+m}{m+2} equals</span></li><li><a href="exam-e25.html#e25-q1">E25 · Q1</a><span>Find the coefficient of x^{15}y^{20} in the polynomials below.</span></li><li><a href="exam-e25.html#e25-q20">E25 · Q20</a><span>The formula {m+n}{r} = {k=a}^{r} {m}{r-k} {n}{k} is true for all integers m, n, r satisfying 0 &lt; m &lt; r &lt; n if we let the summation start with</span></li></ul></section>

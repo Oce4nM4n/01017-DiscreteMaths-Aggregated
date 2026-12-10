@@ -9,6 +9,11 @@
 | Even-sized subset | lige delmængde | A subset with an even number of elements. |
 | Odd count of odd numbers | ulige antal ulige tal | A subset containing an odd number of odd integers. |
 | Binomial sum identity | binomialsumsidentitet | $\sum_{k\text{ even}}\binom nk = \sum_{k\text{ odd}}\binom nk = 2^{n-1}$ for $n\ge1$. |
+| Symmetric difference | symmetrisk differens | $A\triangle B = (A\setminus B)\cup(B\setminus A)$; parity satisfies $|A\triangle B|\equiv |A|+|B|\pmod 2$. |
+| Characteristic vector | karakteristisk vektor | $\mathbf 1_A\in\{0,1\}^n$; the parity of $|A|$ is $\mathbf 1_A\cdot\mathbf 1\pmod 2$. |
+| Even-weight subsets | jævnvægtige delmængder | Even-sized subsets of $[n]$ form a subspace of $\mathbb F_2^n$ of dimension $n-1$ ($n\ge1$). |
+| Complement mapping | komplementafbildning | $A\mapsto [n]\setminus A$ flips the size parity exactly when $n$ is odd. |
+| Fixed-point-free involution | fastpunktfri involution | $S\mapsto S\triangle\{1\}$ pairs every even-sized subset with an odd-sized one, proving the $2^{n-1}$ split. |
 
 ## Key theorems
 
@@ -19,6 +24,11 @@
 | Odd # of odd elements | $2^{O-1}\cdot 2^E = 2^{O+E-1}$ ($O\ge1$) | Subsets with an odd number of odd elements. |
 | Even # of odd elements | $2^{O-1}\cdot 2^E = 2^{O+E-1}$ ($O\ge1$) | Subsets with an even number of odd elements. |
 | Odd # of even elements | $2^O\cdot 2^{E-1} = 2^{O+E-1}$ ($E\ge1$) | Subsets with an odd number of even elements. |
+| Symmetric difference parity | $|A\triangle B| = |A|+|B|-2|A\cap B| \equiv |A|+|B|\pmod 2$ | Parity of the symmetric difference of two sets. |
+| Even/odd split | $\#\{\text{even-sized}\} = \#\{\text{odd-sized}\} = 2^{n-1}$ for $n\ge1$ | Equal split of subsets by size parity; toggle one fixed element. |
+| Edge case $n=0$ | Only $\emptyset$: 1 even-sized, 0 odd-sized | The $2^{n-1}$ formula fails at $n=0$. |
+| Complement flips parity iff $n$ odd | $|[n]\setminus A| = n-|A|$ | Complementation flips size parity exactly when $n$ is odd. |
+| Root-of-unity filter (mod 2) | $\sum_{k\text{ even}}\binom nk = \frac{(1+1)^n+(1-1)^n}{2}$ | Extract the even-sized terms from $(1+x)^n$. |
 
 ## Formula table
 
@@ -29,6 +39,11 @@
 | $\sum_{k\text{ odd}}\binom Ok = 2^{O-1}$ | Odd-sized selection from $O$ odd numbers. |
 | $\sum_{k\text{ even}}\binom Ek = 2^{E-1}$ | Even-sized selection from $E$ even numbers. |
 | $2^{O+E-1}$ | Subsets with odd # of odd elements (or odd # of even elements), when $O,E\ge1$. |
+| $|A\triangle B|\equiv |A|+|B|\pmod 2$ | Parity of the symmetric difference. |
+| $\sum_{k\text{ even}}\binom nk = \sum_{k\text{ odd}}\binom nk = 2^{n-1}\ (n\ge1)$ | Equal split of subsets by size parity. |
+| $|[n]\setminus A| = n-|A|$ | Complement flips parity iff $n$ is odd. |
+| $\mathbf 1_A\cdot\mathbf 1_B = |A\cap B|\pmod 2$ | Dot product of characteristic vectors modulo 2. |
+| $\frac{(1+1)^n+(1-1)^n}{2} = \sum_{k\text{ even}}\binom nk$ | Root-of-unity filter for even $k$. |
 
 ## The 99-integers problem
 
@@ -75,6 +90,14 @@ For a set with $O$ odd numbers and $E$ even numbers ($O,E\ge1$):
 - Adding: $2\sum_{k\text{ even}}\binom nk = 2^n \Rightarrow \sum_{k\text{ even}}\binom nk = 2^{n-1}$.
 - Subtracting: $2\sum_{k\text{ odd}}\binom nk = 2^n \Rightarrow \sum_{k\text{ odd}}\binom nk = 2^{n-1}$.
 
+## Identities & manipulation techniques
+
+- **Toggle argument**: Fix element 1 and map $S\mapsto S\triangle\{1\}$. This is a bijection between even- and odd-sized subsets, so there are exactly $2^{n-1}$ of each for $n\ge1$.
+- **Symmetric difference example**: $\{1,2,3\}\triangle\{2,3,4\} = \{1,4\}$, of size 2; check $|A|+|B| = 3+3 = 6 \equiv 0 \equiv 2\pmod2$.
+- **Characteristic vectors**: $|A|\bmod 2$ is the dot product $\mathbf 1_A\cdot\mathbf 1$ over $\mathbb F_2$; $|A\triangle B|\bmod 2$ is $(\mathbf 1_A+\mathbf 1_B)\cdot\mathbf 1$.
+- **Complement pairing for odd $n$**: For $n=5$, complement maps even-sized subsets to odd-sized ones — another proof of the even/odd split.
+- **Even-weight subspace**: The symmetric difference of two even-sized sets is even-sized, so even-weight subsets form a subspace of $\mathbb F_2^n$ of dimension $n-1$.
+
 ## Common exam traps
 
 - Forgetting that the choice of odd elements and even elements are INDEPENDENT — multiply the counts.
@@ -82,6 +105,11 @@ For a set with $O$ odd numbers and $E$ even numbers ($O,E\ge1$):
 - Confusing "odd number of odd elements" with "odd-sized subset" — these are different conditions.
 - Not handling edge cases: if $O=0$ or $E=0$, the corresponding count is $0$ or $1$ (not $2^{-1}$).
 - Computing $\binom{99}{49}$ when the question asks about parity — completely different answer.
+- The equal split $2^{n-1}$ fails for $n=0$: only $\emptyset$ exists, so 1 even-sized and 0 odd-sized subset.
+- "Odd number of odd elements" $\ne$ "odd-sized subset" — different conditions; use the $2^{O-1}2^E$ formulas.
+- Choices of odd and even elements are independent — multiply the counts, do not add them.
+- If $O=0$ or $E=0$, the corresponding count degenerates (0 or 1), never $2^{-1}$.
+- $|A\triangle B|\ne|A|+|B|$ in general; subtract $2|A\cap B|$.
 
 ## Quick self-check
 
@@ -96,6 +124,21 @@ For a set with $O$ odd numbers and $E$ even numbers ($O,E\ge1$):
 
 4. **General**: $O=3$ odds, $E=5$ evens. Odd # of odd elements?
    Answer: $2^{2}\cdot 2^{5} = 2^{7} = 128$.
+
+5. **Even subsets of {1,2,3}**: $\emptyset,\{1,2\},\{1,3\},\{2,3\}$.  
+   Answer: 4 $= 2^{2}$.
+
+6. **Symmetric difference**: $\{1,3,5\}\triangle\{3,4,5\} = \{1,4\}$, size 2; $3+3 = 6 \equiv 0 \equiv 2\pmod2$.  
+   Answer: Check holds.
+
+7. **Odd subsets of {1..5}**:  
+   Answer: $2^{4} = 16$.
+
+8. **Edge case $n=0$**: Even-sized and odd-sized subsets of $\emptyset$.  
+   Answer: 1 even-sized ($\emptyset$), 0 odd-sized.
+
+9. **O=4, E=2**: Subsets with odd # of odd elements and odd # of even elements.  
+   Answer: $2^{3}\cdot2^{1} = 16$.
 
 ## Related
 

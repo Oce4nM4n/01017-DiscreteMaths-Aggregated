@@ -122,6 +122,41 @@
 2. $g:\mathbb N\to\mathbb N,\ g(x)=x+1,\ f:\mathbb N\to\mathbb N,\ f(x)=2x$: $f\circ g$ well-defined? - Yes. **Answer:** Yes.
 
 
+### Inverse of a composition (revisited)
+
+$(f\circ g)^{-1}=g^{-1}\circ f^{-1}$: undo $g$ first, then $f$; the order reverses.
+
+1. With $f(x)=x+1,\ g(x)=2x$, verify on $y=7$. - $(f\circ g)(x)=2x+1$ has inverse $(y-1)/2$, giving 3 at $y=7$; $g^{-1}(f^{-1}(7))=g^{-1}(6)=3$. **Answer:** Matches — order reverses.
+2. Is $(f\circ g)^{-1}=f^{-1}\circ g^{-1}$? - Generally no; the order must reverse. **Answer:** No — exam trap.
+
+### Counting functions by cases
+
+Total $m^n$; injective $P(m,n)=\frac{m!}{(m-n)!}$; surjections $\sum_{j=0}^{k}(-1)^j\binom kj(k-j)^n$ by inclusion–exclusion.
+
+1. Functions $\{1,2,3\}\to\{a,b\}$? - $2^3=8$. **Answer:** 8 — exam trap: the domain size is the exponent.
+2. Injective functions $\{1,2,3\}\to\{a,b,c,d\}$? - $4\cdot3\cdot2=24$. **Answer:** 24 — outputs must be distinct.
+
+### Image and inverse image computation
+
+$f(S)=\{f(x):x\in S\}$ is a set of outputs; $f^{-1}(S)=\{x\in A:f(x)\in S\}$ is a set of inputs, not division.
+
+1. $f(x)=x^2,\ f^{-1}(\{1,4\})$? - $\{-2,-1,1,2\}$. **Answer:** $\{-2,-1,1,2\}$.
+2. $f^{-1}(\{1\})\cap f^{-1}(\{4\})$ vs $f^{-1}(\{1\}\cap\{4\})$? - Both are $\varnothing$: inverse image distributes over intersection. **Answer:** Equal.
+
+### Restriction changes properties
+
+$f|_S:S\to B$ keeps the rule but shrinks the domain; restriction can turn a non-injective function injective.
+
+1. $f(x)=x^2$ on $\mathbb R$: is $f|_{\mathbb R_{\ge0}}$ injective? - Yes: $x,y\ge0$ and $x^2=y^2\Rightarrow x=y$. **Answer:** Yes — restriction can repair injectivity.
+2. Does restriction change the rule? - No: $f|_S(x)=f(x)$; only the domain shrinks. **Answer:** No.
+
+### Empty and constant functions
+
+The empty function $\varnothing\to B$ is unique and vacuously injective; a constant function is injective only when the domain has size at most 1.
+
+1. Functions $\varnothing\to\{a,b\}$? - Exactly one: the empty function. **Answer:** 1 — exam trap: $2^0=1$, not 0.
+2. Constant $f:\{1,2\}\to\{a\},\ f(x)=a$ injective? - No: $f(1)=f(2)$ but $1\ne2$. **Answer:** No.
+
 ### More function algebra
 **Image of a composition.** $(f\circ g)(S)=f(g(S))$ for $S\subseteq A$: the image of $S$ under $f\circ g$ is the image under $g$ then under $f$.
 
@@ -147,6 +182,27 @@
 
 1. Functions $\varnothing\to\{a,b\}$? - Exactly one: the empty function. **Answer:** 1 — exam trap: $2^0=1$, not 0.
 2. Is the empty function injective? - Yes vacuously: no two inputs collide. **Answer:** Yes.
+
+## Glossary / Definitions
+
+| Term (EN) | Term (DA) | Definition |
+|---|---|---|
+| Function | Funktion | $f:A\to B$ assigns exactly one element $f(x)\in B$ to every $x\in A$; $A$ is the domain and $B$ the codomain. |
+| Domain | Definitionsmængde | The set $A$ of all allowed inputs of $f:A\to B$. |
+| Codomain | Værdimængde | The set $B$ into which all outputs must fall; part of the function's definition and affects surjectivity. |
+| Injective | Injektiv | $f(x)=f(y)\Rightarrow x=y$; distinct inputs give distinct outputs (one-to-one). |
+| Surjective | Surjektiv | $\forall y\in B\ \exists x\in A:\ f(x)=y$; every codomain value occurs as an output. |
+| Bijective | Bijektiv | Both injective and surjective; exactly then a two-sided inverse $f^{-1}:B\to A$ exists. |
+
+## Key theorems
+
+| Theorem | Statement | When you need it |
+|---|---|---|
+| Finite equal cardinality | If $|A|=|B|$ finite, then $f:A\to B$ injective $\iff$ surjective $\iff$ bijective. | To classify a function between equal-size finite sets from one property. |
+| Composition of bijections | If $f:A\to B$ and $g:B\to C$ are bijective, then $g\circ f:A\to C$ is bijective. | To build larger bijections from smaller ones. |
+| Inverse of a composition | $(f\circ g)^{-1}=g^{-1}\circ f^{-1}$ when both are bijective. | To invert a composition; the order reverses. |
+| Inverse image distributes | $f^{-1}(S\cap T)=f^{-1}(S)\cap f^{-1}(T)$ and similarly over union and complement. | To pull back set operations through a function. |
+| Image over intersection | $f(S\cap T)\subseteq f(S)\cap f(T)$, with equality iff $f$ is injective. | To know when an image distributes over intersection. |
 
 ## Formulas
 
@@ -242,6 +298,11 @@ Use the exact domain and codomain from the question: changing the codomain chang
 - Assuming every function has an inverse. A two-sided inverse exists exactly for bijections.
 - Forgetting that changing the codomain changes the surjectivity question: $x\mapsto x^2$ from $\mathbb R$ to $[0,\infty)$ is surjective, while the same rule into $\mathbb R$ is not.
 - Inferring surjectivity merely because the function has many outputs. Every codomain element must occur.
+- Checking injectivity and surjectivity before well-definedness: a value outside the codomain invalidates the proposed function.
+- $f^{-1}(S)$ means the inverse image, a set of inputs — not "1 divided by $S$" and not necessarily an inverse function.
+- Changing the codomain changes surjectivity: $x\mapsto x^2$ into $\mathbb R$ is not surjective, but into $[0,\infty)$ it is.
+- $f^n(x)$ means iteration, not $(f(x))^n$; e.g. $f(x)=2x\Rightarrow f^4(x)=16x$, not $(2x)^4$.
+- Injectivity does not imply surjectivity on infinite sets: $f(n)=2n$ on $\mathbb N$ is injective but not surjective.
 
 ## Worked examples
 
@@ -313,6 +374,14 @@ Use the exact domain and codomain from the question: changing the codomain chang
 2. For $g$: every $y\ge0$ is $(\sqrt y)^2$, so surjective.
 
 **Answer.** $f$ not surjective, $g$ surjective — exam trap: the codomain is part of the function definition.
+
+## Quick self-check
+
+1. Is $f(x)=x^2:\mathbb R\to\mathbb R$ injective? - No: $f(2)=f(-2)=4$ but $2\ne-2$. **Answer:** No.
+2. Is it surjective? - No: $-1$ is not a square of a real number. **Answer:** No.
+3. $(f\circ g)(x)$ for $f(x)=x+1,\ g(x)=2x$? - Apply $g$ first: $f(2x)=2x+1$. **Answer:** $2x+1$.
+4. Functions $\{1,2\}\to\{a,b,c\}$? - Each of 2 inputs has 3 choices: $3^2=9$. **Answer:** 9 — domain size is the exponent.
+5. $f^{-1}(\{0\})$ for $f(x)=x\bmod2$ on $\{1,2,3,4\}$? - The even inputs: $\{2,4\}$. **Answer:** $\{2,4\}$.
 
 ## Related
 

@@ -342,6 +342,107 @@ print(polynomial_gcd(N, M).as_expr())  # 1</code></pre>
 <p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$2x+1$">2x+1</span> — exam trap: reduce using <span class="math math-inline" role="math" aria-label="$x^2\equiv-x-1$">x<sup>2</sup>≡-x-1</span>, or divide; the remainder must have degree <span class="math math-inline" role="math" aria-label="$&lt;\deg$">&lt;°</span> modulus.</p>
 <h2 id="related">Related</h2>
 <ul><li>Cheatsheet: <code>../cheatsheets/polynomials.md</code></li><li>Exams: <code>../exams/e21.md</code>, <code>../exams/e23.md</code>, <code>../exams/e25.md</code></li><li>Guides: <code>../guides/polynomial-gcd.md</code>, <code>../guides/rational-root-theorem.md</code></li></ul>
+<h2 id="glossary-definitions">Glossary / Definitions</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Term (EN)</th>
+<th>Term (DA)</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr>
+<td>Polynomial</td>
+<td>polynomium</td>
+<td><span class="math math-inline" role="math" aria-label="$P(x)=a_nx^n+\cdots+a_1x+a_0$">P(x)=a<sub>n</sub>x<sup>n</sup>+⋯+a<sub>1</sub>x+a<sub>0</sub></span> over a field, <span class="math math-inline" role="math" aria-label="$a_n\ne0$">a<sub>n</sub>ne0</span>; degree is <span class="math math-inline" role="math" aria-label="$n$">n</span>, the highest power with nonzero coefficient.</td>
+</tr>
+<tr>
+<td>Rod / root</td>
+<td>rod</td>
+<td>A value <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> with <span class="math math-inline" role="math" aria-label="$P(x_0)=0$">P(x<sub>0</sub>)=0</span>; equivalently <span class="math math-inline" role="math" aria-label="$(x-x_0)\mid P(x)$">(x-x<sub>0</sub>)∣ P(x)</span> by the factor theorem.</td>
+</tr>
+<tr>
+<td>Factor theorem</td>
+<td>faktorteoremet</td>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x)\iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x)⟺ P(x<sub>0</sub>)=0</span>: roots are exactly the linear factors.</td>
+</tr>
+<tr>
+<td>Polynomial division</td>
+<td>polynomiedivision</td>
+<td><span class="math math-inline" role="math" aria-label="$N=QM+R$">N=QM+R</span> with <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span> (or <span class="math math-inline" role="math" aria-label="$R=0$">R=0</span>); quotient <span class="math math-inline" role="math" aria-label="$Q$">Q</span> and remainder <span class="math math-inline" role="math" aria-label="$R$">R</span> are unique.</td>
+</tr>
+<tr>
+<td>GCD of polynomials</td>
+<td>polynomernes største fælles divisor</td>
+<td>A common divisor of greatest degree, unique up to a nonzero constant; made unique by monic normalization.</td>
+</tr>
+</tbody></table></div>
+<h2 id="key-theorems">Key theorems</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>When you need it</th>
+</tr></thead><tbody>
+<tr>
+<td>Division algorithm</td>
+<td><span class="math math-inline" role="math" aria-label="$N=QM+R$">N=QM+R</span> with <span class="math math-inline" role="math" aria-label="$\deg R&lt;\deg M$">° R&lt;° M</span>; <span class="math math-inline" role="math" aria-label="$Q,R$">Q,R</span> unique.</td>
+<td>Reducing polynomials modulo another, computing remainders.</td>
+</tr>
+<tr>
+<td>Factor theorem</td>
+<td><span class="math math-inline" role="math" aria-label="$x-x_0\mid P(x)\iff P(x_0)=0$">x-x<sub>0</sub>∣ P(x)⟺ P(x<sub>0</sub>)=0</span>.</td>
+<td>Finding linear factors from roots; checking whether <span class="math math-inline" role="math" aria-label="$x_0$">x<sub>0</sub></span> is a root.</td>
+</tr>
+<tr>
+<td>Fundamental theorem of algebra</td>
+<td>Every nonconstant <span class="math math-inline" role="math" aria-label="$P\in\mathbb C[x]$">P∈mathbb C[x]</span> has a root; degree <span class="math math-inline" role="math" aria-label="$n$">n</span> splits into <span class="math math-inline" role="math" aria-label="$n$">n</span> linear factors.</td>
+<td>Counting roots over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>; full factorization.</td>
+</tr>
+<tr>
+<td>Rational root theorem</td>
+<td>A reduced root <span class="math math-inline" role="math" aria-label="$a/b$">a/b</span> of <span class="math math-inline" role="math" aria-label="$c_nx^n+\cdots+c_0\in\mathbb Z[x]$">c<sub>n</sub>x<sup>n</sup>+⋯+c<sub>0</sub>∈mathbb Z[x]</span> has <span class="math math-inline" role="math" aria-label="$a\mid c_0$">a∣ c<sub>0</sub></span> and <span class="math math-inline" role="math" aria-label="$b\mid c_n$">b∣ c<sub>n</sub></span>.</td>
+<td>Listing all possible rational roots to test by substitution.</td>
+</tr>
+<tr>
+<td>Bézout identity</td>
+<td><span class="math math-inline" role="math" aria-label="$\gcd(N,M)=sN+tM$">gcd(N,M)=sN+tM</span> for some <span class="math math-inline" role="math" aria-label="$s,t$">s,t</span>; computed via EEA.</td>
+<td>Expressing the gcd as a combination; finding inverses modulo a polynomial.</td>
+</tr>
+</tbody></table></div>
+<h2 id="identities-manipulation-techniques">Identities &amp; manipulation techniques</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Technique</th>
+<th>Worked example</th>
+</tr></thead><tbody>
+<tr>
+<td>Synthetic/linear division by <span class="math math-inline" role="math" aria-label="$x-x_0$">x-x<sub>0</sub></span>.</td>
+<td>Divide <span class="math math-inline" role="math" aria-label="$x^3-2x+1$">x<sup>3</sup>-2x+1</span> by <span class="math math-inline" role="math" aria-label="$x-1$">x-1</span>: root <span class="math math-inline" role="math" aria-label="$1$">1</span> since <span class="math math-inline" role="math" aria-label="$1-2+1=0$">1-2+1=0</span>; quotient <span class="math math-inline" role="math" aria-label="$x^2+x-1$">x<sup>2</sup>+x-1</span>, remainder <span class="math math-inline" role="math" aria-label="$0$">0</span>.</td>
+</tr>
+<tr>
+<td>Reduce using <span class="math math-inline" role="math" aria-label="$x^2\equiv-x-1$">x<sup>2</sup>≡-x-1</span>.</td>
+<td>Modulo <span class="math math-inline" role="math" aria-label="$x^2+x+1$">x<sup>2</sup>+x+1</span>: <span class="math math-inline" role="math" aria-label="$x^3\equiv1$">x<sup>3</sup>equiv1</span>, so <span class="math math-inline" role="math" aria-label="$x^4+x+1\equiv x+x+1=2x+1$">x<sup>4</sup>+x+1≡ x+x+1=2x+1</span>.</td>
+</tr>
+<tr>
+<td>Rational root candidates.</td>
+<td>For <span class="math math-inline" role="math" aria-label="$3x^3-5x+2$">3x<sup>3</sup>-5x+2</span>: numerators <span class="math math-inline" role="math" aria-label="$\mid2$">mid2</span> (<span class="math math-inline" role="math" aria-label="$\pm1,\pm2$">pm1,pm2</span>), denominators <span class="math math-inline" role="math" aria-label="$\mid3$">mid3</span> (<span class="math math-inline" role="math" aria-label="$1,3$">1,3</span>): <span class="math math-inline" role="math" aria-label="$\pm1,\pm2,\pm\frac13,\pm\frac23$">pm1,pm2,±frac13,±frac23</span>.</td>
+</tr>
+<tr>
+<td>GCD via Euclid.</td>
+<td>Repeated division: <span class="math math-inline" role="math" aria-label="$\gcd(x^2-1,x-1)=x-1$">gcd(x<sup>2</sup>-1,x-1)=x-1</span> since <span class="math math-inline" role="math" aria-label="$x^2-1=(x+1)(x-1)+0$">x<sup>2</sup>-1=(x+1)(x-1)+0</span>.</td>
+</tr>
+<tr>
+<td>Splitting over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>.</td>
+<td>Degree <span class="math math-inline" role="math" aria-label="$n$">n</span> polynomial <span class="math math-inline" role="math" aria-label="$P=a_n\prod_{i=1}^n(x-r_i)$">P=a<sub>n</sub>prod<sub>i=1</sub><sup>n</sup>(x-r<sub>i</sub>)</span> counts <span class="math math-inline" role="math" aria-label="$n$">n</span> roots with multiplicity.</td>
+</tr>
+</tbody></table></div>
+<h2 id="quick-self-check">Quick self-check</h2>
+<p><strong>Q1.</strong> Is <span class="math math-inline" role="math" aria-label="$x-2$">x-2</span> a factor of <span class="math math-inline" role="math" aria-label="$P(x)=x^3-8$">P(x)=x<sup>3</sup>-8</span>?</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$P(2)=8-8=0$">P(2)=8-8=0</span>, so yes by the factor theorem; <span class="math math-inline" role="math" aria-label="$x^3-8=(x-2)(x^2+2x+4)$">x<sup>3</sup>-8=(x-2)(x<sup>2</sup>+2x+4)</span>.</p>
+<p><strong>Q2.</strong> Divide <span class="math math-inline" role="math" aria-label="$x^4+x+1$">x<sup>4</sup>+x+1</span> by <span class="math math-inline" role="math" aria-label="$x^2+x+1$">x<sup>2</sup>+x+1</span> over <span class="math math-inline" role="math" aria-label="$\mathbb Q$">mathbb Q</span>.</p>
+<p><strong>Answer.</strong> Remainder <span class="math math-inline" role="math" aria-label="$2x+1$">2x+1</span>: <span class="math math-inline" role="math" aria-label="$x^4+x+1=(x^2-x)(x^2+x+1)+(2x+1)$">x<sup>4</sup>+x+1=(x<sup>2</sup>-x)(x<sup>2</sup>+x+1)+(2x+1)</span>.</p>
+<p><strong>Q3.</strong> List rational root candidates of <span class="math math-inline" role="math" aria-label="$2x^3-3x+1$">2x<sup>3</sup>-3x+1</span>.</p>
+<p><strong>Answer.</strong> Numerators <span class="math math-inline" role="math" aria-label="$\mid1$">mid1</span> (<span class="math math-inline" role="math" aria-label="$\pm1$">pm1</span>), denominators <span class="math math-inline" role="math" aria-label="$\mid2$">mid2</span> (<span class="math math-inline" role="math" aria-label="$1,2$">1,2</span>): <span class="math math-inline" role="math" aria-label="$\pm1,\pm\frac12$">pm1,±frac12</span>.</p>
+<p><strong>Q4.</strong> What is <span class="math math-inline" role="math" aria-label="$\deg(P\cdot Q)$">°(P· Q)</span> if <span class="math math-inline" role="math" aria-label="$\deg P=3$">° P=3</span>, <span class="math math-inline" role="math" aria-label="$\deg Q=4$">° Q=4</span>?</p>
+<p><strong>Answer.</strong> <span class="math math-inline" role="math" aria-label="$\deg(PQ)=\deg P+\deg Q=7$">°(PQ)=° P+° Q=7</span>.</p>
+<p><strong>Q5.</strong> Over <span class="math math-inline" role="math" aria-label="$\mathbb C$">mathbb C</span>, how many linear factors does a degree-5 polynomial have?</p>
+<p><strong>Answer.</strong> 5 linear factors (counting multiplicity), by the fundamental theorem of algebra.</p>
     <section class="related-cheatsheet"><h2>Topic cheatsheet</h2><p><a href="cheatsheet-polynomials.html">Open the Polynomials cheatsheet</a></p></section>
     <section class="related-guides"><h2>Guided walkthroughs</h2><ul><li><a href="guide-euclidean-algorithm.html"><strong>Euclidean algorithm — guided walkthrough</strong></a><span>Given two positive integers a and b, how do you compute gcd(a,b), find Bézout coefficients u,v with gcd(a,b)=u a+v b, solve a linear Diophantine…</span></li></ul></section>
     <section class="practice-list"><h2>Practice questions</h2><ul><li><a href="exam-e16.html#e16-q19">E16 · Q19</a><span>Følgende viser forløbet af Euklids algoritme, brugt på polynomierne N(x) = 8x^3 + 20x + 8, M(x) = 4x^3 + 8x + 4. {array}{c l} r k(x) &amp; forklaring 8x^3</span></li><li><a href="exam-e16.html#e16-q20">E16 · Q20</a><span>2. Redegør for om N(x) og M(x) har fælles rødder.</span></li><li><a href="exam-e19.html#e19-q21">E19 · Q21</a><span>N(x) og M(x) har ingen fælles rødder.</span></li><li><a href="exam-e19.html#e19-q22">E19 · Q22</a><span>M(x) går op i N(x) .</span></li><li><a href="exam-e19.html#e19-q23">E19 · Q23</a><span>R2(x) går op i R1(x) .</span></li><li><a href="exam-e19.html#e19-q24">E19 · Q24</a><span>R2(x) er en største fælles divisor for N(x) , M(x) .</span></li><li><a href="exam-e19.html#e19-q25">E19 · Q25</a><span>D(x) = x - 2 er en største fælles divisor for N(x) , M(x) .</span></li><li><a href="exam-e19.html#e19-q26">E19 · Q26</a><span>N(x) har en dobbeltrod.</span></li><li><a href="exam-e20.html#e20-q47">E20 · Q47</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e20.html#e20-q48">E20 · Q48</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e20.html#e20-q49">E20 · Q49</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e20.html#e20-q50">E20 · Q50</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e20.html#e20-q51">E20 · Q51</a><span>(5%) Lad N(x) = 32x^3 - 60x^2 + 44x - 11, og M(x) = 8x^3 - 16x^2 + 12x - 3. Kører vi Euklids algoritme får vi R 2 = 4x^2 - 4x + 1, R 3 = 2x - 1, R 4 =</span></li><li><a href="exam-e21.html#e21-q49">E21 · Q49</a><span>(Page 14-15) Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): R 2 = -2x^2 - 6x + 8, R 3 = 62x - 62, R 4 = 0. degree of R 1 (x) (= M(x))</span></li><li><a href="exam-e21.html#e21-q50">E21 · Q50</a><span>(Page 14-15) Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): R 2 = -2x^2 - 6x + 8, R 3 = 62x - 62, R 4 = 0. common roots of M and N</span></li><li><a href="exam-e23.html#e23-q37">E23 · Q37</a><span>Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): remainders R 2 = -2x^2 - 6x + 8, R 3 = 62x - 62, R 4 = 0. What is the greatest common div</span></li><li><a href="exam-e23.html#e23-q38">E23 · Q38</a><span>Euclidean algorithm on N(x) = 8x^3 - 8x^2 - 4x + 4 and M(x): remainders R 2 = -2x^2 - 6x + 8, R 3 = 62x - 62, R 4 = 0. How many common roots do N(x) a</span></li><li><a href="exam-e24.html#e24-q12">E24 · Q12</a><span>x^n + 1 is divisible by x+1 (for positive integer n )</span></li><li><a href="exam-e25.html#e25-q8">E25 · Q8</a><span>Find a greatest common divisor of the polynomials x^3 - 1 and x^3 + 2x^2 + 2x + 1 .</span></li></ul></section>
